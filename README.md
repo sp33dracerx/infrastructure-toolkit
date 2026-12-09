@@ -1,0 +1,48 @@
+# Infrastructure Toolkit
+
+Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
+
+## Pump speed affinity calculator
+
+From this directory:
+
+```sh
+python affinity.py --rpm-from 1800 --rpm-to 1440 --flow 100 --head 30 --shaft-kw 15
+python -m unittest discover -s tests -v
+```
+
+The example returns 80 m3/h, 19.2 m head and 7.68 kW shaft power. These are corresponding-point estimates for a fixed impeller, unchanged fluid density and unchanged pump efficiency. They are not a prediction of the operating point in a particular system, nor a guaranteed energy saving.
+
+For a speed ratio r = target rpm / baseline rpm:
+
+- Corresponding flow: Q2 = Q1 * r.
+- Corresponding head: H2 = H1 * r^2.
+- Corresponding shaft power: P2 = P1 * r^3.
+
+Use `--flow-unit` with `m3/h`, `L/s` or `US-gpm`; `--head-unit` with `m` or `ft`. Units are retained without conversion. Head means hydraulic head, not pressure. Power input must be pump shaft kW, not measured electrical kW. The CLI requires finite positive values and rejects invalid or numerically unrepresentable results.
+
+Optional target motor and drive efficiencies are fractions, not percentages:
+
+```sh
+python affinity.py --rpm-from 1800 --rpm-to 1440 --flow 100 --head 30 --shaft-kw 15 --motor-efficiency 0.90 --drive-efficiency 0.96
+```
+
+This yields approximately 8.889 kW target electrical input under the stated efficiency assumptions. Both efficiencies are required together. No baseline electrical comparison or annual saving is inferred.
+
+## Applicability
+
+Actual operation requires intersecting the scaled pump curve with the system curve. Static head can prevent flow at reduced speed. Do not use the simple cube relation to claim actual VFD savings in such a system. Frequency alone does not establish shaft rpm. This tool does not assess minimum continuous flow, NPSH/cavitation, viscosity effects, motor cooling, mechanical limits, positive-displacement pumps or impeller trimming. Consult measured curves and manufacturer limits for actual engineering decisions.
+
+The narrow purpose is a dependency-free CLI and importable function with explicit limitations. Comprehensive pump-system tools already exist, including DOE MEASUR; this does not replace them.
+
+## Technical sources
+
+Consulted 2026-12-09; sources are referenced, not redistributed:
+
+- KSB, Pump affinity laws: https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-affinity-laws-1117584 . Density/efficiency assumptions, corresponding points and similarity limitations. No publication date shown on the retrieved page.
+- DOE / Hydraulic Institute / Europump, Variable Speed Pumping: A Guide to Successful Applications, Executive Summary: https://www.energy.gov/sites/default/files/2014/05/f16/variable_speed_pumping.pdf . Printed pages 3-5 discuss speed scaling, pump/system intersections and static head. The URL folder date is not treated as a publication date. Provider rights remain applicable.
+- DOE MEASUR: https://www.energy.gov/cmei/amo/measur-calculator-list-and-descriptions . Existing broader pump-curve and system-curve tools.
+
+## Verification and development
+
+Twelve offline tests cover the worked example, identity and inverse scaling, explicit efficiency handling, unit labels, invalid inputs, numerical overflow/underflow, warnings and real CLI execution. Passing these tests establishes implementation behavior, not physical validation on installed equipment. See AGENTS.md for engineering requirements and HANDOFF.md for state and backlog.
