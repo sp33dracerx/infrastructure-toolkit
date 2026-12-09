@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "verified_code_commit": "9aebdc2bd11b437a52e69cd75a8f3dd4f59cff11",
+  "offline_tests_passed": 12,
+  "real_cli_smoke": "passed",
+  "source_and_test_blobs_match_local_tested_bytes": true,
+  "blobs": {
+    "affinity.py": "e73e7a0dfbc48e290b69ac2c87e8bddf00a2e6ce",
+    "tests/test_affinity.py": "17c91c8edcd12a9caf5fa6070e15d9205daa8e1d"
+  },
+  "github_ci": {
+    "conclusion": "success",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48337804769"
+  },
+  "live_equipment_validation": "not performed; offline calculator only",
+  "next_task": "Implement pump/system-curve intersection with static head and bounded curve domains",
+  "privacy": "No personal credits or private idea provenance in repository content; account-generated commit identity is separate and unchanged",
+  "verified_on_utc": "2026-12-09"
+}
