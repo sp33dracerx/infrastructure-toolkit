@@ -2,6 +2,10 @@
 
 Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
 
+## Pump/system curve solver
+
+See [bounded solver usage and technical sources](PUMP_CURVES.md) for static-head and speed-scaled curve intersections. The combined test suite now contains 25 tests, including CLI checks.
+
 ## Pump speed affinity calculator
 
 From this directory:
