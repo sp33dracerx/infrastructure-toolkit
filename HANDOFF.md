@@ -1,26 +1,25 @@
 # Engineering handoff
 
-## Verified state
+## Verified state, 2026-12-10
 
-0.1.0 implements an offline pump-speed corresponding-point calculator. Twelve tests passed locally on 2026-12-09, including real CLI execution and rejection of NaN. No live equipment or upstream adapter is involved. Standard library only, so no runtime dependency licenses to reconcile. README records technical sources and limitations. CI uses read-only repository permission and a pinned checkout action; remote execution must be verified separately.
+Added pump_curve.py: bounded piecewise-linear pump/system intersection with SI inputs, static head, quadratic system resistance and optional affinity scaling of the supplied curve. Flow must strictly increase and head strictly decrease. No extrapolation. Zero-flow boundaries are explicitly labelled. Existing affinity.py behavior is unchanged. See PUMP_CURVES.md for usage, source ledger and changelog.
+
+All 25 tests passed locally, including 13 new analytical, domain, validation, range and actual CLI checks. Published source/test blobs match locally tested files. GitHub CI passed at code/documentation commit f6b959f9486dfe1861df24e9d073ebbebcfb4b5b: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48579884319 . Later documentation-only commits may have separate CI runs. No installed-equipment validation was performed.
 
 ## Task graph
 
-Primary-source review -> model boundaries -> implementation -> meaningful tests -> privacy/license check -> publication -> remote readback and CI check.
+Current remote head and instructions -> source/model review -> bounded solver -> synthetic analytical and CLI tests -> privacy/license inspection -> publication -> blob readback and CI. All steps completed for the solver.
 
-Completed locally: source review, model, implementation, tests, documentation. Publication state must be checked from current remote head, not inferred from this file.
+## Lessons and limitations
 
-## Lessons
+- A corresponding affinity point is not a fixed-system operating point. Static head remains fixed when speed changes.
+- No intersection inside a supplied range does not prove anything outside that range. Never extrapolate silently.
+- Strictly descending pump head and nondecreasing system head give at most one intersection; flat/rising curves and multiple roots are excluded.
+- Interpolation is an explicit modeling choice. Actual engineering requires adequate manufacturer/measured data and minimum-flow/NPSH/mechanical limits.
+- Connector writes still return 403; authorized browser publishing worked. Do not repeatedly retry failed write access.
 
-- Affinity scaling gives corresponding points, not the duty point on a fixed system curve with static head.
-- Do not treat shaft kW as electrical kW or frequency as actual rpm.
-- Reject nonfinite and numerically unrepresentable outputs rather than emitting invalid JSON.
+## Next task and backlog
 
-## Backlog and next task
+Next bounded capability: cooling-loop heat/flow calculator using explicit fluid density and heat capacity, with SI units, documented source assumptions and no implicit water properties for glycol or immersion fluids. Define analytical acceptance cases before coding.
 
-1. Verify remote files match tested bytes and check first CI run.
-2. Add a separately tested pump/system-curve intersection solver with static head and documented curve validity bounds. Do not extrapolate beyond measured curve range.
-3. Expand cooling-loop heat/flow calculations with explicit fluid properties.
-4. Add mining-versus-buying scenarios with identical cash-flow budgets.
-
-Maintain these in the shared toolkit when appropriate; leave ERCOT repositories to their own maintenance work. No private provenance, personal credits or operational controls belong here.
+Then add mining-versus-buying cash-flow scenarios and commissioning readiness tools. Maintain this shared toolkit; ERCOT maintenance belongs in its existing repositories. Keep all public content free of personal credits, private idea origins and customer/employer information. Existing MIT license remains applicable; no new dependencies.
