@@ -1,0 +1,21 @@
+{
+  "verified_on_utc": "2026-12-10",
+  "capability": "bounded pump/system curve solver",
+  "verified_code_commit": "f6b959f9486dfe1861df24e9d073ebbebcfb4b5b",
+  "offline_tests_passed": 25,
+  "new_solver_tests": 13,
+  "real_cli_smoke": "passed",
+  "published_blobs_match_locally_tested_bytes": true,
+  "blobs": {
+    "pump_curve.py": "f3f1a97dd74bb6e3567d632832d72e9f072515d2",
+    "tests/test_pump_curve.py": "2dd589a6772377107184cf38af56e9d8c995b82e",
+    "PUMP_CURVES.md": "2901f4e3b795b4c8f460d86d8084ddd968cc66e9"
+  },
+  "github_ci": {
+    "conclusion": "success",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48579884319"
+  },
+  "live_equipment_validation": "not performed; offline numerical model only",
+  "source_url": "https://www.energy.gov/sites/default/files/2014/05/f16/variable_speed_pumping.pdf",
+  "next_task": "Cooling-loop heat/flow calculator with explicit fluid properties"
+}
