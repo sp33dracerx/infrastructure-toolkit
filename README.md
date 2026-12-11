@@ -2,9 +2,13 @@
 
 Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
 
+## Cooling-loop heat and flow
+
+See [cooling calculator usage, units and sources](COOLING.md). Computes sensible heat or required flow from explicit fluid density, heat capacity and temperature difference; no water-property defaults. The combined suite contains 36 tests, including real CLI checks.
+
 ## Pump/system curve solver
 
-See [bounded solver usage and technical sources](PUMP_CURVES.md) for static-head and speed-scaled curve intersections. The combined test suite now contains 25 tests, including CLI checks.
+See [bounded solver usage and technical sources](PUMP_CURVES.md) for static-head and speed-scaled curve intersections. The pump and affinity tools have 25 tests; cooling adds 11 more.
 
 ## Pump speed affinity calculator
 
