@@ -1,0 +1,24 @@
+{
+  "verified_on_utc": "2026-12-11",
+  "capability": "explicit-property sensible cooling heat and flow",
+  "verified_code_commit": "617ff78e10ccb8b575c8b0bd1e2674e1deab1b63",
+  "offline_tests_passed": 36,
+  "new_tests": 11,
+  "real_cli_smoke": "passed",
+  "published_blobs_match_locally_checked_bytes": true,
+  "blobs": {
+    "cooling.py": "a5f6a58bd5c5cac0d123065c1725f579d03b5b3b",
+    "tests/test_cooling.py": "979a7f7d4fcf818619803da98e50305a631fcacd",
+    "COOLING.md": "15f6851ac7072f532504cdd941286d5958c3271a"
+  },
+  "github_ci": {
+    "conclusion": "success",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48820247688"
+  },
+  "sources": [
+    "https://www.alfalaval.com/microsites/gphe/tools/calculation-method/",
+    "https://www.eaton.com/no/no-no/products/thermal-management-solutions/measurement-limits/measuring-your-heat-load.html"
+  ],
+  "live_equipment_validation": "not performed; offline numerical model only",
+  "next_task": "Mining-versus-buying scenarios with matched cash-flow budgets and explicit assumptions"
+}
