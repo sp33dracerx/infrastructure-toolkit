@@ -1,25 +1,25 @@
 # Engineering handoff
 
-## Verified state, 2026-12-10
+## Verified state, 2026-12-11
 
-Added pump_curve.py: bounded piecewise-linear pump/system intersection with SI inputs, static head, quadratic system resistance and optional affinity scaling of the supplied curve. Flow must strictly increase and head strictly decrease. No extrapolation. Zero-flow boundaries are explicitly labelled. Existing affinity.py behavior is unchanged. See PUMP_CURVES.md for usage, source ledger and changelog.
+Added cooling.py and eleven tests: steady single-phase sensible heat from flow or flow from heat. Density (kg/m3), heat capacity (kJ/kg/K), positive delta-T magnitude (K) and a property-source/conditions note are explicit. Volume flow is m3/h; heat is kW. No water/fluid defaults, property database, external calls or equipment controls. See COOLING.md for usage, applicability, source ledger and 0.3.0 changelog. Existing affinity and bounded pump-curve APIs remain unchanged.
 
-All 25 tests passed locally, including 13 new analytical, domain, validation, range and actual CLI checks. Published source/test blobs match locally tested files. GitHub CI passed at code/documentation commit f6b959f9486dfe1861df24e9d073ebbebcfb4b5b: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48579884319 . Later documentation-only commits may have separate CI runs. No installed-equipment validation was performed.
+Combined 36 tests passed locally, including actual CLI execution and failure cases. Published cooling source, tests and documentation matched locally checked Git blobs byte for byte. GitHub CI passed at 617ff78e10ccb8b575c8b0bd1e2674e1deab1b63: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48820247688 . Subsequent documentation commits may have separate CI runs. No installed-equipment performance validation was performed.
 
 ## Task graph
 
-Current remote head and instructions -> source/model review -> bounded solver -> synthetic analytical and CLI tests -> privacy/license inspection -> publication -> blob readback and CI. All steps completed for the solver.
+Current head/instructions -> manufacturer-source review -> dimensional/analytical acceptance cases -> implementation -> full suite and CLI -> privacy/license inspection -> publication -> remote blob and CI verification. Completed for cooling calculator. No runtime dependencies added; existing MIT license applies.
 
-## Lessons and limitations
+## Lessons and limits
 
-- A corresponding affinity point is not a fixed-system operating point. Static head remains fixed when speed changes.
-- No intersection inside a supplied range does not prove anything outside that range. Never extrapolate silently.
-- Strictly descending pump head and nondecreasing system head give at most one intersection; flat/rising curves and multiple roots are excluded.
-- Interpolation is an explicit modeling choice. Actual engineering requires adequate manufacturer/measured data and minimum-flow/NPSH/mechanical limits.
-- Connector writes still return 403; authorized browser publishing worked. Do not repeatedly retry failed write access.
+- Source unit labels can be inconsistent. Independently verify dimensions; kg/s times kJ/kg/K times K gives kW.
+- Fluid properties depend on actual composition and conditions. Record them explicitly; never apply water properties implicitly to glycol or immersion fluids.
+- Heat balance alone does not establish equipment capacity, pressure drop, latent heat, transient behavior or safe operating limits.
+- Earlier pump tools remain corresponding-point or bounded interpolation models; never extrapolate or infer guaranteed savings.
+- Connector writes returned 403; authorized browser publication worked. Avoid repeated failed access attempts.
 
 ## Next task and backlog
 
-Next bounded capability: cooling-loop heat/flow calculator using explicit fluid density and heat capacity, with SI units, documented source assumptions and no implicit water properties for glycol or immersion fluids. Define analytical acceptance cases before coding.
+Next bounded capability: mining-versus-buying cash-flow scenario calculator. First define a common budget and timing convention, explicit capex, opex, fees, uptime and scenario hashprice/coin-price inputs. Use synthetic deterministic acceptance cases and label all forecasts as assumptions. Do not fetch personal holdings or imply guaranteed returns.
 
-Then add mining-versus-buying cash-flow scenarios and commissioning readiness tools. Maintain this shared toolkit; ERCOT maintenance belongs in its existing repositories. Keep all public content free of personal credits, private idea origins and customer/employer information. Existing MIT license remains applicable; no new dependencies.
+Then commissioning readiness tracking and cooling measurement uncertainty. Keep this shared toolkit as engineering home and leave ERCOT maintenance to the existing repositories. Keep public material free of personal credits and private origins.
