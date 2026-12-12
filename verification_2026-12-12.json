@@ -1,0 +1,24 @@
+{
+  "verified_on_utc": "2026-12-12",
+  "capability": "BTC mining versus buying with matched external budgets",
+  "verified_code_commit": "99654b9d1d8c8aa01422d9e9d245d0eedd136227",
+  "offline_tests_passed": 47,
+  "new_tests": 11,
+  "real_cli_smoke": "passed",
+  "published_blobs_match_locally_checked_bytes": true,
+  "blobs": {
+    "mining_compare.py": "c9c252ad54d632663a693a7a1374f8e8e46a5011",
+    "tests/test_mining_compare.py": "e32b9b5217a54be10a5029efcbbaa94a4d4e8a65",
+    "MINING_COMPARE.md": "90b20e94dab288a2231db507736f456c1342a55a"
+  },
+  "github_ci": {
+    "conclusion": "success",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48990890635"
+  },
+  "sources": [
+    "https://docs.luxor.tech/hashrateindex/hashprice",
+    "https://developer.bitcoin.org/devguide/mining.html"
+  ],
+  "live_validation": "not performed; synthetic offline scenarios only",
+  "next_task": "Offline commissioning readiness and prerequisite validator"
+}
