@@ -2,9 +2,13 @@
 
 Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
 
+## BTC mining versus buying
+
+See [matched-budget scenario model and sources](MINING_COMPARE.md). Uses equal starting capital and recurring external budgets, explicit operating costs, downtime, fees, assumed hashprice and BTC price paths. Stops on unfunded costs; no return forecasts. Combined suite: 47 tests, including actual CLI execution.
+
 ## Cooling-loop heat and flow
 
-See [cooling calculator usage, units and sources](COOLING.md). Computes sensible heat or required flow from explicit fluid density, heat capacity and temperature difference; no water-property defaults. The combined suite contains 36 tests, including real CLI checks.
+See [cooling calculator usage, units and sources](COOLING.md). Computes sensible heat or required flow from explicit fluid density, heat capacity and temperature difference; no water-property defaults. The cooling and pump tools have 36 tests; mining comparison adds 11 more.
 
 ## Pump/system curve solver
 
