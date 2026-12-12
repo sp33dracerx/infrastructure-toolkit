@@ -1,25 +1,25 @@
 # Engineering handoff
 
-## Verified state, 2026-12-11
+## Verified state, 2026-12-12
 
-Added cooling.py and eleven tests: steady single-phase sensible heat from flow or flow from heat. Density (kg/m3), heat capacity (kJ/kg/K), positive delta-T magnitude (K) and a property-source/conditions note are explicit. Volume flow is m3/h; heat is kW. No water/fluid defaults, property database, external calls or equipment controls. See COOLING.md for usage, applicability, source ledger and 0.3.0 changelog. Existing affinity and bounded pump-curve APIs remain unchanged.
+Added mining_compare.py and eleven tests: offline BTC mining versus direct buying using equal initial capital and equal recurring external budgets. Mining costs use running/idle energy and fixed opex; surplus budget buys BTC. Expected pool rewards are held. Gross hashprice and BTC price are explicit per-period assumptions, not fetched forecasts. Pool and purchase fees apply once. A budget shortfall fails rather than silently adding funds or selling rewards. Terminal equipment salvage is explicit. See MINING_COMPARE.md for full cash-flow conventions, limitations, source ledger and synthetic example. Existing engineering tools remain unchanged.
 
-Combined 36 tests passed locally, including actual CLI execution and failure cases. Published cooling source, tests and documentation matched locally checked Git blobs byte for byte. GitHub CI passed at 617ff78e10ccb8b575c8b0bd1e2674e1deab1b63: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48820247688 . Subsequent documentation commits may have separate CI runs. No installed-equipment performance validation was performed.
+All 47 tests passed locally, including actual CLI execution and invalid input checks. Published source, tests and documentation matched the locally checked Git blobs byte for byte. GitHub CI passed at 99654b9d1d8c8aa01422d9e9d245d0eedd136227: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48990890635 . Later documentation-only commits may have separate CI runs. No real market feed, financial account or production equipment was accessed.
 
 ## Task graph
 
-Current head/instructions -> manufacturer-source review -> dimensional/analytical acceptance cases -> implementation -> full suite and CLI -> privacy/license inspection -> publication -> remote blob and CI verification. Completed for cooling calculator. No runtime dependencies added; existing MIT license applies.
+Current head/instructions -> primary-source definitions -> matched-budget contract and analytical acceptance cases -> implementation -> full tests/CLI -> privacy/license check -> publication -> remote blob and CI verification. Completed for bounded BTC model. Existing MIT license; no new dependencies.
 
-## Lessons and limits
+## Lessons and limitations
 
-- Source unit labels can be inconsistent. Independently verify dimensions; kg/s times kJ/kg/K times K gives kW.
-- Fluid properties depend on actual composition and conditions. Record them explicitly; never apply water properties implicitly to glycol or immersion fluids.
-- Heat balance alone does not establish equipment capacity, pressure drop, latent heat, transient behavior or safe operating limits.
-- Earlier pump tools remain corresponding-point or bounded interpolation models; never extrapolate or infer guaranteed savings.
-- Connector writes returned 403; authorized browser publication worked. Avoid repeated failed access attempts.
+- Matching electricity expenses alone is not an equal-capital comparison; match initial and recurring external budgets and define treatment of surplus funds.
+- Hashprice already reflects difficulty/subsidy/transaction-fee/price assumptions. Do not double-apply difficulty adjustments. Supply gross hashprice before pool fees.
+- Period prices and hashprice are held constant; all BTC is retained and valued at the last price. This is scenario arithmetic, not a forecast.
+- Financing, taxes, major equipment replacement, pool variance, payout/network fees, liquidation fees and DOGE/merged mining are unimplemented. No breakeven date or guaranteed profitability is claimed.
+- Connector writes returned 403; authorized browser publishing worked. Avoid repeated failed access attempts.
 
 ## Next task and backlog
 
-Next bounded capability: mining-versus-buying cash-flow scenario calculator. First define a common budget and timing convention, explicit capex, opex, fees, uptime and scenario hashprice/coin-price inputs. Use synthetic deterministic acceptance cases and label all forecasts as assumptions. Do not fetch personal holdings or imply guaranteed returns.
+Next bounded capability: offline commissioning readiness/dependency validator. Define prerequisite graph, evidence references and explicit pass/fail/unknown states; detect cycles and missing prerequisites; never imply certification or energization approval. Use synthetic examples and official commissioning guidance.
 
-Then commissioning readiness tracking and cooling measurement uncertainty. Keep this shared toolkit as engineering home and leave ERCOT maintenance to the existing repositories. Keep public material free of personal credits and private origins.
+Then extend financial scenarios only with documented timing/loan and cash-flow contracts; add cooling measurement uncertainty. Maintain this shared toolkit and leave ERCOT maintenance to its existing repositories. Keep public content free of personal credits, private origins and employer/customer artifacts.
