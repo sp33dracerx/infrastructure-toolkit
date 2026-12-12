@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 - 2026-12-12
+
+- Add BTC mining versus buying JSON CLI/API with matched initial and recurring external budgets.
+- Model running/idle power, fees, uptime, period price/hashprice assumptions and explicit net salvage.
+- Reject unfunded operating costs; retain BTC rather than assume sales or reinvestment.
+- Eleven new analytical, validation and real CLI tests; 47 combined tests.
+- Document unimplemented financing, taxes and DOGE/merged mining in MINING_COMPARE.md.
+
 ## 0.3.0 - 2026-12-11
 
 - Add explicit-property sensible cooling heat/flow CLI and API.
