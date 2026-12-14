@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2026-12-14
+
+- Add offline commissioning prerequisite/evidence JSON validator and CLI.
+- Detect missing references, cycles and invalid input; preserve reported failures and propagate unresolved prerequisites.
+- Twelve new behavioral, validation, graph-bound and real CLI checks; 59 combined tests.
+- Document original status conventions, synthetic example, primary sources and no-authorization scope.
+
 ## 0.4.0 - 2026-12-12
 
 - Add BTC mining versus buying JSON CLI/API with matched initial and recurring external budgets.
