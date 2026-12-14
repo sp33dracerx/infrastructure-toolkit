@@ -1,25 +1,38 @@
 # Engineering handoff
 
-## Verified state, 2026-12-12
+## Verified state, 2026-12-14
 
-Added mining_compare.py and eleven tests: offline BTC mining versus direct buying using equal initial capital and equal recurring external budgets. Mining costs use running/idle energy and fixed opex; surplus budget buys BTC. Expected pool rewards are held. Gross hashprice and BTC price are explicit per-period assumptions, not fetched forecasts. Pool and purchase fees apply once. A budget shortfall fails rather than silently adding funds or selling rewards. Terminal equipment salvage is explicit. See MINING_COMPARE.md for full cash-flow conventions, limitations, source ledger and synthetic example. Existing engineering tools remain unchanged.
+Published readiness.py, tests/test_readiness.py and READINESS.md. Offline prerequisite DAG/evidence bookkeeping with explicit reported pass/fail/unknown states and derived blocked state. Reported failure remains visible even with unresolved prerequisites; a pass requires evidence references and all declared prerequisites deriving pass. References are metadata only, never opened or authenticated. Missing prerequisites, cycles, duplicates and invalid schemas fail explicitly. Iterative graph traversal handles deep chains. This is neither certification nor permission for testing, energization or equipment operation.
 
-All 47 tests passed locally, including actual CLI execution and invalid input checks. Published source, tests and documentation matched the locally checked Git blobs byte for byte. GitHub CI passed at 99654b9d1d8c8aa01422d9e9d245d0eedd136227: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/48990890635 . Later documentation-only commits may have separate CI runs. No real market feed, financial account or production equipment was accessed.
+All 59 offline tests passed, including twelve new tests and actual CLI exit/error checks. The saved patch reapplied cleanly to inspected base be19cfe3da11c1eac753fd43c06145422489bba6. Published source/test/documentation blob hashes matched checked local bytes exactly. GitHub CI passed at test commit 7719f6e4a19f88604d93602259a20a58d85c5dfb: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49324181308 . Later documentation commits have separate runs; consult verification_2026-12-14.json for the source ledger and verification scope. Existing 47 tests remain passing. No runtime dependency added; existing MIT license applies.
 
-## Task graph
+## Task graph and acceptance
 
-Current head/instructions -> primary-source definitions -> matched-budget contract and analytical acceptance cases -> implementation -> full tests/CLI -> privacy/license check -> publication -> remote blob and CI verification. Completed for bounded BTC model. Existing MIT license; no new dependencies.
+Fresh head/instructions -> recover tested patch -> confirm status/schema contract -> full tests and CLI -> privacy/license review -> publication -> remote blobs and CI. Completed for bounded validator. Acceptance cases cover absent evidence, transitive blocking, retained failures, disconnected cycles, missing IDs, duplicates, bounds, a 1500-task chain, deterministic output and malformed CLI input. No live integration or physical commissioning validation performed.
 
-## Lessons and limitations
+## Research and limitations
 
-- Matching electricity expenses alone is not an equal-capital comparison; match initial and recurring external budgets and define treatment of surplus funds.
-- Hashprice already reflects difficulty/subsidy/transaction-fee/price assumptions. Do not double-apply difficulty adjustments. Supply gross hashprice before pool fees.
-- Period prices and hashprice are held constant; all BTC is retained and valued at the last price. This is scenario arithmetic, not a forecast.
-- Financing, taxes, major equipment replacement, pool variance, payout/network fees, liquidation fees and DOGE/merged mining are unimplemented. No breakeven date or guaranteed profitability is claimed.
-- Connector writes returned 403; authorized browser publishing worked. Avoid repeated failed access attempts.
+GSA September 2020 Commissioning Guide printed pages 23-24 and WBDG commissioning-document guidance were read for project-specific prerequisite and documentation context. URLs, review date, rights notes and applicability are in READINESS.md; no paid standards, source tables or project records redistributed. The algorithm/schema are original conventions, not mandated commissioning standards. No universal level numbering is assumed.
 
-## Next task and backlog
+Evidence presence establishes neither authenticity nor currency, chronology, review or acceptance. The snapshot has no retest history, timestamps, hashes, signatures or waivers. Declared graph completeness is an assumption; all declared tasks passing does not establish engineering completeness or approval.
 
-Next bounded capability: offline commissioning readiness/dependency validator. Define prerequisite graph, evidence references and explicit pass/fail/unknown states; detect cycles and missing prerequisites; never imply certification or energization approval. Use synthetic examples and official commissioning guidance.
+## Access and coordination
 
-Then extend financial scenarios only with documented timing/loan and cash-flow contracts; add cooling measurement uncertainty. Maintain this shared toolkit and leave ERCOT maintenance to its existing repositories. Keep public content free of personal credits, private origins and employer/customer artifacts.
+Connector write remained HTTP 403 and CLI had no login. Authorized signed-in browser publishing recovered and succeeded; do not loop denied writes or alter account/commit identity. Prior blocked patch is superseded by this public capability.
+
+Read-only coordination check: ERCOT MCP head 15167a5fdc49d9349953837f7b9842358a1c370e; queue head 0c354a1f0507be804a5888c595a96d29d70a3a1b. Leave ERCOT maintenance with its existing owner. No edits made there.
+
+## Next task and prioritized backlog
+
+1. Next bounded capability: cooling measurement uncertainty. Define explicit input uncertainty semantics and distinguish conservative interval bounds from independent standard-uncertainty propagation. Use primary metrology guidance, analytical acceptance cases and the existing explicit-property heat/flow tool; no hidden independence assumptions.
+2. Commissioning retest/evidence revision tracking after a clear state-transition and evidence-validity contract.
+3. Mining financing/timing or DOGE/merged-mining contracts; taxes, major replacements and several fees remain unimplemented.
+4. Synthetic multi-vendor telemetry normalization after public API and licensing review.
+
+Other candidates: solar/storage dispatch, critical-load curtailment, waste heat, irrigation simulation, capacity planning, backup runtime, industrial point maps, relay/recloser evidence timelines, OT evidence, service operations, reproducible remote stacks and mobile/off-grid planning. Candidates are not implementation claims.
+
+## Lessons
+
+- Missing evidence/dependencies must not become a pass; unresolved prerequisites must not hide reported failure.
+- Recover and publish tested unfinished work before starting unrelated features.
+- Local tests, published-byte checks and hosted CI are separate evidence gates.
