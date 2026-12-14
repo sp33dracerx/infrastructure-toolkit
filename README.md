@@ -2,9 +2,13 @@
 
 Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
 
+## Commissioning prerequisite bookkeeping
+
+See [offline validator and status contract](READINESS.md). Detects missing prerequisites and cycles, keeps reported results separate from evidence-gated derived states, and propagates blockers. No evidence authentication, certification or equipment authorization. Combined suite: 59 tests including actual CLI checks.
+
 ## BTC mining versus buying
 
-See [matched-budget scenario model and sources](MINING_COMPARE.md). Uses equal starting capital and recurring external budgets, explicit operating costs, downtime, fees, assumed hashprice and BTC price paths. Stops on unfunded costs; no return forecasts. Combined suite: 47 tests, including actual CLI execution.
+See [matched-budget scenario model and sources](MINING_COMPARE.md). Uses equal starting capital and recurring external budgets, explicit operating costs, downtime, fees, assumed hashprice and BTC price paths. Stops on unfunded costs; no return forecasts. Mining comparison adds 11 tests, including actual CLI execution.
 
 ## Cooling-loop heat and flow
 
