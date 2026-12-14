@@ -1,0 +1,28 @@
+{
+  "verified_on": "2026-12-14",
+  "capability": "Offline commissioning prerequisite and evidence-reference validator",
+  "verified_code_commit": "6552e3bdf971be1548d6b0504f2cdc148bac927a",
+  "offline_tests_passed": 59,
+  "new_tests": 12,
+  "real_cli_smoke": "passed; complete/incomplete/invalid exit codes 0/1/2 and documented example",
+  "published_source_test_documentation_match_local_bytes": true,
+  "blobs": {
+    "readiness.py": "28c902a9b047dc7a8fe966cf3f6737f1fc478393",
+    "tests/test_readiness.py": "acee5e5218d0d8c7cfff6ae45b8fee2188ec63eb",
+    "READINESS.md": "db99923d4585fd91b861e6fe6654bcc4a1c5e99a"
+  },
+  "github_ci": {
+    "conclusion": "success",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49324403122"
+  },
+  "sources": [
+    "https://www.gsa.gov/cdnstatic/GSA_Commissioning%20Guide_Sept_2020_Final_0.pdf",
+    "https://legacy.wbdg.org/building-commissioning/commissioning-documents"
+  ],
+  "source_review_date": "2026-12-13",
+  "live_validation": "none; offline synthetic data only",
+  "evidence_contents_verified": false,
+  "equipment_authorization": "none",
+  "dependencies_added": [],
+  "next_task": "Cooling measurement uncertainty with explicit bounds/standard-uncertainty assumptions"
+}
