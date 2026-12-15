@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+Offline retest/evidence revision bookkeeping with latest-only evaluation, current prerequisite revision pins, explicit reported acceptance and superseded revision output. Nine new synthetic/CLI tests; original snapshot API unchanged. No evidence authentication or operational authorization.
+
 ## 0.6.0 - 2026-12-15
 
 - Add positive-input sensible-heat uncertainty CLI/API with explicit interval and standard modes.
