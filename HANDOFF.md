@@ -1,5 +1,13 @@
 # Engineering handoff
 
+## Authoritative continuation, curtailment, 2026-12-15
+
+Published curtailment.py, CURTAILMENT.md and eight synthetic/CLI tests. All 85 product tests passed. Published source/test blobs matched checked bytes: 061449a5c1ef5bd9cdb8af29f15f1336f64bf227 and 04a2263fdcbfe689832b72f20a80257a8cb01489. Hosted CI passed at 309150cc2a544df1e6464cc978f9ec801932319a: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49670299896 . Later metadata has separate CI evidence.
+
+Graph completed: current instructions/heads -> DOE primary process context -> deterministic sampled policy and explicit infeasible-critical-load contract -> tests/actual CLI -> MIT/privacy review -> byte comparison and hosted CI. Integer watts, fixed interval seconds, priority/id greedy selection, start margin and elapsed-off restart delay. Critical demand never shed by model; shortages remain explicit and do not imply delivered supply. No live dispatch, production writes, field validation, tariffs, thermal/inrush/ramp modeling or minimum runtime. New module reuses readiness JSON/ID utilities; no new dependency. Shared runtime pin unchanged at 267e7a486c53603aa1c9cbd7271f7582d213281e.
+
+Exact next bounded task: rotate to excel-copy explicit range and strict worksheet-dimension validation. Use synthetic underreported-dimension and malformed-range fixtures, preserve source immutability and no-clobber output, and define rejection versus explicit-range behavior before implementation. No template fidelity or COM claims. Prior commissioning and simulator improvement candidates remain backlog, not implementation claims. Earlier continuation sections below are historical.
+
 ## Authoritative continuation, retest history, 2026-12-15
 
 Published readiness_history.py, nine synthetic tests and READINESS_HISTORY.md. All 77 product tests and actual CLI exits 0/1/2 passed. Source/test blobs matched checked bytes: 9824aadd75755fdb4737e6de54dd17d4111c2706 and e198203def0f27625b9c8c290d0b31cab751dd67. Hosted CI passed at b1b8f74afb0043a7492b3ba14dbf39abb226de05: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49660113187 . Current engineering checkpoint records additional check evidence.
