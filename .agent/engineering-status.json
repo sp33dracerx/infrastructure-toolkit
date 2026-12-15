@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T15:09:22+00:00",
-  "status": "partial",
-  "inspected_revision": "be984ccfae79f346f9efa56e1084cf516b993b61",
+  "checked_at": "2026-12-15T16:10:08+00:00",
+  "status": "changed_verified",
+  "inspected_revision": "e66b5470799e25f07f5faddab83487d2c3a488af",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -14,13 +14,13 @@
     {
       "name": "harness_rejection_tests",
       "result": "passed",
-      "tests": 11,
+      "tests": 13,
       "command": "python3 -m unittest discover -s .agent -q"
     },
     {
       "name": "numeric_checkpoint_timestamp_probe",
-      "result": "failed",
-      "actual": "AttributeError: int has no replace",
+      "result": "passed",
+      "actual": "Malformed types return unknown checkpoint and partial report without crashing",
       "expected": "invalid checkpoint classified partial without crashing"
     },
     {
@@ -43,19 +43,30 @@
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
     "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49566373585",
-    "pinned_harness_revision": "59172bf8c21cb7f08208c54185faa1b2a353dab0"
+    "pinned_harness_revision": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+    "published_blobs": {
+      "hourly_agent.py": "06e4637dab82694c8c7563f9ff56962f191f1a19",
+      "test_hourly_agent.py": "743f40b134adc574db1c32937559493072dab195"
+    },
+    "consumer_workflows_verified": 5,
+    "deployment_runs": [
+      "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49585366336",
+      "https://github.com/sp33dracerx/excel-copy/actions/runs/49585423736",
+      "https://github.com/sp33dracerx/Scepscrap/actions/runs/49585458163",
+      "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49585512407",
+      "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49585535510"
+    ]
   },
   "publication": {
     "scope": ".agent/engineering-status.json only",
     "verification": "compare published blob against checked local bytes after commit"
   },
   "unresolved_gaps": [
-    "Pinned runtime can crash on numeric checked_at instead of marking invalid checkpoint partial.",
-    "Threat-intel checkpoint belongs to its separate owner; not repaired here."
+    "Legacy repositories still lack runnable behavior contracts; their status remains partial."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
     "Successful Actions runtime publication is separate from source freshness and domain validation."
   ],
-  "next_task": "Add failing regression for numeric checked_at, harden shared checkpoint schema, test and deliberately update all five consumer pins after publication."
+  "next_task": "Resume cooling measurement uncertainty with explicit bounded/standard-uncertainty semantics and primary metrology guidance."
 }
