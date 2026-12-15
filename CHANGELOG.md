@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - 2026-12-15
+
+- Add positive-input sensible-heat uncertainty CLI/API with explicit interval and standard modes.
+- Require absolute input uncertainties, documented properties and an independence assertion for first-order standard propagation.
+- Nine analytical, semantics, invalid-input, numerical-range and real CLI tests; 68 product tests total.
+- Document NIST primary sources and unsupported covariance, coverage and physical validation.
+
 ## 0.5.0 - 2026-12-14
 
 - Add offline commissioning prerequisite/evidence JSON validator and CLI.
