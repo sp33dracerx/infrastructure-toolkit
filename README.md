@@ -66,3 +66,8 @@ Consulted 2026-12-09; sources are referenced, not redistributed:
 ## Verification and development
 
 Twelve offline tests cover the worked example, identity and inverse scaling, explicit efficiency handling, unit labels, invalid inputs, numerical overflow/underflow, warnings and real CLI execution. Passing these tests establishes implementation behavior, not physical validation on installed equipment. See AGENTS.md for engineering requirements and HANDOFF.md for state and backlog.
+
+
+## Commissioning retest revisions
+
+[READINESS_HISTORY.md](READINESS_HISTORY.md) documents readiness_history.py, an offline current/superseded attempt evaluator with explicit reported acceptance and prerequisite revision pins. Run `python3 readiness_history.py history.json` on the synthetic example. Changed prerequisite revisions invalidate downstream pass until a current retest references them. No historical pass fallback, evidence authentication, certification or equipment authorization. Existing snapshot readiness.py is unchanged. Nine new tests bring the product suite to 77.
