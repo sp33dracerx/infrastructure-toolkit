@@ -71,3 +71,8 @@ Twelve offline tests cover the worked example, identity and inverse scaling, exp
 ## Commissioning retest revisions
 
 [READINESS_HISTORY.md](READINESS_HISTORY.md) documents readiness_history.py, an offline current/superseded attempt evaluator with explicit reported acceptance and prerequisite revision pins. Run `python3 readiness_history.py history.json` on the synthetic example. Changed prerequisite revisions invalidate downstream pass until a current retest references them. No historical pass fallback, evidence authentication, certification or equipment authorization. Existing snapshot readiness.py is unchanged. Nine new tests bring the product suite to 77.
+
+
+## Offline load curtailment
+
+[CURTAILMENT.md](CURTAILMENT.md) documents curtailment.py, a deterministic whole-load simulation with critical-demand reservation, priority/id selection, restart delay and start-margin hysteresis. Run `python3 curtailment.py plan.json` using its synthetic example. Critical supply deficits remain explicit; this is not live dispatch, physical validation or equipment authorization. Eight new behavior/CLI tests bring the product suite to 85.
