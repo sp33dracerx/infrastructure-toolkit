@@ -48,6 +48,35 @@ class AgentTests(unittest.TestCase):
             (self.root / ".agent" / "engineering-status.json").write_text(json.dumps({"checked_at": when, "status": status}))
             self.assertEqual(self.report()["status"], "partial")
 
+    def test_malformed_domain_checkpoint_is_unknown_not_crash(self):
+        values = [None, [], 123, "text", {}]
+        values += [{"checked_at": stamp, "status": "checked_no_change"}
+                   for stamp in (123, True, None, [], {}, "bad", "2026-12-15T14:00:00",
+                                 "2026-12-15T15:00:00+01:00")]
+        values += [{"checked_at": self.now, "status": state}
+                   for state in (None, [], {}, "passed")]
+        path = self.root / ".agent/engineering-status.json"
+        for value in values:
+            with self.subTest(value=value):
+                path.write_text(json.dumps(value))
+                result = self.report()
+                self.assertEqual(result["status"], "partial")
+                self.assertEqual(result["domain_checkpoints"],
+                                 [{"domain": "engineering", "status": "unknown", "fresh": False}])
+
+    def test_utc_checkpoint_age_boundaries(self):
+        path = self.root / ".agent/engineering-status.json"
+        cases = [("2026-12-15T14:00:00Z", True),
+                 ("2026-12-15T12:00:00+00:00", True),
+                 ("2026-12-15T11:59:59+00:00", False),
+                 ("2026-12-15T14:00:01+00:00", False)]
+        for stamp, fresh in cases:
+            with self.subTest(stamp=stamp):
+                path.write_text(json.dumps({"checked_at": stamp, "status": "partial"}))
+                checkpoint = self.report()["domain_checkpoints"][0]
+                self.assertEqual(checkpoint["fresh"], fresh)
+                self.assertEqual(checkpoint["status"], "partial")
+
     def test_failure_counter_and_prior_evidence_preserved(self):
         (self.root / "tests").mkdir()
         (self.root / "tests/test_example.py").write_text("example")
