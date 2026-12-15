@@ -1,5 +1,15 @@
 # Engineering handoff
 
+## Current continuation, 2026-12-15
+
+Cooling measurement uncertainty is complete. cooling_uncertainty.py, tests/test_cooling_uncertainty.py and COOLING_UNCERTAINTY.md publish a positive-input heat-only extension of cooling.py. Interval mode evaluates positive input-box corners; standard mode requires an explicit independence assertion and uses first-order relative RSS. No covariance, coverage probability, inverse-flow uncertainty, physical validation or operational approval is implemented. NIST primary sources, units, applicability, source review date and rights notes are in COOLING_UNCERTAINTY.md. No dependencies added; existing MIT license applies.
+
+All 68 product tests and 13 harness tests passed locally. Actual interval and standard CLI execution matched analytical cases; missing independence was rejected. Published source/test/documentation Git blobs match checked local bytes. GitHub CI passed at test commit 6888f158e25d801814d581b48f25eea175c5d04c: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49599337189 . Later documentation runs have separate evidence. Current publication hashes, inspected revision and check state are in .agent/engineering-status.json; prior sections below are historical checkpoints.
+
+Graph: recover instructions/current heads -> primary metrology guidance -> explicit mode/unit contract -> analytical tests and CLI -> privacy/license review -> public byte comparison and CI. Completed for this bounded calculator. A test initially expected finite arithmetic to overflow; the input was corrected to an actual capacity-product overflow. Do not classify representable large results as failures solely because they are large. Floating-point endpoint estimates are not certified interval arithmetic; standard uncertainty is not a tolerance bound.
+
+Exact next bounded task: implement the original offline HTML certificate-link inventory in Scepscrap, using synthetic fixtures, URL resolution, explicit host/scheme rules, a runnable CLI and license. No live fetches or SCEP enrollment claims. This rotates coverage to an audited legacy gap. Toolkit candidates remain commissioning retest/evidence revision tracking and cooling temperature-difference covariance after clear contracts; financial and telemetry backlogs below remain candidates. Shared runtime remains pinned at e3355f187accbe4a8279dc26b7b28221a5ebe706; no workflow changes are needed for new toolkit tests. Do not touch other owners' domain files.
+
 ## Verified state, 2026-12-14
 
 Published readiness.py, tests/test_readiness.py and READINESS.md. Offline prerequisite DAG/evidence bookkeeping with explicit reported pass/fail/unknown states and derived blocked state. Reported failure remains visible even with unresolved prerequisites; a pass requires evidence references and all declared prerequisites deriving pass. References are metadata only, never opened or authenticated. Missing prerequisites, cycles, duplicates and invalid schemas fail explicitly. Iterative graph traversal handles deep chains. This is neither certification nor permission for testing, energization or equipment operation.
