@@ -77,6 +77,33 @@ class AgentTests(unittest.TestCase):
                 self.assertEqual(checkpoint["fresh"], fresh)
                 self.assertEqual(checkpoint["status"], "partial")
 
+    def test_scepscrap_real_behavior_can_pass(self):
+        tests = self.root / "tests"
+        tests.mkdir()
+        (tests / "test_product.py").write_text("import unittest\nclass Example(unittest.TestCase):\n def test_example(self): self.assertEqual(2+2,4)\n")
+        (self.root / ".agent/engineering-status.json").write_text(json.dumps({
+            "checked_at": self.now, "status": "changed_verified"}))
+        before = Path.cwd()
+        try:
+            os.chdir(self.root)
+            result = self.report("Scepscrap")
+        finally:
+            os.chdir(before)
+        self.assertEqual(result["status"], "checked_no_change")
+        self.assertEqual(result["checks"][1]["exit_code"], 0)
+
+    def test_scepscrap_empty_suite_fails_even_with_test_filename(self):
+        (self.root / "tests").mkdir()
+        (self.root / "tests/test_empty.py").write_text("# no behavior tests\n")
+        before = Path.cwd()
+        try:
+            os.chdir(self.root)
+            result = self.report("Scepscrap")
+        finally:
+            os.chdir(before)
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(result["checks"][1]["exit_code"], 2)
+
     def test_failure_counter_and_prior_evidence_preserved(self):
         (self.root / "tests").mkdir()
         (self.root / "tests/test_example.py").write_text("example")
