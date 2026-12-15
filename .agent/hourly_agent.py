@@ -80,6 +80,12 @@ def build_report(repo, revision, root, run_url, now=None):
             checks.append(run_check(["node", "tests/test_changes_ui.js"]))
         if name == "ercot-mcp":
             checks.append(run_check([sys.executable, "tests/protocol_smoke.py"]))
+    elif name == "Scepscrap":
+        # A test-looking filename alone must not make an empty suite pass.
+        script = ("import sys, unittest; suite=unittest.defaultTestLoader.discover('tests'); "
+                  "sys.exit(2) if suite.countTestCases()==0 else None; "
+                  "sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())")
+        checks.append(run_check([sys.executable, "-c", script]))
     else:
         checks.append({"name": "behavior_tests", "status": "blocked", "reason": "no_runnable_product_test_contract"})
     checkpoints = []
