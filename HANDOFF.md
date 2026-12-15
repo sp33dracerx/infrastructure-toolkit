@@ -1,5 +1,13 @@
 # Engineering handoff
 
+## Authoritative continuation, retest history, 2026-12-15
+
+Published readiness_history.py, nine synthetic tests and READINESS_HISTORY.md. All 77 product tests and actual CLI exits 0/1/2 passed. Source/test blobs matched checked bytes: 9824aadd75755fdb4737e6de54dd17d4111c2706 and e198203def0f27625b9c8c290d0b31cab751dd67. Hosted CI passed at b1b8f74afb0043a7492b3ba14dbf39abb226de05: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49660113187 . Current engineering checkpoint records additional check evidence.
+
+Graph completed: fresh heads/instructions -> WBDG primary process context -> explicit ordinal revision and acceptance contract -> new tests/CLI -> privacy/license review -> public byte verification and CI. Standard library only; existing MIT applies. Snapshot readiness.py remains unchanged. Latest attempt only; stale prerequisite revision pins invalidate downstream pass; no fallback to historical pass. Reported failures remain visible. Acceptance is asserted metadata, never authenticated. No timestamps, signatures, waivers, topology revisions, physical test validation or energization approval. Source retrieval limitations and exact schema are documented.
+
+Exact next bounded task: rotate to an offline critical-load curtailment simulator with explicit site power cap, preserved critical loads, mining priority, hysteresis and restart delays. First define a deterministic time-step and infeasible-critical-load contract, then test synthetic profiles. No production dispatch or controls. Commissioning chronology and evidence hash verification remain separate candidates. Shared runtime pin remains 267e7a486c53603aa1c9cbd7271f7582d213281e; no harness rollout required for toolkit tests. Do not modify other owners' checkpoints. Earlier continuation sections below are historical and superseded by this section.
+
 ## Current continuation, 2026-12-15
 
 Cooling measurement uncertainty is complete. cooling_uncertainty.py, tests/test_cooling_uncertainty.py and COOLING_UNCERTAINTY.md publish a positive-input heat-only extension of cooling.py. Interval mode evaluates positive input-box corners; standard mode requires an explicit independence assertion and uses first-order relative RSS. No covariance, coverage probability, inverse-flow uncertainty, physical validation or operational approval is implemented. NIST primary sources, units, applicability, source review date and rights notes are in COOLING_UNCERTAINTY.md. No dependencies added; existing MIT license applies.
