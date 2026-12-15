@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-15T15:09:22+00:00",
+  "status": "partial",
+  "inspected_revision": "be984ccfae79f346f9efa56e1084cf516b993b61",
+  "execution": "scheduled_engineering",
+  "checks": [
+    {
+      "name": "product_behavior_tests",
+      "result": "passed",
+      "tests": 59,
+      "command": "python3 -m unittest discover -s tests -q"
+    },
+    {
+      "name": "harness_rejection_tests",
+      "result": "passed",
+      "tests": 11,
+      "command": "python3 -m unittest discover -s .agent -q"
+    },
+    {
+      "name": "numeric_checkpoint_timestamp_probe",
+      "result": "failed",
+      "actual": "AttributeError: int has no replace",
+      "expected": "invalid checkpoint classified partial without crashing"
+    },
+    {
+      "name": "owned_repository_audit",
+      "result": "passed",
+      "repositories": [
+        "infrastructure-toolkit",
+        "excel-copy",
+        "Scepscrap"
+      ],
+      "ownership": "sp33dracerx; non-archived; writes require separate verification"
+    }
+  ],
+  "source_freshness": {
+    "upstream_fetch": null,
+    "measurement": null,
+    "publication": null,
+    "scope": "offline code and repository state only; no domain-data refresh"
+  },
+  "evidence": {
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49566373585",
+    "pinned_harness_revision": "59172bf8c21cb7f08208c54185faa1b2a353dab0"
+  },
+  "publication": {
+    "scope": ".agent/engineering-status.json only",
+    "verification": "compare published blob against checked local bytes after commit"
+  },
+  "unresolved_gaps": [
+    "Pinned runtime can crash on numeric checked_at instead of marking invalid checkpoint partial.",
+    "Threat-intel checkpoint belongs to its separate owner; not repaired here."
+  ],
+  "lessons": [
+    "Passing rejection tests do not establish complete malformed-input coverage.",
+    "Successful Actions runtime publication is separate from source freshness and domain validation."
+  ],
+  "next_task": "Add failing regression for numeric checked_at, harden shared checkpoint schema, test and deliberately update all five consumer pins after publication."
+}
