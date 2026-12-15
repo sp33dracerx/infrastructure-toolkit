@@ -1,33 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T19:09:22+00:00",
-  "status": "changed_verified",
-  "inspected_revision": "2f810fad23afa13d5bc0caf166445033b85d334a",
+  "checked_at": "2026-12-15T20:09:43.270Z",
+  "status": "checked_no_change",
+  "inspected_revision": "8b3c6b96c61338dc1bf7c11613634f093fce3b70",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "harness_regressions",
+      "name": "repository_health_inspection",
       "result": "passed",
-      "tests": 15,
-      "includes": "Two real-subprocess Scepscrap behavior/empty-suite regressions; both failed before registration"
+      "scope": "fresh owned heads, instructions, engineering/runtime state, recent successful Actions and issues reviewed; no toolkit code modified"
     },
     {
-      "name": "toolkit_product_tests",
+      "name": "excel_copy_export",
       "result": "passed",
-      "tests": 68
-    },
-    {
-      "name": "shared_harness_public_bytes",
-      "result": "matched",
-      "blobs": {
-        "hourly_agent": "794ab35f55fd18400204930b934ff23d31d80c05",
-        "tests": "2de56b9286b5c218972e1e832da1d69a3360dac7"
-      }
-    },
-    {
-      "name": "five_workflow_pin_bytes",
-      "result": "matched",
-      "revision": "183a5548be3ff19f653e51836e722d5423067700"
+      "tests": 8,
+      "hosted_ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555",
+      "scope": "synthetic workbook behavior and CLI, published core blobs matched local bytes"
     }
   ],
   "source_freshness": {
@@ -70,14 +58,18 @@
       "verified_commit": "db5572eeaa746e59f38a64c899bc6ba05739785d",
       "tests": 7,
       "ci": "https://github.com/sp33dracerx/Scepscrap/actions/runs/49612008483"
+    },
+    "workbook_export": {
+      "commit": "2dd7bba6f71efbe1ee26ae10148123da0fcebbe5",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555"
     }
   },
   "publication": {
-    "scope": "Shared harness, regressions, five consumer pins and updated engineering documentation/checkpoints",
-    "verification": "Harness/test blobs and all five workflow pin replacements matched checked bytes; inspect deployment run ledger"
+    "scope": "engineering checkpoint only; no toolkit domain code/source refresh",
+    "verification": "Remote checkpoint comparison required after commit"
   },
   "unresolved_gaps": [
-    "Excel-copy still lacks a runnable implementation and product-test contract."
+    "Excel-copy now has standalone tests; shared hourly harness still requires isolated dependency installation and product registration."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -85,5 +77,5 @@
     "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability.",
     "A test-looking filename does not establish a nonempty behavior suite."
   ],
-  "next_task": "Implement non-destructive values-only workbook-copy CLI with separate output, synthetic fixtures, license/dependency review and actual CLI tests in excel-copy."
+  "next_task": "Register excel-copy dependency/test contract in shared harness, add meaningful empty-suite and passing-product regressions, test and publish, update five consumer pins deliberately and verify deployed reports."
 }
