@@ -1,37 +1,56 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T18:12:50+00:00",
-  "status": "checked_no_change",
-  "inspected_revision": "ad0e39aee4096c5192af22aafff3092c673bdeb5",
+  "checked_at": "2026-12-15T19:09:22+00:00",
+  "status": "changed_verified",
+  "inspected_revision": "2f810fad23afa13d5bc0caf166445033b85d334a",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "repository_coordination_and_recent_ci",
-      "result": "checked_no_change",
-      "scope": "Current instructions, handoff and heads reviewed; latest toolkit hosted CI success; no toolkit product edits or fresh local product test claim"
+      "name": "harness_regressions",
+      "result": "passed",
+      "tests": 15,
+      "includes": "Two real-subprocess Scepscrap behavior/empty-suite regressions; both failed before registration"
+    },
+    {
+      "name": "toolkit_product_tests",
+      "result": "passed",
+      "tests": 68
+    },
+    {
+      "name": "shared_harness_public_bytes",
+      "result": "matched",
+      "blobs": {
+        "hourly_agent": "794ab35f55fd18400204930b934ff23d31d80c05",
+        "tests": "2de56b9286b5c218972e1e832da1d69a3360dac7"
+      }
+    },
+    {
+      "name": "five_workflow_pin_bytes",
+      "result": "matched",
+      "revision": "183a5548be3ff19f653e51836e722d5423067700"
     }
   ],
   "source_freshness": {
-    "upstream_fetch": null,
     "measurement": null,
     "publication": null,
-    "scope": "Primary technical guidance read; no measured-fluid or domain-data refresh"
+    "upstream_fetch": null,
+    "scope": "Local verification-contract upgrade; no domain-data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
     "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49566373585",
-    "pinned_harness_revision": "e3355f187accbe4a8279dc26b7b28221a5ebe706",
+    "pinned_harness_revision": "183a5548be3ff19f653e51836e722d5423067700",
     "published_blobs": {
       "hourly_agent.py": "06e4637dab82694c8c7563f9ff56962f191f1a19",
       "test_hourly_agent.py": "743f40b134adc574db1c32937559493072dab195"
     },
     "consumer_workflows_verified": 5,
     "deployment_runs": [
-      "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49585366336",
-      "https://github.com/sp33dracerx/excel-copy/actions/runs/49585423736",
-      "https://github.com/sp33dracerx/Scepscrap/actions/runs/49585458163",
-      "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49585512407",
-      "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49585535510"
+      "https://github.com/sp33dracerx/Scepscrap/actions/runs/49623420627",
+      "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49623460082",
+      "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084",
+      "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49623566173",
+      "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49623645853"
     ],
     "cooling_uncertainty": {
       "code_commit": "6888f158e25d801814d581b48f25eea175c5d04c",
@@ -54,17 +73,17 @@
     }
   },
   "publication": {
-    "scope": "cooling uncertainty capability and documentation; engineering heartbeats",
-    "verification": "Source/test/documentation blobs matched checked local bytes; hosted test CI success"
+    "scope": "Shared harness, regressions, five consumer pins and updated engineering documentation/checkpoints",
+    "verification": "Harness/test blobs and all five workflow pin replacements matched checked bytes; inspect deployment run ledger"
   },
   "unresolved_gaps": [
-    "Scepscrap shared-runtime behavior registration pending; separate standalone inventory CI is verified.",
-    "Excel-copy still lacks executable product behavior contract."
+    "Excel-copy still lacks a runnable implementation and product-test contract."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
     "Successful Actions runtime publication is separate from source freshness and domain validation.",
-    "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability."
+    "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability.",
+    "A test-looking filename does not establish a nonempty behavior suite."
   ],
-  "next_task": "Register tested Scepscrap inventory in shared runtime, add zero-test and passing-product regressions, update all five pins and verify deployed reports."
+  "next_task": "Implement non-destructive values-only workbook-copy CLI with separate output, synthetic fixtures, license/dependency review and actual CLI tests in excel-copy."
 }
