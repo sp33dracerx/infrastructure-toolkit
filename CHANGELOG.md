@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+Offline whole-load curtailment simulation with integer watts, explicit critical shortfalls, priority ordering, restart delay and start-margin hysteresis. Eight synthetic/CLI tests; no live dispatch or equipment writes.
+
 ## 0.7.0
 
 Offline retest/evidence revision bookkeeping with latest-only evaluation, current prerequisite revision pins, explicit reported acceptance and superseded revision output. Nine new synthetic/CLI tests; original snapshot API unchanged. No evidence authentication or operational authorization.
