@@ -1,35 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T17:12:53+00:00",
-  "status": "changed_verified",
-  "inspected_revision": "033c704b5836043dab92768c55817658f3196b9b",
+  "checked_at": "2026-12-15T18:12:50+00:00",
+  "status": "checked_no_change",
+  "inspected_revision": "ad0e39aee4096c5192af22aafff3092c673bdeb5",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "product_behavior_tests",
-      "result": "passed",
-      "tests": 68,
-      "command": "python3 -m unittest discover -s tests -q"
-    },
-    {
-      "name": "harness_rejection_tests",
-      "result": "passed",
-      "tests": 13,
-      "command": "python3 -m unittest discover -s .agent -q"
-    },
-    {
-      "name": "real_cli_smoke",
-      "result": "passed",
-      "scope": "interval, standard with independence, missing-assertion rejection"
-    },
-    {
-      "name": "published_bytes",
-      "result": "matched",
-      "files": [
-        "cooling_uncertainty.py",
-        "tests/test_cooling_uncertainty.py",
-        "COOLING_UNCERTAINTY.md"
-      ]
+      "name": "repository_coordination_and_recent_ci",
+      "result": "checked_no_change",
+      "scope": "Current instructions, handoff and heads reviewed; latest toolkit hosted CI success; no toolkit product edits or fresh local product test claim"
     }
   ],
   "source_freshness": {
@@ -67,6 +46,11 @@
         "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty"
       ],
       "source_review_date": "2026-12-15"
+    },
+    "scepscrap_inventory": {
+      "verified_commit": "db5572eeaa746e59f38a64c899bc6ba05739785d",
+      "tests": 7,
+      "ci": "https://github.com/sp33dracerx/Scepscrap/actions/runs/49612008483"
     }
   },
   "publication": {
@@ -74,13 +58,13 @@
     "verification": "Source/test/documentation blobs matched checked local bytes; hosted test CI success"
   },
   "unresolved_gaps": [
-    "Covariance, expanded uncertainty, inverse-flow uncertainty and physical validation remain unimplemented.",
-    "Legacy repositories still lack behavior contracts."
+    "Scepscrap shared-runtime behavior registration pending; separate standalone inventory CI is verified.",
+    "Excel-copy still lacks executable product behavior contract."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
     "Successful Actions runtime publication is separate from source freshness and domain validation.",
     "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability."
   ],
-  "next_task": "Implement offline HTML certificate-link inventory in Scepscrap with synthetic fixtures and explicit URL/host/scheme rules; no live fetch or enrollment claims."
+  "next_task": "Register tested Scepscrap inventory in shared runtime, add zero-test and passing-product regressions, update all five pins and verify deployed reports."
 }
