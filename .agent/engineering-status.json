@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T16:10:08+00:00",
+  "checked_at": "2026-12-15T17:12:53+00:00",
   "status": "changed_verified",
-  "inspected_revision": "e66b5470799e25f07f5faddab83487d2c3a488af",
+  "inspected_revision": "033c704b5836043dab92768c55817658f3196b9b",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "product_behavior_tests",
       "result": "passed",
-      "tests": 59,
+      "tests": 68,
       "command": "python3 -m unittest discover -s tests -q"
     },
     {
@@ -18,27 +18,25 @@
       "command": "python3 -m unittest discover -s .agent -q"
     },
     {
-      "name": "numeric_checkpoint_timestamp_probe",
+      "name": "real_cli_smoke",
       "result": "passed",
-      "actual": "Malformed types return unknown checkpoint and partial report without crashing",
-      "expected": "invalid checkpoint classified partial without crashing"
+      "scope": "interval, standard with independence, missing-assertion rejection"
     },
     {
-      "name": "owned_repository_audit",
-      "result": "passed",
-      "repositories": [
-        "infrastructure-toolkit",
-        "excel-copy",
-        "Scepscrap"
-      ],
-      "ownership": "sp33dracerx; non-archived; writes require separate verification"
+      "name": "published_bytes",
+      "result": "matched",
+      "files": [
+        "cooling_uncertainty.py",
+        "tests/test_cooling_uncertainty.py",
+        "COOLING_UNCERTAINTY.md"
+      ]
     }
   ],
   "source_freshness": {
     "upstream_fetch": null,
     "measurement": null,
     "publication": null,
-    "scope": "offline code and repository state only; no domain-data refresh"
+    "scope": "Primary technical guidance read; no measured-fluid or domain-data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -55,18 +53,34 @@
       "https://github.com/sp33dracerx/Scepscrap/actions/runs/49585458163",
       "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49585512407",
       "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49585535510"
-    ]
+    ],
+    "cooling_uncertainty": {
+      "code_commit": "6888f158e25d801814d581b48f25eea175c5d04c",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49599337189",
+      "blobs": {
+        "cooling_uncertainty.py": "27e2160ef194c552991abe40149dd97cbafd4219",
+        "tests/test_cooling_uncertainty.py": "ba979dc93f5b045fe7e45d183be9aafe4320df7a",
+        "COOLING_UNCERTAINTY.md": "4434e7d7148e64999ca192d026b29168d9778fcc"
+      },
+      "sources": [
+        "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+        "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty"
+      ],
+      "source_review_date": "2026-12-15"
+    }
   },
   "publication": {
-    "scope": ".agent/engineering-status.json only",
-    "verification": "compare published blob against checked local bytes after commit"
+    "scope": "cooling uncertainty capability and documentation; engineering heartbeats",
+    "verification": "Source/test/documentation blobs matched checked local bytes; hosted test CI success"
   },
   "unresolved_gaps": [
-    "Legacy repositories still lack runnable behavior contracts; their status remains partial."
+    "Covariance, expanded uncertainty, inverse-flow uncertainty and physical validation remain unimplemented.",
+    "Legacy repositories still lack behavior contracts."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
-    "Successful Actions runtime publication is separate from source freshness and domain validation."
+    "Successful Actions runtime publication is separate from source freshness and domain validation.",
+    "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability."
   ],
-  "next_task": "Resume cooling measurement uncertainty with explicit bounded/standard-uncertainty semantics and primary metrology guidance."
+  "next_task": "Implement offline HTML certificate-link inventory in Scepscrap with synthetic fixtures and explicit URL/host/scheme rules; no live fetch or enrollment claims."
 }
