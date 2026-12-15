@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T22:12:34.260Z",
+  "checked_at": "2026-12-15T23:10:28.348Z",
   "status": "changed_verified",
-  "inspected_revision": "5d6010cc8b61ed295f33f4c4b40ed6d54262b693",
+  "inspected_revision": "7a1fd1edbcaf1604c87f78c7ffc141c45c0821b9",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "toolkit_product_tests",
+      "name": "product_tests",
       "result": "passed",
-      "tests": 77,
-      "includes": "Nine history tests and actual CLI exits 0/1/2"
+      "tests": 85,
+      "includes": "Eight curtailment tests, real CLI exits 0/1/2, integer boundary/cap invariants"
     },
     {
-      "name": "public_source_test_bytes",
+      "name": "published_source_test_bytes",
       "result": "matched",
       "blobs": {
-        "readiness_history.py": "9824aadd75755fdb4737e6de54dd17d4111c2706",
-        "tests/test_readiness_history.py": "e198203def0f27625b9c8c290d0b31cab751dd67"
+        "curtailment.py": "061449a5c1ef5bd9cdb8af29f15f1336f64bf227",
+        "tests/test_curtailment.py": "04a2263fdcbfe689832b72f20a80257a8cb01489"
       }
     },
     {
       "name": "hosted_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49660113187"
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49670299896"
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Primary process guidance read; no live field records or domain-data refresh"
+    "scope": "DOE primary process guidance read; synthetic scenarios only, no operational data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -76,16 +76,23 @@
       "source_review_date": "2026-12-15",
       "source": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
       "source_limit": "GSA guide retrieval unavailable this run; no new verification claimed"
+    },
+    "curtailment": {
+      "commit": "309150cc2a544df1e6464cc978f9ec801932319a",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49670299896",
+      "source": "https://www.energy.gov/cmei/femp/federal-demand-flexibility",
+      "review_date": "2026-12-15"
     }
   },
   "publication": {
-    "scope": "Original retest tool, tests, documentation, index/changelog/handoff and assigned checkpoints",
-    "verification": "Core blobs matched tested bytes and hosted CI passed; final metadata verification follows"
+    "scope": "Curtailment source/tests/docs/index/changelog/handoff and assigned engineering checkpoints",
+    "verification": "Core source/test blobs matched checked bytes; actual hosted CI passed"
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
     "ERCOT domains remain partial; domain maintenance remains with their owner.",
-    "Retest acceptance and references are unverified assertions; chronology, topology revisions, signatures and evidence hashes remain unimplemented."
+    "Retest acceptance and references are unverified assertions; chronology, topology revisions, signatures and evidence hashes remain unimplemented.",
+    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -93,13 +100,14 @@
     "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability.",
     "A test-looking filename does not establish a nonempty behavior suite.",
     "Dependency installation must be an observed check in an isolated environment; test discovery must reject empty suites.",
-    "Latest unknown or unaccepted retest must not fall back to historical pass; changed prerequisite revision invalidates downstream pass."
+    "Latest unknown or unaccepted retest must not fall back to historical pass; changed prerequisite revision invalidates downstream pass.",
+    "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered."
   ],
-  "next_task": "Define and implement offline critical-load curtailment simulator with deterministic steps, infeasible-critical-load handling, mining priority, hysteresis and restart delays using synthetic profiles; no production dispatch.",
-  "task_graph": "fresh state -> primary process context -> bounded revision contract -> 77 tests/CLI -> public source/test bytes and CI verified",
+  "next_task": "Rotate to excel-copy explicit range and strict worksheet-dimension validation with synthetic underreported-dimension and malformed-range fixtures; preserve input immutability and no-clobber output.",
+  "task_graph": "fresh state -> DOE context -> deterministic policy/bounds -> 85 tests and CLI -> source/test byte verification and CI",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "succeeded"
+    "browser_publication": "succeeded; transient navigation timeouts recovered"
   }
 }
