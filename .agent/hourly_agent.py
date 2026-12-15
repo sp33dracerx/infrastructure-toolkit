@@ -87,9 +87,14 @@ def build_report(repo, revision, root, run_url, now=None):
         path = root / ".agent" / (domain + "-status.json")
         try:
             value = json.loads(path.read_text())
-            age = (dt.datetime.fromisoformat(now) - dt.datetime.fromisoformat(value["checked_at"].replace("Z", "+00:00"))).total_seconds()
+            if not isinstance(value, dict) or not isinstance(value.get("checked_at"), str):
+                raise ValueError("Checkpoint must be an object with a timestamp string")
+            stamp = dt.datetime.fromisoformat(value["checked_at"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None or stamp.utcoffset() != dt.timedelta(0):
+                raise ValueError("Checkpoint timestamp must include UTC timezone")
+            age = (dt.datetime.fromisoformat(now) - stamp).total_seconds()
             status = value["status"]
-            if status not in ("checked_no_change", "changed_verified", "partial", "blocked"):
+            if not isinstance(status, str) or status not in ("checked_no_change", "changed_verified", "partial", "blocked"):
                 raise ValueError("Invalid domain status")
             checkpoints.append({"domain": domain, "status": status, "age_seconds": age,
                                 "fresh": 0 <= age <= 7200})
