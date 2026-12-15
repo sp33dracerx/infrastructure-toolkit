@@ -1,21 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-15T20:09:43.270Z",
-  "status": "checked_no_change",
-  "inspected_revision": "8b3c6b96c61338dc1bf7c11613634f093fce3b70",
+  "checked_at": "2026-12-15T21:13:36.310Z",
+  "status": "changed_verified",
+  "inspected_revision": "402e5e3223741adc95eea89160739dea41801e15",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "repository_health_inspection",
+      "name": "harness_regressions",
       "result": "passed",
-      "scope": "fresh owned heads, instructions, engineering/runtime state, recent successful Actions and issues reviewed; no toolkit code modified"
+      "tests": 17,
+      "includes": "Empty/failing/passing real workbook suites and install failure; new regressions failed before registration"
     },
     {
-      "name": "excel_copy_export",
+      "name": "toolkit_product_tests",
+      "result": "passed",
+      "tests": 68
+    },
+    {
+      "name": "isolated_workbook_tests",
       "result": "passed",
       "tests": 8,
-      "hosted_ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49635643555",
-      "scope": "synthetic workbook behavior and CLI, published core blobs matched local bytes"
+      "includes": "Actual CLI success and existing-output failure"
+    },
+    {
+      "name": "remote_source_and_workflow_bytes",
+      "result": "matched",
+      "scope": "Shared source/test and five reviewed consumer pin updates"
     }
   ],
   "source_freshness": {
@@ -26,19 +36,19 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49566373585",
-    "pinned_harness_revision": "183a5548be3ff19f653e51836e722d5423067700",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49648451421",
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
-      "hourly_agent.py": "06e4637dab82694c8c7563f9ff56962f191f1a19",
-      "test_hourly_agent.py": "743f40b134adc574db1c32937559493072dab195"
+      "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
+      "test_hourly_agent.py": "ec1b73c84bc6d62253aacfe71125149eb7c66d33"
     },
     "consumer_workflows_verified": 5,
     "deployment_runs": [
-      "https://github.com/sp33dracerx/Scepscrap/actions/runs/49623420627",
-      "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49623460082",
-      "https://github.com/sp33dracerx/excel-copy/actions/runs/49623523084",
-      "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49623566173",
-      "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49623645853"
+      "https://github.com/sp33dracerx/excel-copy/actions/runs/49648388292",
+      "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49648451421",
+      "https://github.com/sp33dracerx/Scepscrap/actions/runs/49648500612",
+      "https://github.com/sp33dracerx/ercot-mcp/actions/runs/49648538239",
+      "https://github.com/sp33dracerx/ercot-queue-explorer/actions/runs/49648573016"
     ],
     "cooling_uncertainty": {
       "code_commit": "6888f158e25d801814d581b48f25eea175c5d04c",
@@ -65,17 +75,19 @@
     }
   },
   "publication": {
-    "scope": "engineering checkpoint only; no toolkit domain code/source refresh",
-    "verification": "Remote checkpoint comparison required after commit"
+    "scope": "Shared workbook runtime registration, regressions, five consumer pins, classification docs and assigned checkpoints",
+    "verification": "Published source/test and pin bytes matched; actual deployed product reports inspected"
   },
   "unresolved_gaps": [
-    "Excel-copy now has standalone tests; shared hourly harness still requires isolated dependency installation and product registration."
+    "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
+    "ERCOT domains remain partial; domain maintenance remains with their owner."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
     "Successful Actions runtime publication is separate from source freshness and domain validation.",
     "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability.",
-    "A test-looking filename does not establish a nonempty behavior suite."
+    "A test-looking filename does not establish a nonempty behavior suite.",
+    "Dependency installation must be an observed check in an isolated environment; test discovery must reject empty suites."
   ],
-  "next_task": "Register excel-copy dependency/test contract in shared harness, add meaningful empty-suite and passing-product regressions, test and publish, update five consumer pins deliberately and verify deployed reports."
+  "next_task": "Define and implement offline commissioning retest/evidence revision bookkeeping with synthetic history, explicit superseded/current states and prerequisite checks against current accepted evidence; no certification or equipment authorization."
 }
