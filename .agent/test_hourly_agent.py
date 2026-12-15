@@ -104,6 +104,37 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["status"], "blocked")
         self.assertEqual(result["checks"][1]["exit_code"], 2)
 
+    def test_excel_copy_isolated_behavior_contract(self):
+        tests = self.root / "tests"
+        tests.mkdir()
+        (self.root / "requirements.txt").write_text("")
+        (self.root / ".agent/engineering-status.json").write_text(json.dumps({
+            "checked_at": self.now, "status": "changed_verified"}))
+        before = Path.cwd()
+        try:
+            os.chdir(self.root)
+            for body, expected, code in [
+                ("# empty suite\n", "blocked", 2),
+                ("import unittest\nclass Product(unittest.TestCase):\n def test_value(self): self.assertEqual(2+2,5)\n", "blocked", 1),
+                ("import unittest\nclass Product(unittest.TestCase):\n def test_value(self): self.assertEqual(2+2,4)\n", "checked_no_change", 0),
+            ]:
+                with self.subTest(expected=expected, code=code):
+                    (tests / "test_product.py").write_text(body)
+                    result = self.report("excel-copy")
+                    self.assertEqual(result["status"], expected)
+                    self.assertEqual(result["checks"][-1]["exit_code"], code)
+        finally:
+            os.chdir(before)
+
+    def test_excel_copy_install_failure_never_runs_product(self):
+        (self.root / "requirements.txt").write_text("invalid")
+        with patch.object(agent, "run_check", side_effect=[
+            {"status": "passed", "exit_code": 0},
+            {"status": "failed", "exit_code": 1}]) as runner:
+            result = self.report("excel-copy")
+        self.assertEqual(result["status"], "blocked")
+        self.assertEqual(runner.call_count, 2)
+
     def test_failure_counter_and_prior_evidence_preserved(self):
         (self.root / "tests").mkdir()
         (self.root / "tests/test_example.py").write_text("example")
