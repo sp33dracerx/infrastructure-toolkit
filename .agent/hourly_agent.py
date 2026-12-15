@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 
@@ -80,6 +81,22 @@ def build_report(repo, revision, root, run_url, now=None):
             checks.append(run_check(["node", "tests/test_changes_ui.js"]))
         if name == "ercot-mcp":
             checks.append(run_check([sys.executable, "tests/protocol_smoke.py"]))
+    elif name == "excel-copy":
+        if not (root / "requirements.txt").is_file():
+            checks.append({"name": "dependencies", "status": "blocked", "reason": "missing_requirements"})
+        else:
+            # Fresh isolated environment; never rely on runner-global packages.
+            with tempfile.TemporaryDirectory(prefix="workbook-check-") as directory:
+                python = str(Path(directory) / "bin/python")
+                checks.append(run_check([sys.executable, "-m", "venv", directory]))
+                if checks[-1]["status"] == "passed":
+                    checks.append(run_check([python, "-m", "pip", "install", "--disable-pip-version-check",
+                                             "-r", str(root / "requirements.txt")]))
+                    if checks[-1]["status"] == "passed":
+                        script = ("import sys, unittest; suite=unittest.defaultTestLoader.discover('tests'); "
+                                  "sys.exit(2) if suite.countTestCases()==0 else None; "
+                                  "sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())")
+                        checks.append(run_check([python, "-B", "-c", script]))
     elif name == "Scepscrap":
         # A test-looking filename alone must not make an empty suite pass.
         script = ("import sys, unittest; suite=unittest.defaultTestLoader.discover('tests'); "
