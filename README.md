@@ -10,6 +10,10 @@ See [offline validator and status contract](READINESS.md). Detects missing prere
 
 See [matched-budget scenario model and sources](MINING_COMPARE.md). Uses equal starting capital and recurring external budgets, explicit operating costs, downtime, fees, assumed hashprice and BTC price paths. Stops on unfunded costs; no return forecasts. Mining comparison adds 11 tests, including actual CLI execution.
 
+## Cooling heat-balance uncertainty
+
+See [explicit interval and standard-uncertainty modes](COOLING_UNCERTAINTY.md). Nine new analytical/validation/CLI tests; 68 combined product tests. Independence must be asserted for standard mode; no coverage probability or safety approval is inferred.
+
 ## Cooling-loop heat and flow
 
 See [cooling calculator usage, units and sources](COOLING.md). Computes sensible heat or required flow from explicit fluid density, heat capacity and temperature difference; no water-property defaults. The cooling and pump tools have 36 tests; mining comparison adds 11 more.
