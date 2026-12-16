@@ -1,44 +1,40 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T08:50:12.873Z",
+  "checked_at": "2026-12-16T09:14:52.160Z",
   "status": "changed_verified",
-  "inspected_revision": "5a5b953c4e007ce50b7da9232edcd011e98e22fc",
+  "inspected_revision": "7b71638c0d93c65613774d2657feddd938d85167",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh heads/ownership/issues inspected; assigned repos no open issues; ERCOT MCP issue1 stays with owner."
+      "scope": "Five fresh heads/ownership/latest workflows/issues inspected; assigned projects no open issues/latest failures; owner boundaries retained."
     },
     {
-      "name": "publication_recovery",
+      "name": "toolkit_product",
       "result": "passed",
-      "scope": "Base unchanged; saved patch apply-check and prior130/17 tests retained; seven focused methods/real CLI passed again."
+      "tests": 137,
+      "scope": "Seven new analytical/seasonal/validation/actual CLI0/2 methods; full suite passed locally."
     },
     {
-      "name": "hosted_product_ci",
+      "name": "hosted_feature_ci",
       "result": "passed",
-      "tests": 130,
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49756280426"
+      "tests": 137,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49760627350"
     },
     {
       "name": "published_bytes",
       "result": "passed",
-      "scope": "Source/test/documentation Git blobs match saved tested bytes."
-    },
-    {
-      "name": "prior_runtime_inspection",
-      "result": "passed",
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49743295341",
-      "checked_at": "2026-12-16T07:23:41.216910+00:00",
-      "scope": "Product passed; partial solely separate missing threat-intel checkpoint. Predates fleet comparator; no new runtime execution claimed."
+      "scope": "Source/test/doc Git blobs match local tested bytes."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No upstream measurement/data refresh; Python datetime primary semantics previously reviewed for original schema."
+    "source_review_date_utc": "2026-12-16",
+    "source_document_revision": "Revised July 2024",
+    "scope": "DOE FEMP public guide text/page image reviewed; no device measurement or domain-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -199,11 +195,24 @@
       "source": "https://docs.python.org/3/library/datetime.html",
       "source_review_date": "2026-12-16",
       "live_integration": false
+    },
+    "waste_heat": {
+      "commit": "7b71638c0d93c65613774d2657feddd938d85167",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49760627350",
+      "blobs": {
+        "waste_heat.py": "8b5634ba7e204c5109652eaf994ddc3d95e70e9e",
+        "tests/test_waste_heat.py": "b16c9fac066af5a382ad94dcaca45a26cad48fc3",
+        "WASTE_HEAT.md": "e450b375a6a779b2efff6ffc2a0ea3c73d1bcd5e"
+      },
+      "source": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+      "section": "7.1 printed page28; PDFpage37",
+      "source_review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Recovered tested fleet-comparison patch now public; source hashes and hosted CI verified",
-    "verification": "Exact-head final metadata/status read follows browser commit."
+    "scope": "Verified offline waste-heat tool and engineering checkpoint",
+    "verification": "Exact-head final metadata read follows commit; runtime freshness follow-up remains separate."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -214,7 +223,8 @@
     "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures.",
     "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement.",
     "DEVS indices are response-scoped; temperature units/sensor/sentinel semantics unverified; no fleet deltas, polling or vendor support.",
-    "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch."
+    "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch.",
+    "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -229,13 +239,14 @@
     "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events.",
     "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts.",
     "Report indices do not establish hardware identity; generic Temperature fields do not establish universal units/availability.",
-    "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates."
+    "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates.",
+    "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual."
   ],
-  "next_task": "Offline waste-heat planning balance with explicit mining electric load, recoverable fraction, heat demand and parasitic power; primary-source applicability review, seasonal synthetic scenarios and CLI tests, no control or guaranteed savings claims.",
-  "task_graph": "recover saved tested patch -> fresh unchanged base/instructions -> focused CLI and byte verification -> authorized browser publication -> public blobs/130-test CI -> durable verified handoff",
+  "next_task": "Offline balanced single/three-phase AC current and capacity budget with explicit voltage reference, real power, power factor and caller-supplied usable rating; primary formula review and synthetic/CLI tests; no universal 80% factor or code-compliance claim.",
+  "task_graph": "recover heads/instructions/health -> official DOE applicability -> explicit thermal/electrical interval contract ->137 tests/CLI -> public hashes/CI -> runtime freshness follow-up -> durable handoff",
   "attempts": {
-    "implementation": "Recovered unchanged tested patch",
+    "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "Succeeded after connection recovery; transient navigation timeouts/stale editor prompts verified before replay."
+    "browser_publication": "Succeeded after transient editor/navigation timeouts and verified stale prompt recovery."
   }
 }
