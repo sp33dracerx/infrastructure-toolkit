@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0
+
+Offline Modbus read-batch planning over the validated point map with explicit span/gap policies, separate device/table groups, whole-point preservation, offsets and undeclared-gap counts. Seven synthetic/actual CLI methods;191 product tests. No device access, gap readability, routing, response or operational safety validation.
+
 ## 0.21.0
 
 Optional per-interval DC reserve_wh for solar/BESS balance, constraining all battery discharge with explicit end-of-interval reserve shortfalls. Legacy omitted-reserve behavior/output unchanged; no forecast, reserve sizing, critical continuity or equipment-control claim. Six new analytical/actual CLI methods;184 product tests.
