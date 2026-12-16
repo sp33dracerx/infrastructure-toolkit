@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0
+
+Offline evidence-file SHA-256 manifest comparison with strict bounded relative paths, descriptor-relative no-follow reads, regular-file/byte-budget checks and deterministic match/missing/mismatch states. Eight synthetic/actual CLI methods;178 product tests. Requires supported POSIX and trusted stable local files. Digest equality does not authenticate evidence or authorize equipment.
+
 ## 0.19.0
 
 Offline AC-bus solar/BESS interval balance with explicit usable DC capacity, separate one-way efficiencies and AC charge/discharge limits. Critical demand precedes divisible mining demand, with explicit shortfalls, curtailment and conversion losses. Exact internal rational conservation; rounded JSON. Six new analytical/CLI methods;170 product tests. No forecasts, whole-miner control or field continuity guarantee.
