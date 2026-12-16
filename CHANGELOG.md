@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.0
+
+Optional per-interval DC reserve_wh for solar/BESS balance, constraining all battery discharge with explicit end-of-interval reserve shortfalls. Legacy omitted-reserve behavior/output unchanged; no forecast, reserve sizing, critical continuity or equipment-control claim. Six new analytical/actual CLI methods;184 product tests.
+
 ## 0.20.0
 
 Offline evidence-file SHA-256 manifest comparison with strict bounded relative paths, descriptor-relative no-follow reads, regular-file/byte-budget checks and deterministic match/missing/mismatch states. Eight synthetic/actual CLI methods;178 product tests. Requires supported POSIX and trusted stable local files. Digest equality does not authenticate evidence or authorize equipment.
