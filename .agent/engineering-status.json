@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T18:14:42.237Z",
+  "checked_at": "2026-12-16T18:17:19.324Z",
   "status": "changed_verified",
-  "inspected_revision": "2c13888f7a1bfca84a809dc9735f98a47af39957",
+  "inspected_revision": "72fb907def238cf19c448bb0456f6b2f43727e49",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -19,6 +19,11 @@
       "name": "prior_deployed_runtime",
       "result": "passed",
       "scope": "Earlier17:14-17:15UTC reports inspected18:13UTC: toolkit170/workbook39/inventory13 and17 harness passed; workbook isolated install passed. No new execution claimed. Current178 toolkit follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
+    },
+    {
+      "name": "current_deployed_runtime",
+      "result": "passed",
+      "scope": "Manual run49869533947 passed178 products/17 harness and published72fb907def238cf19c448bb0456f6b2f43727e49. Actual repository receipt and exact-commit runtime blob85aba224c71a5f04e0309f2013ba9ba55de6d69c verified. Engineering changed_verified fresh age87.56seconds; overallpartial solely separate missing threat-intel checkpoint. No scheduled-event continuity claim."
     }
   ],
   "source_freshness": {
@@ -28,8 +33,8 @@
     "scope": "Python3.12 os/hashlib and NIST FIPS180-4 official references reviewed; no evidence files or upstream datasets fetched."
   },
   "evidence": {
-    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49856688174",
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49869533947",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -135,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49856688174",
-      "publication_commit": "3289a6b5553054fc6c97d220b1bfc870beff8caa",
-      "runtime_blob": "4c042117f526d34bc9c48b7ecfbb29e0779befd8",
-      "checked_at": "2026-12-16T17:15:40.708369+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49869533947",
+      "publication_commit": "72fb907def238cf19c448bb0456f6b2f43727e49",
+      "runtime_blob": "85aba224c71a5f04e0309f2013ba9ba55de6d69c",
+      "checked_at": "2026-12-16T18:16:09.794965+00:00",
       "status": "partial",
-      "product_tests": 170,
+      "product_tests": 178,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository receipt and exact-head report bytes verified; manual dispatch, fresh engineering, missing separate threat-intel checkpoint."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit bytes verified; manually dispatched execution; separate threat-intel checkpoint missing."
     },
     "assigned_runtime_runs": [
       {
@@ -278,7 +283,10 @@
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
       "blobs": {
         "evidence_manifest.py": "fb4e4b9a80f8202fbd1650c09543b8fb0ca721d1",
-        "tests/test_evidence_manifest.py": "60256e551f55477633815fbe6dec0839fd7d118b"
+        "tests/test_evidence_manifest.py": "60256e551f55477633815fbe6dec0839fd7d118b",
+        "README.md": "5c6144190a557191996b00f518bc9925de4eed11",
+        "CHANGELOG.md": "0059aede3e903e318d5b75f110acb6c5be166811",
+        "HANDOFF.md": "159118305ba76c634e620fb7e676d27991097df9"
       },
       "product_tests": 178,
       "new_methods": 8,
@@ -294,7 +302,7 @@
   },
   "publication": {
     "scope": "Offline evidence manifest verifier/tests/README/changelog/handoff",
-    "verification": "Public checked source/test hashes and hosted178 verified. New deployed178 runtime follow-up pending; older170 runtime receipt retained with actual timestamp."
+    "verification": "Public source/test/README/changelog hashes match checked bytes; hosted178 and deployed178/17 passed. Actual runtime publication receipt/exact-commit report bytes verified. Three assigned engineering checkpoints published/read; final toolkit checkpoint public read follows commit."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
