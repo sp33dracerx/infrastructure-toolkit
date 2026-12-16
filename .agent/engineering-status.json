@@ -1,35 +1,45 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T05:15:42.434Z",
-  "status": "checked_no_change",
-  "inspected_revision": "2e5a738780395d4209a2403e5830fecb16d1702f",
+  "checked_at": "2026-12-16T06:24:32.875Z",
+  "status": "changed_verified",
+  "inspected_revision": "532bef030bf5005e0b022a6dc90df1167d9c3d87",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh heads and successful latest workflows inspected; assigned projects no open issues; owner boundaries retained"
+      "scope": "Five fresh heads/ownership/latest successful workflows inspected; assigned projects no open issues; owner boundaries retained."
     },
     {
-      "name": "workbook_stream_checks",
+      "name": "toolkit_product",
       "result": "passed",
-      "tests": 22,
-      "url": "https://github.com/sp33dracerx/excel-copy/actions/runs/49724239120",
-      "scope": "Local pinned environment and actual CLI passed; public source/test hashes match"
+      "tests": 117,
+      "scope": "Nine new synthetic/actual CLI tests; exit0/2 checks included."
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "shared_harness",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49716336991",
-      "checked_at": "2026-12-16T04:12:51.416153+00:00",
-      "scope": "Prior product checks passed; partial solely separate missing threat-intel checkpoint; no new run claimed"
+      "tests": 17
+    },
+    {
+      "name": "hosted_feature_ci",
+      "result": "passed",
+      "tests": 117,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49733836328"
+    },
+    {
+      "name": "assigned_products",
+      "result": "passed",
+      "workbook_tests": 22,
+      "inventory_tests": 7,
+      "scope": "Local actual CLI behavior included; existing pinned workbook environment, no new install claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "No toolkit domain-data refresh; workbook primary ZIP guidance reviewed"
+    "upstream_fetch": "2026-12-16T06:20:01Z",
+    "scope": "Official cgminer source reviewed at pinned revision; no device measurement/domain-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -126,11 +136,22 @@
     "workbook_stream_checks": {
       "commit": "df4b7ccd1609ce25b4fa1a4bfbf1d38c8b0f6f5d",
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49724239120"
+    },
+    "cgminer_summary": {
+      "commit": "532bef030bf5005e0b022a6dc90df1167d9c3d87",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49733836328",
+      "blobs": {
+        "cgminer_summary.py": "c9f2b9d072a95f9c8f6d77681a643537aae31569",
+        "tests/test_cgminer_summary.py": "f226304933d13778c4c6ff0dad9486874b8ced10",
+        "CGMINER_SUMMARY.md": "04cd8ad6dc6fdf76f1d8d398967d7fabf108c9ed"
+      },
+      "source_revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd",
+      "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     }
   },
   "publication": {
-    "scope": "Coordination handoff and engineering heartbeat",
-    "verification": "Exact-head status read after commit"
+    "scope": "Verified offline SUMMARY normalizer and engineering checkpoint",
+    "verification": "Exact-head read after browser commit; fresh runtime follow-up pending."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -138,7 +159,8 @@
     "Retest acceptance and references are unverified assertions; authenticated timing, topology revisions, signatures and evidence hashes remain unimplemented.",
     "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
     "Decoded values depend on unverified map assertions; sample authenticity/simultaneity and device integration remain unverified. Finite float rounding/underflow is possible.",
-    "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures."
+    "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures.",
+    "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -150,13 +172,14 @@
     "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered.",
     "Protocol register byte order does not determine vendor multiregister representation; reference labels cannot safely be guessed into PDU offsets.",
     "Multiregister word order and within-register byte order are separate conventions; finite decoded values do not authenticate samples.",
-    "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events."
+    "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events.",
+    "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts."
   ],
-  "next_task": "Offline cgminer SUMMARY fixture normalizer in infrastructure-toolkit: verify official API/rights, explicit MHS/GHS conversion, uptime/share counts, unavailable power/temperature, strict validation and CLI tests. No network or guessed missing metrics.",
-  "task_graph": "recover state -> official datetime semantics -> explicit optional chronology contract -> failing regressions -> 108 product/17 harness tests and CLI -> public blobs/CI -> durable handoff",
+  "next_task": "Offline cgminer DEVS fixture normalizer: explicit device IDs/status, per-device MHS av and temperature semantics, missing watts null, synthetic/CLI tests; no aggregation, network polling or vendor compatibility claims.",
+  "task_graph": "recover heads/instructions -> pinned official API/rights -> narrow MHS SUMMARY contract ->117 product/17 harness tests and CLI -> public hashes/CI -> runtime freshness -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "succeeded; CLI unauthenticated, browser plugin unavailable"
+    "browser_publication": "succeeded after transient navigation/editor recovery"
   }
 }
