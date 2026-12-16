@@ -1,5 +1,25 @@
 # Infrastructure Toolkit
 
+## Offline Modbus read-batch planning
+
+Run `python3 modbus_batches.py plan.json` from this repository (Python3.10+, stdlib only, existing MIT). API: `modbus_batches.plan_reads(document)`. It proposes read spans only, with no request encoding, network/device access, unit-ID/routing inference or equipment writes. Create this original synthetic plan.json:
+
+```json
+{"map":{"points":[{"id":"a","device":"synthetic_pump","table":"input","address":0,"type":"s16","word_order":"single","scale":0.1,"offset":0,"unit":"degC"},{"id":"b","device":"synthetic_pump","table":"input","address":2,"type":"u32","word_order":"big","scale":1,"offset":0,"unit":"count"}]},"max_registers":125,"max_gap":1}
+```
+
+This produces one function4 batch at zero-based address0, quantity4, gap_registers1. Point offsets are0 and2 registers, with widths1 and2. Setting max_gap to0 yields two batches. Inputs/metadata are caller declarations, not authenticated maps or readings. No source file is written. CLI success exits0 with JSON; malformed schema/map/policy, duplicate JSON keys, invalid UTF-8 or read failures exit2 with stderr and no partial JSON.
+
+The root requires exactly map, max_registers and max_gap. map uses the existing [point-map schema](MODBUS_MAP.md), with1..10000 nonoverlapping validated points and literal zero-based PDU addresses0..65535. No 30001/40001 reference-label conversion. max_registers is an explicit integer1..125; max_gap an explicit integer0..124. No bool, string or fractional policies. Input limit4MiB. A point wider than max_registers rejects the whole plan; no point is split. Device values are logical grouping labels, not verified hardware identities or Modbus Unit Identifiers. Existing map metadata, units, widths, word order and affine assertions are retained, not applied as decoding.
+
+Points sort by device/table/address/id. A deterministic forward greedy pass appends a point to the latest batch only within the same device/table, when the gap from its previous end is at most max_gap and the resulting inclusive register span is at most max_registers. Otherwise a new batch starts at that point. No leading/trailing padding. quantity includes holes; gap_registers counts all undeclared registers inside that span, not just the largest gap. Each output point has request_offset_registers, relative to its batch start. Holding maps use function3 and input maps function4; tables/devices never combine. Original map validation rejects overlaps. Boundary address and whole-point width checks prevent span overflow.
+
+Nonzero max_gap permits proposals that include undeclared addresses. A device may reject these spans or have vendor-specific read effects; readability and safe operational use must be established separately. device_access, mapping_verified and gap_readability_verified remain false. Even gap0 does not validate device block limits, firmware, data consistency or mapping. Caller limits may need to be smaller than protocol maxima. No polling, device discovery, retry/rate policy, scheduling, transport framing, response decode, atomic multi-register snapshot, optimality/latency guarantee or live validation. No API credentials, service rate limits or upstream-data refresh because runtime is offline.
+
+Seven new synthetic/actual CLI0/2 methods and191 product tests passed locally. Tests cover gap0/1, widths/offsets,125/126-register boundaries, address65535, no point split, separate device/table/functions, deterministic immutable inputs, invalid policies/maps and CLI errors. These establish implementation behavior only.
+
+Primary source reviewed2026-12-16: [Modbus Application Protocol V1.1b3, April26,2012](https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15), sections6.3/6.4, printed pages15-16. Functions03/04 read contiguous register spans with zero-based PDU addressing and quantities1..125; device address support is separate. Direct base URL retrieval failed, but indexed official page15/16 references opened and supplied the relevant text. Algorithm/grouping/gap policies are original, not prescribed by the protocol. Reference linked only; no upstream PDF/text/code/figures redistributed, no new dependencies or license changes. Existing MIT project identity covers original implementation/fixtures.
+
 ## Optional solar/BESS discharge reserve
 
 The solar_bess.py CLI below accepts optional reserve_wh on each interval. It is an integer DC stored-energy floor in0..capacity_wh within the already usable capacity, not nameplate SOC or an automatic equipment limit. Avoid counting the same excluded capacity twice. Omission means zero for that interval, without carrying a prior reserve forward. Legacy inputs and outputs remain unchanged; an explicitly supplied reserve adds reserve_wh and end-of-interval reserve_shortfall_wh to that row only.
