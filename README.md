@@ -96,3 +96,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## Offline cgminer DEVS
 
 [Device contract and synthetic example](CGMINER_DEVS.md): `python3 cgminer_devs.py response.json` preserves response-scoped ASC/PGA indices and reported status, converts average MHS to H/s and retains unverified raw temperature. Missing watts remain null. Six new tests bring the suite to 123. No polling, aggregation, hardware identity, health or temperature-unit inference.
+
+## Offline fleet snapshot comparison
+
+[Fleet comparison contract](FLEET_COMPARE.md): `python3 fleet_compare.py history.json` compares caller-declared identities, generations and counter epochs with strictly ordered UTC snapshots. Discontinuities yield null deltas, never guessed work. Seven new synthetic/CLI tests bring the suite to 130. No polling, automatic mapping or authenticated continuity.
