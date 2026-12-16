@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T09:14:52.160Z",
+  "checked_at": "2026-12-16T09:23:22.449Z",
   "status": "changed_verified",
-  "inspected_revision": "7b71638c0d93c65613774d2657feddd938d85167",
+  "inspected_revision": "f4c0bc703b6aa17698f9324e936527293d143e96",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -26,6 +26,11 @@
       "name": "published_bytes",
       "result": "passed",
       "scope": "Source/test/doc Git blobs match local tested bytes."
+    },
+    {
+      "name": "assigned_deployed_runtime",
+      "result": "passed",
+      "scope": "Three successful dispatched runs; actual product/harness counts and repository publication receipts inspected; exact-head reports preserve separate domain gaps."
     }
   ],
   "source_freshness": {
@@ -38,7 +43,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49762617193",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -144,32 +149,41 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
-      "publication_commit": "a41556f08cb879ebb407310c609803fe37a9436f",
-      "checked_at": "2026-12-16T06:29:46.401147+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49762617193",
+      "publication_commit": "f4c0bc703b6aa17698f9324e936527293d143e96",
+      "checked_at": "2026-12-16T09:20:16.189604+00:00",
       "status": "partial",
-      "product_tests": 117,
+      "product_tests": 137,
       "harness_tests": 17,
-      "publication_receipt": "VERIFIED_PUBLICATION actual repository commit in workflow log; exact-head report inspected."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
     },
     "assigned_runtime_runs": [
       {
         "repository": "toolkit",
-        "run": 49735285819,
-        "publication_commit": "a41556f08cb879ebb407310c609803fe37a9436f",
-        "status": "partial"
+        "run": 49762617193,
+        "publication_commit": "f4c0bc703b6aa17698f9324e936527293d143e96",
+        "runtime_blob": "84cf26cab89e98135c17e3d8ea7e0d5d23b17983",
+        "status": "partial",
+        "product_tests": 137,
+        "harness_tests": 17
       },
       {
         "repository": "workbook",
-        "run": 49735124468,
-        "publication_commit": "185b6ffeefa8b2888edc7a3f6e7b45b91c6d6e8d",
-        "status": "checked_no_change"
+        "run": 49762478910,
+        "publication_commit": "bd34ed2f3bffe950a427e763a253561a423e6c9a",
+        "runtime_blob": "9c6b5b09d872355201007fe420e47f6306d2de31",
+        "status": "checked_no_change",
+        "product_tests": 22,
+        "harness_tests": 17
       },
       {
         "repository": "inventory",
-        "run": 49734895605,
-        "publication_commit": "3c760115fdaaa3b805035ce25969b91a2dbd8d6a",
-        "status": "checked_no_change"
+        "run": 49762337418,
+        "publication_commit": "c825452461ef5ad888e4b48da22f5fab72f1765d",
+        "runtime_blob": "7a0ddd1b5facee845ac754527e4b37c914440510",
+        "status": "checked_no_change",
+        "product_tests": 7,
+        "harness_tests": 17
       }
     ],
     "original_code_copyright": "Neutral Infrastructure Toolkit contributors identity; prior Git history/account identity unchanged.",
@@ -212,7 +226,7 @@
   },
   "publication": {
     "scope": "Verified offline waste-heat tool and engineering checkpoint",
-    "verification": "Exact-head final metadata read follows commit; runtime freshness follow-up remains separate."
+    "verification": "Feature source/test/doc bytes matched checked local bytes and CI137 passed; all three engineering checkpoints exact-head read; three runtime publication receipts and report bytes verified; final ledger read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -243,7 +257,7 @@
     "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual."
   ],
   "next_task": "Offline balanced single/three-phase AC current and capacity budget with explicit voltage reference, real power, power factor and caller-supplied usable rating; primary formula review and synthetic/CLI tests; no universal 80% factor or code-compliance claim.",
-  "task_graph": "recover heads/instructions/health -> official DOE applicability -> explicit thermal/electrical interval contract ->137 tests/CLI -> public hashes/CI -> runtime freshness follow-up -> durable handoff",
+  "task_graph": "recover heads/instructions/health -> official DOE applicability -> explicit thermal/electrical interval contract ->137 tests/CLI -> public hashes/CI -> three deployed runtime receipts verified -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
