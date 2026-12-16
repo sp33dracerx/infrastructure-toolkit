@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T02:13:21.328Z",
+  "checked_at": "2026-12-16T03:06:55.965Z",
   "status": "changed_verified",
-  "inspected_revision": "1e4ef1754f05147b722a051cbd597ae6a381afd6",
+  "inspected_revision": "9c9c7a4c02d32006aa39f33b79be986dda4df5a7",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "owned_health",
+      "name": "owned_heads_ci_and_issues",
       "result": "passed",
-      "scope": "Five owned non-archived heads/latest successful CI inspected; assigned repos no open issues; no other-owner files touched"
+      "scope": "All five current heads/recent successful workflows inspected; assigned projects no open issues; owner boundaries preserved"
     },
     {
       "name": "toolkit_product_tests",
       "result": "passed",
-      "tests": 101,
-      "includes": "Eight decoder methods, known vectors, actual CLI exits0/2; documented fixture independently raw1 scaled8"
+      "tests": 108,
+      "scope": "Seven new chronology methods, failing-before evidence, actual documented CLI exit0/2; existing snapshot and ordinal history tests pass"
     },
     {
       "name": "shared_harness_tests",
@@ -24,18 +24,19 @@
     {
       "name": "public_source_test_bytes",
       "result": "matched",
-      "scope": "modbus_decode.py and tests/test_modbus_decode.py match locally tested hashes; existing source/test/license hashes match inspected base tree"
+      "scope": "readiness_history.py and tests/test_readiness_chronology.py equal checked local blobs"
     },
     {
       "name": "hosted_ci",
       "result": "passed",
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49699036354"
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49706896863"
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49699095736",
-      "scope": "Actual product checks passed, engineering fresh; overall partial solely separate missing threat-intel checkpoint"
+      "checked_at": "2026-12-16T02:10:35.760970+00:00",
+      "scope": "Prior actual product checks passed; report partial solely separate missing threat-intel checkpoint; no new runtime execution claimed"
     }
   ],
   "source_freshness": {
@@ -43,7 +44,7 @@
     "publication": null,
     "upstream_fetch": null,
     "document_review_date": "2026-12-16",
-    "scope": "Official Python struct documentation reviewed; no operational data acquired. No documentation publication date inferred."
+    "scope": "Official Python datetime guidance read; synthetic histories only; no field/source data refresh or inferred document publication date"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -122,18 +123,29 @@
       },
       "source": "https://docs.python.org/3/library/struct.html",
       "review_date": "2026-12-16"
+    },
+    "readiness_chronology": {
+      "commit": "1e263ec80da7439ffad3b20632d3dd6935cd7bfc",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49706896863",
+      "blobs": {
+        "readiness_history.py": "66d90e77c9975dcf6e16c47e2019f722c3a311fd",
+        "tests/test_readiness_chronology.py": "feea74bcbde931748b289fc18f92ea166f240e61"
+      },
+      "source": "https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat",
+      "review_date": "2026-12-16"
     }
   },
   "publication": {
-    "scope": "Decoder source/tests, runnable documentation, README/changelog/handoff and engineering checkpoint",
-    "verification": "Source/test exact blob matches and hosted CI verified; checkpoint exact-head read follows publication"
+    "scope": "Optional history chronology, tests, documentation/README/changelog/handoff and engineering checkpoint",
+    "verification": "Source/test remote blobs matched, hosted CI passed; exact-head checkpoint read after commit"
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
     "ERCOT domains remain partial; domain maintenance remains with their owner.",
-    "Retest acceptance and references are unverified assertions; chronology, topology revisions, signatures and evidence hashes remain unimplemented.",
+    "Retest acceptance and references are unverified assertions; authenticated timing, topology revisions, signatures and evidence hashes remain unimplemented.",
     "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
-    "Decoded values depend on unverified map assertions; sample authenticity/simultaneity and device integration remain unverified. Finite float rounding/underflow is possible."
+    "Decoded values depend on unverified map assertions; sample authenticity/simultaneity and device integration remain unverified. Finite float rounding/underflow is possible.",
+    "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -144,13 +156,14 @@
     "Latest unknown or unaccepted retest must not fall back to historical pass; changed prerequisite revision invalidates downstream pass.",
     "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered.",
     "Protocol register byte order does not determine vendor multiregister representation; reference labels cannot safely be guessed into PDU offsets.",
-    "Multiregister word order and within-register byte order are separate conventions; finite decoded values do not authenticate samples."
+    "Multiregister word order and within-register byte order are separate conventions; finite decoded values do not authenticate samples.",
+    "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events."
   ],
-  "next_task": "Readiness-history optional chronological validation: explicit timezone-aware UTC attempt timestamps, monotonic revision chronology, unknown chronology for legacy no-timestamp histories; reject mixed/ambiguous/malformed histories with synthetic tests. No field authentication or operational approval.",
-  "task_graph": "recover current state -> official struct semantics -> complete sample contract -> 101 product/17 harness tests and CLI -> privacy/license -> public blob/CI -> fresh deployed runtimes -> durable handoff",
+  "next_task": "Excel-copy ZIP-container preflight before openpyxl: fixed documented member count and declared compressed/uncompressed-size budgets, reject encryption, duplicate names and path anomalies; synthetic archives and CLI, preserve source/no-clobber. Review official primary docs. No actual expansion or hostile-XML safety claim.",
+  "task_graph": "recover state -> official datetime semantics -> explicit optional chronology contract -> failing regressions -> 108 product/17 harness tests and CLI -> public blobs/CI -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "succeeded; browser plugin unavailable, CLI unauthenticated"
+    "browser_publication": "succeeded; CLI unauthenticated, browser plugin unavailable"
   }
 }
