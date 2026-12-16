@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T16:15:15.050Z",
+  "checked_at": "2026-12-16T17:13:29.509Z",
   "status": "checked_no_change",
-  "inspected_revision": "1e44f0326f2f9a766be0ba278f9f33729b7ba652",
+  "inspected_revision": "e825bbbf4714f5950d4cbc9580e694a8b518cf47",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned heads/ownership/instructions/issues/recent CI inspected; no toolkit source edits or new local toolkit product tests this run."
+      "scope": "Five fresh owned heads/ownership/instructions/state/issues/recent CI inspected; no toolkit domain source edits or new local toolkit tests this run. ERCOT MCP latest runtime success observed, issue1 remains owner scope."
     },
     {
-      "name": "assigned_runtime_verification",
-      "result": "passed",
-      "scope": "Fresh16:13-16:14UTC reports: toolkit170/workbook39/inventory7 products and17 harness each; workbook isolated install exit0. Actual repository receipts/exact-head bytes verified. Toolkit partial solely separate missing threat-intel checkpoint."
+      "name": "runtime_boundary",
+      "result": "recorded_prior",
+      "scope": "Existing ledger16:14UTC toolkit170/17 evidence is historical execution, not newly run. Fresh source/runtime reports will be checked separately; threat-intel owner checkpoint gap remains."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Coordination only; workbook source research/evidence belongs in workbook repository."
+    "scope": "Coordination only; URL API research is in Scepscrap domain ledger."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -270,8 +270,8 @@
     }
   },
   "publication": {
-    "scope": "Engineering coordination checkpoint and next-task handoff",
-    "verification": "All three fresh deployed reports and actual publication receipts inspected; checkpoint final read follows commit."
+    "scope": "Engineering coordination and next-task handoff",
+    "verification": "Narrow fresh file edits; final public checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -309,7 +309,7 @@
     "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events.",
     "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later."
   ],
-  "next_task": "Audit Scepscrap URL/base-element handling with synthetic malformed-port, credential, fragment and cross-origin fixtures; fix demonstrated defects with actual CLI checks and preserve offline inventory scope.",
+  "next_task": "Implement an offline commissioning evidence-file manifest verifier with bounded relative paths, SHA-256 match/missing/mismatch states and synthetic/actual CLI tests; no evidence-truth, signature, certification or equipment-authorization claims.",
   "task_graph": "recover -> primary SAM boundary -> rational energy balance ->170 product/17 harness/CLI -> public hashes/CI -> deployed follow-up -> handoff",
   "attempts": {
     "connector": "403 once, no identical retry.",
