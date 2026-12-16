@@ -92,3 +92,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## Offline cgminer SUMMARY
 
 [SUMMARY contract and synthetic example](CGMINER_SUMMARY.md) documents cgminer_summary.py. Run `python3 cgminer_summary.py response.json` to normalize average MHS to H/s, elapsed seconds and share counts. Power and temperature remain unavailable; GHS SUMMARY dialects are rejected. Nine new tests bring the toolkit suite to 117. No network access, firmware compatibility, freshness or health claims.
+
+## Offline cgminer DEVS
+
+[Device contract and synthetic example](CGMINER_DEVS.md): `python3 cgminer_devs.py response.json` preserves response-scoped ASC/PGA indices and reported status, converts average MHS to H/s and retains unverified raw temperature. Missing watts remain null. Six new tests bring the suite to 123. No polling, aggregation, hardware identity, health or temperature-unit inference.
