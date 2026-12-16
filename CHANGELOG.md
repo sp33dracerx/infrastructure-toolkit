@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0
+
+Offline battery-only fixed-load runtime with explicit usable DC energy, one-way conversion efficiency, inverter AC limit and critical/parasitic AC demand. Explicit inverter_limit, energy_exhausted and target_met states, no partial-power service or field guarantee. Eight analytical/CLI methods; 153 product tests.
+
 ## 0.16.0
 
 Offline sinusoidal single/balanced three-phase AC current budget with explicit voltage reference, apparent power, caller-supplied usable current and signed headroom. No automatic derating, equipment sizing or code-compliance claim. Eight analytical/CLI methods; 145 product tests.
