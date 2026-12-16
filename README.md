@@ -1,5 +1,20 @@
 # Infrastructure Toolkit
 
+## Offline Modbus batch-response extraction
+
+Run `python3 modbus_responses.py response.json` from this repository on Python3.10+ (stdlib only, existing MIT). API: `modbus_responses.extract(document)`. Save this original synthetic response.json:
+
+```json
+{"plan":{"map":{"points":[{"id":"temperature","device":"synthetic","table":"input","address":0,"type":"s16","word_order":"single","scale":0.1,"offset":0,"unit":"degC"}]},"max_registers":125,"max_gap":0},"responses":[{"device":"synthetic","table":"input","address":0,"quantity":1,"words":[250]}]}
+```
+
+Returns temperature raw_value250/value25 degC, batch_count1 and schema_version1. Root exactly plan/responses. plan is the original map/max_registers/max_gap input to modbus_batches, not its output; batches are regenerated, so untrusted derived offsets cannot be injected. Responses are unordered, exactly one per generated batch. Each record requires exactly device/table/address/quantity/words; its four-field identity must match a unique planned batch. Address and quantity must be exact integers, not bool/float. Device/table strings are declared labels, not hardware identity, Unit IDs or routing. Quantity includes gap registers. Every returned word, including gaps, must be an integer0..65535, no bool/floats; exact quantity required. Missing/duplicate/extra/mismatched batches reject the whole document. Gap words validate then are omitted from point decoding. Points are extracted by regenerated offsets/widths and decoded using existing modbus_decode, preserving explicit word order, units and affine scaling. Nonfinite decoded/scaled results reject. Output points sort by declared device/table/address/id, independent of response order; inputs are not mutated.
+
+UTF-8 JSON limit4MiB, existing point-count/span/policy bounds and duplicate-key rejection apply. Success exit0 JSON; input/read/schema/decode failure exit2 stderr with no partial JSON. Output device_access, mapping_verified, sample_authenticity_verified, sample_simultaneity_verified and gap_readability_verified remain false. Success proves declared structural consistency only. No PDU/ADU, byte-count/function/exception/CRC/MBAP/transaction parsing, raw bytes, network polling, device writes, retry, timestamps, response freshness, atomicity, authenticity or operational approval. Normal-response word arrays only; captured wire data needs separately verified framing and request association. Changing plan policies can change batch identities. Gap readability remains unverified. No live integration or upstream data; no API credentials/rate limits apply.
+
+Seven new synthetic/actual CLI0/2 methods and198 local product tests passed. Covers gap extraction, multiword little order, signed scaling, nonfinite rejection, namespace separation, unordered responses, malformed identities/counts/words/schema/UTF8/duplicate keys and source immutability. Primary source re-read2026-12-16: [official Modbus Application Protocol V1.1b3 April26,2012](https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15), sections6.3/6.4 pages15-16: normal register responses carry two bytes per requested register. Direct base retrieval failed; indexed official reference opened successfully. This is context for word counts, not wire-parser conformance. Original JSON identity/algorithm, MIT implementation and fixtures; references linked only, no upstream PDF/prose/code copied or dependency/license changes.
+
+
 ## Offline Modbus read-batch planning
 
 Run `python3 modbus_batches.py plan.json` from this repository (Python3.10+, stdlib only, existing MIT). API: `modbus_batches.plan_reads(document)`. It proposes read spans only, with no request encoding, network/device access, unit-ID/routing inference or equipment writes. Create this original synthetic plan.json:
