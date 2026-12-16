@@ -1,5 +1,19 @@
 # Engineering handoff
 
+## Authoritative continuation, fleet comparison verified, 2026-12-16 UTC
+
+The formerly blocked fleet comparison patch is PUBLIC at5a5b953c4e007ce50b7da9232edcd011e98e22fc. fleet_compare.py, tests/test_fleet_compare.py and FLEET_COMPARE.md blobs deb92e8cf155373f7b1789e85597bed2080ca068,3be503c53eeba9e36671f7b9840f801b08b4df54 and1c09792c213f8c9d9f1aee0444030d3f9b064ee4 match the saved checked bytes. Hosted CI passed all130 product tests: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49756280426 . Seven comparison methods and actual CLI0/2 passed again during publication recovery. Prior checkpoint full130 tests/17 harness tests and22 workbook/7 inventory checks passed; current CI independently executed130 product tests. No new live protocol or equipment checks.
+
+Graph completed: recover durable tested patch -> fresh unchanged base79b36a5f6fd0f857ffad30bddbaf3b78de350b2a and instructions -> reconcile/apply-check -> focused tests/CLI and saved byte inspection -> authorized browser publication -> exact public hashes and hosted CI -> verified handoff. Python primary datetime semantics/rights/units are cited in FLEET_COMPARE.md. This original MIT stdlib code adds no dependencies, licenses, workflow changes or shared-pin updates. No upstream data/measurements refreshed or private records used.
+
+The exact two-snapshot schema requires caller-declared id/generation/counter_epoch and compatible accepted/rejected counts. Strict UTC times produce an integer microsecond interval. Added, absent_after, replaced, declared_reset and counter_decreased states all suppress both deltas. Only compatible nondecreasing declared counters yield deltas. Unchanged declarations cannot authenticate continuity or detect resets that recover above earlier counts. No automatic API mapping, rates, totals, alerts, polling or dispatch.
+
+Fresh heads/ownership/issues inspected across five repos; assigned projects have no open issues, ERCOT MCP issue1 stays with owner. Existing hourly reports from07:23-07:25UTC passed product checks and remain separately timed; they predate this feature and are not its deployed execution. Toolkit partial is solely missing separate threat-intel checkpoint. Preserve all owner boundaries and runtime-status.json. Shared harness pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged.
+
+Connector403 persists; CLI unauthenticated and browser plugin unavailable. Authorized signed-in browser access recovered; source/test/doc/index/changelog publication succeeded despite transient navigation timeouts and stale editor prompts. Verify public bytes before replaying uncertain writes. The prior unpublished archive is superseded by this verified source capability; no need to republish or rebuild it.
+
+Exact next task: Offline waste-heat planning balance with explicit mining electric load, recoverable fraction, heat demand and parasitic power; primary-source applicability review, seasonal synthetic scenarios and CLI tests, no control or guaranteed savings claims. Preserve workbook XML/source-stability, commissioning evidence and broader energy backlogs. Lesson: unchanged identities and monotonic counters are assumptions, not authenticated continuity. Earlier continuations are historical.
+
 ## Authoritative continuation, DEVS fixtures, 2026-12-16 UTC
 
 Offline cgminer_devs.py, tests/test_cgminer_devs.py and CGMINER_DEVS.md are public at800846d79e788bdfb414eef68c962f6e5e310783. Source/test/doc blobs16dad729e952a0faff0f6674c1f800b1d3cab6d9,36d468468ad03c862f6a05a247e61c40299773ea ande4968050c90054b4278fbf295e04b99d38e1b290 match checked local bytes. All123 toolkit tests (six new methods, actual CLI0/2) and17 harness tests passed locally; hosted CI passed123 tests: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49740853844 . Workbook22/inventory7 tests also passed locally; existing pinned workbook environment used, no fresh install claim.
