@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T06:24:32.875Z",
+  "checked_at": "2026-12-16T06:32:59.114Z",
   "status": "changed_verified",
-  "inspected_revision": "532bef030bf5005e0b022a6dc90df1167d9c3d87",
+  "inspected_revision": "a41556f08cb879ebb407310c609803fe37a9436f",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -33,17 +33,27 @@
       "workbook_tests": 22,
       "inventory_tests": 7,
       "scope": "Local actual CLI behavior included; existing pinned workbook environment, no new install claimed."
+    },
+    {
+      "name": "deployed_hourly_runtime",
+      "result": "passed",
+      "tests": 117,
+      "harness_tests": 17,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
+      "checked_at": "2026-12-16T06:29:46.401147+00:00",
+      "scope": "Product passed; fresh changed_verified engineering checkpoint; partial solely missing separate threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-16T06:20:01Z",
-    "scope": "Official cgminer source reviewed at pinned revision; no device measurement/domain-data refresh."
+    "upstream_fetch": null,
+    "scope": "Official cgminer source reviewed at pinned revision; no device measurement/domain-data refresh.",
+    "source_review_date_utc": "2026-12-16"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49716336991",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -147,11 +157,41 @@
       },
       "source_revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd",
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
-    }
+    },
+    "runtime_verification": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
+      "publication_commit": "a41556f08cb879ebb407310c609803fe37a9436f",
+      "checked_at": "2026-12-16T06:29:46.401147+00:00",
+      "status": "partial",
+      "product_tests": 117,
+      "harness_tests": 17,
+      "publication_receipt": "VERIFIED_PUBLICATION actual repository commit in workflow log; exact-head report inspected."
+    },
+    "assigned_runtime_runs": [
+      {
+        "repository": "toolkit",
+        "run": 49735285819,
+        "publication_commit": "a41556f08cb879ebb407310c609803fe37a9436f",
+        "status": "partial"
+      },
+      {
+        "repository": "workbook",
+        "run": 49735124468,
+        "publication_commit": "185b6ffeefa8b2888edc7a3f6e7b45b91c6d6e8d",
+        "status": "checked_no_change"
+      },
+      {
+        "repository": "inventory",
+        "run": 49734895605,
+        "publication_commit": "3c760115fdaaa3b805035ce25969b91a2dbd8d6a",
+        "status": "checked_no_change"
+      }
+    ],
+    "original_code_copyright": "Neutral Infrastructure Toolkit contributors identity; prior Git history/account identity unchanged."
   },
   "publication": {
     "scope": "Verified offline SUMMARY normalizer and engineering checkpoint",
-    "verification": "Exact-head read after browser commit; fresh runtime follow-up pending."
+    "verification": "Public feature/status bytes read at exact heads; runtime reports and actual publication log receipts inspected."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
