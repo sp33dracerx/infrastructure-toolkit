@@ -1,5 +1,27 @@
 # Infrastructure Toolkit
 
+## Offline solar/BESS interval balance
+
+Run `python3 solar_bess.py plan.json` from this repository (Python3.10+, stdlib only, existing MIT license). JSON success exits0; malformed input/read failures exit2 with stderr and no partial JSON. Input is read-only. No equipment/network calls, credentials or rate limits.
+
+Create this original synthetic `plan.json`:
+
+```json
+{"capacity_wh":1000,"initial_wh":0,"charge_w":1000,"discharge_w":1000,"charge_efficiency_bp":8000,"discharge_efficiency_bp":5000,"intervals":[{"seconds":3600,"solar_w":1000,"critical_w":0,"mining_w":0},{"seconds":3600,"solar_w":0,"critical_w":300,"mining_w":300}]}
+```
+
+It stores800Wh in interval1. In interval2,400Wh reaches the AC bus:300Wh serves critical demand,100Wh serves mining,200Wh mining remains unserved, and final stored energy is0Wh. Total conversion loss is600Wh. Set capacity_wh and initial_wh to0 for solar-only operation; that does not establish continuous mining. Include every interval in the desired horizon, including nights. Array order defines contiguous intervals; no timestamps, interpolation or seasonal data fetched.
+
+The root must contain exactly the seven fields shown. Integers only, with no booleans, fractional numbers or strings. capacity_wh is usable stored DC energy capacity in0..10^12Wh, after caller-applied reserve, age, temperature and SOC restrictions. initial_wh is within0..capacity_wh. charge_w/discharge_w are independent AC-side converter limits in0..10^9W, not battery DC ratings. Each efficiency is1..10000 basis points (8000 means0.8); supply separate one-way values, not round-trip efficiency. intervals contains1..10000 records, each with exactly seconds (1..86400), solar_w, critical_w, mining_w (each0..10^9). Input maximum4MiB; duplicate JSON keys reject. Bounds are software policy, not equipment suitability or a hostile-input sandbox.
+
+Solar means constant available AC power at a shared bus, after PV inverter losses/clipping. Critical demand is served first, then mining. Both are divisible energy demands, so partial service is possible; this is not whole-miner switching, restart/hysteresis control or critical-load continuity proof. Include known parasitics in demand explicitly. The greedy policy serves current mining before reserving energy for future critical load; it is not predictive optimization. Grid/generator import/export are absent. Surplus charges the battery only after current demand, then is curtailed. No simultaneous charge/discharge.
+
+For interval h=seconds/3600, AC discharge is min(unmet total demand, discharge_w*h, stored*discharge_efficiency). AC charge is min(solar surplus, charge_w*h, remaining capacity/charge_efficiency). Stored DC energy changes by charge*charge_efficiency minus discharge/discharge_efficiency. Reported conversion loss is charge*(1-charge_efficiency) + discharge*(1/discharge_efficiency-1). All output energy fields end in _wh. Per-interval initial/final stored energy, supplied/unserved demands, solar, charge/discharge and curtailed solar support auditing. The model checks exact rational energy conservation internally before serializing rounded float JSON values; external decimal sums may differ by roundoff. Assertions are developer checks, not equipment validation.
+
+Six new analytical/validation/actual CLI methods pass;170 toolkit tests. No degradation, battery chemistry/DC power/C-rate/kVA/surge/transfer, thermal behavior, within-interval dynamics, plant ratings, solar forecasts, sizing optimization, prices/BOM, tariffs or field validation. No guarantee that equipment can deliver the calculated partial service.
+
+Primary SAM help reviewed2026-12-16: https://samrepo.nlr.gov/help/battery_dispatch_fom.html (separate storage constraints/dispatch and conversion losses) and https://samrepo.nlr.gov/help/battery_storage_btm.html (AC/DC topology and performance boundaries). These unversioned pages supply context; this original greedy algorithm is not SAM and does not inherit its validation. No upstream code/prose/figures redistributed, no data download or new dependency/license changes. Existing MIT project identity covers original implementation and synthetic fixtures.
+
 ## Offline relay-event CSV timeline
 
 See [declared-event timeline contract and runnable example](RELAY_TIMELINE.md). Sorts explicit UTC records, retains input ordinals and timestamp spellings, and flags duplicates without discarding records. Eleven synthetic/actual CLI methods; 164 product tests. Original CSV schema only, with no vendor-format, event-authenticity, causal-order or protection-setting claims.
