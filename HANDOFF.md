@@ -1,5 +1,17 @@
 # Engineering handoff
 
+## Authoritative continuation, Modbus map, 2026-12-16 UTC
+
+Published modbus_map.py, tests/test_modbus_map.py and MODBUS_MAP.md. All 93 toolkit product tests, eight new synthetic/CLI methods and 17 shared harness tests passed locally. The new tests initially failed because the module was absent. Actual documented fixture CLI returned exit 0; invalid-input CLI cases returned exit 2 without partial JSON. Existing source/test/license bytes matched the inspected public tree before implementation. New source/test/doc blobs matched checked bytes: fa8f347a298d41a617ebc673437b8119f9129613, 200d1b872b8819c5bde9a1fcd9086d3334cf8315 and 6fe2eca2cff6a551392a14b1d869f2f7522f351d. Capability/docs CI passed at ba08401078c5962924ace08804ff9e9b48ec2d86: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49691228960 .
+
+Graph completed: fresh instructions/owned heads/issues/CI -> official protocol sections -> explicit layout/schema acceptance -> synthetic tests/real CLI -> privacy/license and byte review -> browser publication -> public hashes and hosted CI. No open issues in the three assigned projects; inspected latest CI passed in all five coordinated repositories. The assigned runtime reports dated around 00:09 UTC passed product checks; toolkit remained partial only for the separate missing threat-intel checkpoint. Those are prior workflow executions, not new runs or new domain data. Other owners' paths were not modified. Shared harness pin remains 267e7a486c53603aa1c9cbd7271f7582d213281e.
+
+Primary source: Modbus Application Protocol Specification V1.1b3, April 26, 2012, sections 4.2–4.4 and 6.3–6.4, read 2026-12-16 UTC. Source URL, rights notes and assumptions are in MODBUS_MAP.md. Within-register wire-byte order does not establish vendor multiregister representation. This original schema validates declared layout only; signed/float types, word order, scale, units and device identity remain unverified assertions. No byte decoding, dimensional conversion, device/network access or operational authorization. Standard library only, existing MIT license, no dependency changes. Input limits are not a hostile-resource sandbox.
+
+Connector write returned HTTP 403 once; browser plugin was unavailable, authorized signed-in browser publication succeeded. No permission or account changes. Lesson: separate protocol addressing facts from application-map assertions; a valid integer 40001 remains literal PDU offset 40001 and cannot safely be guessed to mean offset zero.
+
+Exact next bounded task: offline register-value decoder built on the validated map, with explicit u16/s16/u32/s32/binary32 word-order semantics, finite affine results and synthetic known-byte vectors. Define malformed/missing-value rejection and no partial output before implementation; research official Python struct representation guidance. No device reads/writes or vendor compatibility claims. Workbook XML resource hardening, commissioning chronology and broader domain rotation remain candidates. Earlier continuations below are historical.
+
 ## Authoritative continuation, curtailment, 2026-12-15
 
 Published curtailment.py, CURTAILMENT.md and eight synthetic/CLI tests. All 85 product tests passed. Published source/test blobs matched checked bytes: 061449a5c1ef5bd9cdb8af29f15f1336f64bf227 and 04a2263fdcbfe689832b72f20a80257a8cb01489. Hosted CI passed at 309150cc2a544df1e6464cc978f9ec801932319a: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49670299896 . Later metadata has separate CI evidence.
