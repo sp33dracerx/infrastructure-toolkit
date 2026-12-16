@@ -1,5 +1,9 @@
 # Engineering handoff
 
+## Authoritative coordination continuation, optional workbook relationships, 2026-12-16 UTC
+
+Workbook optional relationship policy is PUBLIC and source/test hashes verified at https://github.com/sp33dracerx/excel-copy/commit/adaa0167e3b80e5e71fbcf701bf25009f21227a4 . All39 workbook tests and strict CLI0/2 passed; hosted clean-install CI https://github.com/sp33dracerx/excel-copy/actions/runs/49842413533 passed. Details, technical source ledger, integration failures and supported-subset limits remain in excel-copy/HANDOFF.md and README. Toolkit source/shared harness and other-owner files unchanged. Prior solar/BESS and relationship task are complete; earlier continuations are historical. Exact next task: Audit Scepscrap URL/base-element handling with synthetic malformed-port, credential, fragment and cross-origin fixtures; fix demonstrated defects with actual CLI checks and preserve offline inventory scope. Preserve workbook content-type/Id-reference, commissioning and energy reserve backlogs.
+
 ## Authoritative continuation, solar/BESS interval balance, 2026-12-16 UTC
 
 solar_bess.py and tests/test_solar_bess.py are PUBLIC at ca950b7ac50b4583a720492c31d35876d25d0211. Source/test blobs3b7d1910de5554e94c402a9fccbeb1d831143bc8 andfa1d8ebc47e70bc323ddfb4c030ac01d64e67d7f match locally tested bytes. Six new analytical/validation/actual CLI0/2 methods passed first functional run; all170 product and17 harness tests passed locally. Hosted170 passed https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49829895582 . README has runnable synthetic JSON, schema, units, assumptions, formulas and technical source ledger. CHANGELOG0.19.0 is public. No live integration or equipment validation.
