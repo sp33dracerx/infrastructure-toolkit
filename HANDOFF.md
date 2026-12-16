@@ -1,5 +1,9 @@
 # Engineering handoff
 
+## Authoritative coordination continuation, 2026-12-16 UTC
+
+Workbook XML preflight is published and verified with27 tests at https://github.com/sp33dracerx/excel-copy/commit/4af47260640f5116d6f10f3929f1bf4cd08dbdc0 . Domain details, primary sources, dependency rights, limits and test/publication evidence remain in excel-copy/HANDOFF.md and its engineering checkpoint. Toolkit code, shared pin and other owner paths unchanged. Exact next task: Read the excel-copy source once into a bounded private snapshot used for both preflight and workbook parsing; synthetic source-replacement/mutation tests; retain no-clobber output and document snapshot/authenticity limits. The battery-only capability below is complete; preserve other toolkit backlogs.
+
 ## Authoritative continuation, battery-only runtime, 2026-12-16 UTC
 
 battery_runtime.py, tests/test_battery_runtime.py and BATTERY_RUNTIME.md are PUBLIC at e9db6a0c66df219e5eab65d46f4b986ab77a6615. Blobs 2206f47e6c40f572c16125af2838dbd0b9cdfacb, e56549cfaedf42407da19779930d81b496a74972 and dbd7c7c835095ea4569a0573e9c684a48bba46fb match locally checked bytes. All 153 product tests, eight new analytical/validation/actual CLI0/2 methods, passed locally and hosted: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49781820558 . No live battery or electrical validation.
