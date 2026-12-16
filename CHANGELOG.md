@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+Offline register-value decoding through the validated point map: signed/unsigned 16/32-bit integers, binary32, explicit word order and finite affine results. Eight new synthetic/CLI tests; no polling, device writes or sample authenticity claims.
+
 ## 0.9.0
 
 Offline Modbus point-map layout validation with zero-based addresses, derived 16/32-bit spans, overlap rejection, explicit word order and finite affine/unit metadata. Eight synthetic/CLI tests; no device access, byte decoding or manufacturer-map verification.
