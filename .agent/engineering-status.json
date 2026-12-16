@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T10:35:17.456Z",
+  "checked_at": "2026-12-16T11:07:29.307Z",
   "status": "changed_verified",
-  "inspected_revision": "4893090dca3db607b9d9666c428bdebc58e33062",
+  "inspected_revision": "e9db6a0c66df219e5eab65d46f4b986ab77a6615",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five current owned nonarchived heads/latest CI/issues inspected; assigned repos no open issues/latest failures; other owner paths preserved."
+      "scope": "Five fresh owned nonarchived heads/latest CI/issues inspected; assigned projects no open issues/latest failures; other owner paths preserved."
     },
     {
       "name": "toolkit_product",
       "result": "passed",
-      "tests": 145,
-      "scope": "Eight new analytical/validation/real CLI0/2 methods; all145 passed locally after correcting a test expectation."
+      "tests": 153,
+      "scope": "Eight new analytical/validation/actual CLI0/2 methods. Stable field order checked by full suite rerun."
     },
     {
       "name": "published_bytes",
       "result": "passed",
-      "scope": "Source and test blobs match checked bytes; public documentation reviewed."
+      "scope": "Source/test/doc blobs match locally checked bytes."
     },
     {
       "name": "hosted_feature_ci",
       "result": "passed",
-      "tests": 145,
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49775768245"
-    },
-    {
-      "name": "existing_runtime_reports",
-      "result": "passed",
-      "scope": "09:18-09:20UTC reports inspected,137/22/7 products passed; predate AC feature and are not new execution. Toolkit partial for separate missing threat-intel checkpoint."
+      "tests": 153,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49781820558"
     }
   ],
   "source_freshness": {
@@ -38,8 +33,8 @@
     "publication": null,
     "upstream_fetch": null,
     "source_review_date_utc": "2026-12-16",
-    "source_document_revision": "oldid29597; last edited2026-08-05",
-    "scope": "Primary formulas/rights reviewed; no data API or live measurement."
+    "source_document_revision": "Unversioned SAM help retrieved2026-12-16",
+    "scope": "Primary applicability text reviewed; PNNL maintenance page not relied on; no live battery data."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -235,11 +230,23 @@
       "rights": "https://www.electrical-installation.org/enwiki/Electrical_Installation_Guide:General_disclaimer",
       "review_date": "2026-12-16",
       "live_validation": false
+    },
+    "battery_runtime": {
+      "commit": "e9db6a0c66df219e5eab65d46f4b986ab77a6615",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49781820558",
+      "blobs": {
+        "battery_runtime.py": "2206f47e6c40f572c16125af2838dbd0b9cdfacb",
+        "tests/test_battery_runtime.py": "e56549cfaedf42407da19779930d81b496a74972",
+        "BATTERY_RUNTIME.md": "dbd7c7c835095ea4569a0573e9c684a48bba46fb"
+      },
+      "source": "https://samrepo.nlr.gov/help/battery_storage_btm.html",
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Verified offline AC budget and engineering checkpoint",
-    "verification": "Source/test hashes and hosted145 verified; final metadata read follows commit. Existing hourly runtime is separately timed and predates AC."
+    "scope": "Verified offline battery-only runtime and engineering checkpoint",
+    "verification": "Source/test/doc blobs and hosted153 passed; final metadata read follows commit. Fresh deployed runtime follow-up pending."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -252,7 +259,8 @@
     "DEVS indices are response-scoped; temperature units/sensor/sentinel semantics unverified; no fleet deltas, polling or vendor support.",
     "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch.",
     "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee.",
-    "AC rating and sinusoidal/balanced applicability are caller assertions; no electrical/code validation, mixed loads or harmonic/neutral model."
+    "AC rating and sinusoidal/balanced applicability are caller assertions; no electrical/code validation, mixed loads or harmonic/neutral model.",
+    "Battery usable energy/one-way efficiency/inverter AC limits are assertions; no DC power/C-rate, kVA, surge, transfer, chemistry or field runtime validation."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -269,14 +277,14 @@
     "Report indices do not establish hardware identity; generic Temperature fields do not establish universal units/availability.",
     "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates.",
     "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual.",
-    "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability."
+    "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability.",
+    "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service."
   ],
-  "next_task": "Offline battery-only critical-load runtime with explicit usable DC energy, discharge efficiency, inverter AC limit and constant AC critical/parasitic loads; analytical/CLI tests and primary-source applicability review; no transfer, charging, solar or live controls.",
-  "task_graph": "recover -> primary formula/rights -> narrow AC contract ->145 tests/CLI -> public hashes/hosted CI -> durable handoff",
+  "next_task": "Audit and harden excel-copy XML parsing against entity expansion with compatible pinned parser configuration and synthetic fixtures; preserve ZIP budgets, source immutability and no-clobber output; document remaining parser and sandbox limits.",
+  "task_graph": "recover -> SAM primary boundary/rights -> constant-load balance ->153 tests/CLI -> public hashes/hosted CI -> fresh runtime receipts -> durable handoff",
   "attempts": {
     "implementation": 1,
-    "test_fixture_correction": 1,
     "connector_publication": 1,
-    "browser_publication": "Recovered after transient connection and editor timeout; no denied connector retry."
+    "browser_publication": "Authorized signed-in publication; browser plugin unavailable; no denied connector retries."
   }
 }
