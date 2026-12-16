@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+Offline Modbus point-map layout validation with zero-based addresses, derived 16/32-bit spans, overlap rejection, explicit word order and finite affine/unit metadata. Eight synthetic/CLI tests; no device access, byte decoding or manufacturer-map verification.
+
 ## 0.8.0
 
 Offline whole-load curtailment simulation with integer watts, explicit critical shortfalls, priority ordering, restart delay and start-margin hysteresis. Eight synthetic/CLI tests; no live dispatch or equipment writes.
