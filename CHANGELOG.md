@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0
+
+Offline declared relay-event CSV normalization with strict fields/UTC syntax, deterministic ordering, exact microsecond offsets, retained duplicate occurrences and input-byte digest. Eleven synthetic/actual CLI methods; 164 product tests. No vendor parser, equipment access, authenticated timing or protection-setting recommendations.
+
 ## 0.17.0
 
 Offline battery-only fixed-load runtime with explicit usable DC energy, one-way conversion efficiency, inverter AC limit and critical/parasitic AC demand. Explicit inverter_limit, energy_exhausted and target_met states, no partial-power service or field guarantee. Eight analytical/CLI methods; 153 product tests.
