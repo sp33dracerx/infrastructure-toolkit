@@ -1,25 +1,30 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T13:15:23.762Z",
+  "checked_at": "2026-12-16T13:18:34.610Z",
   "status": "checked_no_change",
-  "inspected_revision": "d04eb3cac445e70ee86993718cdf452001f75586",
+  "inspected_revision": "937ba3843b08db44f0c193014886b503c56335fc",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
       "scope": "Five current owned nonarchived heads/latest CI/issues inspected; no toolkit/inventory source changes or new local behavior checks; workbook checked separately."
+    },
+    {
+      "name": "assigned_deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh13:16-13:17UTC reports and actual publish receipts inspected;153/32/7 products and17 harness each; workbook install exit0. Toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No data refresh or new local toolkit/inventory tests. Older11:10-11:11UTC runtime reports stale; follow-up pending."
+    "scope": "No data refresh or new local toolkit/inventory tests. Fresh deployed checks are separately timed/evidenced."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49782842625",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49805642384",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -125,38 +130,39 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49782842625",
-      "publication_commit": "7a1b3182625fe989c9a7d469a0faf406b0fbab33",
-      "checked_at": "2026-12-16T11:11:03.140447+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49805642384",
+      "publication_commit": "937ba3843b08db44f0c193014886b503c56335fc",
+      "runtime_blob": "7364cd670ebc51ad54a6727488d29543922657c3",
+      "checked_at": "2026-12-16T13:17:13.486563+00:00",
       "status": "partial",
       "product_tests": 153,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-commit report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-head report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
     },
     "assigned_runtime_runs": [
       {
+        "repository": "workbook",
+        "run": 49805573601,
+        "publication_commit": "f15ed896ac3ac7548690df303fc1337deb026d70",
+        "runtime_blob": "613edefc6a98518847b4c663e991ce746fa331e8",
+        "status": "checked_no_change",
+        "product_tests": 32,
+        "harness_tests": 17
+      },
+      {
         "repository": "toolkit",
-        "run": 49782842625,
-        "publication_commit": "7a1b3182625fe989c9a7d469a0faf406b0fbab33",
-        "runtime_blob": "751384e978205c1f585f8db8baa078d981a3c5db",
+        "run": 49805642384,
+        "publication_commit": "937ba3843b08db44f0c193014886b503c56335fc",
+        "runtime_blob": "7364cd670ebc51ad54a6727488d29543922657c3",
         "status": "partial",
         "product_tests": 153,
         "harness_tests": 17
       },
       {
-        "repository": "workbook",
-        "run": 49782750301,
-        "publication_commit": "b6bbcba8deee4b2aec21e0fe4b1b32c6c3f873cb",
-        "runtime_blob": "0b00bd3effe547fefb334956101447b00c47f848",
-        "status": "checked_no_change",
-        "product_tests": 22,
-        "harness_tests": 17
-      },
-      {
         "repository": "inventory",
-        "run": 49782638922,
-        "publication_commit": "ce6390b5b2f897180b9b4806d2945b4349d6c241",
-        "runtime_blob": "94c7bb3f87c792baa155a18f366638eb4b58775a",
+        "run": 49805475639,
+        "publication_commit": "6937c7bbc3c064b7e6e6f6baa0c18294b97e7e45",
+        "runtime_blob": "adc583a708be84e93d94f0bda44b8fa93919ea5b",
         "status": "checked_no_change",
         "product_tests": 7,
         "harness_tests": 17
@@ -227,7 +233,7 @@
   },
   "publication": {
     "scope": "Engineering health/coordination checkpoint",
-    "verification": "Exact-head read follows commit; fresh runtime follow-up pending."
+    "verification": "All three engineering checkpoints read; three fresh runtime reports and publication receipts inspected; final ledger read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
