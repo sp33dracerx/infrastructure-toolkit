@@ -2,7 +2,7 @@
 
 ## Authoritative coordination continuation, 2026-12-16 UTC
 
-Workbook XML preflight is published and verified with27 tests at https://github.com/sp33dracerx/excel-copy/commit/4af47260640f5116d6f10f3929f1bf4cd08dbdc0 . Domain details, primary sources, dependency rights, limits and test/publication evidence remain in excel-copy/HANDOFF.md and its engineering checkpoint. Toolkit code, shared pin and other owner paths unchanged. Exact next task: Read the excel-copy source once into a bounded private snapshot used for both preflight and workbook parsing; synthetic source-replacement/mutation tests; retain no-clobber output and document snapshot/authenticity limits. The battery-only capability below is complete; preserve other toolkit backlogs.
+Workbook shared source capture is public and verified with32 tests at https://github.com/sp33dracerx/excel-copy/commit/7188e9e71cd8ee24c3215f32c7550bf13ef5b44f . Domain details, source/API ledger, limits and evidence remain in excel-copy/HANDOFF.md and its engineering checkpoint. Toolkit code, shared pin and other owner paths unchanged. Exact next task: Implement an offline relay-event CSV timeline normalizer with explicit source/event/UTC timestamp fields, deterministic ordering and duplicate handling; original synthetic fixtures and actual CLI tests; no protection-setting recommendations or event-authenticity claims. The battery-only capability below is complete; preserve workbook schema/resource and other toolkit backlogs.
 
 ## Authoritative continuation, battery-only runtime, 2026-12-16 UTC
 
