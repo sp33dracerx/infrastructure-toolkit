@@ -104,3 +104,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## Offline waste-heat planning
 
 [Heat-balance contract and seasonal example](WASTE_HEAT.md): `python3 waste_heat.py plan.json` separates source/recoverable/served/unused/unmet heat from mining and parasitic electricity. No seasonal transfer, temperature validation or guaranteed savings. Seven new analytical/CLI methods bring the toolkit suite to 137.
+
+## AC current and capacity budget
+
+See [single and balanced three-phase budget](AC_CAPACITY.md). Explicit RMS voltage reference, electrical input kW, power factor and caller-supplied usable current rating. No default derating or code-compliance claim. Eight analytical/CLI methods; 145 product tests.
