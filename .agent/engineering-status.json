@@ -1,36 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T19:15:34.495Z",
-  "status": "changed_verified",
-  "inspected_revision": "05d320145a2b4b6906b8b9398215b4c3893cee76",
+  "checked_at": "2026-12-16T20:09:09.657Z",
+  "status": "checked_no_change",
+  "inspected_revision": "08525e5982b72a36477e56c176ce7a33e3c51c23",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned nonarchived heads/instructions/state/issues/latest CI inspected; no assigned issues/latest failures; ERCOT MCP issue1 and stale queue checkpoint remain owner scope."
+      "scope": "Five fresh owned heads/instructions/state/issues/latest CI inspected. No local toolkit/inventory behavior rerun or domain code change; workbook43 testing belongs in its domain checkpoint."
     },
     {
-      "name": "reserve_policy",
+      "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "6 new methods/actual CLI0/2,184 product and17 harness tests passed locally; public source/test hashes match checked bytes; hosted184 passed49881337139."
-    },
-    {
-      "name": "prior_runtime",
-      "result": "passed",
-      "scope": "Inspected assigned18:56-19:01UTC reports; actual checks passed. These predate reserve code; new184 deployed follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
-    },
-    {
-      "name": "deployed_reserve_runtime",
-      "result": "passed",
-      "scope": "Manual run49881807551 passed184 products/17 harness, published05d320145a2b4b6906b8b9398215b4c3893cee76 and exact-commit report bytes verified. Engineering fresh age71.91seconds; overallpartial solely missing separate threat-intel checkpoint. No scheduled-event continuity or live validation claim."
+      "scope": "Assigned reports18:59-19:14UTC inspected; actual product checks passed. These are earlier executions, not refreshed domain checks. Toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-16",
-    "scope": "Official SAM dispatch help reviewed for energy-floor/available-capacity context only; no upstream data refreshed."
+    "upstream_fetch": null,
+    "scope": "Coordination/health inspection only; workbook research ledger stays in workbook repository."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
@@ -315,8 +305,8 @@
     }
   },
   "publication": {
-    "scope": "Optional solar/BESS discharge reserve/tests/README/changelog/handoff",
-    "verification": "Public source/test hashes matched checked bytes; hosted184 and deployed184/17 passed. Runtime publication receipt/exact-commit bytes verified. All three assigned heartbeats published/read; final toolkit checkpoint read follows commit."
+    "scope": "Operational engineering checkpoint and next-task coordination",
+    "verification": "Current repository health and earlier runtime inspected; final exact-head checkpoint read follows publication."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -346,7 +336,7 @@
     "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
     "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity."
   ],
-  "next_task": "Audit excel-copy content-type declarations for supported workbook/worksheet parts; reject demonstrated declaration mismatches with synthetic and actual CLI fixtures while preserving captured-source, XML/ZIP budgets, relationship checks, source immutability and no-clobber output. Do not claim full OPC/OOXML conformance.",
+  "next_task": "Audit workbook sheet relationship-Id references against workbook relationships under the optional strict policy; add missing/duplicate/wrong-type synthetic fixtures and actual CLI checks, preserving source capture, XML/ZIP limits, content-type checks and no-clobber export. No full OPC conformance claim.",
   "task_graph": [
     "fresh owned heads/instructions/health",
     "SAM primary source constraint",
@@ -358,8 +348,7 @@
     "durable checkpoints"
   ],
   "attempts": {
-    "connector": "403 once this run; no identical retry.",
-    "implementation": "First functional184 suite passed;17 harness passed.",
-    "browser": "Authorized signed-in UI publishing; browser plugin unavailable and CLI unauthenticated."
+    "connector": "Workbook probe403 once; no identical retry.",
+    "browser": "Authorized signed-in UI publishing."
   }
 }
