@@ -108,3 +108,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## AC current and capacity budget
 
 See [single and balanced three-phase budget](AC_CAPACITY.md). Explicit RMS voltage reference, electrical input kW, power factor and caller-supplied usable current rating. No default derating or code-compliance claim. Eight analytical/CLI methods; 145 product tests.
+
+## Battery-only critical-load runtime
+
+See [constant-load battery runtime](BATTERY_RUNTIME.md). Explicit usable DC energy, one-way efficiency, inverter AC limit and critical/parasitic AC loads. Distinguishes power infeasibility from energy exhaustion; no guaranteed field runtime or control. Eight new analytical/CLI methods; 153 product tests.
