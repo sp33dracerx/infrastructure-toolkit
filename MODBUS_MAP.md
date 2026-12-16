@@ -50,3 +50,19 @@ The public specification was read for technical facts and linked, not redistribu
 ## Verification and limits
 
 Eight synthetic test methods cover widths and address boundaries, overlap/adjacency, independent namespaces, malformed metadata, duplicate IDs/JSON fields, size/schema limits, deterministic immutable output and actual CLI success/error paths. No live integration or field evidence is claimed. CLI input is capped at 4 MiB with duplicate JSON keys rejected; these bounds are not a hostile-input resource sandbox. Passing this validator is not commissioning, protection validation or equipment authorization.
+
+## Offline sample decoder
+
+The separate modbus_decode.py CLI/API decodes supplied unsigned 16-bit words using this validated map. It does not poll devices. Save the complete synthetic document below as sample.json, then run `python3 modbus_decode.py sample.json`. Python 3.10+, standard library, existing MIT project license; no installation or credentials.
+
+```json
+{"map":{"points":[{"id":"synthetic","device":"lab","table":"input","address":0,"type":"f32","word_order":"big","scale":-2,"offset":10,"unit":"degC"}]},"samples":[{"id":"synthetic","words":[16256,0]}]}
+```
+
+Expected raw_value is 1.0, value is 8.0 and unit remains degC. API: `modbus_decode.decode(document)`. Exactly map and samples are required. Each sample has exactly id and words; every map point requires exactly one sample, with no unknown or duplicate IDs. Words must be integers 0..65535 in ascending register-address order and match the derived point width. Booleans are rejected. Big word order puts the high word first; little reverses the two words only. Bytes inside each word remain high byte first. u16/u32 are unsigned, s16/s32 are signed two's-complement and f32 is IEEE 754 binary32. No byte-swapped encoding is supported.
+
+The decoder evaluates raw_value * scale + offset. NaN/infinite raw values and nonfinite scaled results reject the entire document. Finite floating arithmetic may round or underflow; this is not exact metrology. Values retain declared units without conversion. Output includes original map metadata and words, sorted as the map validator specifies; inputs remain unchanged. Exit 0 returns complete JSON; exit 2 returns an error without partial JSON. CLI input is capped at 4 MiB and duplicate JSON fields are rejected. No resource-sandbox claim.
+
+Eight new synthetic/actual CLI test methods cover known signed/unsigned vectors, binary32, high/low word conventions, affine results, malformed/missing samples, nonfinite results and immutable deterministic output. The toolkit suite now has 101 tests. No live integration evidence is claimed. Mapping, sample authenticity and sample simultaneity remain explicitly unverified. No source measurement timestamps are invented.
+
+Additional primary source reviewed 2026-12-16 UTC: [Python struct documentation](https://docs.python.org/3/library/struct.html), byte order/standard sizes and type-code notes. Explicit > format uses standard big-endian sizes without native padding; f represents IEEE binary32. This source defines the software representation, not a vendor's map. Documentation is linked, not redistributed; no third-party code or dependency is added. Upstream API credentials/rate limits are inapplicable because runtime is offline.
