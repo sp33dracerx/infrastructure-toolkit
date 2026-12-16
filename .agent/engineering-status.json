@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T15:15:36.131Z",
+  "checked_at": "2026-12-16T15:17:53.739Z",
   "status": "changed_verified",
-  "inspected_revision": "ca950b7ac50b4583a720492c31d35876d25d0211",
+  "inspected_revision": "bf541aa6a4f66d8037443096852ba63949b3435a",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -16,9 +16,14 @@
       "scope": "170 local product tests including six new analytical/actual CLI0/2 methods;17 harness. Public source/test blobs match checked bytes; hosted170 passed49829895582. No field checks."
     },
     {
-      "name": "runtime",
-      "result": "inspected",
-      "scope": "Existing14:22-14:23UTC reports pass164/32/7 products and17 harness; these predate solar feature. Toolkit partial solely separate missing threat-intel checkpoint. Follow-up toolkit dispatch pending."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh15:17UTC toolkit run49830470809 passed170 product/17 harness checks and actual publication receipt; exact-head runtime bytes inspected. Engineering fresh, overall partial solely missing separate threat-intel checkpoint. Workbook/inventory14:22-14:23 reports were inspected, not rerun."
+    },
+    {
+      "name": "seeded_conservation",
+      "result": "passed",
+      "scope": "100 original seeded24-interval scenarios with nonunity efficiencies and bounded storage passed exact internal rational conservation and capacity checks; additional local verification only."
     }
   ],
   "source_freshness": {
@@ -135,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49818598427",
-      "publication_commit": "0cc4c67380fb0ec2d4c7c16672f72127b4ec65b7",
-      "runtime_blob": "7b7df8382322d35fa11b460568df827d3f02f1c2",
-      "checked_at": "2026-12-16T14:22:21.111675+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49830470809",
+      "publication_commit": "bf541aa6a4f66d8037443096852ba63949b3435a",
+      "runtime_blob": "526b9d2b5132c4d44519518556983d11feba59fc",
+      "checked_at": "2026-12-16T15:17:03.638261+00:00",
       "status": "partial",
-      "product_tests": 164,
+      "product_tests": 170,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-head report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-head report bytes verified; fresh engineering, missing separate threat-intel checkpoint."
     },
     "assigned_runtime_runs": [
       {
@@ -267,11 +272,16 @@
       ],
       "review_date": "2026-12-16",
       "live_validation": false
+    },
+    "coordination": {
+      "ercot_mcp_checked_at": "2026-12-16T14:40:45.018734+00:00",
+      "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "scope": "Owner domain states inspected as partial; no ERCOT files edited; queue checkpoint stale, runtime continuity remains owner task."
     }
   },
   "publication": {
     "scope": "Solar interval balance code/tests/docs/handoff",
-    "verification": "Public checked source/test blobs and hosted170 verified. Final checkpoint read follows commit."
+    "verification": "Public source/test hashes, hosted170, fresh deployed170/17 and exact-head runtime publication bytes verified. Final checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
