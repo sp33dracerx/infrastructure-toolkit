@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T09:23:22.449Z",
+  "checked_at": "2026-12-16T10:35:17.456Z",
   "status": "changed_verified",
-  "inspected_revision": "f4c0bc703b6aa17698f9324e936527293d143e96",
+  "inspected_revision": "4893090dca3db607b9d9666c428bdebc58e33062",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh heads/ownership/latest workflows/issues inspected; assigned projects no open issues/latest failures; owner boundaries retained."
+      "scope": "Five current owned nonarchived heads/latest CI/issues inspected; assigned repos no open issues/latest failures; other owner paths preserved."
     },
     {
       "name": "toolkit_product",
       "result": "passed",
-      "tests": 137,
-      "scope": "Seven new analytical/seasonal/validation/actual CLI0/2 methods; full suite passed locally."
-    },
-    {
-      "name": "hosted_feature_ci",
-      "result": "passed",
-      "tests": 137,
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49760627350"
+      "tests": 145,
+      "scope": "Eight new analytical/validation/real CLI0/2 methods; all145 passed locally after correcting a test expectation."
     },
     {
       "name": "published_bytes",
       "result": "passed",
-      "scope": "Source/test/doc Git blobs match local tested bytes."
+      "scope": "Source and test blobs match checked bytes; public documentation reviewed."
     },
     {
-      "name": "assigned_deployed_runtime",
+      "name": "hosted_feature_ci",
       "result": "passed",
-      "scope": "Three successful dispatched runs; actual product/harness counts and repository publication receipts inspected; exact-head reports preserve separate domain gaps."
+      "tests": 145,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49775768245"
+    },
+    {
+      "name": "existing_runtime_reports",
+      "result": "passed",
+      "scope": "09:18-09:20UTC reports inspected,137/22/7 products passed; predate AC feature and are not new execution. Toolkit partial for separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
@@ -38,8 +38,8 @@
     "publication": null,
     "upstream_fetch": null,
     "source_review_date_utc": "2026-12-16",
-    "source_document_revision": "Revised July 2024",
-    "scope": "DOE FEMP public guide text/page image reviewed; no device measurement or domain-data refresh."
+    "source_document_revision": "oldid29597; last edited2026-08-05",
+    "scope": "Primary formulas/rights reviewed; no data API or live measurement."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -222,11 +222,24 @@
       "section": "7.1 printed page28; PDFpage37",
       "source_review_date": "2026-12-16",
       "live_validation": false
+    },
+    "ac_capacity": {
+      "commit": "4893090dca3db607b9d9666c428bdebc58e33062",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49775768245",
+      "blobs": {
+        "ac_capacity.py": "91c91019bd0472d0b5b4905d91e3e875ffed9bc0",
+        "tests/test_ac_capacity.py": "9a51fa180f098395da1d8e461c51f591e079b4bc",
+        "AC_CAPACITY.md": "45e60bd1fefed4e8f618022f1114ffeb075b8880"
+      },
+      "source": "https://www.electrical-installation.org/enw/index.php?title=Definition_of_reactive_power&oldid=29597",
+      "rights": "https://www.electrical-installation.org/enwiki/Electrical_Installation_Guide:General_disclaimer",
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Verified offline waste-heat tool and engineering checkpoint",
-    "verification": "Feature source/test/doc bytes matched checked local bytes and CI137 passed; all three engineering checkpoints exact-head read; three runtime publication receipts and report bytes verified; final ledger read follows commit."
+    "scope": "Verified offline AC budget and engineering checkpoint",
+    "verification": "Source/test hashes and hosted145 verified; final metadata read follows commit. Existing hourly runtime is separately timed and predates AC."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -238,7 +251,8 @@
     "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement.",
     "DEVS indices are response-scoped; temperature units/sensor/sentinel semantics unverified; no fleet deltas, polling or vendor support.",
     "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch.",
-    "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee."
+    "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee.",
+    "AC rating and sinusoidal/balanced applicability are caller assertions; no electrical/code validation, mixed loads or harmonic/neutral model."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -254,13 +268,15 @@
     "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts.",
     "Report indices do not establish hardware identity; generic Temperature fields do not establish universal units/availability.",
     "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates.",
-    "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual."
+    "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual.",
+    "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability."
   ],
-  "next_task": "Offline balanced single/three-phase AC current and capacity budget with explicit voltage reference, real power, power factor and caller-supplied usable rating; primary formula review and synthetic/CLI tests; no universal 80% factor or code-compliance claim.",
-  "task_graph": "recover heads/instructions/health -> official DOE applicability -> explicit thermal/electrical interval contract ->137 tests/CLI -> public hashes/CI -> three deployed runtime receipts verified -> durable handoff",
+  "next_task": "Offline battery-only critical-load runtime with explicit usable DC energy, discharge efficiency, inverter AC limit and constant AC critical/parasitic loads; analytical/CLI tests and primary-source applicability review; no transfer, charging, solar or live controls.",
+  "task_graph": "recover -> primary formula/rights -> narrow AC contract ->145 tests/CLI -> public hashes/hosted CI -> durable handoff",
   "attempts": {
     "implementation": 1,
+    "test_fixture_correction": 1,
     "connector_publication": 1,
-    "browser_publication": "Succeeded after transient editor/navigation timeouts and verified stale prompt recovery."
+    "browser_publication": "Recovered after transient connection and editor timeout; no denied connector retry."
   }
 }
