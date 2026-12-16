@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0
+
+Offline AC-bus solar/BESS interval balance with explicit usable DC capacity, separate one-way efficiencies and AC charge/discharge limits. Critical demand precedes divisible mining demand, with explicit shortfalls, curtailment and conversion losses. Exact internal rational conservation; rounded JSON. Six new analytical/CLI methods;170 product tests. No forecasts, whole-miner control or field continuity guarantee.
+
 ## 0.18.0
 
 Offline declared relay-event CSV normalization with strict fields/UTC syntax, deterministic ordering, exact microsecond offsets, retained duplicate occurrences and input-byte digest. Eleven synthetic/actual CLI methods; 164 product tests. No vendor parser, equipment access, authenticated timing or protection-setting recommendations.
