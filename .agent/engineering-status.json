@@ -1,36 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T15:17:53.739Z",
-  "status": "changed_verified",
-  "inspected_revision": "bf541aa6a4f66d8037443096852ba63949b3435a",
+  "checked_at": "2026-12-16T16:12:36.715Z",
+  "status": "checked_no_change",
+  "inspected_revision": "a3cb592f219d2300b36b476bc6f736b30812c539",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned nonarchived heads/recent CI/issues inspected; no assigned failures/issues. ERCOT MCP issue1 remains with owner."
+      "scope": "Five fresh owned heads/ownership/instructions/issues/recent CI inspected; no toolkit source edits or new local toolkit product tests this run."
     },
     {
-      "name": "solar_bess",
-      "result": "passed",
-      "scope": "170 local product tests including six new analytical/actual CLI0/2 methods;17 harness. Public source/test blobs match checked bytes; hosted170 passed49829895582. No field checks."
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Fresh15:17UTC toolkit run49830470809 passed170 product/17 harness checks and actual publication receipt; exact-head runtime bytes inspected. Engineering fresh, overall partial solely missing separate threat-intel checkpoint. Workbook/inventory14:22-14:23 reports were inspected, not rerun."
-    },
-    {
-      "name": "seeded_conservation",
-      "result": "passed",
-      "scope": "100 original seeded24-interval scenarios with nonunity efficiencies and bounded storage passed exact internal rational conservation and capacity checks; additional local verification only."
+      "name": "prior_deployed_runtime",
+      "result": "inspected",
+      "scope": "15:17UTC toolkit report49830470809 passed170 products/17 harness; separate missing threat-intel checkpoint remains. Other assigned reports14:22-14:23 are aging; fresh follow-up pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-16",
-    "scope": "SAM help unversioned topology/dispatch context reviewed; no measured solar profile, dataset refresh or equipment reads."
+    "upstream_fetch": null,
+    "scope": "Coordination only; workbook source research/evidence belongs in workbook repository."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -280,8 +270,8 @@
     }
   },
   "publication": {
-    "scope": "Solar interval balance code/tests/docs/handoff",
-    "verification": "Public source/test hashes, hosted170, fresh deployed170/17 and exact-head runtime publication bytes verified. Final checkpoint read follows commit."
+    "scope": "Engineering coordination checkpoint and next-task handoff",
+    "verification": "Fresh narrow edits; public checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -319,7 +309,7 @@
     "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events.",
     "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later."
   ],
-  "next_task": "Implement bounded offline OOXML relationship-target validation in excel-copy using official primary format references and synthetic internal/external/path fixtures; preserve capture, ZIP/XML budgets, source immutability and no-clobber output; no full schema or hostile-document guarantee.",
+  "next_task": "Audit Scepscrap URL/base-element handling with synthetic malformed-port, credential, fragment and cross-origin fixtures; fix demonstrated defects with actual CLI checks and preserve offline inventory scope.",
   "task_graph": "recover -> primary SAM boundary -> rational energy balance ->170 product/17 harness/CLI -> public hashes/CI -> deployed follow-up -> handoff",
   "attempts": {
     "connector": "403 once, no identical retry.",
