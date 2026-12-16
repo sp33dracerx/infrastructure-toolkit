@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T12:17:56.144Z",
+  "checked_at": "2026-12-16T13:15:23.762Z",
   "status": "checked_no_change",
-  "inspected_revision": "b46027bdd7248aac73cff46b592d4228529e0d39",
+  "inspected_revision": "d04eb3cac445e70ee86993718cdf452001f75586",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh owned nonarchived heads/latest CI/issues inspected; no toolkit/inventory code edits or new local product tests. Workbook feature checked separately."
+      "scope": "Five current owned nonarchived heads/latest CI/issues inspected; no toolkit/inventory source changes or new local behavior checks; workbook checked separately."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "No domain-data refresh or new local toolkit/inventory checks; existing11:10-11:11UTC runtime separately timed."
+    "scope": "No data refresh or new local toolkit/inventory tests. Older11:10-11:11UTC runtime reports stale; follow-up pending."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -227,7 +227,7 @@
   },
   "publication": {
     "scope": "Engineering health/coordination checkpoint",
-    "verification": "Exact-head read follows commit; workbook XML result tracked in its own repository."
+    "verification": "Exact-head read follows commit; fresh runtime follow-up pending."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -261,7 +261,7 @@
     "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability.",
     "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service."
   ],
-  "next_task": "Read the excel-copy source once into a bounded private snapshot used for both preflight and workbook parsing; synthetic source-replacement/mutation tests; retain no-clobber output and document snapshot/authenticity limits.",
+  "next_task": "Implement an offline relay-event CSV timeline normalizer with explicit source/event/UTC timestamp fields, deterministic ordering and duplicate handling; original synthetic fixtures and actual CLI tests; no protection-setting recommendations or event-authenticity claims.",
   "task_graph": "recover -> SAM primary boundary/rights -> fixed-load model ->153 tests/CLI -> public hashes/CI -> three fresh deployed runtime receipts -> durable handoff",
   "attempts": {
     "connector": "Workbook403 once, no identical retry.",
