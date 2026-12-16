@@ -88,3 +88,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## Optional retest chronology
 
 [Timestamp contract](READINESS_HISTORY.md#optional-asserted-chronology): readiness_history.py optionally checks complete UTC attempt timestamps, strictly increasing revision times and referenced prerequisite timing. Legacy histories report unknown chronology. Seven new synthetic/CLI tests bring the toolkit suite to 108. Declared consistency does not authenticate field times, acceptance or equipment readiness.
+
+## Offline cgminer SUMMARY
+
+[SUMMARY contract and synthetic example](CGMINER_SUMMARY.md) documents cgminer_summary.py. Run `python3 cgminer_summary.py response.json` to normalize average MHS to H/s, elapsed seconds and share counts. Power and temperature remain unavailable; GHS SUMMARY dialects are rejected. Nine new tests bring the toolkit suite to 117. No network access, firmware compatibility, freshness or health claims.
