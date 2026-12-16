@@ -1,5 +1,13 @@
 # Engineering handoff
 
+## Authoritative continuation, workbook preflight, 2026-12-16 UTC
+
+Workbook ZIP metadata preflight is implemented in excel-copy; do not repeat it. All 17 workbook tests passed locally and in a fresh pinned-dependency venv; actual CLI success/error passed. Source/test blobs matched checked bytes. Capability CI: https://github.com/sp33dracerx/excel-copy/actions/runs/49716092809 at677bd8857284503387ab3dc60ef5dae100c0fcd1. README and workbook HANDOFF hold exact budgets, source ledger, tests and limits. No toolkit product changes, dependencies, licenses or other-owner paths modified.
+
+Fresh deployed runtime checks succeeded and reports were inspected: toolkit https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49716336991 (product passed, partial solely separate missing threat-intel checkpoint), workbook https://github.com/sp33dracerx/excel-copy/actions/runs/49716253541 (isolated install/product passed), inventory https://github.com/sp33dracerx/Scepscrap/actions/runs/49716389866 (product passed). Source-data freshness is not implied. Shared harness pin267e7a486c53603aa1c9cbd7271f7582d213281e remains.
+
+Next exact bounded task: finish workbook streamed ZIP member validation with actual-read per-member/aggregate byte budgets and CRC error propagation before openpyxl. Synthetic corrupt payload/size fixtures, bounded chunks, source/no-clobber checks and official zipfile stream guidance required. Metadata checks do not establish true expansion limits or hostile-XML safety. Preserve all domain backlog; rotate back to infrastructure capabilities after this bounded resource work. Connector403 once; authorized browser publishing worked after transient navigation and older-editor-state recovery. Earlier continuations are historical.
+
 ## Authoritative continuation, chronology, 2026-12-16 UTC
 
 Optional performed_at is implemented in readiness_history.py. Source/test blobs match checked bytes: 66d90e77c9975dcf6e16c47e2019f722c3a311fd and feea74bcbde931748b289fc18f92ea166f240e61. Seven new regression methods initially exposed missing support (one failure, three errors); all 108 toolkit product tests and 17 shared harness tests passed after the change. Actual documented CLI accepted a complete timestamped history (exit 0, asserted_consistent) and rejected mixed presence (exit 2, no partial JSON). Hosted CI passed at 1e263ec80da7439ffad3b20632d3dd6935cd7bfc: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49706896863 .
