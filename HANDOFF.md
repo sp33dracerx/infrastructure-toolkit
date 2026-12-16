@@ -1,5 +1,13 @@
 # Engineering handoff
 
+## Authoritative continuation, workbook streams, 2026-12-16 UTC
+
+Workbook stream checks are public and complete for returned ZipExtFile bytes; do not repeat the completed metadata/stream tasks. All22 workbook tests and actual CLI checks pass in pinned-dependency environment. Source/test blobs85776e76c21daaa183ab637721b79e32a4a752f4 and4ded7ddda73d9ce68dc838256dec7bcf1f67cbee matched checked bytes. Capability CI passed df4b7ccd1609ce25b4fa1a4bfbf1d38c8b0f6f5d: https://github.com/sp33dracerx/excel-copy/actions/runs/49724239120 . Workbook README/HANDOFF contain source ledger, regression evidence and exact limitations. No toolkit product/dependency/license changes or other-owner path edits. Shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged.
+
+The reader counts/discards bounded returned chunks, compares length/CRC and rejects errors before parsing. CPython constrains returned data by declared sizes; no independent full compressed-payload expansion, XML/entity sandbox, parser/decompressor CPU-memory or authenticity guarantee. Prior runtime reports around04:13UTC were inspected, passed actual product checks and remain recent; no new workflow execution is claimed for current22 workbook tests. Toolkit prior report remains partial solely separate missing threat-intel checkpoint. Source data not refreshed.
+
+Exact next bounded substantive task: offline cgminer SUMMARY fixture normalizer in this toolkit. Research official current API/rights; explicit MHS/GHS conversion to canonical hash rate, elapsed uptime and accepted/rejected share counts, unavailable power/temperature as missing. Synthetic fixtures, strict validation, actual CLI and no network polling/discovery/writes or unverified vendor compatibility. Preserve broader mining economics, cooling and commissioning backlogs. Workbook source stability/XML defenses remain separate future candidates. Connector403 once; authorized browser publication worked after transient editor recovery. Earlier continuations below are historical.
+
 ## Authoritative continuation, workbook preflight, 2026-12-16 UTC
 
 Workbook ZIP metadata preflight is implemented in excel-copy; do not repeat it. All 17 workbook tests passed locally and in a fresh pinned-dependency venv; actual CLI success/error passed. Source/test blobs matched checked bytes. Capability CI: https://github.com/sp33dracerx/excel-copy/actions/runs/49716092809 at677bd8857284503387ab3dc60ef5dae100c0fcd1. README and workbook HANDOFF hold exact budgets, source ledger, tests and limits. No toolkit product changes, dependencies, licenses or other-owner paths modified.
