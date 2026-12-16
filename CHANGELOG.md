@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0
+
+Offline upstream cgminer SUMMARY normalization with explicit MHS-to-H/s conversion, elapsed seconds, accepted/rejected counts and unavailable power/temperature. Rejects ambiguous GHS dialects, malformed or truncated responses and numerical errors. Nine new synthetic/CLI tests; no live device access or compatibility claims.
+
 ## 0.11.0
 
 Optional retest performed_at timestamps with strict UTC syntax, monotonic revision times and referenced-prerequisite chronology. Legacy histories retain readiness behavior with unknown chronology; additive chronology output remains unauthenticated. Seven new synthetic/CLI tests; no operational authorization.
