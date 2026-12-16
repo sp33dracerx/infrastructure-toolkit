@@ -1,34 +1,50 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T00:07:13.955Z",
-  "status": "checked_no_change",
-  "inspected_revision": "40abbdf1e0194c4d083729ca3c665fd441345389",
+  "checked_at": "2026-12-16T01:19:13.479Z",
+  "status": "changed_verified",
+  "inspected_revision": "bab5e56b11c0606c002b33259b4780d099a22aa7",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_repository_health",
       "result": "passed",
-      "scope": "Current owned heads, applicable instructions and latest successful CI inspected; no toolkit code edits"
+      "scope": "All five current owned heads, recent successful CI and issues inspected; three assigned repositories have no open issues; other domains untouched"
     },
     {
-      "name": "workbook_range_fix",
+      "name": "toolkit_product_tests",
       "result": "passed",
-      "tests": 11,
-      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027",
-      "scope": "Falling-before regressions, source/test remote bytes matched and actual CLI passed"
+      "tests": 93,
+      "scope": "Eight new synthetic methods, actual documented CLI exit0 and invalid CLI exit2; existing source/test/license hashes matched inspected tree"
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "shared_harness_tests",
+      "result": "passed",
+      "tests": 17
+    },
+    {
+      "name": "remote_capability_bytes",
+      "result": "matched",
+      "scope": "modbus_map.py, tests/test_modbus_map.py and MODBUS_MAP.md equal locally checked bytes"
+    },
+    {
+      "name": "hosted_ci",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49691228960"
+    },
+    {
+      "name": "prior_deployed_runtime_inspection",
       "result": "passed",
       "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49680608880",
-      "scope": "Actual toolkit product checks passed; fresh engineering domain; overall partial from separate missing threat-intel checkpoint"
+      "checked_at": "2026-12-16T00:09:07.355551+00:00",
+      "scope": "Prior execution product checks passed; toolkit partial from separate missing threat-intel checkpoint; no new dispatch claimed"
     }
   ],
   "source_freshness": {
     "measurement": null,
-    "publication": null,
+    "publication": "2012-04-26",
     "upstream_fetch": null,
-    "scope": "DOE primary process guidance read; synthetic scenarios only, no operational data refresh"
+    "document_review_date": "2026-12-16",
+    "scope": "Official protocol PDF reviewed; publication refers to specification, not measurement data. Synthetic maps only; no operational source refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -85,17 +101,30 @@
     "workbook_range_fix": {
       "commit": "9371c83d2441645cd4dc5ef6977ea6c8a62aceae",
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027"
+    },
+    "modbus_map": {
+      "commit": "ba08401078c5962924ace08804ff9e9b48ec2d86",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49691228960",
+      "blobs": {
+        "modbus_map.py": "fa8f347a298d41a617ebc673437b8119f9129613",
+        "tests/test_modbus_map.py": "200d1b872b8819c5bde9a1fcd9086d3334cf8315",
+        "MODBUS_MAP.md": "6fe2eca2cff6a551392a14b1d869f2f7522f351d"
+      },
+      "source": "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf",
+      "version": "1.1b3",
+      "review_date": "2026-12-16"
     }
   },
   "publication": {
-    "scope": "Engineering checkpoint only",
-    "verification": "Exact-head checkpoint read after commit"
+    "scope": "Original offline Modbus validator, tests, documentation/index/changelog/handoff and engineering checkpoint",
+    "verification": "Capability blobs matched checked bytes and hosted CI passed; checkpoint requires exact-head read after commit"
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
     "ERCOT domains remain partial; domain maintenance remains with their owner.",
     "Retest acceptance and references are unverified assertions; chronology, topology revisions, signatures and evidence hashes remain unimplemented.",
-    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation."
+    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
+    "Modbus layout validation cannot authenticate vendor type/word-order/unit/scaling assertions; byte decoding and device integration unimplemented."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -104,13 +133,14 @@
     "A test-looking filename does not establish a nonempty behavior suite.",
     "Dependency installation must be an observed check in an isolated environment; test discovery must reject empty suites.",
     "Latest unknown or unaccepted retest must not fall back to historical pass; changed prerequisite revision invalidates downstream pass.",
-    "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered."
+    "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered.",
+    "Protocol register byte order does not determine vendor multiregister representation; reference labels cannot safely be guessed into PDU offsets."
   ],
-  "next_task": "Offline Modbus point-map validator with synthetic register layout, address/width/overlap/unit/scaling contracts; research official protocol semantics first, no device/network writes.",
-  "task_graph": "fresh state -> DOE context -> deterministic policy/bounds -> 85 tests and CLI -> source/test byte verification and CI",
+  "next_task": "Offline register-value decoder on validated map, explicit u16/s16/u32/s32/binary32 word order, finite affine results and synthetic known-byte vectors; reject missing/malformed values without partial output. Research official Python struct guidance; no network or device writes.",
+  "task_graph": "fresh owned state -> official protocol facts -> layout/schema acceptance -> 93 product and 17 harness tests plus CLI -> privacy/license and public blob comparison -> hosted CI -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
-    "browser_publication": "succeeded; transient navigation timeouts recovered"
+    "browser_publication": "succeeded; browser plugin unavailable, signed-in fallback worked"
   }
 }
