@@ -27,12 +27,14 @@ def simulate(plan):
         raise ValueError("intervals must contain 1..10000 records")
     rows = []
     for index, item in enumerate(intervals, 1):
-        if not isinstance(item, dict) or set(item) != {"seconds", "solar_w", "critical_w", "mining_w"}:
+        required = {"seconds", "solar_w", "critical_w", "mining_w"}
+        if not isinstance(item, dict) or not required <= set(item) <= required | {"reserve_wh"}:
             raise ValueError("invalid interval fields")
+        reserve = integer(item.get("reserve_wh", 0), "reserve_wh", cap)
         hours = F(integer(item["seconds"], "seconds", 86400, 1), 3600)
         solar, critical, mining = [F(integer(item[k], k, 10**9)) * hours for k in ("solar_w", "critical_w", "mining_w")]
         before = stored
-        discharge = min(max(F(0), critical + mining - solar), discharge_w * hours, stored * ed)
+        discharge = min(max(F(0), critical + mining - solar), discharge_w * hours, max(F(0), stored - reserve) * ed)
         available = solar + discharge
         served_critical = min(critical, available)
         served_mining = min(mining, available - served_critical)
@@ -45,6 +47,8 @@ def simulate(plan):
                   "charge_ac_wh": charge, "discharge_ac_wh": discharge, "curtailed_solar_wh": surplus - charge,
                   "conversion_loss_wh": charge * (1 - ec) + discharge * (1 / ed - 1),
                   "initial_stored_wh": before, "final_stored_wh": stored}
+        if "reserve_wh" in item:
+            values.update(reserve_wh=F(reserve), reserve_shortfall_wh=max(F(0), reserve - stored))
         # Exact rational checks precede rounded JSON output.
         assert 0 <= stored <= cap and not (charge and discharge)
         assert solar + discharge == served_critical + served_mining + charge + surplus - charge
