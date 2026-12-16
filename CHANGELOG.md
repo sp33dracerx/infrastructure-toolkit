@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+Offline cgminer DEVS fixture normalization with response-scoped ASC/PGA indices, reported status/enabled labels, explicit MHS conversion and unverified raw temperature. Unknown power remains unavailable; no health, aggregation or vendor claims. Six new synthetic/CLI methods; 123 toolkit tests.
+
 ## 0.12.0
 
 Offline upstream cgminer SUMMARY normalization with explicit MHS-to-H/s conversion, elapsed seconds, accepted/rejected counts and unavailable power/temperature. Rejects ambiguous GHS dialects, malformed or truncated responses and numerical errors. Nine new synthetic/CLI tests; no live device access or compatibility claims.
