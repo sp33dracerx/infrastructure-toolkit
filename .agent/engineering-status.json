@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T20:09:09.657Z",
+  "checked_at": "2026-12-16T21:13:04.313Z",
   "status": "checked_no_change",
-  "inspected_revision": "08525e5982b72a36477e56c176ce7a33e3c51c23",
+  "inspected_revision": "861f88b94b5ea9cd6585907df19172a4bb3fd40d",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned heads/instructions/state/issues/latest CI inspected. No local toolkit/inventory behavior rerun or domain code change; workbook43 testing belongs in its domain checkpoint."
+      "scope": "Five fresh owned heads/instructions/state/issues/latest CI inspected; no assigned source edits or local toolkit/inventory product rerun. Workbook47 tests recorded in its domain."
     },
     {
-      "name": "prior_runtime_inspection",
-      "result": "passed",
-      "scope": "Assigned reports18:59-19:14UTC inspected; actual product checks passed. These are earlier executions, not refreshed domain checks. Toolkit partial solely separate missing threat-intel checkpoint."
+      "name": "runtime_freshness",
+      "result": "partial",
+      "scope": "Prior assigned reports inspected; inventory19:01 older than2hours. Actual fresh runtime execution pending, not implied by this heartbeat. Toolkit separate threat-intel checkpoint remains missing."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Coordination/health inspection only; workbook research ledger stays in workbook repository."
+    "scope": "Coordination/health inspection only; no upstream-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
@@ -305,8 +305,8 @@
     }
   },
   "publication": {
-    "scope": "Operational engineering checkpoint and next-task coordination",
-    "verification": "Current repository health and earlier runtime inspected; final exact-head checkpoint read follows publication."
+    "scope": "Engineering operational checkpoint and task coordination",
+    "verification": "Current health and prior reports inspected; fresh execution follow-up pending; public checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -336,7 +336,7 @@
     "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
     "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity."
   ],
-  "next_task": "Audit workbook sheet relationship-Id references against workbook relationships under the optional strict policy; add missing/duplicate/wrong-type synthetic fixtures and actual CLI checks, preserving source capture, XML/ZIP limits, content-type checks and no-clobber export. No full OPC conformance claim.",
+  "next_task": "Implement an offline Modbus read-batch planner over the existing validated point map with explicit register-span/gap policy, deterministic grouping and no point split; verify official protocol limits and add synthetic/actual CLI tests. No network polling or device writes.",
   "task_graph": [
     "fresh owned heads/instructions/health",
     "SAM primary source constraint",
@@ -349,6 +349,6 @@
   ],
   "attempts": {
     "connector": "Workbook probe403 once; no identical retry.",
-    "browser": "Authorized signed-in UI publishing."
+    "browser": "Authorized signed-in UI publication."
   }
 }
