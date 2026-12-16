@@ -1,5 +1,21 @@
 # Infrastructure Toolkit
 
+## Optional solar/BESS discharge reserve
+
+The solar_bess.py CLI below accepts optional reserve_wh on each interval. It is an integer DC stored-energy floor in0..capacity_wh within the already usable capacity, not nameplate SOC or an automatic equipment limit. Avoid counting the same excluded capacity twice. Omission means zero for that interval, without carrying a prior reserve forward. Legacy inputs and outputs remain unchanged; an explicitly supplied reserve adds reserve_wh and end-of-interval reserve_shortfall_wh to that row only.
+
+Discharge is limited by max(0, stored-reserve_wh)*discharge_efficiency as well as unmet demand and AC power limits. The floor applies to all battery discharge, including critical loads: it can increase unserved critical energy. Critical demand still precedes mining within available solar/discharge. Starting below a raised reserve is allowed, with zero battery discharge and an explicit final shortfall max(0,reserve_wh-final_stored_wh). No stored energy is invented. Surplus solar charges under existing limits, after both current demands; the policy does not divert solar from mining to replenish reserve first. No simultaneous charge/discharge. Existing exact rational conservation checks remain.
+
+Save the following as reserve.json and run `python3 solar_bess.py reserve.json` (Python3.10+, stdlib, existing MIT license):
+
+```json
+{"capacity_wh":1000,"initial_wh":1000,"charge_w":1000,"discharge_w":1000,"charge_efficiency_bp":8000,"discharge_efficiency_bp":5000,"intervals":[{"seconds":3600,"solar_w":0,"critical_w":300,"mining_w":300,"reserve_wh":400}]}
+```
+
+This yields300Wh served critical,0Wh served mining,300Wh unserved mining,400Wh final DC storage,300Wh conversion loss and0Wh reserve shortfall. Raising the floor to800Wh yields100Wh served critical and200Wh unserved critical. Invalid reserve values exit2 with stderr and no partial JSON; success exits0 even when loads or reserve are unmet, which must be assessed from output. This is a local balance policy, not predictive dispatch, reserve sizing, guaranteed critical continuity or physical SOC/ratings validation. No network calls, credentials, rate limits, source-data fetching or live control.
+
+Six new analytical/validation/actual CLI0/2 methods pass;184 total product tests. Synthetic checks cover floor/losses, critical shortfall, starting below reserve/recharge, changing/omitted floors, zero/default compatibility, invalid values and source immutability. Primary SAM dispatch help re-read2026-12-16: https://samrepo.nlr.gov/help/battery_dispatch_fom.html describes minimum SOC as an energy dispatch constraint and distinguishes available from nominal capacity. This unversioned source supplies context only; this original Wh-based policy is not SAM or its forecast/optimization model. No upstream code/prose/figures copied, new dependency, license change or inherited validation. Earlier no-reserve formula below applies when reserve_wh is omitted.
+
 ## Offline evidence-file manifest verification
 
 Run `python3 evidence_manifest.py manifest.json evidence-root` from this repository on Python3.10+ with POSIX descriptor-relative `os.open`, O_NOFOLLOW, O_DIRECTORY and O_NONBLOCK support. Stdlib only, existing MIT license; no installation beyond cloning the repository. Unsupported platforms fail explicitly. Importable API: `evidence_manifest.verify(document, root)`.
@@ -34,7 +50,7 @@ Create this original synthetic `plan.json`:
 
 It stores800Wh in interval1. In interval2,400Wh reaches the AC bus:300Wh serves critical demand,100Wh serves mining,200Wh mining remains unserved, and final stored energy is0Wh. Total conversion loss is600Wh. Set capacity_wh and initial_wh to0 for solar-only operation; that does not establish continuous mining. Include every interval in the desired horizon, including nights. Array order defines contiguous intervals; no timestamps, interpolation or seasonal data fetched.
 
-The root must contain exactly the seven fields shown. Integers only, with no booleans, fractional numbers or strings. capacity_wh is usable stored DC energy capacity in0..10^12Wh, after caller-applied reserve, age, temperature and SOC restrictions. initial_wh is within0..capacity_wh. charge_w/discharge_w are independent AC-side converter limits in0..10^9W, not battery DC ratings. Each efficiency is1..10000 basis points (8000 means0.8); supply separate one-way values, not round-trip efficiency. intervals contains1..10000 records, each with exactly seconds (1..86400), solar_w, critical_w, mining_w (each0..10^9). Input maximum4MiB; duplicate JSON keys reject. Bounds are software policy, not equipment suitability or a hostile-input sandbox.
+The root must contain exactly the seven fields shown. Integers only, with no booleans, fractional numbers or strings. capacity_wh is usable stored DC energy capacity in0..10^12Wh, after caller-applied reserve, age, temperature and SOC restrictions. initial_wh is within0..capacity_wh. charge_w/discharge_w are independent AC-side converter limits in0..10^9W, not battery DC ratings. Each efficiency is1..10000 basis points (8000 means0.8); supply separate one-way values, not round-trip efficiency. intervals contains1..10000 records, each with required seconds (1..86400), solar_w, critical_w, mining_w (each0..10^9) and optional reserve_wh as documented above. Input maximum4MiB; duplicate JSON keys reject. Bounds are software policy, not equipment suitability or a hostile-input sandbox.
 
 Solar means constant available AC power at a shared bus, after PV inverter losses/clipping. Critical demand is served first, then mining. Both are divisible energy demands, so partial service is possible; this is not whole-miner switching, restart/hysteresis control or critical-load continuity proof. Include known parasitics in demand explicitly. The greedy policy serves current mining before reserving energy for future critical load; it is not predictive optimization. Grid/generator import/export are absent. Surplus charges the battery only after current demand, then is curtailed. No simultaneous charge/discharge.
 
