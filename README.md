@@ -1,5 +1,9 @@
 # Infrastructure Toolkit
 
+## Offline relay-event CSV timeline
+
+See [declared-event timeline contract and runnable example](RELAY_TIMELINE.md). Sorts explicit UTC records, retains input ordinals and timestamp spellings, and flags duplicates without discarding records. Eleven synthetic/actual CLI methods; 164 product tests. Original CSV schema only, with no vendor-format, event-authenticity, causal-order or protection-setting claims.
+
 Small offline engineering tools with explicit assumptions and reproducible checks. Python 3.10 or newer; standard library only. MIT licensed. No equipment control, API keys or network access at runtime.
 
 ## Commissioning prerequisite bookkeeping
