@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+Offline sinusoidal single/balanced three-phase AC current budget with explicit voltage reference, apparent power, caller-supplied usable current and signed headroom. No automatic derating, equipment sizing or code-compliance claim. Eight analytical/CLI methods; 145 product tests.
+
 ## 0.15.0
 
 Offline interval waste-heat balance with explicit source/recovery fractions, coincident demand, unused/unmet heat and separately accounted parasitic electricity. No inter-interval storage, temperature validation or savings claim. Seven analytical/CLI methods; 137 product tests.
