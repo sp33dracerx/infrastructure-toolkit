@@ -84,3 +84,7 @@ Twelve offline tests cover the worked example, identity and inverse scaling, exp
 ## Offline Modbus sample decoding
 
 The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents modbus_decode.py and a complete synthetic CLI example. Decode declared signed/unsigned 16/32-bit words or binary32 with explicit word order and affine scaling. Eight new tests bring the product suite to 101; no device polling, sample authentication or operational approval.
+
+## Optional retest chronology
+
+[Timestamp contract](READINESS_HISTORY.md#optional-asserted-chronology): readiness_history.py optionally checks complete UTC attempt timestamps, strictly increasing revision times and referenced prerequisite timing. Legacy histories report unknown chronology. Seven new synthetic/CLI tests bring the toolkit suite to 108. Declared consistency does not authenticate field times, acceptance or equipment readiness.
