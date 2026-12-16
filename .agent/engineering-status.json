@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T11:07:29.307Z",
+  "checked_at": "2026-12-16T11:11:47.499Z",
   "status": "changed_verified",
-  "inspected_revision": "e9db6a0c66df219e5eab65d46f4b986ab77a6615",
+  "inspected_revision": "7a1b3182625fe989c9a7d469a0faf406b0fbab33",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -26,6 +26,11 @@
       "result": "passed",
       "tests": 153,
       "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49781820558"
+    },
+    {
+      "name": "assigned_deployed_runtime",
+      "result": "passed",
+      "scope": "Fresh11:10-11:11UTC reports and actual publication receipts inspected;153/22/7 product tests plus17 harness each; toolkit remains partial for separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
@@ -38,7 +43,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49762617193",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49782842625",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -144,38 +149,38 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49762617193",
-      "publication_commit": "f4c0bc703b6aa17698f9324e936527293d143e96",
-      "checked_at": "2026-12-16T09:20:16.189604+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49782842625",
+      "publication_commit": "7a1b3182625fe989c9a7d469a0faf406b0fbab33",
+      "checked_at": "2026-12-16T11:11:03.140447+00:00",
       "status": "partial",
-      "product_tests": 137,
+      "product_tests": 153,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-head report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION log receipt and exact-commit report bytes inspected; engineering fresh, separate threat-intel checkpoint missing."
     },
     "assigned_runtime_runs": [
       {
         "repository": "toolkit",
-        "run": 49762617193,
-        "publication_commit": "f4c0bc703b6aa17698f9324e936527293d143e96",
-        "runtime_blob": "84cf26cab89e98135c17e3d8ea7e0d5d23b17983",
+        "run": 49782842625,
+        "publication_commit": "7a1b3182625fe989c9a7d469a0faf406b0fbab33",
+        "runtime_blob": "751384e978205c1f585f8db8baa078d981a3c5db",
         "status": "partial",
-        "product_tests": 137,
+        "product_tests": 153,
         "harness_tests": 17
       },
       {
         "repository": "workbook",
-        "run": 49762478910,
-        "publication_commit": "bd34ed2f3bffe950a427e763a253561a423e6c9a",
-        "runtime_blob": "9c6b5b09d872355201007fe420e47f6306d2de31",
+        "run": 49782750301,
+        "publication_commit": "b6bbcba8deee4b2aec21e0fe4b1b32c6c3f873cb",
+        "runtime_blob": "0b00bd3effe547fefb334956101447b00c47f848",
         "status": "checked_no_change",
         "product_tests": 22,
         "harness_tests": 17
       },
       {
         "repository": "inventory",
-        "run": 49762337418,
-        "publication_commit": "c825452461ef5ad888e4b48da22f5fab72f1765d",
-        "runtime_blob": "7a0ddd1b5facee845ac754527e4b37c914440510",
+        "run": 49782638922,
+        "publication_commit": "ce6390b5b2f897180b9b4806d2945b4349d6c241",
+        "runtime_blob": "94c7bb3f87c792baa155a18f366638eb4b58775a",
         "status": "checked_no_change",
         "product_tests": 7,
         "harness_tests": 17
@@ -246,7 +251,7 @@
   },
   "publication": {
     "scope": "Verified offline battery-only runtime and engineering checkpoint",
-    "verification": "Source/test/doc blobs and hosted153 passed; final metadata read follows commit. Fresh deployed runtime follow-up pending."
+    "verification": "Feature hashes/hosted153 passed; all three engineering checkpoints read at exact heads; three fresh runtime reports, actual test counts and verified publication receipts inspected. Final ledger read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -281,7 +286,7 @@
     "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service."
   ],
   "next_task": "Audit and harden excel-copy XML parsing against entity expansion with compatible pinned parser configuration and synthetic fixtures; preserve ZIP budgets, source immutability and no-clobber output; document remaining parser and sandbox limits.",
-  "task_graph": "recover -> SAM primary boundary/rights -> constant-load balance ->153 tests/CLI -> public hashes/hosted CI -> fresh runtime receipts -> durable handoff",
+  "task_graph": "recover -> SAM primary boundary/rights -> fixed-load model ->153 tests/CLI -> public hashes/CI -> three fresh deployed runtime receipts -> durable handoff",
   "attempts": {
     "implementation": 1,
     "connector_publication": 1,
