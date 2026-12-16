@@ -1,26 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T21:15:27.423Z",
-  "status": "checked_no_change",
-  "inspected_revision": "690c56e977352eb8abf41e8a047ce9190972fd14",
+  "checked_at": "2026-12-16T22:14:22.689Z",
+  "status": "changed_verified",
+  "inspected_revision": "8fd1629207b68445098a2656ca3ba3487c496fe4",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned heads/instructions/state/issues/latest CI inspected; no assigned source edits or local toolkit/inventory product rerun. Workbook47 tests recorded in its domain."
+      "scope": "Five current owned nonarchived heads/instructions/state/issues/latest CI inspected; no assigned issues/failures. ERCOT issue1 and stale queue domain remain owner scope."
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "modbus_batches",
       "result": "passed",
-      "scope": "Manual run49906363916 passed184 products/17 harness and published690c56e977352eb8abf41e8a047ce9190972fd14. Actual repository receipt/exact-commit report bytes verified. Fresh engineering; runtime partial. Workbook isolated pinned install passed where applicable. No scheduled-event continuity, upstream freshness or live validation claim."
+      "scope": "7 new synthetic/actual CLI0/2 methods;191 product and17 harness tests passed locally. Public source/test hashes match checked bytes; hosted191 passed49918032188."
+    },
+    {
+      "name": "prior_runtime_inspection",
+      "result": "passed",
+      "scope": "Earlier21:13-21:14UTC assigned reports inspected, all product checks passed: toolkit184/workbook47/inventory13,17 harness each; workbook isolated install passed. New191 toolkit deployed follow-up pending; separate missing threat-intel checkpoint remains."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Coordination/health inspection only; no upstream-data refresh."
+    "upstream_fetch": "2026-12-16",
+    "scope": "Official Modbus V1.1b3 page15/16 references read; no upstream data/device readings fetched."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
@@ -302,16 +307,31 @@
       "source": "https://samrepo.nlr.gov/help/battery_dispatch_fom.html",
       "review_date": "2026-12-16",
       "live_validation": false
+    },
+    "modbus_batches": {
+      "commit": "8fd1629207b68445098a2656ca3ba3487c496fe4",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49918032188",
+      "blobs": {
+        "modbus_batches.py": "7d0a1a3633445f6a49c9093f9d14f4caa50c8c76",
+        "tests/test_modbus_batches.py": "7f2d37e8b38321f801629d143d01d1579d7e64b6"
+      },
+      "product_tests": 191,
+      "new_methods": 7,
+      "harness_tests": 17,
+      "source": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15",
+      "version": "V1.1b3 April26,2012 sections6.3/6.4 pages15-16",
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Engineering operational checkpoint and task coordination",
-    "verification": "Public source/test hashes and hosted47 workbook capability verified. Fresh assigned runtime reports passed products/harness and actual receipts/exact-commit bytes verified; toolkit partial solely separate missing threat-intel checkpoint. Final public checkpoint read follows commit."
+    "scope": "Offline Modbus batch planner/tests/README/changelog/handoff",
+    "verification": "Public checked source/test hashes and hosted191 verified. Current191 runtime follow-up pending; previous receipts retained with actual timestamps."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Reserve floor can leave critical loads unmet; no emergency override, sizing, predictive optimization, physical ratings or continuity validation.",
-    "Workbook content-type/relationship-Id coverage remains queued."
+    "Nonzero gaps can include unsupported registers; no mapping/readability/operational safety validation.",
+    "Device labels are not Unit Identifiers; framing, routing, responses, polling and authenticity remain outside scope."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -334,9 +354,10 @@
     "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later.",
     "A manually dispatched runtime verifies deployed checks/publication, not scheduled-event continuity.",
     "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
-    "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity."
+    "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity.",
+    "Protocol-shaped span planning does not establish that gap registers are supported by a device."
   ],
-  "next_task": "Implement an offline Modbus read-batch planner over the existing validated point map with explicit register-span/gap policy, deterministic grouping and no point split; verify official protocol limits and add synthetic/actual CLI tests. No network polling or device writes.",
+  "next_task": "Implement an offline Modbus batch-response validator/extractor over planned spans, with exact returned register-count and word-range checks, explicit batch identity matching and reuse of existing point decoding where suitable. Use synthetic/actual CLI tests; no network polling, device writes or response-authenticity claim.",
   "task_graph": [
     "fresh owned heads/instructions/health",
     "SAM primary source constraint",
@@ -348,7 +369,8 @@
     "durable checkpoints"
   ],
   "attempts": {
-    "connector": "Workbook probe403 once; no identical retry.",
-    "browser": "Authorized signed-in UI publication."
+    "connector": "403 once; no identical retry.",
+    "implementation": "First functional191 passed;17 harness passed.",
+    "browser": "Authorized signed-in UI publishing; plugin unavailable and CLI unauthenticated."
   }
 }
