@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0
+
+- Add offline Modbus batch word validation and point extraction with exact declared identity/count checks and existing decoder reuse. Seven new synthetic/CLI methods,198 product tests; no wire framing or device access.
+
 ## 0.22.0
 
 Offline Modbus read-batch planning over the validated point map with explicit span/gap policies, separate device/table groups, whole-point preservation, offsets and undeclared-gap counts. Seven synthetic/actual CLI methods;191 product tests. No device access, gap readability, routing, response or operational safety validation.
