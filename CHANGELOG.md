@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0
+
+Offline two-snapshot comparison with declared identity/generation/counter epochs, exact microsecond timing and explicit reset/replacement/absence states. Deltas only for compatible nondecreasing declared counters. Seven synthetic/CLI methods; 130 toolkit tests. No polling or continuity authentication.
+
 ## 0.13.0
 
 Offline cgminer DEVS fixture normalization with response-scoped ASC/PGA indices, reported status/enabled labels, explicit MHS conversion and unverified raw temperature. Unknown power remains unavailable; no health, aggregation or vendor claims. Six new synthetic/CLI methods; 123 toolkit tests.
