@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T18:17:19.324Z",
+  "checked_at": "2026-12-16T19:13:23.069Z",
   "status": "changed_verified",
-  "inspected_revision": "72fb907def238cf19c448bb0456f6b2f43727e49",
+  "inspected_revision": "5cea3549e8b613216367ac03c3c0c36fac88d442",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five current owned nonarchived heads/instructions/issues/latest CI/state inspected. Assigned repos no open issues/latest CI failures. ERCOT MCP issue1 remains with owner."
+      "scope": "Five fresh owned nonarchived heads/instructions/state/issues/latest CI inspected; no assigned issues/latest failures; ERCOT MCP issue1 and stale queue checkpoint remain owner scope."
     },
     {
-      "name": "evidence_manifest",
+      "name": "reserve_policy",
       "result": "passed",
-      "scope": "8 new synthetic/actual CLI0/1/2 methods;178 toolkit product and17 harness tests pass locally. Public source/test blobs match checked bytes; hosted178 passed49868852951."
+      "scope": "6 new methods/actual CLI0/2,184 product and17 harness tests passed locally; public source/test hashes match checked bytes; hosted184 passed49881337139."
     },
     {
-      "name": "prior_deployed_runtime",
+      "name": "prior_runtime",
       "result": "passed",
-      "scope": "Earlier17:14-17:15UTC reports inspected18:13UTC: toolkit170/workbook39/inventory13 and17 harness passed; workbook isolated install passed. No new execution claimed. Current178 toolkit follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
-    },
-    {
-      "name": "current_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual run49869533947 passed178 products/17 harness and published72fb907def238cf19c448bb0456f6b2f43727e49. Actual repository receipt and exact-commit runtime blob85aba224c71a5f04e0309f2013ba9ba55de6d69c verified. Engineering changed_verified fresh age87.56seconds; overallpartial solely separate missing threat-intel checkpoint. No scheduled-event continuity claim."
+      "scope": "Inspected assigned18:56-19:01UTC reports; actual checks passed. These predate reserve code; new184 deployed follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-16",
-    "scope": "Python3.12 os/hashlib and NIST FIPS180-4 official references reviewed; no evidence files or upstream datasets fetched."
+    "scope": "Official SAM dispatch help reviewed for energy-floor/available-capacity context only; no upstream data refreshed."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
@@ -298,16 +293,30 @@
       ],
       "review_date": "2026-12-16",
       "live_integration": false
+    },
+    "solar_reserve": {
+      "commit": "5cea3549e8b613216367ac03c3c0c36fac88d442",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49881337139",
+      "blobs": {
+        "solar_bess.py": "a75ebcced7fa664286d3210888c3d15ffef19169",
+        "tests/test_solar_reserve.py": "8fdff8808cc481173d100ef57eaf89e4f239c88f"
+      },
+      "tests": 184,
+      "new_methods": 6,
+      "harness_tests": 17,
+      "source": "https://samrepo.nlr.gov/help/battery_dispatch_fom.html",
+      "review_date": "2026-12-16",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Offline evidence manifest verifier/tests/README/changelog/handoff",
-    "verification": "Public source/test/README/changelog hashes match checked bytes; hosted178 and deployed178/17 passed. Actual runtime publication receipt/exact-commit report bytes verified. Three assigned engineering checkpoints published/read; final toolkit checkpoint public read follows commit."
+    "scope": "Optional solar/BESS discharge reserve/tests/README/changelog/handoff",
+    "verification": "Public checked source/test hashes and hosted184 verified. New runtime follow-up pending; previous evidence retained with original timestamps."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Evidence files/manifest/root ancestry must be trusted and stable; no hostile filesystem sandbox, cross-file atomic snapshot, authentication or readiness acceptance integration.",
-    "SHA-256 equality does not establish evidence truth, timestamp, signature, certification or equipment authorization."
+    "Reserve floor can leave critical loads unmet; no emergency override, sizing, predictive optimization, physical ratings or continuity validation.",
+    "Workbook content-type/relationship-Id coverage remains queued."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -329,13 +338,23 @@
     "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events.",
     "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later.",
     "A manually dispatched runtime verifies deployed checks/publication, not scheduled-event continuity.",
-    "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence."
+    "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
+    "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity."
   ],
-  "next_task": "Add an explicit caller-declared per-interval minimum stored-energy reserve to solar_bess.py; use analytical conservation/priority/shortfall and actual CLI fixtures, preserve existing behavior when reserve is omitted, and make no forecast, critical-load continuity or live-control claim.",
-  "task_graph": "recover -> primary SAM boundary -> rational energy balance ->170 product/17 harness/CLI -> public hashes/CI -> deployed follow-up -> handoff",
+  "next_task": "Audit excel-copy content-type declarations for supported workbook/worksheet parts; reject demonstrated declaration mismatches with synthetic and actual CLI fixtures while preserving captured-source, XML/ZIP budgets, relationship checks, source immutability and no-clobber output. Do not claim full OPC/OOXML conformance.",
+  "task_graph": [
+    "fresh owned heads/instructions/health",
+    "SAM primary source constraint",
+    "explicit reserve floor/shortfall semantics",
+    "184 product/17 harness/actual CLI",
+    "privacy/license/diff review",
+    "public source/test hashes/hosted184",
+    "deployed follow-up",
+    "durable checkpoints"
+  ],
   "attempts": {
-    "connector": "Prior403 unresolved; current probe outcome lost to truncated output, no success claimed or identical retry.",
-    "implementation": "Mutation fixture changed to one append; final8 new/178 product/17 harness passed.",
-    "browser": "Authorized signed-in UI publication succeeded; plugin unavailable and CLI unauthenticated."
+    "connector": "403 once this run; no identical retry.",
+    "implementation": "First functional184 suite passed;17 harness passed.",
+    "browser": "Authorized signed-in UI publishing; browser plugin unavailable and CLI unauthenticated."
   }
 }
