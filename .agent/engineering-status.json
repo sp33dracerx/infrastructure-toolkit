@@ -16,6 +16,12 @@
       "tests": 11,
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/49680038027",
       "scope": "Falling-before regressions, source/test remote bytes matched and actual CLI passed"
+    },
+    {
+      "name": "fresh_deployed_runtime",
+      "result": "passed",
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49680608880",
+      "scope": "Actual toolkit product checks passed; fresh engineering domain; overall partial from separate missing threat-intel checkpoint"
     }
   ],
   "source_freshness": {
@@ -26,7 +32,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49648451421",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49680608880",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -89,8 +95,7 @@
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
     "ERCOT domains remain partial; domain maintenance remains with their owner.",
     "Retest acceptance and references are unverified assertions; chronology, topology revisions, signatures and evidence hashes remain unimplemented.",
-    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
-    "Assigned runtime reports over two hours old at inspection; verify fresh deployed execution separately."
+    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
