@@ -1,8 +1,39 @@
 """Offline retest revision bookkeeping. No evidence authentication or authorization."""
 import argparse
+import datetime as dt
 import json
+import re
 import sys
 import readiness
+
+
+def _chronology(tasks):
+    """Check asserted timestamps only after the revision/reference schema passes."""
+    attempts = [a for task in tasks for a in task['attempts']]
+    count = sum('performed_at' in a for a in attempts)
+    if count == 0:
+        return {'status': 'unknown', 'timestamps_verified': False}
+    if count != len(attempts):
+        raise ValueError('performed_at must appear on every attempt or none')
+    pattern = r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|\+00:00)'
+    times = {}
+    for task in tasks:
+        previous = None
+        for attempt in task['attempts']:
+            value = attempt['performed_at']
+            if not isinstance(value, str) or re.fullmatch(pattern, value) is None:
+                raise ValueError('performed_at must be UTC YYYY-MM-DDTHH:MM:SS[.ffffff]Z or +00:00')
+            stamp = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+            if previous is not None and stamp <= previous:
+                raise ValueError('attempt timestamps must strictly increase with revision')
+            times[(task['id'], attempt['revision'])] = stamp
+            previous = stamp
+    for task in tasks:
+        for attempt in task['attempts']:
+            for dependency, revision in attempt['prerequisite_revisions'].items():
+                if times[(dependency, revision)] > times[(task['id'], attempt['revision'])]:
+                    raise ValueError('referenced prerequisite revision is later than dependent attempt')
+    return {'status': 'asserted_consistent', 'timestamps_verified': False}
 
 
 def evaluate(plan):
@@ -30,7 +61,7 @@ def evaluate(plan):
         if len(set(requires)) != len(requires) or key in requires:
             raise ValueError('duplicate or self prerequisite')
         for number, attempt in enumerate(task['attempts'], 1):
-            if not isinstance(attempt, dict) or set(attempt) != {'revision', 'status', 'evidence', 'accepted', 'prerequisite_revisions'}:
+            if not isinstance(attempt, dict) or set(attempt) - {'performed_at'} != {'revision', 'status', 'evidence', 'accepted', 'prerequisite_revisions'}:
                 raise ValueError('invalid attempt fields')
             if type(attempt['revision']) is not int or attempt['revision'] != number:
                 raise ValueError('revisions must be contiguous starting at 1')
@@ -56,6 +87,7 @@ def evaluate(plan):
     result = readiness.evaluate({'tasks': snapshots})
     result['revisions'] = sorted(revisions, key=lambda x: x['id'])
     result['acceptance_verified'] = False
+    result['chronology'] = _chronology(tasks)
     return result
 
 
