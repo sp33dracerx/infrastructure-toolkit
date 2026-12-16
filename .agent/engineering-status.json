@@ -1,30 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T17:17:27.404Z",
-  "status": "checked_no_change",
-  "inspected_revision": "3289a6b5553054fc6c97d220b1bfc870beff8caa",
+  "checked_at": "2026-12-16T18:14:42.237Z",
+  "status": "changed_verified",
+  "inspected_revision": "2c13888f7a1bfca84a809dc9735f98a47af39957",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh owned heads/ownership/instructions/state/issues/recent CI inspected; no toolkit domain source edits or new local toolkit tests this run. ERCOT MCP latest runtime success observed, issue1 remains owner scope."
+      "scope": "Five current owned nonarchived heads/instructions/issues/latest CI/state inspected. Assigned repos no open issues/latest CI failures. ERCOT MCP issue1 remains with owner."
     },
     {
-      "name": "assigned_deployed_runtime",
+      "name": "evidence_manifest",
       "result": "passed",
-      "scope": "Fresh17:14-17:15UTC manual runs passed inventory13/workbook39/toolkit170 products and17 harness each. Workbook isolated three-pin install passed. All actual repository receipts/exact-head report bytes verified; toolkit partial solely missing separate threat-intel checkpoint."
+      "scope": "8 new synthetic/actual CLI0/1/2 methods;178 toolkit product and17 harness tests pass locally. Public source/test blobs match checked bytes; hosted178 passed49868852951."
+    },
+    {
+      "name": "prior_deployed_runtime",
+      "result": "passed",
+      "scope": "Earlier17:14-17:15UTC reports inspected18:13UTC: toolkit170/workbook39/inventory13 and17 harness passed; workbook isolated install passed. No new execution claimed. Current178 toolkit follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Coordination only; URL API research is in Scepscrap domain ledger."
+    "upstream_fetch": "2026-12-16",
+    "scope": "Python3.12 os/hashlib and NIST FIPS180-4 official references reviewed; no evidence files or upstream datasets fetched."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49805642384",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49856688174",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -267,27 +272,34 @@
       "ercot_mcp_checked_at": "2026-12-16T16:25:04.996040+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
       "scope": "Owner states inspected partial; MCP manual runtime probe passed, scheduled continuity remains owner task; queue checkpoint stale; no other-owner edits."
+    },
+    "evidence_manifest": {
+      "commit": "2c13888f7a1bfca84a809dc9735f98a47af39957",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
+      "blobs": {
+        "evidence_manifest.py": "fb4e4b9a80f8202fbd1650c09543b8fb0ca721d1",
+        "tests/test_evidence_manifest.py": "60256e551f55477633815fbe6dec0839fd7d118b"
+      },
+      "product_tests": 178,
+      "new_methods": 8,
+      "harness_tests": 17,
+      "sources": [
+        "https://docs.python.org/3.12/library/os.html#os.open",
+        "https://docs.python.org/3.12/library/hashlib.html",
+        "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+      ],
+      "review_date": "2026-12-16",
+      "live_integration": false
     }
   },
   "publication": {
-    "scope": "Engineering coordination and next-task handoff",
-    "verification": "Fresh assigned reports and actual publication receipts inspected; final public checkpoint read follows commit."
+    "scope": "Offline evidence manifest verifier/tests/README/changelog/handoff",
+    "verification": "Public checked source/test hashes and hosted178 verified. New deployed178 runtime follow-up pending; older170 runtime receipt retained with actual timestamp."
   },
   "unresolved_gaps": [
-    "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
-    "ERCOT domains remain partial; domain maintenance remains with their owner.",
-    "Retest acceptance and references are unverified assertions; authenticated timing, topology revisions, signatures and evidence hashes remain unimplemented.",
-    "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
-    "Decoded values depend on unverified map assertions; sample authenticity/simultaneity and device integration remain unverified. Finite float rounding/underflow is possible.",
-    "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures.",
-    "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement.",
-    "DEVS indices are response-scoped; temperature units/sensor/sentinel semantics unverified; no fleet deltas, polling or vendor support.",
-    "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch.",
-    "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee.",
-    "AC rating and sinusoidal/balanced applicability are caller assertions; no electrical/code validation, mixed loads or harmonic/neutral model.",
-    "Battery usable energy/one-way efficiency/inverter AC limits are assertions; no DC power/C-rate, kVA, surge, transfer, chemistry or field runtime validation.",
-    "Original relay CSV schema only; declared clocks/identity/labels remain unverified. Retained duplicates and deterministic ties do not establish physical sequence; no vendor parser/COMTRADE/protection-setting validation.",
-    "Solar/BESS uses divisible constant interval loads and a greedy present-demand policy; no whole-miner switching/future reserve, forecast/degradation/DC equipment/continuity validation."
+    "Separate threat-intel checkpoint missing; owner path untouched.",
+    "Evidence files/manifest/root ancestry must be trusted and stable; no hostile filesystem sandbox, cross-file atomic snapshot, authentication or readiness acceptance integration.",
+    "SHA-256 equality does not establish evidence truth, timestamp, signature, certification or equipment authorization."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -308,12 +320,14 @@
     "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service.",
     "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events.",
     "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later.",
-    "A manually dispatched runtime verifies deployed checks/publication, not scheduled-event continuity."
+    "A manually dispatched runtime verifies deployed checks/publication, not scheduled-event continuity.",
+    "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence."
   ],
-  "next_task": "Implement an offline commissioning evidence-file manifest verifier with bounded relative paths, SHA-256 match/missing/mismatch states and synthetic/actual CLI tests; no evidence-truth, signature, certification or equipment-authorization claims.",
+  "next_task": "Add an explicit caller-declared per-interval minimum stored-energy reserve to solar_bess.py; use analytical conservation/priority/shortfall and actual CLI fixtures, preserve existing behavior when reserve is omitted, and make no forecast, critical-load continuity or live-control claim.",
   "task_graph": "recover -> primary SAM boundary -> rational energy balance ->170 product/17 harness/CLI -> public hashes/CI -> deployed follow-up -> handoff",
   "attempts": {
-    "connector": "403 once, no identical retry.",
-    "browser": "Authorized signed-in publication; browser plugin unavailable; first functional suite passed."
+    "connector": "Prior403 unresolved; current probe outcome lost to truncated output, no success claimed or identical retry.",
+    "implementation": "Mutation fixture changed to one append; final8 new/178 product/17 harness passed.",
+    "browser": "Authorized signed-in UI publication succeeded; plugin unavailable and CLI unauthenticated."
   }
 }
