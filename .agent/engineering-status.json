@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T06:32:59.114Z",
+  "checked_at": "2026-12-16T07:13:26.371Z",
   "status": "changed_verified",
-  "inspected_revision": "a41556f08cb879ebb407310c609803fe37a9436f",
+  "inspected_revision": "800846d79e788bdfb414eef68c962f6e5e310783",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five fresh heads/ownership/latest successful workflows inspected; assigned projects no open issues; owner boundaries retained."
+      "scope": "Five fresh heads/ownership/latest workflows and open issues inspected; assigned repositories no issues/latest failures; ERCOT issue1 remains with owner."
     },
     {
       "name": "toolkit_product",
       "result": "passed",
-      "tests": 117,
-      "scope": "Nine new synthetic/actual CLI tests; exit0/2 checks included."
+      "tests": 123,
+      "scope": "Six new synthetic/actual CLI0/2 methods; full repository-root suite passed."
     },
     {
       "name": "shared_harness",
@@ -24,32 +24,30 @@
     {
       "name": "hosted_feature_ci",
       "result": "passed",
-      "tests": 117,
-      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49733836328"
+      "tests": 123,
+      "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49740853844"
     },
     {
-      "name": "assigned_products",
+      "name": "assigned_product_audit",
       "result": "passed",
       "workbook_tests": 22,
       "inventory_tests": 7,
-      "scope": "Local actual CLI behavior included; existing pinned workbook environment, no new install claimed."
+      "scope": "Local behavior/CLI tests; existing pinned workbook environment."
     },
     {
-      "name": "deployed_hourly_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
-      "tests": 117,
-      "harness_tests": 17,
       "url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49735285819",
       "checked_at": "2026-12-16T06:29:46.401147+00:00",
-      "scope": "Product passed; fresh changed_verified engineering checkpoint; partial solely missing separate threat-intel checkpoint."
+      "scope": "Prior product checks passed; partial solely missing separate threat-intel checkpoint. Predates DEVS; no new runtime execution claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Official cgminer source reviewed at pinned revision; no device measurement/domain-data refresh.",
-    "source_review_date_utc": "2026-12-16"
+    "review_date_utc": "2026-12-16",
+    "scope": "Official cgminer API source/head reviewed at b8491c66e7e22f23a9edf095dd1337ee581e88bd; no device data or measurement refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -187,11 +185,22 @@
         "status": "checked_no_change"
       }
     ],
-    "original_code_copyright": "Neutral Infrastructure Toolkit contributors identity; prior Git history/account identity unchanged."
+    "original_code_copyright": "Neutral Infrastructure Toolkit contributors identity; prior Git history/account identity unchanged.",
+    "cgminer_devs": {
+      "commit": "800846d79e788bdfb414eef68c962f6e5e310783",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49740853844",
+      "blobs": {
+        "cgminer_devs.py": "16dad729e952a0faff0f6674c1f800b1d3cab6d9",
+        "tests/test_cgminer_devs.py": "36d468468ad03c862f6a05a247e61c40299773ea",
+        "CGMINER_DEVS.md": "e4968050c90054b4278fbf295e04b99d38e1b290"
+      },
+      "source_revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd",
+      "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
+    }
   },
   "publication": {
-    "scope": "Verified offline SUMMARY normalizer and engineering checkpoint",
-    "verification": "Public feature/status bytes read at exact heads; runtime reports and actual publication log receipts inspected."
+    "scope": "Verified offline DEVS capability, docs/handoff and engineering checkpoint",
+    "verification": "Source/test/doc blobs match local checked bytes; hosted CI123 passed; final exact-head metadata read follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -200,7 +209,8 @@
     "Curtailment model is sampled, fixed-power and greedy; no inrush, ramp, thermal, minimum runtime, tariff or field validation.",
     "Decoded values depend on unverified map assertions; sample authenticity/simultaneity and device integration remain unverified. Finite float rounding/underflow is possible.",
     "Declared chronology is consistency only; no authenticated clock, review time, future-date check, topology history or evidence signatures.",
-    "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement."
+    "SUMMARY-only MHS dialect; no GHS vendor support, live integration, source freshness/authenticity, power or temperature measurement.",
+    "DEVS indices are response-scoped; temperature units/sensor/sentinel semantics unverified; no fleet deltas, polling or vendor support."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -213,13 +223,15 @@
     "Protocol register byte order does not determine vendor multiregister representation; reference labels cannot safely be guessed into PDU offsets.",
     "Multiregister word order and within-register byte order are separate conventions; finite decoded values do not authenticate samples.",
     "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events.",
-    "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts."
+    "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts.",
+    "Report indices do not establish hardware identity; generic Temperature fields do not establish universal units/availability."
   ],
-  "next_task": "Offline cgminer DEVS fixture normalizer: explicit device IDs/status, per-device MHS av and temperature semantics, missing watts null, synthetic/CLI tests; no aggregation, network polling or vendor compatibility claims.",
-  "task_graph": "recover heads/instructions -> pinned official API/rights -> narrow MHS SUMMARY contract ->117 product/17 harness tests and CLI -> public hashes/CI -> runtime freshness -> durable handoff",
+  "next_task": "Define and implement offline timestamped fleet-snapshot comparison with explicit caller-declared stable identity, counter reset/replacement/missing-device handling and interval timing before deriving share deltas; synthetic/CLI tests, no polling or automatic dispatch.",
+  "task_graph": "fresh state/health -> official DEVS field/rights review -> explicit identity/measurement contract ->123 product/17 harness tests and CLI -> public hashes/CI -> durable handoff",
   "attempts": {
     "implementation": 1,
+    "initial_test_invocation": "Wrong parent-directory context caused import failure; corrected repository-root invocation passed123 tests.",
     "connector_publication": 1,
-    "browser_publication": "succeeded after transient navigation/editor recovery"
+    "browser_publication": "succeeded; transient editor/navigation timeouts and stale prompts resolved with exact-head verification"
   }
 }
