@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T19:13:23.069Z",
+  "checked_at": "2026-12-16T19:15:34.495Z",
   "status": "changed_verified",
-  "inspected_revision": "5cea3549e8b613216367ac03c3c0c36fac88d442",
+  "inspected_revision": "05d320145a2b4b6906b8b9398215b4c3893cee76",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -19,6 +19,11 @@
       "name": "prior_runtime",
       "result": "passed",
       "scope": "Inspected assigned18:56-19:01UTC reports; actual checks passed. These predate reserve code; new184 deployed follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
+    },
+    {
+      "name": "deployed_reserve_runtime",
+      "result": "passed",
+      "scope": "Manual run49881807551 passed184 products/17 harness, published05d320145a2b4b6906b8b9398215b4c3893cee76 and exact-commit report bytes verified. Engineering fresh age71.91seconds; overallpartial solely missing separate threat-intel checkpoint. No scheduled-event continuity or live validation claim."
     }
   ],
   "source_freshness": {
@@ -29,7 +34,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49869533947",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49881807551",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -135,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49869533947",
-      "publication_commit": "72fb907def238cf19c448bb0456f6b2f43727e49",
-      "runtime_blob": "85aba224c71a5f04e0309f2013ba9ba55de6d69c",
-      "checked_at": "2026-12-16T18:16:09.794965+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49881807551",
+      "publication_commit": "05d320145a2b4b6906b8b9398215b4c3893cee76",
+      "runtime_blob": "f156468e139695531c4c9fb76a1307088793c752",
+      "checked_at": "2026-12-16T19:14:34.980382+00:00",
       "status": "partial",
-      "product_tests": 178,
+      "product_tests": 184,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit bytes verified; manually dispatched execution; separate threat-intel checkpoint missing."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report bytes verified; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -311,7 +316,7 @@
   },
   "publication": {
     "scope": "Optional solar/BESS discharge reserve/tests/README/changelog/handoff",
-    "verification": "Public checked source/test hashes and hosted184 verified. New runtime follow-up pending; previous evidence retained with original timestamps."
+    "verification": "Public source/test hashes matched checked bytes; hosted184 and deployed184/17 passed. Runtime publication receipt/exact-commit bytes verified. All three assigned heartbeats published/read; final toolkit checkpoint read follows commit."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
