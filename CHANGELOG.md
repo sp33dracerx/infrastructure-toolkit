@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0
+
+Optional retest performed_at timestamps with strict UTC syntax, monotonic revision times and referenced-prerequisite chronology. Legacy histories retain readiness behavior with unknown chronology; additive chronology output remains unauthenticated. Seven new synthetic/CLI tests; no operational authorization.
+
 ## 0.10.0
 
 Offline register-value decoding through the validated point map: signed/unsigned 16/32-bit integers, binary32, explicit word order and finite affine results. Eight new synthetic/CLI tests; no polling, device writes or sample authenticity claims.
