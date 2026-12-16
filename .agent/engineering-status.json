@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T22:14:22.689Z",
+  "checked_at": "2026-12-16T22:17:55.928Z",
   "status": "changed_verified",
-  "inspected_revision": "8fd1629207b68445098a2656ca3ba3487c496fe4",
+  "inspected_revision": "73a4530975ddc97e7557bdd0364db25638e025d1",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -18,7 +18,12 @@
     {
       "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Earlier21:13-21:14UTC assigned reports inspected, all product checks passed: toolkit184/workbook47/inventory13,17 harness each; workbook isolated install passed. New191 toolkit deployed follow-up pending; separate missing threat-intel checkpoint remains."
+      "scope": "Earlier21:13-21:14UTC assigned reports inspected: workbook47/inventory13 product tests and17 harness each passed; workbook isolated install passed. These are earlier executions. Current191 toolkit deployment is recorded separately."
+    },
+    {
+      "name": "current_deployed_runtime",
+      "result": "passed",
+      "scope": "Manual deployed run49918785744 passed191 product and17 harness tests; actual VERIFIED_PUBLICATION receipt and exact-commit runtime report verified. Engineering fresh; overall partial solely missing separate threat-intel checkpoint. Manual execution does not establish scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -28,8 +33,8 @@
     "scope": "Official Modbus V1.1b3 page15/16 references read; no upstream data/device readings fetched."
   },
   "evidence": {
-    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49868852951",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49906363916",
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49918032188",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49918785744",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -135,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49906363916",
-      "publication_commit": "690c56e977352eb8abf41e8a047ce9190972fd14",
-      "runtime_blob": "d02d648acfb30b2b781d4810e1c71ba954d6ae39",
-      "checked_at": "2026-12-16T21:14:02.670765+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49918785744",
+      "publication_commit": "73a4530975ddc97e7557bdd0364db25638e025d1",
+      "runtime_blob": "842061f0af120793b38cb19995227b8d8da17c72",
+      "checked_at": "2026-12-16T22:17:04.309368+00:00",
       "status": "partial",
-      "product_tests": 184,
+      "product_tests": 191,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report verified; manual dispatch."
+      "publication_receipt": "Actual repository VERIFIED_PUBLICATION receipt and exact-commit report verified; manual dispatch. Engineering fresh; separate threat-intel checkpoint missing."
     },
     "assigned_runtime_runs": [
       {
@@ -269,9 +274,9 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-16T16:25:04.996040+00:00",
+      "ercot_mcp_checked_at": "2026-12-16T21:28:25.581155+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "scope": "Owner states inspected partial; MCP manual runtime probe passed, scheduled continuity remains owner task; queue checkpoint stale; no other-owner edits."
+      "scope": "Owner states inspected partial; queue checkpoint stale. No ERCOT or threat-intel edits."
     },
     "evidence_manifest": {
       "commit": "2c13888f7a1bfca84a809dc9735f98a47af39957",
@@ -326,7 +331,7 @@
   },
   "publication": {
     "scope": "Offline Modbus batch planner/tests/README/changelog/handoff",
-    "verification": "Public checked source/test hashes and hosted191 verified. Current191 runtime follow-up pending; previous receipts retained with actual timestamps."
+    "verification": "Public checked source/test hashes, hosted191 and deployed191/17 verified. Runtime receipt/report match exact commit. Three assigned engineering checkpoints published; prior workbook/inventory runtime receipts retained with actual execution times."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -360,13 +365,13 @@
   "next_task": "Implement an offline Modbus batch-response validator/extractor over planned spans, with exact returned register-count and word-range checks, explicit batch identity matching and reuse of existing point decoding where suitable. Use synthetic/actual CLI tests; no network polling, device writes or response-authenticity claim.",
   "task_graph": [
     "fresh owned heads/instructions/health",
-    "SAM primary source constraint",
-    "explicit reserve floor/shortfall semantics",
-    "184 product/17 harness/actual CLI",
-    "privacy/license/diff review",
-    "public source/test hashes/hosted184",
-    "deployed follow-up",
-    "durable checkpoints"
+    "official Modbus primary protocol constraints",
+    "explicit span/gap policy and no-split batching",
+    "191 product/17 harness/actual CLI0/2",
+    "privacy/license/source inspection",
+    "public source/test hashes and hosted191",
+    "deployed191/17 and exact publication receipt",
+    "durable checkpoints and offline batch-response next task"
   ],
   "attempts": {
     "connector": "403 once; no identical retry.",
