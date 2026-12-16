@@ -1,26 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T13:18:34.610Z",
-  "status": "checked_no_change",
-  "inspected_revision": "937ba3843b08db44f0c193014886b503c56335fc",
+  "checked_at": "2026-12-16T14:21:05.034Z",
+  "status": "changed_verified",
+  "inspected_revision": "aa824c2ff0fa5a95b5e4663d1f003977a114e1e2",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five current owned nonarchived heads/latest CI/issues inspected; no toolkit/inventory source changes or new local behavior checks; workbook checked separately."
+      "scope": "Five fresh owned nonarchived heads/recent CI/issues inspected; no assigned issues/failures. ERCOT MCP issue1 remains with owner."
     },
     {
-      "name": "assigned_deployed_runtime",
+      "name": "product",
       "result": "passed",
-      "scope": "Fresh13:16-13:17UTC reports and actual publish receipts inspected;153/32/7 products and17 harness each; workbook install exit0. Toolkit partial solely separate missing threat-intel checkpoint."
+      "scope": "164 local product tests including11 new synthetic/actual CLI0/2 methods;17 harness tests; documented example; published source/test/doc/README/changelog hashes matched. Hosted164 passed run49817981268."
+    },
+    {
+      "name": "runtime",
+      "result": "inspected",
+      "scope": "Existing13:17UTC runtime153 products predates feature. Fresh deployment follow-up pending; separate threat-intel checkpoint missing."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "No data refresh or new local toolkit/inventory tests. Fresh deployed checks are separately timed/evidenced."
+    "upstream_fetch": "2026-12-16",
+    "scope": "Official Python CSV/datetime/license documentation reviewed; unversioned API references only, no domain-data refresh or device reads."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49567942917",
@@ -229,11 +234,27 @@
       "source": "https://samrepo.nlr.gov/help/battery_storage_btm.html",
       "review_date": "2026-12-16",
       "live_validation": false
+    },
+    "relay_timeline": {
+      "commit": "aa824c2ff0fa5a95b5e4663d1f003977a114e1e2",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49817981268",
+      "blobs": {
+        "relay_timeline.py": "2a0c56f5920d93b42f8c9e37278f37eaf52377c5",
+        "tests/test_relay_timeline.py": "420a2298a9e1aa59a2cd5a04a9de401d3bf5d946",
+        "RELAY_TIMELINE.md": "35c4e5f87e30baeece36906cbfd0b35f8e01e385"
+      },
+      "sources": [
+        "https://docs.python.org/3/library/csv.html",
+        "https://docs.python.org/3/library/datetime.html#datetime.datetime.fromisoformat",
+        "https://docs.python.org/3/license.html"
+      ],
+      "source_review_date": "2026-12-16",
+      "live_integration": false
     }
   },
   "publication": {
-    "scope": "Engineering health/coordination checkpoint",
-    "verification": "All three engineering checkpoints read; three fresh runtime reports and publication receipts inspected; final ledger read follows commit."
+    "scope": "Relay-event capability, docs and engineering handoff",
+    "verification": "Five published blobs match locally checked bytes; hosted164 tests passed. Checkpoint byte verification follows commit."
   },
   "unresolved_gaps": [
     "Separate toolkit threat-intel checkpoint missing in inspected runtime report; preserve owner boundary.",
@@ -247,7 +268,8 @@
     "Snapshot identity/generation/epoch/timestamps are caller assertions; hidden resets recovering above previous counts cannot be detected. No rates, totals, automatic mapping or dispatch.",
     "Waste-heat fractions/usable temperature and demand coincidence are assertions; no storage, exchanger/flow/transport validation, heat-pump lift or savings guarantee.",
     "AC rating and sinusoidal/balanced applicability are caller assertions; no electrical/code validation, mixed loads or harmonic/neutral model.",
-    "Battery usable energy/one-way efficiency/inverter AC limits are assertions; no DC power/C-rate, kVA, surge, transfer, chemistry or field runtime validation."
+    "Battery usable energy/one-way efficiency/inverter AC limits are assertions; no DC power/C-rate, kVA, surge, transfer, chemistry or field runtime validation.",
+    "Original relay CSV schema only; declared clocks/identity/labels remain unverified. Retained duplicates and deterministic ties do not establish physical sequence; no vendor parser/COMTRADE/protection-setting validation."
   ],
   "lessons": [
     "Passing rejection tests do not establish complete malformed-input coverage.",
@@ -265,12 +287,13 @@
     "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates.",
     "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual.",
     "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability.",
-    "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service."
+    "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service.",
+    "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events."
   ],
-  "next_task": "Implement an offline relay-event CSV timeline normalizer with explicit source/event/UTC timestamp fields, deterministic ordering and duplicate handling; original synthetic fixtures and actual CLI tests; no protection-setting recommendations or event-authenticity claims.",
-  "task_graph": "recover -> SAM primary boundary/rights -> fixed-load model ->153 tests/CLI -> public hashes/CI -> three fresh deployed runtime receipts -> durable handoff",
+  "next_task": "Implement an offline solar/BESS interval energy-balance simulator with explicit generation, usable battery capacity, charge/discharge efficiencies and power limits, critical-load priority and mining shedding; synthetic conservation/limit/CLI tests, no forecasts or live dispatch.",
+  "task_graph": "recover -> primary CSV/datetime/rights -> strict schema and retained duplicates ->164 product/17 harness/CLI -> public hashes/CI -> deployed follow-up -> handoff",
   "attempts": {
-    "connector": "Workbook403 once, no identical retry.",
-    "browser": "Authorized signed-in publication."
+    "connector": "403 once, no identical retry.",
+    "browser": "Authorized signed-in publication; browser plugin unavailable; no product-test failures."
   }
 }
