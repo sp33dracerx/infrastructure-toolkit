@@ -100,3 +100,7 @@ The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents mo
 ## Offline fleet snapshot comparison
 
 [Fleet comparison contract](FLEET_COMPARE.md): `python3 fleet_compare.py history.json` compares caller-declared identities, generations and counter epochs with strictly ordered UTC snapshots. Discontinuities yield null deltas, never guessed work. Seven new synthetic/CLI tests bring the suite to 130. No polling, automatic mapping or authenticated continuity.
+
+## Offline waste-heat planning
+
+[Heat-balance contract and seasonal example](WASTE_HEAT.md): `python3 waste_heat.py plan.json` separates source/recoverable/served/unused/unmet heat from mining and parasitic electricity. No seasonal transfer, temperature validation or guaranteed savings. Seven new analytical/CLI methods bring the toolkit suite to 137.
