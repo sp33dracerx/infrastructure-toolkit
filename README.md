@@ -76,3 +76,7 @@ Twelve offline tests cover the worked example, identity and inverse scaling, exp
 ## Offline load curtailment
 
 [CURTAILMENT.md](CURTAILMENT.md) documents curtailment.py, a deterministic whole-load simulation with critical-demand reservation, priority/id selection, restart delay and start-margin hysteresis. Run `python3 curtailment.py plan.json` using its synthetic example. Critical supply deficits remain explicit; this is not live dispatch, physical validation or equipment authorization. Eight new behavior/CLI tests bring the product suite to 85.
+
+## Offline Modbus register maps
+
+[MODBUS_MAP.md](MODBUS_MAP.md) documents modbus_map.py, an offline layout validator for explicit zero-based register addresses, derived type widths, overlaps, word order and affine/unit metadata. Run `python3 modbus_map.py map.json` with its synthetic example. Eight new behavior/CLI tests bring the product suite to 93. No decoding, device access, vendor-map authentication or equipment authorization.
