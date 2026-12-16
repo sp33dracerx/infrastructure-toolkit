@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+Offline interval waste-heat balance with explicit source/recovery fractions, coincident demand, unused/unmet heat and separately accounted parasitic electricity. No inter-interval storage, temperature validation or savings claim. Seven analytical/CLI methods; 137 product tests.
+
 ## 0.14.0
 
 Offline two-snapshot comparison with declared identity/generation/counter epochs, exact microsecond timing and explicit reset/replacement/absence states. Deltas only for compatible nondecreasing declared counters. Seven synthetic/CLI methods; 130 toolkit tests. No polling or continuity authentication.
