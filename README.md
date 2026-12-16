@@ -1,5 +1,27 @@
 # Infrastructure Toolkit
 
+## Offline evidence-file manifest verification
+
+Run `python3 evidence_manifest.py manifest.json evidence-root` from this repository on Python3.10+ with POSIX descriptor-relative `os.open`, O_NOFOLLOW, O_DIRECTORY and O_NONBLOCK support. Stdlib only, existing MIT license; no installation beyond cloning the repository. Unsupported platforms fail explicitly. Importable API: `evidence_manifest.verify(document, root)`.
+
+Create a trusted local directory evidence-root containing a.txt with exactly the three bytes abc (no newline), and this synthetic manifest.json:
+
+```json
+{"files":[{"path":"a.txt","sha256":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}]}
+```
+
+The result has schema_version1, sorted files, total bytes_read3, all_match true, and per-file state match, caller sha256, actual_sha256 and bytes_read3. Missing parent/file yields state missing with null actual_sha256/bytes_read. A different digest yields mismatch. Exit0 means all match; exit1 means a valid report contains missing/mismatch; exit2 means input, filesystem, platform, byte-budget or observed-mutation failure, with stderr and no partial JSON. A missing root is an error. Symlinks (even internal), directories, FIFOs and other nonregular evidence files reject rather than appear missing. Permission and other I/O errors abort the report.
+
+The root requires exactly files, an array of1..1000 objects each containing exactly path and sha256. No extra fields or duplicate paths/JSON keys. Paths are case-sensitive relative slash-separated ASCII,1..1024 characters, at most16 components, each matching [A-Za-z0-9_][A-Za-z0-9_.-]{0,63}. No dot/dot-dot, empty, absolute, backslash, colon or space components. SHA-256 is exactly64 lowercase hexadecimal characters. All entries validate before opening the root or evidence. The UTF-8 JSON input is limited to4MiB. Evidence budgets are16MiB/file and64MiB cumulative, counting repeated hard-linked file bytes separately. Reads use chunks up to64KiB and may consume one extra sentinel byte to detect growth beyond a budget; no oversized result is emitted.
+
+File descriptors anchor component traversal beneath the opened root, with no-follow on each evidence component. The root's final component also rejects symlinks; its ancestors are resolved by the operating system. The caller must trust the manifest, root ancestry and stable local filesystem. Hard links and mount points are allowed. This is not a hostile-filesystem sandbox or an atomic snapshot of the whole manifest. Concurrent directory renames/replacements, mounts or malicious writers are outside the contract. Per-file before/after inode/device/size/mtime/ctime and byte-count checks reject observed changes, but are not a proof against undetected mutation. Content is not written; filesystem access times may change. The manifest itself must be a trusted ordinary local file, not a device or pipe.
+
+A digest match establishes only that read bytes match a caller-supplied digest. It does not authenticate the manifest, identity, timestamp, signature, evidence truth, acceptance or commissioning readiness. Explicit manifest_authenticated, evidence_truth_verified and equipment_access flags are false. There is no integration with readiness acceptance, certificate/energization approval, equipment/network access, credentials, rate limits or live upstream data.
+
+Eight new synthetic/actual CLI methods pass;178 toolkit tests. Cases include a known SHA-256 vector, empty/binary/nested/missing/mismatch files, invalid schemas/paths, symlinks/FIFO/directory rejection, byte budgets, injected mutation, descriptor cleanup and CLI0/1/2. Linux tests establish this implementation contract, not general POSIX portability or field evidence validity.
+
+Primary sources reviewed2026-12-16: Python3.12 documentation for https://docs.python.org/3.12/library/os.html#os.open (dir_fd/support and platform flags) and https://docs.python.org/3.12/library/hashlib.html (SHA-256 API); NIST FIPS180-4 August2015, https://csrc.nist.gov/pubs/fips/180-4/upd1/final (secure hash standard, with published revision-planning notice). These are technical references, not redistributed source material. This original MIT implementation uses no copied upstream code/prose/figures and adds no dependencies. It is not a claim of FIPS-validated implementation.
+
 ## Offline solar/BESS interval balance
 
 Run `python3 solar_bess.py plan.json` from this repository (Python3.10+, stdlib only, existing MIT license). JSON success exits0; malformed input/read failures exit2 with stderr and no partial JSON. Input is read-only. No equipment/network calls, credentials or rate limits.
