@@ -80,3 +80,7 @@ Twelve offline tests cover the worked example, identity and inverse scaling, exp
 ## Offline Modbus register maps
 
 [MODBUS_MAP.md](MODBUS_MAP.md) documents modbus_map.py, an offline layout validator for explicit zero-based register addresses, derived type widths, overlaps, word order and affine/unit metadata. Run `python3 modbus_map.py map.json` with its synthetic example. Eight new behavior/CLI tests bring the product suite to 93. No decoding, device access, vendor-map authentication or equipment authorization.
+
+## Offline Modbus sample decoding
+
+The [sample decoder contract](MODBUS_MAP.md#offline-sample-decoder) documents modbus_decode.py and a complete synthetic CLI example. Decode declared signed/unsigned 16/32-bit words or binary32 with explicit word order and affine scaling. Eight new tests bring the product suite to 101; no device polling, sample authentication or operational approval.
