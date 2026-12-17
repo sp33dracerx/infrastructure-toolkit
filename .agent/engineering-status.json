@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T08:06:11.567Z",
+  "checked_at": "2026-12-17T08:07:49.280Z",
   "status": "changed_verified",
-  "inspected_revision": "57bec262a51475c3c347fa3a5c59a6656e674ef1",
+  "inspected_revision": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Source3664eb775e219c1d2ff5bdfe805e2359bdac4df4/testf1376c11aad8d3a24a1e8a443dd5788d93728e65 match checked bytes; hosted256 CI50006508386 passed. README/CHANGELOG0.31.0/HANDOFF public."
     },
     {
-      "name": "runtime_inspection",
+      "name": "current_toolkit_deployed_runtime",
       "result": "passed",
-      "scope": "Existing toolkit07:19UTC250, workbook07:23UTC and inventory07:26UTC deployed checks passed. These are earlier executions; new256 toolkit follow-up pending. No local workbook/inventory suite claimed."
+      "scope": "Manual50006844992 passed256 product/17 harness. VERIFIED_PUBLICATION and exact-commit report verified; engineering fresh changed_verified age61.54802seconds. Overall partial solely missing separate threat-intel checkpoint. Existing workbook07:23 and inventory07:26UTC reports remain passing earlier executions, no new local suite claim. Manual run does not prove scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -140,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49999598775",
-      "publication_commit": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
-      "runtime_blob": "d368c7bff5175bf80a05f7bcf43868e251909eb2",
-      "checked_at": "2026-12-17T07:19:16.678479+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50006844992",
+      "publication_commit": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
+      "runtime_blob": "1e1a8be054c0a85f8e84633c603397b7949dde39",
+      "checked_at": "2026-12-17T08:07:13.115020+00:00",
       "status": "partial",
-      "product_tests": 250,
+      "product_tests": 256,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit bytes inspected; manual dispatch."
+      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -504,12 +504,16 @@
         "https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf"
       ],
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50006844992",
+      "runtime_publication_commit": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
+      "runtime_blob": "1e1a8be054c0a85f8e84633c603397b7949dde39",
+      "runtime_checked_at": "2026-12-17T08:07:13.115020+00:00"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Motor source/test hashes, hosted256, docs/changelog/handoff verified. Fresh256 deployed follow-up pending. No release object."
+    "scope": "Motor source/test hashes, hosted256 CI50006508386, README/CHANGELOG/HANDOFF and deployed256 runtime50006844992 verified. No release object or live validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -526,9 +530,10 @@
       "primary_formula_counterevidence",
       "signed_slip_contract",
       "256_product_17_harness_CLI",
-      "public_hashes_hosted256"
+      "public_hashes_hosted256",
+      "deployed256_runtime_receipt_verified"
     ],
-    "next": "deployed256_receipt_then_mixing_balance"
+    "next": "two_stream_sensible_mixing_balance"
   },
   "attempts": {
     "connector": "Expected-SHA same-content probe403 once, no retry. CLI unauthenticated; browser plugin unavailable.",
