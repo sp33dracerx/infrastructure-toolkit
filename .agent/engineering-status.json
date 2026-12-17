@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T19:16:39.247Z",
+  "checked_at": "2026-12-17T19:19:16.558Z",
   "status": "changed_verified",
   "inspected_revision": "abd4d92b8a4350c3d1d4a541619295e01fb50a95",
   "execution": "scheduled_engineering",
@@ -658,9 +658,10 @@
       "312_product_17_harness_64_workbook_22_inventory_CLI",
       "license_privacy_review",
       "public_hashes_hosted312",
-      "documentation_handoff"
+      "documentation_handoff",
+      "deployed312_logs_and_exact_receipt_verified"
     ],
-    "next": "deployed312_receipt_then_workbook_value_policy_audit"
+    "next": "workbook_value_formula_child_policy_audit"
   },
   "attempts": {
     "implementation": 1,
@@ -674,7 +675,8 @@
       "17 harness,22 inventory and64 isolated workbook tests passed",
       "README actual counterflow CLI0 gives34.76059496782207K and2.876820724517809kW/K",
       "Published source/test blobs match checked bytes; hosted50135366864 and50135730885 passed",
-      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed"
+      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed",
+      "Fresh deployed312 product/17 harness passed; actual publication receipt and exact-commit runtime bytes verified"
     ],
     "source_freshness": {
       "sources": [
@@ -702,9 +704,21 @@
     },
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No stream enthalpy/physical/measurement validation",
-      "New312-test deployed runtime verification pending; prior18:19 report is305 tests"
+      "No stream enthalpy/physical/measurement validation"
     ],
-    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim."
+    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50136354618",
+      "publication_commit": "80ae9410cd4357d3d628ded5ac08af178e7cb7c2",
+      "runtime_blob": "98416cd0abd497989617bad70393fe5c66a07693",
+      "checked_at": "2026-12-17T19:18:09.011989+00:00",
+      "inspected_revision": "f87e21c94414c64d6b7dd11b13d9fcc1c5a2c043",
+      "product_tests": 312,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "status": "partial",
+      "gap": "Separate missing threat-intel checkpoint",
+      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
+    }
   }
 }
