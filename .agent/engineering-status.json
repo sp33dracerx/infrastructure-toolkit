@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T12:17:10.247Z",
+  "checked_at": "2026-12-17T12:18:30.626Z",
   "status": "changed_verified",
-  "inspected_revision": "45cf15c465441634e2a803152b7c66c9eea7f550",
+  "inspected_revision": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -24,6 +24,11 @@
       "name": "hosted_behavior",
       "result": "passed",
       "scope": "Corrected revision0d0799e453caccd364003442cc9dfcca13a2e84e CI50050341947 passed275 tests; subsequent handoff/checkpoint CI50050522248/50050619575 also passed. Exact source/test blobs match checked bytes."
+    },
+    {
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "50050933869 passed275 product/17 harness; exact-commit runtime bytes and deployed source match. Engineering fresh changed_verified age42.570157seconds; overall partial solely separate missing threat-intel checkpoint. Prior workbook11:19:17UTC59/17 and inventory11:17:59UTC18/17 are under2h; their refreshed engineering checkpoints do not imply new execution."
     }
   ],
   "source_freshness": {
@@ -140,14 +145,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50040539583",
-      "publication_commit": "77068d1001948ad0880542a211410d7329d03685",
-      "runtime_blob": "fae3c5379393e520a4449768b2a93a82f79a4e1a",
-      "checked_at": "2026-12-17T11:18:34.150104+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050933869",
+      "publication_commit": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644",
+      "runtime_blob": "d3d607b869b1812deba70c1f294a164338f2c896",
+      "checked_at": "2026-12-17T12:17:52.817157+00:00",
       "status": "partial",
-      "product_tests": 269,
+      "product_tests": 275,
       "harness_tests": 17,
-      "publication_receipt": "Actual repository-scoped log receipt and exact-commit report inspected; manual dispatch."
+      "publication_receipt": "Exact owner/repository VERIFIED_PUBLICATION and report at returned commit inspected; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -568,12 +573,14 @@
       "version": "V1.1b3 April26,2012 sections6.3/6.4 pages15-16",
       "review_date": "2026-12-17",
       "live_integration": false,
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050341947"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050341947",
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050933869",
+      "runtime_publication_commit": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Corrected exact source/test, hosted275, documentation and handoff verified. New275 deployed runtime follow-up pending; prior269 runtime remains historical."
+    "scope": "Corrected exact source/test, hosted275 CI50050341947, README/CHANGELOG0.34.0/HANDOFF and deployed275 runtime50050933869 verified. No release object or live device integration."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -582,7 +589,8 @@
   ],
   "lessons": [
     "Exception responses must not masquerade as normal register words.",
-    "Exact public bytes identify editor escape corruption absent from local tests."
+    "Exact public bytes identify editor escape corruption absent from local tests.",
+    "Manual runtime dispatch establishes one observed execution, not scheduled continuity or upstream freshness."
   ],
   "next_task": "Implement an offline generator fuel-limited critical-load runtime calculator with explicit usable fuel, constant fuel-consumption rate, electrical power limit and parasitic loads; test infeasible power versus exhausted fuel separately, with a runnable synthetic CLI and primary technical sources. No inferred fuel curve, dispatch, transfer or equipment authorization.",
   "task_graph": {
@@ -591,13 +599,14 @@
       "official_protocol",
       "275_product_17_harness_CLI",
       "corrected_public_hashes",
-      "hosted275_verified"
+      "hosted275_verified",
+      "deployed275_exact_report_receipt_verified"
     ],
-    "next": "verify_deployed275_then_generator_planning"
+    "next": "offline_generator_fuel_runtime"
   },
   "attempts": {
     "connector": "Same-content expected-SHA403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
     "implementation": "One wrong-function fixture corrected from valid8302 to mismatched8402;275 passed. No code repair.",
-    "publication": "Editor transfer escaped newline incorrectly; three hosted failures. Corrected source exactly matches checked bytes; verification pending."
+    "publication": "Initial editor newline corruption caused three failed hosted runs; one source correction restored exact checked hash. Hosted275 and deployed275 then passed; failures retained in handoff."
   }
 }
