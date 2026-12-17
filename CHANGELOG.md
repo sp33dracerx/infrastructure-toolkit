@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.35.0
+
+Add offline generator fuel-limited critical-load runtime with explicit usable fuel, load-specific constant consumption, AC power limit and parasitics. Separate power infeasibility from fuel exhaustion, retain fuel on refusal, report target/served/unserved durations. Six analytical/synthetic/actual CLI methods;281 product tests. No inferred fuel curve, dispatch, transfer or equipment authorization. Original MIT, unchanged dependencies/APIs.
+
 ## 0.34.0
 
 Add offline Modbus03/04 response PDU inspection with explicit request function/quantity, exact byte-count/length checks and numeric exception preservation. Six synthetic/actual CLI methods;275 product/17 harness tests. No ADU/CRC/network/device or request-authenticity claims. Existing dependencies/licenses/APIs unchanged.
