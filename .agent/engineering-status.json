@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T21:08:13.595Z",
+  "checked_at": "2026-12-17T22:12:57.061Z",
   "status": "changed_verified",
-  "inspected_revision": "e1c055a3321f778e84661f1b1fa290e7937e1ac3",
+  "inspected_revision": "278655802c51c29b4090e79f6bf0d5065a1061a7",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,20 +649,19 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
+  "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
       "primary_sources_counterevidence",
       "bounded_contract",
       "baseline_failure",
-      "318_17_69_22_CLI",
+      "324_17_69_22_CLI",
       "privacy_license_review",
-      "public_hashes_hosted318",
-      "documentation_handoff",
-      "deployed318_logs_and_exact_receipt_verified"
+      "public_hashes_hosted324",
+      "documentation_handoff"
     ],
-    "next": "ac_real_reactive_apparent_triangle"
+    "next": "deployed324_and_stale_runtime_refresh_then_inventory_query_policy"
   },
   "attempts": {
     "implementation": 1,
@@ -671,32 +670,31 @@
   },
   "current_run": {
     "checks": [
-      "Five fresh owned heads/instructions/checkpoints/runtime/latestCI inspected; issue search returned none",
-      "318 toolkit including6 new analytical/synthetic/actual CLI methods passed",
+      "Fresh five owned heads/instructions/state/runtime/latestCI inspected; no open issues returned",
+      "324 toolkit including6 new analytical/synthetic/actual CLI methods passed",
       "17 harness/69 isolated workbook/22 inventory tests passed",
-      "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
-      "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
-      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed",
-      "Fresh deployed318 product/17 harness passed; actual publication receipt and report bytes at exact commit verified"
+      "Actual CLI80kW PF0.8 lagging gives100kVA and+60kvar",
+      "Published source/test hashes match checked bytes; hosted324 CI50169889285 passed",
+      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed"
     ],
     "source_freshness": {
       "sources": [
-        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58",
-        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL1.pdf#page=47"
+        "https://www.productinfo.schneider-electric.com/pm2200/5afc2b5546e0fb00011e5e9d/PM2200%20series%20User%20Manual/English/NHA2778902-12.pdf#page=88",
+        "https://stacks.cdc.gov/view/cdc/10775/cdc_10775_DS1.pdf#page=22"
       ],
       "read_date_utc": "2026-12-17",
       "upstream_measurements": null,
-      "scope": "Historical primary sensible-heat references; source wording counterevidence documented, no data refresh"
+      "scope": "Primary sinusoidal/sign-convention references, actual PDF cover identity checked; no domain-data refresh"
     },
     "publication": {
       "status": "verified_public",
-      "commit": "62a67bf262d2facb0120cf520f46733e2271e818",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50157157284",
-      "source_blob": "afb7cc014919e511b9c19f0c5bcb89fb7eaeae1f",
-      "test_blob": "31dbb5142942e3d6a81afda0ad2a524ae57a653d"
+      "commit": "12995d30421c3e59c23845980416901ef6590e14",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50169889285",
+      "source_blob": "2e526f7854f6f25675c54a88adb688a22635580e",
+      "test_blob": "a09299f67aeaf275c7bc976a8c099c3a93d424ca"
     },
     "attempts": {
-      "baseline": "missing-module import failed",
+      "baseline": "Wrong-root loader setup corrected; missing-module baseline failed",
       "implementation": 1,
       "repair": 0,
       "connector": "403 once/no retry",
@@ -704,37 +702,24 @@
     },
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No measurement/uncertainty/physical verification"
+      "No measured waveform/true-PF/harmonic or physical verification",
+      "New324 deployed runtime pending; prior21:07 report ran318"
     ],
-    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50157742025",
-      "publication_commit": "d13e3d6b5f12775010e65f364ee33f6baf118dec",
-      "runtime_blob": "9569540cc9485bfecf757dedc991b90cac0373d5",
-      "checked_at": "2026-12-17T21:07:14.903676+00:00",
-      "inspected_revision": "587aa580e9c9afc3f62785fe3341e70b86c8d0e7",
-      "product_tests": 318,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
-    }
+    "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee."
   },
   "current_run_health": {
     "checks": [
-      "Five fresh owned heads/instructions/checkpoints/runtime/latestCI inspected; issue search returned none",
-      "318 toolkit including6 new analytical/synthetic/actual CLI methods passed",
+      "Fresh five owned heads/instructions/state/runtime/latestCI inspected; no open issues returned",
+      "324 toolkit including6 new analytical/synthetic/actual CLI methods passed",
       "17 harness/69 isolated workbook/22 inventory tests passed",
-      "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
-      "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
-      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed",
-      "Fresh deployed318 product/17 harness passed; actual publication receipt and report bytes at exact commit verified"
+      "Actual CLI80kW PF0.8 lagging gives100kVA and+60kvar",
+      "Published source/test hashes match checked bytes; hosted324 CI50169889285 passed",
+      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed"
     ],
     "source_freshness": "Offline synthetic behavior only; no domain data refresh",
-    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
+    "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee.",
     "blockers": [
-      "Connector403; authorized signed-in browser works"
+      "Connector403; authorized browser works"
     ]
   }
 }
