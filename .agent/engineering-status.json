@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T11:16:08.286Z",
+  "checked_at": "2026-12-17T11:21:03.899Z",
   "status": "checked_no_change",
-  "inspected_revision": "1e59b84289bacea0693130200be06795892c3a10",
+  "inspected_revision": "77068d1001948ad0880542a211410d7329d03685",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -16,9 +16,9 @@
       "scope": "Unchanged269 toolkit/17 harness passed. Assigned workbook improvement59 tests/CLI passed; its exact source/test hashes and hosted59 CI50039341437 verified."
     },
     {
-      "name": "runtime_inspection",
+      "name": "deployed_runtime",
       "result": "passed",
-      "scope": "Prior10:15:12UTC toolkit runtime269/17 remains actual earlier execution, partial solely missing separate threat checkpoint. Fresh assigned deployed follow-up pending; no new upstream data."
+      "scope": "Manual50040539583 passed269 product/17 harness. Actual repository-scoped VERIFIED_PUBLICATION and exact-commit report inspected. Engineering fresh checked_no_change age145.864104seconds; overall partial solely missing separate threat-intel checkpoint. Assigned workbook50040664710 passed59/17 with isolated install0; inventory50040439445 passed18/17. Manual dispatch does not establish scheduled continuity or upstream freshness."
     }
   ],
   "source_freshness": {
@@ -135,14 +135,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50029248351",
-      "publication_commit": "95bace60656b605934098107ba0e127fd029d8fb",
-      "runtime_blob": "d9e582cc66a870253e80863a5c69ea361c92324b",
-      "checked_at": "2026-12-17T10:15:12.876857+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50040539583",
+      "publication_commit": "77068d1001948ad0880542a211410d7329d03685",
+      "runtime_blob": "fae3c5379393e520a4449768b2a93a82f79a4e1a",
+      "checked_at": "2026-12-17T11:18:34.150104+00:00",
       "status": "partial",
       "product_tests": 269,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
+      "publication_receipt": "Actual repository-scoped log receipt and exact-commit report inspected; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -553,7 +553,7 @@
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Workbook source/test and hosted59 verified, toolkit continuation advanced; toolkit code unchanged. New deployed follow-up pending."
+    "scope": "Workbook exact source/test and hosted59 verified; toolkit handoff/checkpoint and deployed269 runtime verified. Toolkit code unchanged; no new data freshness or release object."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -562,7 +562,8 @@
   ],
   "lessons": [
     "Root identity does not establish child identity; explicit bounded schema policy preserves known unknowns.",
-    "Checkpoint freshness cannot establish runtime or upstream-data freshness."
+    "Checkpoint freshness cannot establish runtime or upstream-data freshness.",
+    "Select the exact owner/repository receipt because harness tests emit example publication logs."
   ],
   "next_task": "Implement an offline Modbus03/04 response-PDU decoder with explicit request function/quantity, exact byte-count/length validation and preserved exception responses; verify the official protocol source and synthetic/actual CLI cases. No ADU/CRC/network polling or device writes.",
   "task_graph": {
@@ -570,13 +571,15 @@
       "fresh_owned_health",
       "269_product_17_harness",
       "verified_workbook_child_node",
-      "durable_continuation"
+      "durable_continuation",
+      "three_assigned_deployed_reports_receipts_verified"
     ],
-    "next": "verify_assigned_runtime_reports_then_offline_Modbus_response_PDU"
+    "next": "offline_Modbus_response_PDU"
   },
   "attempts": {
     "connector": "One expected-SHA probe403 in assigned workbook, no retry; CLI unauthenticated/browser plugin unavailable.",
     "checks": "269 toolkit/17 harness passed. Workbook wrong-directory repeat import errors corrected and59 exact-source tests passed.",
-    "browser": "Signed-in publication succeeded after one generic toolkit file-edit failure; fresh editor recovered unchanged checkpoint before retry. Other owners untouched."
+    "browser": "Signed-in publication succeeded after one generic toolkit file-edit failure; fresh editor recovered unchanged checkpoint before retry. Other owners untouched.",
+    "receipts": "Initial generic log parser selected a harness example hash and404; repository-scoped parsing then verified actual reports. No success claim from fixture."
   }
 }
