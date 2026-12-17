@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0
+
+- Add offline commissioning evidence-reference coverage, explicit missing/conflicting bindings and ambiguity rejection. Eight new synthetic/CLI methods,213 product tests; declared coverage does not validate file bytes or evidence acceptance.
+
 ## 0.24.0
 
 - Add offline maintenance due-date bookkeeping with explicit UTC calendar days, missing-evidence unknown states and strict validation. Seven new synthetic/CLI methods,205 product tests; no interval recommendations or dispatch.
