@@ -1,5 +1,25 @@
 # Infrastructure Toolkit
 
+## Offline sinusoidal power triangle
+
+Python3.10+, stdlib, existing MIT. Save the following as power.json:
+
+```json
+{"real_kw":80,"displacement_pf":0.8,"reactive_direction":"lagging","sinusoidal":true}
+```
+
+Run `python3 power_triangle.py power.json`, or call `power_triangle.calculate(document)`. The synthetic example gives100 kVA apparent power, +60 kvar reactive power and an assumed36.86989764584401 degree lag angle. Test with `python3 -m unittest discover -s tests`.
+
+Exact keys shown above are required. real_kw is finite non-boolean nonnegative import/load real power; displacement_pf is a finite non-boolean magnitude in(0,1]. reactive_direction is leading or lagging; sinusoidal must be literal true. A signed vendor PF register cannot be supplied directly: determine its magnitude and separate direction from documented meter conventions. The explicit assumption is a declaration, not waveform verification.
+
+For sinusoidal voltage/current, S=P/pf, |Q|=S*sqrt((1-pf)*(1+pf)), and |angle|=acos(pf) in degrees. Positive real power means consumed/imported load; Q is positive for lagging/inductive and negative for leading/capacitive under this documented convention. This is a Q convention, not a signed-PF register convention. Unity PF produces exactly zero Q/angle. The factored expression avoids subtracting squared powers near unity and overflow from squaring huge powers. Finite positive outputs are required for nonzero real power; a nonunity Q that underflows to zero rejects. Binary floating-point results are estimates, not interval arithmetic.
+
+At zero real power all power components are zero and phase_angle_deg_assumed is null. Supplied PF/direction remain labeled assumptions; zero load cannot identify measured PF or angle. PF0 is excluded, so pure reactive loads and export/generation quadrants are outside scope. CLI0 means valid calculation; CLI2 fixed private diagnostic/no partial JSON for read/UTF8/duplicate-key/schema/domain/4MiB failures. Input is not mutated.
+
+Use only the stated sinusoidal model: true PF may include harmonic distortion and cannot generally be substituted for displacement PF to infer Q from this triangle. No waveform/harmonic/imbalance/phase aggregation, measurement/sign-convention inference, frequency/current/voltage/capacitor sizing, protection, tariff, power-quality/capacity/code compliance, physical validity or operating approval. No equipment/network access or writes. Existing AC-capacity contract is unchanged and not automatically integrated.
+
+Primary references read2026-12-17: [Schneider EasyLogic PM2200 manual NHA2778902-12 printed87-89](https://www.productinfo.schneider-electric.com/pm2200/5afc2b5546e0fb00011e5e9d/PM2200%20series%20User%20Manual/English/NHA2778902-12.pdf#page=88), units, load quadrants, true versus displacement PF and differing signed PF conventions; [Bureau of Mines RI9029(1986), Waveform Analysis of Electric Furnace Arcs as a Diagnostic Tool, appendixC printed17-18 equationsC2-C8](https://stacks.cdc.gov/view/cdc/10775/cdc_10775_DS1.pdf#page=22), sinusoidal P/Q relations and nonsinusoidal counterexample. The search metadata title for the latter differs from its PDF cover; the cover title/revision were used. Only technical facts referenced; no upstream prose/code/figures/tables/paid standards/private site materials copied. Original schema/code/synthetic fixtures MIT; upstream rights retained. Historical references/read times are not source-data freshness or current equipment validity; no API credentials/rates/live integration.
+
 ## Offline independent stream heat-balance comparison
 
 Python3.10+, stdlib, existing MIT. Run `python3 stream_balance.py balance.json`, or call `stream_balance.calculate(document)`. Example balance.json:
