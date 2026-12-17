@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0
+
+- Add offline ideal parallel/counterflow terminal-temperature LMTD and required UA calculation with explicit Celsius/kW units, positive local approaches and equal/near-equal limiting behavior.
+- Seven analytical/synthetic/actual CLI methods;312 toolkit and17 harness tests pass. No flow/enthalpy balance, correction-factor, physical sizing, measurement verification or equipment access claim. Original MIT/std lib; existing APIs/dependencies/actions unchanged.
+
 ## 0.39.0
 
 - Add offline single-snapshot mining J/TH calculation with explicit AC boundary and matched-interval assertion. Missing/unmatched/zero readings remain distinct unavailable states.
