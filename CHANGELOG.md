@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0
+
+Add offline independent hot/cold sensible duties, signed residual and explicit inclusive absolute tolerance with zero-flow/zero-temperature-change states. Six analytical/synthetic/actual CLI methods;318 toolkit and17 harness tests pass. No field/uncertainty verification, phase change, UA inference or equipment access. Original MIT/std lib; existing APIs/dependencies/workflows unchanged.
+
 ## 0.40.0
 
 - Add offline ideal parallel/counterflow terminal-temperature LMTD and required UA calculation with explicit Celsius/kW units, positive local approaches and equal/near-equal limiting behavior.
