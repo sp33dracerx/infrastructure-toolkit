@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T10:16:07.360Z",
-  "status": "changed_verified",
-  "inspected_revision": "95bace60656b605934098107ba0e127fd029d8fb",
+  "checked_at": "2026-12-17T11:16:08.286Z",
+  "status": "checked_no_change",
+  "inspected_revision": "1e59b84289bacea0693130200be06795892c3a10",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
+      "scope": "Fresh five owned heads/AGENTS/state/issues/latest CI inspected; assigned CI/issues clear, ERCOT issue1/partial and stale queue/missing threat checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "269 product/17 harness passed first functional run;6 new analytical/synthetic/actual CLI0/2 methods. Documented CLI suggestion10 verified. Signed position, reservation shortfalls, pack boundaries, exact integer bounds, immutable ordering and private-error checks passed."
+      "scope": "Unchanged269 toolkit/17 harness passed. Assigned workbook improvement59 tests/CLI passed; its exact source/test hashes and hosted59 CI50039341437 verified."
     },
     {
-      "name": "publication",
+      "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Parts source/test hashes match checked bytes; hosted269 CI50028772064 passed. README/CHANGELOG0.33.0/HANDOFF public."
-    },
-    {
-      "name": "current_toolkit_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual50029248351 passed269 product/17 harness. VERIFIED_PUBLICATION and exact-commit report inspected; engineering fresh changed_verified age74.755857seconds. Overall partial solely missing separate threat-intel checkpoint. Existing workbook/inventory09:11UTC53/18 plus17 harness/isolated install0 remain prior passing executions under2h; no new local suites or upstream data refresh. Manual run does not guarantee scheduled continuity."
+      "scope": "Prior10:15:12UTC toolkit runtime269/17 remains actual earlier execution, partial solely missing separate threat checkpoint. Fresh assigned deployed follow-up pending; no new upstream data."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-17",
-    "scope": "Primary inventory terminology/timing context read; no stock/demand/receipt measurements refreshed."
+    "upstream_fetch": null,
+    "scope": "Toolkit code unchanged; health/local behavior and assigned workbook coordination only. No new domain source-data freshness."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -548,11 +543,17 @@
       "runtime_publication_commit": "95bace60656b605934098107ba0e127fd029d8fb",
       "runtime_blob": "d9e582cc66a870253e80863a5c69ea361c92324b",
       "runtime_checked_at": "2026-12-17T10:15:12.876857+00:00"
+    },
+    "workbook_child_policy": {
+      "repository": "https://github.com/sp33dracerx/excel-copy/commit/04102789f07b8f7f6c5047955eb2473af0b3ba21",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50039341437",
+      "product_tests": 59,
+      "scope": "Full source ledger and acceptance evidence retained in workbook HANDOFF."
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Parts source/test hashes, hosted269 CI50028772064, README/CHANGELOG/HANDOFF and deployed269 runtime50029248351 verified. No release object or live stock validation."
+    "scope": "Workbook source/test and hosted59 verified, toolkit continuation advanced; toolkit code unchanged. New deployed follow-up pending."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -560,24 +561,22 @@
     "No purchasing, forecasting, dispatch or equipment authorization."
   ],
   "lessons": [
-    "Signed inventory position must preserve unmet commitments; incoming quantities do not become available now.",
-    "Identical on-order labels can have opposite direction across systems; define schema rather than imply ERP mapping."
+    "Root identity does not establish child identity; explicit bounded schema policy preserves known unknowns.",
+    "Checkpoint freshness cannot establish runtime or upstream-data freshness."
   ],
-  "next_task": "Rotate to excel-copy: investigate --strict-sheet-references acceptance of a valid worksheet root containing foreign-namespace sheetData/row/c elements. Add a minimal synthetic regression, define a bounded supported child-structure policy before implementation, preserve default behavior/source immutability/no-clobber output, and verify actual CLI. No full schema or hostile-resource guarantee.",
+  "next_task": "Implement an offline Modbus03/04 response-PDU decoder with explicit request function/quantity, exact byte-count/length validation and preserved exception responses; verify the official protocol source and synthetic/actual CLI cases. No ADU/CRC/network polling or device writes.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_inventory_counterexamples",
-      "whole_unit_position_pack_contract",
-      "269_product_17_harness_CLI",
-      "public_hashes_hosted269",
-      "deployed269_runtime_receipt_verified"
+      "269_product_17_harness",
+      "verified_workbook_child_node",
+      "durable_continuation"
     ],
-    "next": "workbook_child_namespace_regression_investigation"
+    "next": "verify_assigned_runtime_reports_then_offline_Modbus_response_PDU"
   },
   "attempts": {
-    "connector": "Expected-SHA same-content probe403 once, no retry; CLI unauthenticated/browser plugin unavailable.",
-    "implementation": "First functional269/17 passed; no repair.",
-    "browser": "Signed-in publication succeeded after expired handle/current inventory recovery; no access/identity/history changes."
+    "connector": "One expected-SHA probe403 in assigned workbook, no retry; CLI unauthenticated/browser plugin unavailable.",
+    "checks": "269 toolkit/17 harness passed. Workbook wrong-directory repeat import errors corrected and59 exact-source tests passed.",
+    "browser": "Signed-in publication succeeded after one generic toolkit file-edit failure; fresh editor recovered unchanged checkpoint before retry. Other owners untouched."
   }
 }
