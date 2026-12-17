@@ -1,5 +1,35 @@
 # Infrastructure Toolkit
 
+## Offline spare-parts stock and reorder planner
+
+Python3.10+, standard library only, existing project MIT license. From this repository run `python3 parts_stock.py parts.json`; API `parts_stock.plan(document)`. Save this original synthetic parts.json:
+
+```json
+{"items":[{"id":"synthetic_part","on_hand":10,"reserved":3,"on_order":2,"lead_time_demand":12,"safety_stock":4,"pack_size":5}]}
+```
+
+Returns available_now7, inventory_position9, target_position16, lead_time_demand_shortfall3, unrounded_reorder7, suggested_reorder10, pack_excess3 and projected_position_after_reorder19. No order is placed. Root requires exactly items, a list of1..10000 records. Each record has exactly the seven fields shown. Unique case-sensitive id is1..64 ASCII letters/digits/underscore/hyphen. Every quantity is an integer0..10^12 except pack_size1..10^12; bool, floats, strings, null and unknown fields reject. These are software bounds, not procurement limits. All quantities for an item use one caller-defined whole-unit stock unit. No fractional rates, units conversion, costing or aggregation across different items. If demand estimation is fractional, the caller must choose and document a whole-unit rounding convention before input.
+
+on_hand means usable physical stock now, after caller exclusions for damaged/quarantined/noninterchangeable items. reserved means existing committed demand, including any uncovered commitments; it may exceed on_hand. on_order means incoming quantities the caller assumes will arrive within the planning horizon, not stock available now. lead_time_demand means additional expected horizon demand, EXCLUDING already reserved commitments to avoid double counting. safety_stock is an explicit desired remaining buffer; it is not predicted or statistically sized. pack_size is the supplier whole-unit order multiple. Input values, compatibility, stock counts, demand and arrival assumptions are unverified.
+
+| Output/policy | Formula |
+| --- | --- |
+| Available now | max(0,on_hand-reserved) |
+| Uncovered reservations now | max(0,reserved-on_hand) |
+| Signed inventory position | on_hand+on_order-reserved |
+| Target position | lead_time_demand+safety_stock |
+| Horizon shortfall before new reorder | max(0,lead_time_demand-inventory_position) |
+| Unrounded reorder | max(0,target_position-inventory_position) |
+| Suggested reorder | ceil(unrounded_reorder/pack_size)*pack_size |
+| Pack excess | suggested_reorder-unrounded_reorder |
+| Projected position after reorder | inventory_position+suggested_reorder |
+
+All arithmetic and ceiling use exact integers. At target or above, no reorder; below target, suggest enough whole packs to meet target. Signed position is NEVER clamped before calculating shortages or reorder. For on_hand1/reserved10/on_order2/demand3/safety2/pack1, position-7 yields reorder12. Clamping position to0 would understate it by7. Incoming stock may eliminate a horizon reorder while uncovered_reservations_now remains positive. The shortfall includes outstanding commitments when position is negative; it is not a count of only new demand. Projected position assumes both existing and suggested incoming quantities arrive, not a delivery promise. No within-horizon receipt/consumption ordering, dates, warehouse transfers, multi-location pooling, backorder aging, substitution, expiration/lot tracking, minimum orders beyond pack multiples, capacity/cash constraints, optimization, failure rates or service-level guarantee. No purchasing, ERP integration, dispatch or equipment operations. planning_only true, stock_verified/arrival_timing_verified/orders_placed false; equipment_authorization none.
+
+Rows sort by id; input unchanged. CLI success0 emits JSON even when shortages exist; inspect the fields. Invalid/unreadable/non-UTF8/duplicate-key/schema/over4MiB input exits2 with fixed diagnostic and no partial JSON. API raises ValueError. Existing readiness identifier/JSON helpers reused unchanged; no dependencies, license or workflow pin changes. Six analytical/synthetic/actual CLI0/2 methods and269 product/17 harness tests passed locally. Tests cover over-reservation, on-order versus immediate availability, exact thresholds, pack boundaries, large integers, deterministic ordering, malformed data and private-error exclusion. No live stock/procurement validation.
+
+Primary context read2026-12-17UTC: [Microsoft inventory on-hand list](https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list), physical/reserved/expected distinctions; [safety stock fulfillment](https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment), buffers and procurement timing. Microsoft uses On order for outbound quantities and Ordered in total for incoming quantities, unlike this original schema's explicitly incoming on_order. No Dynamics field mapping or compatibility claim. These references supply terminology/counterexamples only; policy, formulas, code and fixtures are original, not the vendor planning engine. Technical links only, no upstream prose/code/tables/private inventory copied or redistributed. Existing MIT covers original code; source rights remain upstream. Public rendered text was readable despite generic authorization banners; no restricted access attempted. No service credentials/rate limits or measurement/publication freshness claim.
+
 ## Offline two-stream sensible mixing
 
 Python3.10+, standard library only, existing project MIT license. From this repository run `python3 mixing.py mixing.json`. API: `mixing.mix(document)`. Save this original synthetic mixing.json:
