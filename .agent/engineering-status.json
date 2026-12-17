@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T22:15:45.176Z",
-  "status": "changed_verified",
-  "inspected_revision": "278655802c51c29b4090e79f6bf0d5065a1061a7",
+  "checked_at": "2026-12-17T23:15:14.553Z",
+  "status": "checked_no_change",
+  "inspected_revision": "9d08e8922810479add2826dc82fc95d1a230758b",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee.",
+  "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -723,18 +723,19 @@
   },
   "current_run_health": {
     "checks": [
-      "Fresh five owned heads/instructions/state/runtime/latestCI inspected; no open issues returned",
-      "324 toolkit including6 new analytical/synthetic/actual CLI methods passed",
-      "17 harness/69 isolated workbook/22 inventory tests passed",
-      "Actual CLI80kW PF0.8 lagging gives100kVA and+60kvar",
-      "Published source/test hashes match checked bytes; hosted324 CI50169889285 passed",
-      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed",
-      "Fresh deployed324 product/17 harness passed; actual receipt and public report bytes verified at exact commit"
+      "Fresh owned head/instructions/state/latestCI/runtime inspected; no open issue returned",
+      "324 toolkit and17 harness tests passed",
+      "22:14 deployed324/17 report inspected; partial solely separate missing threat-intel checkpoint",
+      "Inventory query policy published with27 passing tests; handoff in Scepscrap/HANDOFF.md"
     ],
-    "source_freshness": "Offline synthetic behavior only; no domain data refresh",
-    "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee.",
+    "source_freshness": "Offline synthetic checks only; no domain data refresh",
+    "publication": "Engineering heartbeat only; toolkit code unchanged",
+    "unresolved_gaps": [
+      "Separate missing threat-intel checkpoint remains owner scope"
+    ],
+    "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
     "blockers": [
-      "Connector403; authorized browser works"
+      "Connector403; authorized browser publishing works"
     ]
   }
 }
