@@ -1,5 +1,38 @@
 # Infrastructure Toolkit
 
+## Offline exchanger terminal LMTD and UA
+
+Python3.10+, stdlib only, existing MIT. From this repository, API heat_exchanger.calculate(document):
+
+```sh
+python3 heat_exchanger.py exchanger.json
+python3 -m unittest discover -s tests -p test_heat_exchanger.py
+```
+
+Save this original synthetic exchanger.json:
+
+```json
+{"arrangement":"counterflow","hot_in_c":80,"hot_out_c":50,"cold_in_c":20,"cold_out_c":40,"heat_kw":100}
+```
+
+Returns terminal_differences_k[40,30], lmtd_k approximately34.760595 and ua_kw_per_k approximately2.876821. heat_kw is supplied heat-transfer DUTY, not electrical input or a verified measured balance. Root requires exactly the six fields shown. arrangement is counterflow or parallel only. All five numerical fields must be finite int/float excluding bool/string/null. Temperatures are absolute Celsius at least-273.15; heat_kw must be positive. Hot inlet must exceed hot outlet and cold outlet exceed cold inlet. Equality/no stream temperature change is deliberately unsupported by this sensible-only policy. Zero duty rejects. No Kelvin/Fahrenheit conversion or guessed units. Input remains unchanged.
+
+| Layout | First end difference | Second end difference |
+| --- | --- | --- |
+| counterflow | hot_in_c-cold_out_c | hot_out_c-cold_in_c |
+| parallel | hot_in_c-cold_in_c | hot_out_c-cold_out_c |
+
+Both local end differences must be finite and strictly positive. Zero approach/pinch or local sign reversal rejects. A counterflow cold outlet warmer than the hot outlet can pass because they are opposite ends; the same temperatures can reject in parallel flow. Labels do not establish that an installed device has this topology. Differences in Celsius numerically equal kelvin differences. Define positive ends a,b. LMTD=(a-b)/ln(a/b), with exact equal-input limit LMTD=a. UA=heat_kw/LMTD has kW/K units. UA is a combined overall conductance, NOT U, area, nameplate capacity, effectiveness, efficiency or a sizing/operation approval. A known area or heat-transfer coefficient is not inferred. Terminal differences are reported in layout order; internal sorting for logarithmic evaluation does not relabel streams.
+
+This ideal steady single-pass, sensible two-stream model assumes representative temperatures, no phase change, negligible external heat exchange, and applicable overall conductance. It does not validate stream mass/enthalpy balances or duty consistency, fluid compatibility/properties, phase stability, pressure, fouling, heat losses, measured uncertainty, maximum/minimum temperatures, flow limits, pressure drop, pump power, internal profiles or exchanger ratings. No crossflow/multipass correction factor, geometry, area sizing, transient simulation, controls or equipment access. Other layouts need their own correction/model; this tool applies no implicit F factor. No network/device calls or operational authorization. physical_validity_verified and equipment_access remain false.
+
+Float arithmetic is used. Equal differences take the analytic limit; near-equal differences use log1p to avoid subtracting nearly equal logarithms. Wide differences use a difference of logarithms to avoid overflowing their ratio. Positive result overflow/underflow-to-zero rejects; floating error is not bounded or certified interval arithmetic. A representable computed difference can lose information already rounded in its temperatures. No claim of precision beyond supplied data.
+
+CLI0 gives a valid calculation; API raises ValueError and CLI2 gives a fixed private diagnostic/no partial JSON on schema/numeric/read/UTF8/duplicate-key/over4MiB failures. Seven new analytical/synthetic/actualCLI0/2 methods and312 toolkit tests pass locally;17 harness checks pass. Exact public bytes and hosted/deployed evidence are recorded separately in engineering-status.
+
+Primary references read2026-12-17UTC: https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=75 , DOE-HDBK-1018/1-93 Rev0 ModuleME-02 printed7-8 equations2-1/2-2 (terminal pairing/log mean and overall conductance); https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58 , DOE-HDBK-1012/2-92 Rev0 ModuleHT-02 printed36 (heat balance versus UA relation). Historical references, not current equipment rules; URL folder/crawler dates do not establish document freshness. SI conversion/policy/schema/code/fixtures are original. Technical formulas referenced only; no upstream prose/code/figures/tables/paid standards or private site data redistributed. Original code covered by project MIT, upstream rights retained. No dependency/license/workflow/shared harness change, API credentials/rate limits/live measurements or source-data refresh.
+
+
 ## Offline mining hash/power energy intensity
 
 Python3.10+, standard library only, existing MIT license. Run from this repository; API mining_efficiency.calculate(document):
