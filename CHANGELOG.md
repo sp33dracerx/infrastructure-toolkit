@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0
+
+Add offline sinusoidal load power triangle with explicit displacement PF, leading/lagging convention, zero-load unknown angle and stable near-unity Q. Six analytical/synthetic/actual CLI methods;324 toolkit/17 harness tests pass. No harmonic/measurement/protection/capacity or equipment access claim. Original MIT/std lib; existing APIs/dependencies/workflows unchanged.
+
 ## 0.41.0
 
 Add offline independent hot/cold sensible duties, signed residual and explicit inclusive absolute tolerance with zero-flow/zero-temperature-change states. Six analytical/synthetic/actual CLI methods;318 toolkit and17 harness tests pass. No field/uncertainty verification, phase change, UA inference or equipment access. Original MIT/std lib; existing APIs/dependencies/workflows unchanged.
