@@ -1,39 +1,34 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:21:07.487Z",
+  "checked_at": "2026-12-17T02:12:38.567Z",
   "status": "changed_verified",
-  "inspected_revision": "9aeeb5d2f01d6d7f96ae68cbd803ed81848048fc",
+  "inspected_revision": "b8db69ed458136994d54d26b96caca60dbc32aa7",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected; no assigned issues/failures; ERCOT issue1 and stale queue checkpoint owner scope."
+      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected; no assigned issues/failures. ERCOT issue1 and stale queue owner scope."
     },
     {
-      "name": "pump_power",
+      "name": "water_balance",
       "result": "passed",
-      "scope": "221 local product tests,8 new analytical/actual CLI0/2 methods,17 harness passed. Public source/test hashes match checked bytes; hosted221 run49949362518 passed. README actual CLI5000W/4000W loss passed."
+      "scope": "229 local product tests,8 new analytical/generated/actual CLI0/2 methods and17 harness passed. Public source/test hashes match checked bytes; hosted229 CI49957123677 and README CLI50L unmet/final0L verified."
     },
     {
       "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Earlier00:58UTC workbook47/17 and inventory13/17 reports inspected, all passed; workbook isolated install0. Current toolkit221 execution recorded separately; earlier checks retain actual timestamps."
-    },
-    {
-      "name": "current_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual49949665192 passed221 product/17 harness; actual VERIFIED_PUBLICATION receipt and exact-commit runtime bytes inspected. Fresh engineering; partial solely missing separate threat-intel checkpoint. Shared pin unchanged. Manual execution does not establish scheduled continuity."
+      "scope": "Earlier toolkit01:20UTC221/17 and workbook/inventory00:58UTC47/13 plus17 harness reports inspected, all product checks passed and workbook isolated install0. New229 toolkit deployed follow-up pending; toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "Three KSB primary pages read; no device/upstream measurements or equipment validation."
+    "scope": "Official USGS/USBR primary conservation context read. No device/upstream data or physical irrigation validation."
   },
   "evidence": {
-    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49949362518",
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
     "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49949665192",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
@@ -264,7 +259,7 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-17T00:31:23.085469+00:00",
+      "ercot_mcp_checked_at": "2026-12-17T01:30:24.713548+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
       "scope": "Owner states inspected partial; queue checkpoint stale. No ERCOT or threat-intel edits."
     },
@@ -377,11 +372,28 @@
       ],
       "review_date": "2026-12-17",
       "live_validation": false
+    },
+    "water_balance": {
+      "commit": "b8db69ed458136994d54d26b96caca60dbc32aa7",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
+      "blobs": {
+        "water_balance.py": "9c10a9ccb47e0edd73a53f7139a175a9ffb82534",
+        "tests/test_water_balance.py": "90ab6d9f3a76cb30f2a103fdcaa75319b3594956"
+      },
+      "product_tests": 229,
+      "new_methods": 8,
+      "harness_tests": 17,
+      "sources": [
+        "https://www.usgs.gov/publications/water-budgets-foundations-effective-water-resources-and-environmental-management",
+        "https://www.usbr.gov/tsc/techreferences/mands/wmm/chap13_08.html"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Offline pump power/tests/README/changelog/handoff",
-    "verification": "Public source/test hashes, hosted221 and deployed221/17 verified; exact receipt/report inspected. Three assigned engineering checkpoints published and exact-head verified. No domain-source/equipment freshness claim."
+    "scope": "Offline water balance/tests/README/changelog/handoff",
+    "verification": "Public source/test hashes and hosted229 verified; new229 deployed follow-up pending; prior receipts retained."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -414,22 +426,23 @@
     "Count-consistent declared words do not establish wire framing, request association or authentic origin.",
     "Calendar consistency and a completion reference do not establish maintenance performance or interval suitability.",
     "Complete declared evidence coverage can coexist with failed tasks and nonexistent or unauthenticated files.",
-    "Zero hydraulic output does not establish zero energized input; pump-set efficiency cannot be double counted as pump-only."
+    "Zero hydraulic output does not establish zero energized input; pump-set efficiency cannot be double counted as pump-only.",
+    "Exact volume accounting does not establish continuous hydraulic timing or physically feasible irrigation."
   ],
-  "next_task": "Implement an offline tank and irrigation water-balance simulator with explicit litres, timestep duration, inflow and withdrawal requests, pump-flow limits, initial/capacity bounds, overflow and unmet demand. Use deterministic conservation and synthetic/actual CLI tests. No sensor/network reads or actuation.",
+  "next_task": "Extend Scepscrap offline HTML inventory with deterministic per-reason rejection counts while preserving existing aggregate rejection and successful URL semantics. Distinguish missing/duplicate href, invalid URL, outside-origin and non-PEM suffix cases using synthetic/actual CLI tests. No fetching or certificate trust claims.",
   "task_graph": [
     "fresh owned state",
-    "primary pump power boundaries",
-    "explicit SI and duty efficiencies",
-    "221 product/17 harness/CLI0/2",
+    "primary conservation context",
+    "explicit fill-spill-withdraw policy",
+    "229 product/17 harness/CLI0/2",
     "privacy/license/source review",
-    "public hashes/hosted221",
-    "deployed221/17 exact receipt verified",
-    "water balance next"
+    "public hashes/hosted229",
+    "deployed follow-up",
+    "inventory diagnostics next"
   ],
   "attempts": {
     "connector": "403 once, no identical retry",
-    "implementation": "First functional221 and17 harness passed, no repair",
-    "browser": "Authorized UI, transient upstream reset recovered with one reload"
+    "implementation": "First functional229 and17 harness passed, no repair",
+    "browser": "Authorized signed-in UI after kernel recovery"
   }
 }
