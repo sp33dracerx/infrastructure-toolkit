@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.0
+
+Add offline deficiency closure bookkeeping linked to current retest revisions and evidence references. Preserve open items and rejected claims, including stale revisions and unresolved prerequisites. Eight synthetic/actual CLI methods;250 product tests. No authenticated closure or equipment authorization.
+
 ## 0.29.0
 
 Add offline cgminer POOLS normalization with response-local indices, reported status and optional share counters. Explicit missing values and output allowlist omit connection/worker fields. Six synthetic/actual CLI methods;242 product tests. No polling or identity/freshness/health claim.
