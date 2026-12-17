@@ -1,5 +1,38 @@
 # Infrastructure Toolkit
 
+## Offline service work-order histories
+
+Run from a Python3.12+ repository checkout with no dependency installation:
+
+~~~sh
+python work_orders.py history.json
+python -m unittest discover -s tests -p test_work_orders.py
+~~~
+
+A minimal runnable history.json:
+
+~~~json
+{"orders":[{"id":"WO_1","events":[{"state":"open","at":"2026-01-01T00:00:00Z","evidence":null}]}]}
+~~~
+
+CLI exits0 for any valid history, including unfinished work. Inspect all_closed and counts; this example returns open1/all_closed false. Invalid schema, transition, timestamp, evidence, read or UTF-8 input exits2 with fixed stderr and no partial JSON. Duplicate JSON fields reject. File input maximum4MiB. evaluate(document) also supports an in-memory document without changing it.
+
+This original local policy requires an initial open event. Only these subsequent transitions are accepted:
+
+| Current | Allowed next |
+| --- | --- |
+| open | assigned |
+| assigned | in_progress |
+| in_progress | resolved |
+| resolved | in_progress or closed |
+| closed | none |
+
+Every order is exactly id/events. Every event is exactly state/at/evidence. IDs are unique ASCII letters/digits/underscore/hyphen,1..64 characters. Orders1..1000, events1..100 per order,10000 total. Supplied array order is authoritative; events are never silently sorted. Timestamps must be real calendar dates in exact uppercase UTC YYYY-MM-DDTHH:MM:SSZ form, whole seconds, year0001..9999, strictly increasing within each order. Equal or reversed times, offsets, fractional seconds, leap seconds and inferred timezones reject. This restricted format is a policy choice; clocks/freshness/authorship are unverified.
+
+Evidence is null or trimmed nonblank text of1..2048 characters without ASCII controls/DEL. Each closed event requires its own non-null reference; earlier references cannot substitute. References remain opaque and are never opened. A resolved event may return to in_progress for rework; closed is terminal. No cancellation, pause, reassignment, reopening after closure, assignee identity, required work tasks, durations, parts, costs, signatures or repair acceptance are modeled. Output sorts orders by ID and reports state, event_count, last_at and closure_evidence_ref plus state counts/all_closed. The input retains the history. evidence_contents_verified, repair_verified and equipment_access remain false. Assignment is a label only. No dispatch, messages, billing, equipment access, energization approval or live integration.
+
+Primary context read2026-12-17UTC: [Microsoft work-order lifecycle](https://learn.microsoft.com/en-us/dynamics365/field-service/work-order-status-booking-status), updated2026-08-10, distinguishes service completion and subsequent review. [Posting guidance](https://learn.microsoft.com/en-us/dynamics365/field-service/post-work-order-invoice) also separates completion and financial posting. These sources provide process counterexamples/context, not this tool's transition rules or a vendor compatibility claim. The original schema/algorithm/synthetic fixtures use the project MIT license. No upstream code, prose, datasets, private histories or paid standards redistributed. Upstream rights remain upstream. No API credentials, service limits or upstream measurements; fetch time does not establish source-data freshness. Six new behavioral/actual CLI methods and287 local product tests pass, plus17 harness checks.
+
 ## Generator fuel-limited critical-load runtime
 
 Run python3 generator_runtime.py generator.json from this repository, Python3.10+ and standard library only, existing MIT license. API generator_runtime.runtime(document). Save this original synthetic generator.json:
