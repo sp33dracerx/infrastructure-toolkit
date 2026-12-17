@@ -1,5 +1,23 @@
 # Infrastructure Toolkit
 
+## Offline independent stream heat-balance comparison
+
+Python3.10+, stdlib, existing MIT. Run `python3 stream_balance.py balance.json`, or call `stream_balance.calculate(document)`. Example balance.json:
+
+```json
+{"hot":{"mass_flow_kg_s":2,"cp_kj_kg_k":4,"in_c":50,"out_c":40,"properties_note":"synthetic constant property"},"cold":{"mass_flow_kg_s":1,"cp_kj_kg_k":4,"in_c":20,"out_c":40,"properties_note":"synthetic constant property"},"tolerance_kw":0}
+```
+
+The synthetic example gives hot_heat_kw=80, cold_heat_kw=80, residual_kw=0 and within_tolerance=true. Independent duties use mass flow in kg/s times heat capacity in kJ/(kg K) times temperature change in K, yielding kW. Hot duty uses inlet minus outlet; cold duty uses outlet minus inlet. Residual is hot minus cold, so either sign is preserved. The comparison is abs(residual_kw)<=tolerance_kw using binary floating-point with no hidden epsilon or relative tolerance. A supplied tolerance is an original numerical policy, not uncertainty propagation, a standardized acceptance criterion or certification.
+
+Exact root keys hot/cold/tolerance_kw and exact stream keys shown above are required. Mass flow and tolerance must be finite non-boolean nonnegative numbers; heat capacity is positive. Finite Celsius temperatures must be at least-273.15, hot must cool or remain equal, cold must warm or remain equal. Property notes must be nonblank text up to2000 characters without ASCII controls/DEL; supply fluid composition and property temperature interval in real scenarios. Notes/properties are unverified; notes are not echoed. Explicit zero flow or zero temperature change gives zero duty. Otherwise nonpositive/nonfinite intermediate capacity or duty rejects, including underflow; extreme values may reject even if a rearranged product could be representable. Inputs are not mutated.
+
+CLI0 means a valid comparison was calculated, including mismatch; inspect within_tolerance. CLI2 returns a fixed diagnostic/no partial JSON for read/UTF8/duplicate-key/schema/domain/input-limit errors. Input limit4MiB. No missing/invalid readings are replaced with zero. Tests: `python3 -m unittest discover -s tests`.
+
+Assumes representative constant properties, steady single-phase sensible streams with consistent boundaries/times. No flow/temperature/property verification, calibration/uncertainty propagation, latent heat, heat-loss attribution, thermal storage, shaft work, pressure/kinetic/potential corrections, stream coupling, arrangement/pinch feasibility, UA/area inference or equipment rating/operating approval. Two matching zero duties are numerically within tolerance but do not prove useful heat exchange. Use the separate ideal LMTD tool only within its own documented assumptions; these tools are not automatically integrated. No network/device access or control.
+
+Primary references read2026-12-17: [DOE-HDBK-1012/2-92 Rev0 HT-02 printed36](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58) distinguishes stream energy balance and UA relation; [DOE-HDBK-1012/1-92 Rev0 HT-01 printed20-21](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL1.pdf#page=47) defines constant-pressure heat capacity and sensible versus latent heat. A nearby volume1 sentence mislabels the constant-property temperature-change expression as latent heat; the model explicitly excludes phase change and follows the sensible interpretation. Technical facts referenced only; no handbook prose/code/figures/tables/private site data redistributed. Original schema/code/synthetic fixtures under existing MIT. Historical source dates/URL folders/read times do not imply fresh measurements or current equipment validity; no credentials/API rate limits/live integration.
+
 ## Offline exchanger terminal LMTD and UA
 
 Python3.10+, stdlib only, existing MIT. From this repository, API heat_exchanger.calculate(document):
