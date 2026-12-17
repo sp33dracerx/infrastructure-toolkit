@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T07:20:54.668Z",
+  "checked_at": "2026-12-17T08:06:11.567Z",
   "status": "changed_verified",
-  "inspected_revision": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
+  "inspected_revision": "57bec262a51475c3c347fa3a5c59a6656e674ef1",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned nonarchived heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest CI clear; ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
+      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest CI clear; ERCOT issue1/stale queue and separate missing threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "250 product tests including8 new synthetic/actual CLI0/1/2 methods and17 harness passed. README actual CLI0/closed_supported verified. Input immutability, retained rejected claims, stale revision/prerequisite and fixed private-error checks passed."
+      "scope": "256 product/17 harness passed first functional run;6 new analytical/synthetic/actual CLI0/2 methods. Documented CLI1800rpm/2.5percent verified. Negative slip/zero rotor/opposite direction, invalid units/schema/numeric boundaries and input immutability checked."
     },
     {
       "name": "publication",
       "result": "passed",
-      "scope": "Public source/test blobs match checked bytes. Hosted250 CI49999085728 and final capability CI49999126838 passed. README/CHANGELOG0.30.0/HANDOFF published. No release object or live validation."
+      "scope": "Source3664eb775e219c1d2ff5bdfe805e2359bdac4df4/testf1376c11aad8d3a24a1e8a443dd5788d93728e65 match checked bytes; hosted256 CI50006508386 passed. README/CHANGELOG0.31.0/HANDOFF public."
     },
     {
-      "name": "current_deployed_runtime",
+      "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Manual49999598775 passed250 product/17 harness; VERIFIED_PUBLICATION and exact-commit runtime report verified. Engineering fresh age109.516479s changed_verified. Overall partial solely missing separate threat-intel checkpoint. Workbook53/17 with isolated installation and inventory18/17 fresh runs independently passed. Manual dispatch is not evidence of scheduled continuity."
+      "scope": "Existing toolkit07:19UTC250, workbook07:23UTC and inventory07:26UTC deployed checks passed. These are earlier executions; new256 toolkit follow-up pending. No local workbook/inventory suite claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "WBDG legacy primary process context read; current endpoint unreadable. No upstream dataset/field evidence refreshed."
+    "scope": "Primary DOE formula references read; no field/source-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -488,38 +488,51 @@
       "runtime_publication_commit": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
       "runtime_blob": "d368c7bff5175bf80a05f7bcf43868e251909eb2",
       "runtime_checked_at": "2026-12-17T07:19:16.678479+00:00"
+    },
+    "motor_speed": {
+      "commit": "57bec262a51475c3c347fa3a5c59a6656e674ef1",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50006508386",
+      "blobs": {
+        "motor_speed.py": "3664eb775e219c1d2ff5bdfe805e2359bdac4df4",
+        "tests/test_motor_speed.py": "f1376c11aad8d3a24a1e8a443dd5788d93728e65"
+      },
+      "tests": 256,
+      "new_methods": 6,
+      "harness_tests": 17,
+      "sources": [
+        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf",
+        "https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Deficiency closure source/test hashes, hosted250 CI49999085728/final49999126838, README/CHANGELOG/HANDOFF and deployed250 runtime49999598775 verified. No release object or live validation."
+    "scope": "Motor source/test hashes, hosted256, docs/changelog/handoff verified. Fresh256 deployed follow-up pending. No release object."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Closure/evidence/acceptance are metadata, not authenticated or engineering substance validation.",
-    "No commissioning completeness, certification or equipment authorization."
+    "Supply frequency/poles/rotor speed/direction are unverified assertions.",
+    "No motor efficiency, torque, VFD setting, physical suitability or operational authorization."
   ],
   "lessons": [
-    "Preserve closed claims and rejection reasons; a superseded pass cannot support current closure.",
-    "Effective current prerequisite acceptance constrains closure; evidence presence does not authenticate it."
+    "Cross-check variable labels against examples and another primary source; supply fundamental frequency differs from rotor current and PWM carrier."
   ],
-  "next_task": "Implement an offline motor synchronous-speed and slip calculator with explicit frequency in Hz, even pole count and measured rpm, signed slip, unit/domain checks and synthetic/actual CLI tests. No torque, efficiency, motor suitability or drive-setting validation; no equipment access.",
+  "next_task": "Implement an offline two-stream sensible mixing balance with explicit mass flows kg/s, heat capacities kJ/(kg K) and inlet temperatures Celsius, energy-weighted outlet temperature, zero-total heat-capacity-rate rejection and analytical/actual CLI tests. No phase change, fluid compatibility, property verification or equipment control.",
   "task_graph": {
     "completed": [
-      "recover_heads_instructions_health",
-      "primary_process_context",
-      "current_revision_closure_contract",
-      "250_product_17_harness_actual_CLI",
-      "privacy_license_review",
-      "public_hashes_hosted250",
-      "deployed250_receipt_verified",
-      "three_assigned_fresh_runtime_checks"
+      "fresh_owned_health",
+      "primary_formula_counterevidence",
+      "signed_slip_contract",
+      "256_product_17_harness_CLI",
+      "public_hashes_hosted256"
     ],
-    "next": "motor_synchronous_speed_slip_calculator"
+    "next": "deployed256_receipt_then_mixing_balance"
   },
   "attempts": {
-    "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated; browser plugin unavailable.",
-    "implementation": "First functional250 product/17 harness passed. Reconstructed missing local checkout before tests; initial missing-file read was not a test.",
-    "browser": "Authorized signed-in publication succeeded, no access/identity/history changes."
+    "connector": "Expected-SHA same-content probe403 once, no retry. CLI unauthenticated; browser plugin unavailable.",
+    "implementation": "First functional256/17 passed; no repair.",
+    "browser": "Signed-in publication succeeded after expired browser handle reinitialization; no access/identity/history changes."
   }
 }
