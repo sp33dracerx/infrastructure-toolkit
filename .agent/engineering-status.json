@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T21:05:52.920Z",
+  "checked_at": "2026-12-17T21:08:13.595Z",
   "status": "changed_verified",
   "inspected_revision": "e1c055a3321f778e84661f1b1fa290e7937e1ac3",
   "execution": "scheduled_engineering",
@@ -659,9 +659,10 @@
       "318_17_69_22_CLI",
       "privacy_license_review",
       "public_hashes_hosted318",
-      "documentation_handoff"
+      "documentation_handoff",
+      "deployed318_logs_and_exact_receipt_verified"
     ],
-    "next": "deployed318_receipt_then_ac_triangle"
+    "next": "ac_real_reactive_apparent_triangle"
   },
   "attempts": {
     "implementation": 1,
@@ -675,7 +676,8 @@
       "17 harness/69 isolated workbook/22 inventory tests passed",
       "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
       "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
-      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed"
+      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed",
+      "Fresh deployed318 product/17 harness passed; actual publication receipt and report bytes at exact commit verified"
     ],
     "source_freshness": {
       "sources": [
@@ -702,10 +704,22 @@
     },
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No measurement/uncertainty/physical verification",
-      "New318 deployed runtime pending; prior19:44 report ran312"
+      "No measurement/uncertainty/physical verification"
     ],
-    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims."
+    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50157742025",
+      "publication_commit": "d13e3d6b5f12775010e65f364ee33f6baf118dec",
+      "runtime_blob": "9569540cc9485bfecf757dedc991b90cac0373d5",
+      "checked_at": "2026-12-17T21:07:14.903676+00:00",
+      "inspected_revision": "587aa580e9c9afc3f62785fe3341e70b86c8d0e7",
+      "product_tests": 318,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "status": "partial",
+      "gap": "Separate missing threat-intel checkpoint",
+      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
+    }
   },
   "current_run_health": {
     "checks": [
@@ -714,7 +728,8 @@
       "17 harness/69 isolated workbook/22 inventory tests passed",
       "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
       "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
-      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed"
+      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed",
+      "Fresh deployed318 product/17 harness passed; actual publication receipt and report bytes at exact commit verified"
     ],
     "source_freshness": "Offline synthetic behavior only; no domain data refresh",
     "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
