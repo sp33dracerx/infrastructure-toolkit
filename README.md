@@ -1,5 +1,31 @@
 # Infrastructure Toolkit
 
+## Offline Modbus TCP read-response envelope inspection
+
+Run Python3.10+ from the repository, stdlib only, existing MIT license; API modbus_tcp.inspect(document):
+
+```sh
+python3 modbus_tcp.py tcp.json
+python3 -m unittest discover -s tests -p test_modbus_tcp.py
+```
+
+Save this original synthetic tcp.json:
+
+```json
+{"transaction_id":1,"unit_id":255,"function":3,"quantity":1,"adu_hex":"000100000005ff03020001"}
+```
+
+Returns status normal, words[1], protocol_id0, length5, transaction_id1 and unit_id255. Root requires exactly the five fields shown. Transaction/unit are caller-declared request values, exact integers0..65535/0..255; bool/float/string reject. Function and quantity retain existing PDU contract: integer3/4 and1..125. adu_hex is9..259 bytes of contiguous ASCII hex pairs, either case; spaces, prefixes, odd lengths, Unicode hex and trailing newline reject. This is the03/04 response subset limit, not the general Modbus maximum ADU size. Input file UTF-8 JSON maximum4MiB; duplicate keys reject. No source mutation.
+
+One already-extracted complete ADU is required, beginning at MBAP byte0. Multi-byte header fields are unsigned big endian. Protocol ID must be0. Header length must equal ALL bytes after its six-byte transaction/protocol/length prefix, including the unit byte and PDU. Extra/truncated/concatenated bytes reject. Declared transaction and unit must match the response exactly. This strict unit comparison is an explicit offline policy, including0/255, not a universal direct-TCP routing rule. The guide distinguishes direct TCP devices, where unit may be insignificant, from gateways; this tool makes no topology inference. No serial broadcast semantics or equipment address suitability is validated.
+
+The extracted PDU passes through unchanged modbus_pdu.decode for function, byte-count, exact quantity and exception handling. Normal words remain unsigned16-bit high-byte-first; no signed/multiword/scaling/unit inference. Replace adu_hex with000100000003ff8302 for exception2, words null. Numeric exception codes0..255 remain reported bytes, including unknown/reserved values, not validated meanings. Both normal and exception inspection exit0; always inspect status. Invalid input/read/schema/envelope/PDU returns fixed stderr and CLI2 with no partial JSON; API raises ValueError.
+
+Successful output adds mbap_structure_valid and request_fields_match true, indicating only these supplied structural/field comparisons. request_association_verified, authenticity_verified, device_access and transport_validated remain false. A matching transaction/unit cannot authenticate a connection, device, original request or capture. No socket/network access, dispatch/writes, packet capture, TCP stream reassembly, IP/port/session association, request encoder, starting address association, freshness/timing, CRC/LRC, TLS/certificate inspection, replay detection or commissioning/energization authorization. Capture framing and provenance must be established separately. Existing PDU/map/batch APIs unchanged; no automatic pipeline integration.
+
+Six synthetic/analytical/actual CLI0/2 methods and299 toolkit tests pass locally, plus17 harness tests. Source/test byte and hosted/deployed receipts are separate in engineering-status. Primary source read2026-12-17UTC: https://www.modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf#page=32 , V1.0b October24,2006, sections3.1.3 and4.4.1.3, printed5-6/24/31-32. Official indexed page references opened after base URL retrieval failed. Header fields/length/endian and transaction pairing context are referenced; strict offline schema/unit policy and fixtures are original. Existing03/04 PDU provenance remains in its section. No paid standards, upstream PDF/prose/code/figures, firmware or private captures redistributed; original code/fixtures MIT, upstream rights remain upstream. No API credentials, rate limits or live upstream measurements; read time does not imply publication/measurement freshness or protocol conformance certification.
+
+
 ## Optional work-order elapsed-state seconds
 
 Run Python3.12+ from this repository, stdlib only and existing MIT license:
