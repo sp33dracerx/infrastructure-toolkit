@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.0
+
+Add offline motor synchronous-speed and signed-slip calculator with explicit supply Hz, even pole count and signed rotor rpm. Six analytical/actual CLI methods;256 product tests. No drive-setting, efficiency or equipment-suitability validation.
+
 ## 0.30.0
 
 Add offline deficiency closure bookkeeping linked to current retest revisions and evidence references. Preserve open items and rejected claims, including stale revisions and unresolved prerequisites. Eight synthetic/actual CLI methods;250 product tests. No authenticated closure or equipment authorization.
