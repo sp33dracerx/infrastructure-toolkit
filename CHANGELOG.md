@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0
+
+- Add offline maintenance due-date bookkeeping with explicit UTC calendar days, missing-evidence unknown states and strict validation. Seven new synthetic/CLI methods,205 product tests; no interval recommendations or dispatch.
+
 ## 0.23.0
 
 - Add offline Modbus batch word validation and point extraction with exact declared identity/count checks and existing decoder reuse. Seven new synthetic/CLI methods,198 product tests; no wire framing or device access.
