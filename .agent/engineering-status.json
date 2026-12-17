@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T17:17:31Z",
+  "checked_at": "2026-12-17T18:14:40Z",
   "status": "changed_verified",
-  "inspected_revision": "e6eba91492ab824a63b5d5baffafce3d8e7725ce",
+  "inspected_revision": "a92c3434f6921b829cf8f525ab816b1d02c05e6f",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim.",
+  "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -669,52 +669,43 @@
   },
   "current_run": {
     "checks": [
-      "299 toolkit tests including6 new synthetic/actual CLI0/2 methods passed",
+      "305 toolkit tests including6 new analytical/synthetic/actualCLI0/2 methods passed",
       "17 harness,22 inventory and64 isolated workbook tests passed",
-      "README normal example passed; source/test exact published hashes matched",
-      "Fresh five owned heads/instructions/status/runtime/latestCI/issues inspected; no open issues returned",
-      "Original MIT/std lib, privacy, credential patterns and whitespace reviewed",
-      "Fresh deployed299/17 passed and published report consumed fresh engineering checkpoint"
+      "README example30J/TH passed; exact public source/test hashes matched",
+      "Five owned heads/instructions/checkpoints/latestCI/runtime/issues inspected; no open issues returned",
+      "Original MIT/std lib, privacy, credential-pattern and whitespace review passed"
     ],
     "source_freshness": {
-      "source": "https://www.modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf#page=32",
-      "version": "V1.0b October24,2006 sections3.1.3/4.4.1.3",
+      "sources": [
+        "https://www.nist.gov/glossary-term/34606",
+        "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
+        "https://support.bitmain.com/hc/en-us/articles/24967960325785-T21-Specifications"
+      ],
       "read_date_utc": "2026-12-17",
+      "vendor_update": "2024-08-28",
       "upstream_measurements": null,
-      "scope": "Primary protocol reference, no live data"
+      "scope": "Primary units/terminology references; no measurement refresh"
     },
     "publication": {
       "status": "verified_public",
-      "commit": "5510bbeac67816a33c2356882acc2f76197a2373",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50110540099",
-      "source_blob": "fdb889cceed96cf411d444c0173a611926814322",
-      "test_blob": "830b511d9ab54da5e33f5173893c7fc6a3e77978",
-      "README_blob": "1b7409ec09f702f7bb080e30db37090b8ba25fa8"
+      "commit": "f663e41e106d3f1e4cd7f1278b497d089d616f79",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50123373929",
+      "source_blob": "34b83f8176cfc3c847397b3ac50ec0674ca5ea89",
+      "test_blob": "72b3aaa903499087cb23de17896ff44f6f98ff8c",
+      "README_blob": "0cb2d102d5154cf9cd04a50f721d1d1712e08bc9"
     },
     "attempts": {
       "implementation": 1,
-      "baseline": "module absent import failure",
+      "baseline": "missing-module import failure",
       "repair": 0,
       "connector": "403 once/no retry",
       "browser": "published"
     },
     "unresolved_gaps": [
+      "Fresh305 deployed follow-up pending; prior17:17 runtime ran299",
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No live device/transport/authentication validation"
+      "No live measurement/interval/physical verification"
     ],
-    "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50111656863",
-      "publication_commit": "f8fcfd4ffca2097c6c104857c8422bb5b14aacc5",
-      "runtime_blob": "6eb8d6b2d62890b08006e190921b472acf68aa92",
-      "checked_at": "2026-12-17T17:17:01.866947+00:00",
-      "inspected_revision": "15d5653a84aab3fa7c02f32c4d311d8329c9dfbc",
-      "product_tests": 299,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint",
-      "receipt": "Observed VERIFIED_PUBLICATION in actual workflow job log; public runtime report inspected"
-    }
+    "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval."
   }
 }
