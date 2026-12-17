@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T16:13:00Z",
-  "status": "checked_no_change",
-  "inspected_revision": "4a1c5c28f5ed84e93249a522c05312c74080aad4",
+  "checked_at": "2026-12-17T17:12:29Z",
+  "status": "changed_verified",
+  "inspected_revision": "e6eba91492ab824a63b5d5baffafce3d8e7725ce",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Inspect toolkit Modbus PDU contracts and official TCP guide; demonstrate the gap then implement a bounded offline single-response MBAP envelope inspector with explicit request transaction/unit/function/quantity checks. No polling or authenticated-association claim.",
+  "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -669,17 +669,39 @@
   },
   "current_run": {
     "checks": [
-      "293 toolkit and17 shared harness tests passed locally",
-      "Fresh five owned heads/runtime/recent CI inspected; no open issues returned",
-      "Prior15:20 runtime passed293; separate missing threat-intel checkpoint remains"
+      "299 toolkit tests including6 new synthetic/actual CLI0/2 methods passed",
+      "17 harness,22 inventory and64 isolated workbook tests passed",
+      "README normal example passed; source/test exact published hashes matched",
+      "Fresh five owned heads/instructions/status/runtime/latestCI/issues inspected; no open issues returned",
+      "Original MIT/std lib, privacy, credential patterns and whitespace reviewed"
     ],
-    "publication": "Engineering heartbeat only; toolkit source unchanged",
-    "source_freshness": "No upstream measurements or toolkit source-data refresh",
-    "coordinated_change": "Scepscrap prejoin escape correction verified; full source ledger/evidence in its HANDOFF",
-    "next_task": "Inspect toolkit Modbus PDU contracts and official TCP guide; demonstrate the gap then implement a bounded offline single-response MBAP envelope inspector with explicit request transaction/unit/function/quantity checks. No polling or authenticated-association claim.",
-    "blockers": [
-      "Connector write403; signed-in browser publication works",
-      "Separate threat-intel owner checkpoint missing; no path edits"
-    ]
+    "source_freshness": {
+      "source": "https://www.modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf#page=32",
+      "version": "V1.0b October24,2006 sections3.1.3/4.4.1.3",
+      "read_date_utc": "2026-12-17",
+      "upstream_measurements": null,
+      "scope": "Primary protocol reference, no live data"
+    },
+    "publication": {
+      "status": "verified_public",
+      "commit": "5510bbeac67816a33c2356882acc2f76197a2373",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50110540099",
+      "source_blob": "fdb889cceed96cf411d444c0173a611926814322",
+      "test_blob": "830b511d9ab54da5e33f5173893c7fc6a3e77978",
+      "README_blob": "1b7409ec09f702f7bb080e30db37090b8ba25fa8"
+    },
+    "attempts": {
+      "implementation": 1,
+      "baseline": "module absent import failure",
+      "repair": 0,
+      "connector": "403 once/no retry",
+      "browser": "published"
+    },
+    "unresolved_gaps": [
+      "Fresh299 deployed runtime follow-up pending; prior15:20 report ran293",
+      "Separate missing threat-intel checkpoint remains owner scope",
+      "No live device/transport/authentication validation"
+    ],
+    "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim."
   }
 }
