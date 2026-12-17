@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T11:21:03.899Z",
-  "status": "checked_no_change",
-  "inspected_revision": "77068d1001948ad0880542a211410d7329d03685",
+  "checked_at": "2026-12-17T12:15:49.460Z",
+  "status": "partial",
+  "inspected_revision": "e9c6065e833cdbacab48ff7dba92d155241a30a2",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/AGENTS/state/issues/latest CI inspected; assigned CI/issues clear, ERCOT issue1/partial and stale queue/missing threat checkpoint remain owner scope."
+      "scope": "Fresh five owned heads/AGENTS/state/issues/latest CI inspected; assigned clear before changes, other owner gaps untouched."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "Unchanged269 toolkit/17 harness passed. Assigned workbook improvement59 tests/CLI passed; its exact source/test hashes and hosted59 CI50039341437 verified."
+      "scope": "275 product/17 harness, six new synthetic/actual CLI0/2 methods passed. One valid-exception fixture expectation corrected."
     },
     {
-      "name": "deployed_runtime",
+      "name": "public_bytes",
       "result": "passed",
-      "scope": "Manual50040539583 passed269 product/17 harness. Actual repository-scoped VERIFIED_PUBLICATION and exact-commit report inspected. Engineering fresh checked_no_change age145.864104seconds; overall partial solely missing separate threat-intel checkpoint. Assigned workbook50040664710 passed59/17 with isolated install0; inventory50040439445 passed18/17. Manual dispatch does not establish scheduled continuity or upstream freshness."
+      "scope": "Corrected source4b9b1f3743bcf2a3e6a25b67ae0f70e94c8072dc and teste332a2f6993c3ef5107aa2407821e20f581b9244 match locally checked bytes. Initial editor escape caused failed hosted runs; final hosted/deployed verification pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": null,
-    "scope": "Toolkit code unchanged; health/local behavior and assigned workbook coordination only. No new domain source-data freshness."
+    "upstream_fetch": "2026-12-17",
+    "scope": "Official protocol pages read for technical format only, no measured data refreshed."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -549,37 +549,48 @@
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50039341437",
       "product_tests": 59,
       "scope": "Full source ledger and acceptance evidence retained in workbook HANDOFF."
+    },
+    "modbus_pdu": {
+      "commit": "0d0799e453caccd364003442cc9dfcca13a2e84e",
+      "blobs": {
+        "modbus_pdu.py": "4b9b1f3743bcf2a3e6a25b67ae0f70e94c8072dc",
+        "tests/test_modbus_pdu.py": "e332a2f6993c3ef5107aa2407821e20f581b9244"
+      },
+      "product_tests": 275,
+      "new_methods": 6,
+      "harness_tests": 17,
+      "source": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15",
+      "version": "V1.1b3 April26,2012 sections6.3/6.4 pages15-16",
+      "review_date": "2026-12-17",
+      "live_integration": false
     }
   },
   "publication": {
-    "status": "verified_public",
-    "scope": "Workbook exact source/test and hosted59 verified; toolkit handoff/checkpoint and deployed269 runtime verified. Toolkit code unchanged; no new data freshness or release object."
+    "status": "public_verification_pending",
+    "scope": "Exact corrected bytes published; final hosted and new275 deployed run pending. No claim from prior failed hosted transfer."
   },
   "unresolved_gaps": [
-    "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Stock/compatibility/demand/arrival assumptions unverified; no within-horizon sequencing or delivery guarantee.",
-    "No purchasing, forecasting, dispatch or equipment authorization."
+    "Separate threat-intel checkpoint missing, owner untouched.",
+    "Request association/address/device/ADU/CRC/transport/freshness/authenticity unverified.",
+    "Unknown/reserved exception codes retained as observations, not validated meanings."
   ],
   "lessons": [
-    "Root identity does not establish child identity; explicit bounded schema policy preserves known unknowns.",
-    "Checkpoint freshness cannot establish runtime or upstream-data freshness.",
-    "Select the exact owner/repository receipt because harness tests emit example publication logs."
+    "Exception responses must not masquerade as normal register words.",
+    "Exact public bytes identify editor escape corruption absent from local tests."
   ],
-  "next_task": "Implement an offline Modbus03/04 response-PDU decoder with explicit request function/quantity, exact byte-count/length validation and preserved exception responses; verify the official protocol source and synthetic/actual CLI cases. No ADU/CRC/network polling or device writes.",
+  "next_task": "Implement an offline generator fuel-limited critical-load runtime calculator with explicit usable fuel, constant fuel-consumption rate, electrical power limit and parasitic loads; test infeasible power versus exhausted fuel separately, with a runnable synthetic CLI and primary technical sources. No inferred fuel curve, dispatch, transfer or equipment authorization.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "269_product_17_harness",
-      "verified_workbook_child_node",
-      "durable_continuation",
-      "three_assigned_deployed_reports_receipts_verified"
+      "official_protocol",
+      "275_product_17_harness_CLI",
+      "corrected_public_hashes"
     ],
-    "next": "offline_Modbus_response_PDU"
+    "next": "verify_hosted_and_deployed275_then_generator_model"
   },
   "attempts": {
-    "connector": "One expected-SHA probe403 in assigned workbook, no retry; CLI unauthenticated/browser plugin unavailable.",
-    "checks": "269 toolkit/17 harness passed. Workbook wrong-directory repeat import errors corrected and59 exact-source tests passed.",
-    "browser": "Signed-in publication succeeded after one generic toolkit file-edit failure; fresh editor recovered unchanged checkpoint before retry. Other owners untouched.",
-    "receipts": "Initial generic log parser selected a harness example hash and404; repository-scoped parsing then verified actual reports. No success claim from fixture."
+    "connector": "Same-content expected-SHA403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "One wrong-function fixture corrected from valid8302 to mismatched8402;275 passed. No code repair.",
+    "publication": "Editor transfer escaped newline incorrectly; three hosted failures. Corrected source exactly matches checked bytes; verification pending."
   }
 }
