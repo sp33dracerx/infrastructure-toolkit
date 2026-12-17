@@ -1,5 +1,27 @@
 # Infrastructure Toolkit
 
+## Optional work-order elapsed-state seconds
+
+Run Python3.12+ from this repository, stdlib only and existing MIT license:
+
+```sh
+python work_orders.py durations.json
+python -m unittest discover -s tests -p test_work_order_durations.py
+```
+
+Save this synthetic durations.json:
+
+```json
+{"as_of":"2026-01-02T00:00:01Z","orders":[{"id":"WO_1","events":[{"state":"open","at":"2026-01-01T00:00:00Z","evidence":null}]}]}
+```
+
+The existing evaluate(document) API now accepts optional root as_of. When present, it must be an explicit real whole-second uppercase UTC YYYY-MM-DDTHH:MM:SSZ timestamp at or after EVERY order's latest event. Null, offsets, fractions, malformed dates, leap seconds and earlier horizons reject. No implicit current clock. Existing history/transition/evidence/size validation still applies. Omission preserves the previous output exactly; it does not infer durations. Explicit input adds root as_of and per-order state_seconds with all five states and exact integer seconds. The example gives open86401 and zero in all other states.
+
+Each event enters its state. The interval to the next event belongs to that state; the final interval ends at as_of. Repeated in_progress/resolved intervals accumulate through rework. Closed-state time continues to as_of as residency AFTER closure, not repair work. Zero-length final intervals are allowed; event times remain strictly increasing. Each order's sum equals as_of minus its first event, regardless of other orders' starting times. Counts/state/closure references and deterministic sorting remain unchanged; input is not mutated. CLI0 reports valid bookkeeping, including unfinished orders; CLI2 gives the existing fixed private diagnostic/no partial JSON. No labor hours, business calendars, SLA/compliance, verified repair, evidence authenticity, clock synchronization, production dispatch or equipment authorization is inferred. Elapsed seconds follow Python's proleptic Gregorian, 86400-second-day model without leap-second accounting. Calendar bounds0001..9999; exact day/second arithmetic avoids floating conversion.
+
+Six new analytical/synthetic/actual CLI0/2 methods pass;293 toolkit and17 harness tests passed locally. Primary technical source read2026-12-17UTC: https://docs.python.org/3.12/library/datetime.html#timedelta-objects . This supplies arithmetic/calendar semantics, not service-policy or field validation. Original algorithm/schema/fixtures under existing MIT; no upstream prose/code/figures redistributed, dependencies, credentials or API-rate limits. No upstream measurements or freshness claim. Prior duration exclusions in the history section apply to inputs without as_of; this section supersedes that narrower limitation.
+
+
 ## Offline service work-order histories
 
 Run from a Python3.12+ repository checkout with no dependency installation:
