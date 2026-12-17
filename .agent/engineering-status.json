@@ -1,36 +1,31 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T13:19:17.954Z",
-  "status": "changed_verified",
-  "inspected_revision": "62951584a011d6d1ab55bcd50a8def5757896fb8",
+  "checked_at": "2026-12-17T14:15:57.542Z",
+  "status": "checked_no_change",
+  "inspected_revision": "c14d8d1a545a6e9d6c330db8cd0d3ee19eae4210",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected; assigned clear, other owner gaps untouched."
+      "scope": "Fresh five owned heads/instructions/domain/runtime/issues/latest CI inspected; assigned clear. ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "281 product/17 harness passed first run; six new analytical/synthetic/actual CLI0/2 methods. Documented example CLI6h/90kWh critical checked."
+      "scope": "Unchanged281 toolkit/17 harness passed; assigned workbook64 plus actual CLI passed and exact public hashes/hosted64 CI50071922785 verified."
     },
     {
-      "name": "publication",
+      "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Source/test blobs match checked bytes; hosted281 CI50061037431 passed, README/CHANGELOG0.35.0/HANDOFF public."
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Manual50061744629 passed281 product/17 harness, exact deployed generator source verified. Actual receipt and exact-commit JSON verified; fresh engineering age85.028933seconds, partial solely missing separate threat-intel checkpoint. Fresh workbook50061806777 passed59/17 and isolated install0; inventory50061883688 passed18/17, both checked_no_change and exact receipts verified. No scheduled continuity/live freshness implied."
+      "scope": "Existing13:16:48UTC runtime50061744629 passed281/17, partial solely missing separate threat-intel checkpoint; earlier execution under2h, no new source-data freshness. Workbook new64 deployed follow-up pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-17",
-    "scope": "Primary generator terminology and counterexamples read; no fuel/load measurements or source-data refresh."
+    "upstream_fetch": null,
+    "scope": "Toolkit code unchanged, assigned health and workbook coordination only; no new domain measurements."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -590,11 +585,17 @@
       "live_validation": false,
       "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50061744629",
       "runtime_publication_commit": "62951584a011d6d1ab55bcd50a8def5757896fb8"
+    },
+    "workbook_coordinates": {
+      "repository": "https://github.com/sp33dracerx/excel-copy/commit/228252de2484b88e8646f12d74375249b3fc5159",
+      "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50071922785",
+      "product_tests": 64,
+      "scope": "Full acceptance/source ledger in workbook HANDOFF."
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Generator source/test exact hashes, hosted281, README/CHANGELOG0.35.0/HANDOFF and deployed281 verified. No release object or live generator/fuel validation."
+    "scope": "Workbook exact source/test and hosted64 verified; toolkit continuation updated, code unchanged."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -602,25 +603,21 @@
     "Constant-rate scenario does not infer a fuel curve or predict changing-load operation."
   ],
   "lessons": [
-    "Fuel availability cannot resolve an instantaneous power deficit.",
-    "Consumption rate is conditional on load; changing demand requires independent fuel-rate data.",
-    "Manual dispatch verifies one observed execution, not scheduled continuity or live source-data freshness."
+    "Declared row and cell coordinates require independent consistency checks.",
+    "Fresh engineering timestamps cannot refresh prior deployed executions."
   ],
-  "next_task": "Rotate to excel-copy: audit optional strict-sheet-references row indices and A1 cell-coordinate consistency with minimal synthetic fixtures. Define a bounded supported policy before changing code, preserve default behavior, source capture and no-clobber output, and verify actual CLI. No full OOXML schema or document-authenticity claim.",
+  "next_task": "Implement an offline service work-order history validator with explicit allowed state transitions, strictly increasing UTC event times and evidence required for closure. Add original synthetic/actual CLI tests, reject invalid transitions without claiming verified repair, and keep dispatch, messages and equipment access out of scope.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_generator_counterexamples",
-      "281_product_17_harness_CLI",
-      "public_hashes_hosted281",
-      "deployed281_receipt_and_exact_source_verified",
-      "three_assigned_fresh_runtime_receipts_verified"
+      "281_product_17_harness",
+      "workbook_coordinate_node_verified",
+      "authoritative_continuation"
     ],
-    "next": "workbook_coordinate_consistency_audit"
+    "next": "service_work_order_history"
   },
   "attempts": {
-    "connector": "Expected-SHA same-content403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
-    "implementation": "First functional281/17 passed; no repair.",
-    "publication": "Signed-in browser narrow publication succeeded; public hashes match checked bytes."
+    "checks": "281 toolkit/17 harness passed; workbook64 after24 failing regression subcases, no implementation repair.",
+    "publication": "Connector403 once in workbook; signed-in UI recovered hydration. Other owner files untouched."
   }
 }
