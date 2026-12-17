@@ -1,5 +1,25 @@
 # Infrastructure Toolkit
 
+## Offline two-stream sensible mixing
+
+Python3.10+, standard library only, existing project MIT license. From this repository run `python3 mixing.py mixing.json`. API: `mixing.mix(document)`. Save this original synthetic mixing.json:
+
+```json
+{"streams":[{"mass_kg_s":1,"cp_kj_kg_k":4,"temperature_c":20},{"mass_kg_s":3,"cp_kj_kg_k":4,"temperature_c":40}]}
+```
+
+Returns outlet_temperature_c35, total_mass_kg_s4, heat_capacity_rates_kw_k[4,12] and total_heat_capacity_rate_kw_k16. The cp4 values are synthetic, not fluid property recommendations. Root requires exactly streams, a list of exactly two objects each containing exactly mass_kg_s/cp_kj_kg_k/temperature_c. Finite int/float inputs only, no bool/string/null. Mass flow is nonnegative kg/s, not volume flow; cp is positive kJ/(kg K), not J/(kg K); inlet temperature is Celsius at least-273.15. Even inactive streams must satisfy all fields. Either stream may have zero mass flow; both zero reject as undefined mixing. No unit conversion, density default or implicit property lookup.
+
+Define Ci=mi*cpi (kW/K). Total mass=m1+m2, Ctotal=C1+C2, Tout=(C1*T1+C2*T2)/Ctotal. Heat capacity rates are NOT heat duties in kW. Same constant cp gives mass-weighted mixing; different cp requires capacity-rate weighting. Equal masses at0C/100C with cp1/cp3 give75C, not50C. Input list order affects only per-stream rate order, not outlet. Positive total capacity bounds the mathematical outlet between active inlet temperatures. Celsius is valid because the common temperature offset cancels in this normalized balance.
+
+Assumptions: steady, adiabatic, perfectly mixed single outlet; no shaft work, accumulation or significant kinetic/potential energy changes; no phase change, reaction, heat of mixing or composition-dependent nonadditive enthalpy. Each declared constant cp remains applicable from its inlet to the outlet; the outlet heat-capacity rate is assumed additive. These conditions and fluid compatibility, pressure, phase stability and actual properties are not verified. This is not a heat-exchanger model where streams stay separate, moist-air psychrometrics, mixing-valve sizing/control, transient model or safety/operational authorization. No equipment/network reads/writes, credentials, rate limits or live data.
+
+Inputs first convert to finite binary floats. Fraction arithmetic on those binary values avoids intermediate weighted-product overflow. JSON output is rounded back to floats; unrepresentable nonfinite or nonzero-to-zero results reject. This is neither exact decimal measurement arithmetic nor uncertainty/physical validation. No hostile-resource sandbox guarantee. Input unchanged. Existing readiness JSON helper reused unchanged. Success0 emits JSON; unreadable/non-UTF8/duplicate-key/schema/numeric-range/over4MiB input exits2 with fixed diagnostic and no partial JSON; API raises ValueError. properties_verified remains false; equipment_authorization none.
+
+Seven new analytical/synthetic/actual CLI0/2 methods and263 product/17 harness tests passed locally. Tests cover unequal cp and energy residuals, temperature bounds, zero/equal/boundary temperatures, zero-total rejection, input immutability, order/common-flow scaling, avoided intermediate overflow, output range and invalid data. No new dependency/license/workflow/shared-harness pin changes.
+
+Primary context read2026-12-17UTC: [Introduction to Engineering Thermodynamics, section5.3.5 Mixing chambers](https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/). The original educational text supplies steady mass/enthalpy conservation and a constant-cp example. Its rendered symbolic example repeats one temperature subscript and some mass-flow labels show volume-density units; this implementation derives the stated kg/s and capacity-rate formula from conservation rather than copying those labels. The general unequal-cp model additionally assumes additive sensible enthalpy and no heat of mixing. Source carries CC BY-NC-SA4.0 with exceptions; no source code/prose/figures/tables/example datasets are redistributed or relicensed here. Only formula facts referenced; original MIT code/schema/synthetic fixtures. Read date does not establish source publication or measurement freshness.
+
 ## Offline motor synchronous speed and signed slip
 
 Python3.10+, standard library only, existing project MIT license. From this repository run `python3 motor_speed.py motor.json`. API: `motor_speed.calculate(document)`. Save this original synthetic motor.json:
