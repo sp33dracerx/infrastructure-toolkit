@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T13:18:32.460Z",
+  "checked_at": "2026-12-17T13:19:17.954Z",
   "status": "changed_verified",
   "inspected_revision": "62951584a011d6d1ab55bcd50a8def5757896fb8",
   "execution": "scheduled_engineering",
@@ -23,7 +23,7 @@
     {
       "name": "deployed_runtime",
       "result": "passed",
-      "scope": "Manual50061744629 passed281 product/17 harness, deployed source exact hash verified. Actual owner/repository receipt and exact-commit JSON inspected. Engineering fresh changed_verified age85.028933seconds; overall partial solely separate missing threat-intel checkpoint. Workbook50061806777 fresh59/17 and isolated install0 verified; inventory refresh still pending at this checkpoint."
+      "scope": "Manual50061744629 passed281 product/17 harness, exact deployed generator source verified. Actual receipt and exact-commit JSON verified; fresh engineering age85.028933seconds, partial solely missing separate threat-intel checkpoint. Fresh workbook50061806777 passed59/17 and isolated install0; inventory50061883688 passed18/17, both checked_no_change and exact receipts verified. No scheduled continuity/live freshness implied."
     }
   ],
   "source_freshness": {
@@ -613,7 +613,8 @@
       "primary_generator_counterexamples",
       "281_product_17_harness_CLI",
       "public_hashes_hosted281",
-      "deployed281_receipt_and_exact_source_verified"
+      "deployed281_receipt_and_exact_source_verified",
+      "three_assigned_fresh_runtime_receipts_verified"
     ],
     "next": "workbook_coordinate_consistency_audit"
   },
