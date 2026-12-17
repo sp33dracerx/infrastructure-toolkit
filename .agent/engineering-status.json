@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T20:12:27.131Z",
-  "status": "checked_no_change",
-  "inspected_revision": "c66e058efb6f2cd18c59e90caf069e10d5cf3d77",
+  "checked_at": "2026-12-17T21:05:52.920Z",
+  "status": "changed_verified",
+  "inspected_revision": "e1c055a3321f778e84661f1b1fa290e7937e1ac3",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,19 +649,19 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
+  "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_sources_bounded_contract",
+      "primary_sources_counterevidence",
+      "bounded_contract",
       "baseline_failure",
-      "312_product_17_harness_64_workbook_22_inventory_CLI",
-      "license_privacy_review",
-      "public_hashes_hosted312",
-      "documentation_handoff",
-      "deployed312_logs_and_exact_receipt_verified"
+      "318_17_69_22_CLI",
+      "privacy_license_review",
+      "public_hashes_hosted318",
+      "documentation_handoff"
     ],
-    "next": "workbook_value_formula_child_policy_audit"
+    "next": "deployed318_receipt_then_ac_triangle"
   },
   "attempts": {
     "implementation": 1,
@@ -670,30 +670,28 @@
   },
   "current_run": {
     "checks": [
-      "Fresh five owned heads/instructions/issues/latestCI/runtime inspected; assigned issues clear",
-      "312 toolkit tests including7 new analytical/synthetic/actualCLI methods passed",
-      "17 harness,22 inventory and64 isolated workbook tests passed",
-      "README actual counterflow CLI0 gives34.76059496782207K and2.876820724517809kW/K",
-      "Published source/test blobs match checked bytes; hosted50135366864 and50135730885 passed",
-      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed",
-      "Fresh deployed312 product/17 harness passed; actual publication receipt and exact-commit runtime bytes verified"
+      "Five fresh owned heads/instructions/checkpoints/runtime/latestCI inspected; issue search returned none",
+      "318 toolkit including6 new analytical/synthetic/actual CLI methods passed",
+      "17 harness/69 isolated workbook/22 inventory tests passed",
+      "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
+      "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
+      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed"
     ],
     "source_freshness": {
       "sources": [
-        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=75",
-        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58"
+        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58",
+        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL1.pdf#page=47"
       ],
       "read_date_utc": "2026-12-17",
       "upstream_measurements": null,
-      "scope": "Historical primary technical references; no measurement/publication freshness inferred"
+      "scope": "Historical primary sensible-heat references; source wording counterevidence documented, no data refresh"
     },
     "publication": {
       "status": "verified_public",
-      "commit": "48ad0d906c697a597cf7a71d1f9caf8cfee05edd",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50135366864",
-      "source_blob": "6f835a9e80a063d9d69c54f699e3e65b5eb8b01a",
-      "test_blob": "32e9075df49c14cc0592028cd9ac77e22b945aed",
-      "README_blob": "39d76c499a833cf9c0a0c3cbb4be2e3ba6c6e14e"
+      "commit": "62a67bf262d2facb0120cf520f46733e2271e818",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50157157284",
+      "source_blob": "afb7cc014919e511b9c19f0c5bcb89fb7eaeae1f",
+      "test_blob": "31dbb5142942e3d6a81afda0ad2a524ae57a653d"
     },
     "attempts": {
       "baseline": "missing-module import failed",
@@ -704,38 +702,24 @@
     },
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No stream enthalpy/physical/measurement validation"
+      "No measurement/uncertainty/physical verification",
+      "New318 deployed runtime pending; prior19:44 report ran312"
     ],
-    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50136354618",
-      "publication_commit": "80ae9410cd4357d3d628ded5ac08af178e7cb7c2",
-      "runtime_blob": "98416cd0abd497989617bad70393fe5c66a07693",
-      "checked_at": "2026-12-17T19:18:09.011989+00:00",
-      "inspected_revision": "f87e21c94414c64d6b7dd11b13d9fcc1c5a2c043",
-      "product_tests": 312,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
-    }
+    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims."
   },
   "current_run_health": {
     "checks": [
-      "Fresh owned head/instructions/state/issues/latestCI inspected; no open issue returned",
-      "312 toolkit and17 harness tests passed locally",
-      "19:44 deployed runtime report inspected: product checks pass, partial solely separate missing threat-intel checkpoint",
-      "Workbook cell policy published with69 tests; implementation handoff in excel-copy/HANDOFF.md"
+      "Five fresh owned heads/instructions/checkpoints/runtime/latestCI inspected; issue search returned none",
+      "318 toolkit including6 new analytical/synthetic/actual CLI methods passed",
+      "17 harness/69 isolated workbook/22 inventory tests passed",
+      "README example CLI0 gives80kW each side and0 residual; initial import-path setup corrected",
+      "Published source/test hashes match checked bytes; hosted318 CI50157157284 passed",
+      "Original MIT/std lib, narrow privacy/credential-pattern/whitespace/license review passed"
     ],
-    "source_freshness": "Offline tests only; no toolkit data refresh",
-    "publication": "Engineering heartbeat only; toolkit code unchanged",
-    "unresolved_gaps": [
-      "Separate missing threat-intel checkpoint remains owner scope"
-    ],
-    "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
+    "source_freshness": "Offline synthetic behavior only; no domain data refresh",
+    "next_task": "Recover toolkit AC-capacity contracts and implement a bounded offline sinusoidal real/reactive/apparent power triangle calculator if absent. Use explicit nonnegative kW and displacement power factor plus leading/lagging declaration, units and analytical/actual CLI tests. Distinguish displacement from true power factor and avoid harmonic, protection or capacity approval claims.",
     "blockers": [
-      "Connector403; authorized signed-in browser publishing works"
+      "Connector403; authorized signed-in browser works"
     ]
   }
 }
