@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.0
+
+Add offline Modbus03/04 response PDU inspection with explicit request function/quantity, exact byte-count/length checks and numeric exception preservation. Six synthetic/actual CLI methods;275 product/17 harness tests. No ADU/CRC/network/device or request-authenticity claims. Existing dependencies/licenses/APIs unchanged.
+
 ## 0.33.0
 
 Add offline whole-unit spare-parts planning with retained reservation shortfalls, signed inventory position and deterministic pack-multiple reorder suggestions. Six analytical/actual CLI methods;269 product tests. No purchasing, forecasting or delivery guarantee.
