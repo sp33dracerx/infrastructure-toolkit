@@ -1,5 +1,42 @@
 # Infrastructure Toolkit
 
+## Offline mining hash/power energy intensity
+
+Python3.10+, standard library only, existing MIT license. Run from this repository; API mining_efficiency.calculate(document):
+
+```sh
+python3 mining_efficiency.py snapshot.json
+python3 -m unittest discover -s tests -p test_mining_efficiency.py
+```
+
+Save this original synthetic snapshot.json, not an equipment rating:
+
+```json
+{"hashrate_th_s":100,"power_w":3000,"matched_interval":true,"power_boundary":"miner_ac"}
+```
+
+Returns status calculated and joules_per_th30. Arithmetic: W/(TH/s)=J/TH because W=J/s. TH/s means decimal10^12 hash operations per second, never H/s, GH/s, shares/s or a binary prefix. This quantity is energy intensity, not a percentage or thermodynamic efficiency. Lower is less declared energy per hashing work only when algorithm, boundary, method, intervals and operating conditions are comparable. No automatic algorithm or vendor inference.
+
+Root requires exactly all four fields. hashrate_th_s and power_w each accept null for unknown, or finite nonnegative int/float numbers excluding bool/string. Values convert to binary floats; nonfinite/unrepresentable values reject. Positive division overflow or nonzero-to-zero underflow rejects rather than inventing a finite result. No uncertainty/roundoff bounds. matched_interval must be an explicit Boolean assertion that rate and electrical real-power averages cover the SAME time interval and the SAME equipment population. True is an unverified caller assertion, not timestamp validation. Do not combine a lifetime hashrate with instantaneous watts, different averaging windows, nameplate power or different populations and call it measured efficiency. Unknown interval matching must be represented false. No interval duration/timestamp parsing or integration is implemented.
+
+power_boundary is exactly miner_ac or site_ac. miner_ac means total AC real power at the miner input including its PSU losses and included fans. site_ac means caller-defined total site AC power for exactly the represented mining population, including whichever cooling/network/auxiliary loads the caller explicitly includes. The labels are assertions, not PUE or meter/topology verification. Do not double-count auxiliaries or attribute unrelated loads. The tool neither adjusts nor compares boundaries. Watts are electrical real power, not VA, PSU output/DC power, kWh or heat. All hash/power inputs and measurement accuracy remain unverified.
+
+| Status precedence | J/TH result |
+| --- | --- |
+| Both readings null: missing_both | null |
+| Hashrate null: missing_hashrate | null |
+| Power null: missing_power | null |
+| Both present, matched_interval false: unmatched_interval | null |
+| Both zero: zero_both | null |
+| Hashrate zero, power positive: zero_hashrate | null |
+| Hashrate positive, power zero: zero_power | null |
+| Both positive with declared matched interval: calculated | power_w/hashrate_th_s |
+
+Missing-state precedence comes before unmatched/zero states; all fields still validate. Zero power with positive hashing is deliberately unavailable, not a claim of free hashing. No inferred idle state, hardware fault, health/ranking, profit, breakeven or savings follows from any status. Existing cgminer normalization still leaves missing power null; this separate tool does not automatically ingest or enrich firmware responses. No network calls, device writes, fleet aggregation, cross-time integration, clock/freshness/authenticity verification or equipment authorization. measurements_verified, interval_match_verified and device_access stay false. Input unchanged. CLI0 means valid bookkeeping, including unknown states; inspect status. CLI2 fixed private diagnostic/no partial JSON on invalid schema/read/UTF8/duplicate keys/numerics/over4MiB. API raises ValueError.
+
+Six new analytical/synthetic/actual CLI0/2 methods and305 toolkit tests pass locally, plus17 harness checks. Publication/hosted/deployed receipts are separate in engineering-status. Primary sources read2026-12-17UTC: NIST https://www.nist.gov/glossary-term/34606 (watt=joule/second); https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes (tera10^12); https://support.bitmain.com/hc/en-us/articles/24967960325785-T21-Specifications , updated2024-08-28 (hashrate TH/s, wall W/J/TH and typical-value/temperature variability). Vendor source is a terminology/counterexample reference, not this tool's performance model or copied dataset. No ratings, upstream prose/code/figures/paid standards/private telemetry redistributed. Original schema/code/fixtures MIT; upstream rights retained. No new dependency/license/workflow/shared harness change, API credential/rate limit or upstream measurement refresh. Read time does not establish data publication freshness.
+
+
 ## Offline Modbus TCP read-response envelope inspection
 
 Run Python3.10+ from the repository, stdlib only, existing MIT license; API modbus_tcp.inspect(document):
