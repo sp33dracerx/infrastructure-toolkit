@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T18:14:40Z",
+  "checked_at": "2026-12-17T18:19:45Z",
   "status": "changed_verified",
   "inspected_revision": "a92c3434f6921b829cf8f525ab816b1d02c05e6f",
   "execution": "scheduled_engineering",
@@ -673,7 +673,8 @@
       "17 harness,22 inventory and64 isolated workbook tests passed",
       "README example30J/TH passed; exact public source/test hashes matched",
       "Five owned heads/instructions/checkpoints/latestCI/runtime/issues inspected; no open issues returned",
-      "Original MIT/std lib, privacy, credential-pattern and whitespace review passed"
+      "Original MIT/std lib, privacy, credential-pattern and whitespace review passed",
+      "Fresh deployed305/17 passed; report consumed fresh changed_verified engineering checkpoint"
     ],
     "source_freshness": {
       "sources": [
@@ -702,10 +703,22 @@
       "browser": "published"
     },
     "unresolved_gaps": [
-      "Fresh305 deployed follow-up pending; prior17:17 runtime ran299",
       "Separate missing threat-intel checkpoint remains owner scope",
       "No live measurement/interval/physical verification"
     ],
-    "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval."
+    "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50124470780",
+      "publication_commit": "d2a5e99e89b7620a133b4da8534a9ad6c72a0bb1",
+      "runtime_blob": "6c23285785d15d8b0c30e7ab59db75a80cafdfbd",
+      "checked_at": "2026-12-17T18:19:13.921593+00:00",
+      "inspected_revision": "865faa73291baea48e4c9e4cf43427582b5380b8",
+      "product_tests": 305,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "status": "partial",
+      "gap": "Separate missing threat-intel checkpoint",
+      "receipt": "Observed actual job VERIFIED_PUBLICATION and public report"
+    }
   }
 }
