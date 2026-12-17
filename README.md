@@ -1,5 +1,20 @@
 # Infrastructure Toolkit
 
+## Offline maintenance due dates
+
+Run `python3 maintenance_due.py maintenance.json` from this repository on Python3.10+ (stdlib, existing MIT). API: `maintenance_due.evaluate(document)`. Save this original synthetic maintenance.json:
+
+```json
+{"as_of":"2024-03-01","tasks":[{"id":"filter","asset":"synthetic_pump","interval_days":1,"last_completed":"2024-02-29","evidence":"record1"}]}
+```
+
+Returns due_date2024-03-01, days_until_due0 and state due. Dates are caller-declared UTC calendar days, exactly YYYY-MM-DD, not timestamps or local-time conversions. The program never reads the current clock. Whole Gregorian days only, not elapsed hours, operating hours, monthly/yearly anniversaries, business days or daylight-saving scheduling. Root requires exactly as_of/tasks. tasks contains1..10000 records with exactly id/asset/interval_days/last_completed/evidence. id is globally unique; id/asset and nonnull evidence are ASCII reference identifiers1..64 characters under the existing identifier contract. interval_days is an integer1..36500, rejecting booleans/fractions/strings. last_completed and evidence each allow null. A future last_completed rejects even without evidence. If either completion date or evidence reference is missing, state is unknown and due_date/days_until_due are null; a reference alone never invents a date. Evidence references are opaque labels, never opened or authenticated.
+
+With both supplied, due_date = last_completed + interval_days; days_until_due = due_date - as_of in whole days. Positive means scheduled, zero due, negative overdue. Date overflow rejects. Overdue dates remain anchored to the declared completion, without advancing missed cycles or creating future completions. Results sort by asset/id and retain inputs unchanged. Success exit0 can contain overdue/unknown, so inspect states; schema/date/read failure exits2 with stderr and no partial JSON. UTF-8 JSON maximum4MiB, duplicate keys reject. Bounds are software limits, not equipment guidance. Intervals and evidence validity require independent review. evidence_authenticated, interval_suitability_verified, equipment_access and work_orders_dispatched remain false. No maintenance interval recommendations, compliance/safety/readiness certification, calendar notifications, dispatch, equipment/network operations, credentials, live data or rate limits.
+
+Seven synthetic/actual CLI0/2 methods and205 product tests passed locally: leap-day and due boundaries, missing evidence/date, deterministic immutable output/no catch-up, invalid/future/overflow dates, invalid intervals/ids/schema and CLI failures. Original MIT code/fixtures; no new dependencies or upstream code/prose copied. Primary technical reference read2026-12-17UTC: [Python3.12 date/timedelta documentation](https://docs.python.org/3.12/library/datetime.html#date-objects), date parsing/arithmetic and representable calendar bounds. The strict lexical schema, UTC-day convention and maintenance status policy are original. DOE O&M guide retrieval was unavailable; no new DOE guidance or equipment-interval claim is made. References linked only, existing project license unchanged.
+
+
 ## Offline Modbus batch-response extraction
 
 Run `python3 modbus_responses.py response.json` from this repository on Python3.10+ (stdlib only, existing MIT). API: `modbus_responses.extract(document)`. Save this original synthetic response.json:
