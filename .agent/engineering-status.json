@@ -1,41 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T12:18:30.626Z",
+  "checked_at": "2026-12-17T13:15:23.221Z",
   "status": "changed_verified",
-  "inspected_revision": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644",
+  "inspected_revision": "826ca51268441c0ef8eb096179545d690652370c",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/AGENTS/state/issues/latest CI inspected; assigned clear before changes, other owner gaps untouched."
+      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected; assigned clear, other owner gaps untouched."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "275 product/17 harness, six new synthetic/actual CLI0/2 methods passed. One valid-exception fixture expectation corrected."
+      "scope": "281 product/17 harness passed first run; six new analytical/synthetic/actual CLI0/2 methods. Documented example CLI6h/90kWh critical checked."
     },
     {
-      "name": "public_bytes",
+      "name": "publication",
       "result": "passed",
-      "scope": "Corrected source/test match checked bytes; hosted275 CI50050341947 passed; README/CHANGELOG0.34.0/HANDOFF public."
+      "scope": "Source/test blobs match checked bytes; hosted281 CI50061037431 passed, README/CHANGELOG0.35.0/HANDOFF public."
     },
     {
-      "name": "hosted_behavior",
-      "result": "passed",
-      "scope": "Corrected revision0d0799e453caccd364003442cc9dfcca13a2e84e CI50050341947 passed275 tests; subsequent handoff/checkpoint CI50050522248/50050619575 also passed. Exact source/test blobs match checked bytes."
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "50050933869 passed275 product/17 harness; exact-commit runtime bytes and deployed source match. Engineering fresh changed_verified age42.570157seconds; overall partial solely separate missing threat-intel checkpoint. Prior workbook11:19:17UTC59/17 and inventory11:17:59UTC18/17 are under2h; their refreshed engineering checkpoints do not imply new execution."
+      "name": "runtime_inspection",
+      "result": "pending",
+      "scope": "Prior toolkit12:17:52UTC275/17 report is earlier execution. Workbook/inventory11:17-11:19UTC59/18 plus17 harness approach2h; deployed refresh pending, no freshness claim from engineering heartbeat."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "Official protocol pages read for technical format only, no measured data refreshed."
+    "scope": "Primary generator terminology and counterexamples read; no fuel/load measurements or source-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -576,37 +571,51 @@
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050341947",
       "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050933869",
       "runtime_publication_commit": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644"
+    },
+    "generator_runtime": {
+      "commit": "c5e84316521d68c14752c11685793583a777fb11",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50061037431",
+      "blobs": {
+        "generator_runtime.py": "ed26fd11d3e9e30d3b611b2c38a2cdfd223cde71",
+        "tests/test_generator_runtime.py": "b92a3ae23431ad2135978624735be9332ce907e0"
+      },
+      "product_tests": 281,
+      "new_methods": 6,
+      "harness_tests": 17,
+      "sources": [
+        "https://homerenergy.com/products/pro/docs/latest/fuel_curve.html",
+        "https://www.energy.gov/cmei/femp/equipment-operations-and-maintenance-summaries"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Corrected exact source/test, hosted275 CI50050341947, README/CHANGELOG0.34.0/HANDOFF and deployed275 runtime50050933869 verified. No release object or live device integration."
+    "scope": "Generator exact source/test and hosted281 verified; new281 deployed execution follow-up pending. No release object."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
-    "Request association/address/device/ADU/CRC/transport/freshness/authenticity unverified.",
-    "Unknown/reserved exception codes retained as observations, not validated meanings."
+    "Fuel/rate/ratings/load conditions unverified; no transfer/dispatch/physical validation.",
+    "Constant-rate scenario does not infer a fuel curve or predict changing-load operation."
   ],
   "lessons": [
-    "Exception responses must not masquerade as normal register words.",
-    "Exact public bytes identify editor escape corruption absent from local tests.",
-    "Manual runtime dispatch establishes one observed execution, not scheduled continuity or upstream freshness."
+    "Fuel availability cannot resolve an instantaneous power deficit.",
+    "Consumption rate is conditional on load; changing demand requires independent fuel-rate data."
   ],
-  "next_task": "Implement an offline generator fuel-limited critical-load runtime calculator with explicit usable fuel, constant fuel-consumption rate, electrical power limit and parasitic loads; test infeasible power versus exhausted fuel separately, with a runnable synthetic CLI and primary technical sources. No inferred fuel curve, dispatch, transfer or equipment authorization.",
+  "next_task": "Rotate to excel-copy: audit optional strict-sheet-references row indices and A1 cell-coordinate consistency with minimal synthetic fixtures. Define a bounded supported policy before changing code, preserve default behavior, source capture and no-clobber output, and verify actual CLI. No full OOXML schema or document-authenticity claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "official_protocol",
-      "275_product_17_harness_CLI",
-      "corrected_public_hashes",
-      "hosted275_verified",
-      "deployed275_exact_report_receipt_verified"
+      "primary_generator_counterexamples",
+      "281_product_17_harness_CLI",
+      "public_hashes_hosted281"
     ],
-    "next": "offline_generator_fuel_runtime"
+    "next": "verify_three_assigned_runtime_reports_then_workbook_coordinates"
   },
   "attempts": {
-    "connector": "Same-content expected-SHA403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
-    "implementation": "One wrong-function fixture corrected from valid8302 to mismatched8402;275 passed. No code repair.",
-    "publication": "Initial editor newline corruption caused three failed hosted runs; one source correction restored exact checked hash. Hosted275 and deployed275 then passed; failures retained in handoff."
+    "connector": "Expected-SHA same-content403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "First functional281/17 passed; no repair.",
+    "publication": "Signed-in browser narrow publication succeeded; public hashes match checked bytes."
   }
 }
