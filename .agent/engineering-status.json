@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:15:57.542Z",
+  "checked_at": "2026-12-17T14:19:11.369Z",
   "status": "checked_no_change",
   "inspected_revision": "c14d8d1a545a6e9d6c330db8cd0d3ee19eae4210",
   "execution": "scheduled_engineering",
@@ -18,7 +18,7 @@
     {
       "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Existing13:16:48UTC runtime50061744629 passed281/17, partial solely missing separate threat-intel checkpoint; earlier execution under2h, no new source-data freshness. Workbook new64 deployed follow-up pending."
+      "scope": "Existing13:16:48UTC toolkit50061744629 passed281/17, partial solely separate missing threat-intel checkpoint; inventory13:17:47UTC50061883688 passed18/17 and healthy. These remain prior under2h executions. Fresh workbook50073685518 passed64/17, isolated install0, exact-commit report and deployed source/test hashes verified; checked_no_change with fresh engineering age180.281458seconds. No live freshness/scheduled-continuity claim."
     }
   ],
   "source_freshness": {
@@ -590,12 +590,14 @@
       "repository": "https://github.com/sp33dracerx/excel-copy/commit/228252de2484b88e8646f12d74375249b3fc5159",
       "ci": "https://github.com/sp33dracerx/excel-copy/actions/runs/50071922785",
       "product_tests": 64,
-      "scope": "Full acceptance/source ledger in workbook HANDOFF."
+      "scope": "Full acceptance/source ledger in workbook HANDOFF.",
+      "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518",
+      "runtime_publication_commit": "a04dd6dd5253d382f7401dd42aaa38fe7c1a77f0"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Workbook exact source/test and hosted64 verified; toolkit continuation updated, code unchanged."
+    "scope": "Assigned workbook source/test, hosted64 and fresh deployed64 verified; toolkit code unchanged, continuation/engineering health updated."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -612,7 +614,8 @@
       "fresh_owned_health",
       "281_product_17_harness",
       "workbook_coordinate_node_verified",
-      "authoritative_continuation"
+      "authoritative_continuation",
+      "workbook_deployed64_verified"
     ],
     "next": "service_work_order_history"
   },
