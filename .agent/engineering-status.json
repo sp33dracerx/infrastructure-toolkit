@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T15:17:00Z",
+  "checked_at": "2026-12-17T15:22:00Z",
   "status": "changed_verified",
   "inspected_revision": "77f6e00ceb8de791f3e84bde648a26296571b6b5",
   "execution": "scheduled_engineering",
@@ -622,17 +622,27 @@
       "live_integration": false,
       "source": "https://docs.python.org/3.12/library/datetime.html#timedelta-objects",
       "review_date": "2026-12-17",
-      "upstream_measurements": null
+      "upstream_measurements": null,
+      "deployed": {
+        "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50086860887",
+        "publication_commit": "62a59a6823b3cf48e4be3d5fc8c71eedf34f1ab2",
+        "checked_at": "2026-12-17T15:20:12.391297+00:00",
+        "inspected_revision": "86fc207b3c3fefa11c53e0c15ce59080d59c85c3",
+        "product_tests": 293,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "status": "partial",
+        "gap": "Separate missing threat-intel checkpoint"
+      }
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "source/test exact hashes match locally tested bytes; hosted293 CI50085502397 passed; README/CHANGELOG0.37.0/HANDOFF public; no release object/field validation"
+    "scope": "Source/test exact public hashes match locally tested bytes; hosted293 CI50085502397 and deployed293 runtime50086860887 passed; runtime publication receipt and fresh engineering domain inspected. README/CHANGELOG0.37.0/HANDOFF public."
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains owner scope.",
-    "Elapsed state residency does not verify labor, SLA compliance, clock accuracy or repair.",
-    "Fresh293 deployed runtime follow-up pending; previous15:04 runtime executed287 product tests."
+    "Elapsed state residency does not verify labor, SLA compliance, clock accuracy or repair."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -647,9 +657,10 @@
       "implementation",
       "293_product_17_harness_CLI",
       "public_hashes_hosted293",
-      "documentation_handoff"
+      "documentation_handoff",
+      "deployed293_log_and_runtime_receipt_verified"
     ],
-    "next": "fresh_runtime_followup_then_inventory_review"
+    "next": "inventory_policy_gap_review"
   },
   "attempts": {
     "implementation": 1,
