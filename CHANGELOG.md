@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.32.0
+
+Add offline two-stream sensible mixing with explicit mass flows, constant heat capacities and Celsius temperatures. Seven analytical/actual CLI methods;263 product tests. No fluid compatibility, phase/property validation or equipment controls.
+
 ## 0.31.0
 
 Add offline motor synchronous-speed and signed-slip calculator with explicit supply Hz, even pole count and signed rotor rpm. Six analytical/actual CLI methods;256 product tests. No drive-setting, efficiency or equipment-suitability validation.
