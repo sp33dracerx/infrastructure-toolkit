@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T02:14:17.884Z",
-  "status": "changed_verified",
-  "inspected_revision": "310fb103c2c18f31c0eb498c8e7daa4dacc18ea1",
+  "checked_at": "2026-12-17T03:14:29.837Z",
+  "status": "checked_no_change",
+  "inspected_revision": "c602cb9ec9d1e76088657f09e5d27defa1349618",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected; no assigned issues/failures. ERCOT issue1 and stale queue owner scope."
+      "scope": "Five owned nonarchived heads/instructions/state/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue remain owner scope."
     },
     {
-      "name": "water_balance",
+      "name": "local_behavior",
       "result": "passed",
-      "scope": "229 local product tests,8 new analytical/generated/actual CLI0/2 methods and17 harness passed. Public source/test hashes match checked bytes; hosted229 CI49957123677 and README CLI50L unmet/final0L verified."
+      "scope": "229 product and17 harness passed. Forward uncertainty API inspected; inverse-flow uncertainty remains unimplemented."
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "publication",
       "result": "passed",
-      "scope": "Earlier00:58UTC workbook47/17 and inventory13/17 reports inspected; all passed, workbook isolated install0. Current toolkit229 deployed result recorded separately; earlier receipts retain actual execution times."
+      "scope": "No domain product changes; assigned heartbeat and continuation only."
     },
     {
-      "name": "current_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual49957404312 passed229 product/17 harness. Actual VERIFIED_PUBLICATION and exact-commit runtime report verified; fresh engineering, overall partial solely separate missing threat-intel checkpoint. Workflow/shared pin unchanged. Manual execution does not prove scheduled continuity."
+      "name": "runtime_inspection",
+      "result": "pending",
+      "scope": "Earlier toolkit02:13UTC229/17 and workbook/inventory00:58UTC47/13 plus17 harness passed. Workbook/inventory older than2h; fresh manual execution pending separate receipt. Heartbeat is not execution evidence."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-17",
-    "scope": "Official USGS/USBR primary conservation context read. No device/upstream data or physical irrigation validation."
+    "upstream_fetch": null,
+    "scope": "Local counting extension uses existing source ledger. No new upstream/source-data freshness claim."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -264,9 +264,9 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-17T01:30:24.713548+00:00",
+      "ercot_mcp_checked_at": "2026-12-17T02:30:27.911467+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "scope": "Owner states inspected partial; queue checkpoint stale. No ERCOT or threat-intel edits."
+      "scope": "Owner states partial; queue stale. No other-owner edits."
     },
     "evidence_manifest": {
       "commit": "2c13888f7a1bfca84a809dc9735f98a47af39957",
@@ -394,11 +394,23 @@
       ],
       "review_date": "2026-12-17",
       "live_validation": false
+    },
+    "rejection_diagnostics": {
+      "commit": "475ace3da37978cd508a8b8ce3df96ec0efed939",
+      "ci": "https://github.com/sp33dracerx/Scepscrap/actions/runs/49965439634",
+      "blobs": {
+        "cert_links.py": "048fa5d0895391f6512613b2e5a61ca835536768",
+        "tests/test_rejection_reasons.py": "ab361b2928c928014cf4554a60e9587c069c52af"
+      },
+      "product_tests": 18,
+      "new_methods": 5,
+      "baseline_comparisons": 500,
+      "live_integration": false
     }
   },
   "publication": {
-    "scope": "Offline water balance/tests/README/changelog/handoff",
-    "verification": "Public source/test hashes, hosted229 and deployed229/17 verified. Exact runtime receipt/report and all three assigned engineering checkpoints inspected at exact heads. No upstream/equipment/source freshness implied."
+    "status": "verified_public",
+    "scope": "Inventory capability hashes/hosted CI verified. Fresh runtime pending separate report. Connector403 once; signed-in browser succeeded."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -406,35 +418,10 @@
     "Device labels are not Unit Identifiers; framing, routing, responses, polling and authenticity remain outside scope."
   ],
   "lessons": [
-    "Passing rejection tests do not establish complete malformed-input coverage.",
-    "Successful Actions runtime publication is separate from source freshness and domain validation.",
-    "A standard uncertainty is not a hard bound; interval estimates are not a coverage probability.",
-    "A test-looking filename does not establish a nonempty behavior suite.",
-    "Dependency installation must be an observed check in an isolated environment; test discovery must reject empty suites.",
-    "Latest unknown or unaccepted retest must not fall back to historical pass; changed prerequisite revision invalidates downstream pass.",
-    "Retain infeasible critical demand and explicit deficit rather than claiming unavailable supply is delivered.",
-    "Protocol register byte order does not determine vendor multiregister representation; reference labels cannot safely be guessed into PDU offsets.",
-    "Multiregister word order and within-register byte order are separate conventions; finite decoded values do not authenticate samples.",
-    "Enforce a narrow UTC lexical contract before ISO parsing and compare instants; declared consistent timestamps do not authenticate events.",
-    "A GHS field in LCD does not establish SUMMARY units; command schemas need separate contracts.",
-    "Report indices do not establish hardware identity; generic Temperature fields do not establish universal units/availability.",
-    "Retain passed work through publication failures; exact remote bytes and hosted CI are separate gates.",
-    "Parasitic electric kWh is separate from useful thermal kWh; no displaced-energy or financial saving follows without a counterfactual.",
-    "A large finite rating is not numerical overflow; test actual arithmetic bounds. Current headroom does not establish installation suitability.",
-    "Stored energy and deliverable power are independent constraints; energy-only duration cannot establish fixed-load service.",
-    "Retaining duplicate assertions preserves evidence; deterministic ordering and byte hashes do not authenticate physical events.",
-    "Energy conservation does not establish feasible switching or future critical reserve; current mining demand may consume storage needed later.",
-    "A manually dispatched runtime verifies deployed checks/publication, not scheduled-event continuity.",
-    "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
-    "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity.",
-    "Protocol-shaped span planning does not establish that gap registers are supported by a device.",
-    "Count-consistent declared words do not establish wire framing, request association or authentic origin.",
-    "Calendar consistency and a completion reference do not establish maintenance performance or interval suitability.",
-    "Complete declared evidence coverage can coexist with failed tasks and nonexistent or unauthenticated files.",
-    "Zero hydraulic output does not establish zero energized input; pump-set efficiency cannot be double counted as pump-only.",
-    "Exact volume accounting does not establish continuous hydraulic timing or physically feasible irrigation."
+    "Partition rejection labels with first-failure precedence; retain aggregate and accepted URL semantics.",
+    "Compare old output fields against baseline; keep runtime execution receipts separate from engineering heartbeats."
   ],
-  "next_task": "Extend Scepscrap offline HTML inventory with deterministic per-reason rejection counts while preserving existing aggregate rejection and successful URL semantics. Distinguish missing/duplicate href, invalid URL, outside-origin and non-PEM suffix cases using synthetic/actual CLI tests. No fetching or certificate trust claims.",
+  "next_task": "Extend toolkit cooling uncertainty to inverse-flow estimates with explicit heat/density/heat-capacity/delta-T uncertainties, positive denominator interval bounds and independent first-order standard propagation. Preserve existing forward API; add analytical and actual CLI tests, with no coverage-probability or physical-validation claim.",
   "task_graph": [
     "fresh owned state",
     "primary conservation context",
