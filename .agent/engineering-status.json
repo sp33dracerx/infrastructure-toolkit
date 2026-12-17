@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T09:10:21.796Z",
+  "checked_at": "2026-12-17T09:12:32.451Z",
   "status": "changed_verified",
-  "inspected_revision": "7b56a89395780a44bd76d5da8237b7601988e441",
+  "inspected_revision": "5fe2509896fa08767f2d08024928acaef45138c5",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Mixing source/test hashes match checked bytes; hosted263 CI50017316441 passed. README/CHANGELOG0.32.0/HANDOFF published."
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "fresh_deployed_runtime",
       "result": "passed",
-      "scope": "Toolkit08:07UTC256 and workbook/inventory07:23/07:26UTC checks passed. These are earlier executions; fresh assigned follow-ups pending. No local workbook/inventory suite or source-data refresh claimed."
+      "scope": "Manual50017705609 passed263 product/17 harness; actual VERIFIED_PUBLICATION and exact-commit report inspected. Engineering fresh changed_verified age54.692522seconds, overall partial solely missing separate threat-intel checkpoint. Fresh workbook53/17 isolated install0 and inventory18/17 passed independently. No new source-data freshness or scheduled-continuity guarantee."
     }
   ],
   "source_freshness": {
@@ -140,12 +140,12 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50006844992",
-      "publication_commit": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
-      "runtime_blob": "1e1a8be054c0a85f8e84633c603397b7949dde39",
-      "checked_at": "2026-12-17T08:07:13.115020+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50017705609",
+      "publication_commit": "5fe2509896fa08767f2d08024928acaef45138c5",
+      "runtime_blob": "15a5f5b8a27a34dac2b6c99564a13afffb320fc2",
+      "checked_at": "2026-12-17T09:11:16.488522+00:00",
       "status": "partial",
-      "product_tests": 256,
+      "product_tests": 263,
       "harness_tests": 17,
       "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
     },
@@ -522,12 +522,16 @@
       "harness_tests": 17,
       "source": "https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/",
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50017705609",
+      "runtime_publication_commit": "5fe2509896fa08767f2d08024928acaef45138c5",
+      "runtime_blob": "15a5f5b8a27a34dac2b6c99564a13afffb320fc2",
+      "runtime_checked_at": "2026-12-17T09:11:16.488522+00:00"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Mixing source/test hashes, hosted263, docs/handoff/changelog verified. Fresh deployed follow-up pending; no release object."
+    "scope": "Mixing source/test hashes, hosted263 CI50017316441, README/CHANGELOG/HANDOFF and deployed263 runtime50017705609 verified. No release object or live validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -545,9 +549,11 @@
       "primary_conservation_context",
       "two_stream_contract",
       "263_product_17_harness_CLI",
-      "public_hashes_hosted263"
+      "public_hashes_hosted263",
+      "deployed263_receipt_verified",
+      "fresh_workbook_inventory_execution"
     ],
-    "next": "fresh_assigned_runtime_receipts_then_stock_planner"
+    "next": "spare_parts_stock_reorder_planner"
   },
   "attempts": {
     "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated/browser plugin unavailable.",
