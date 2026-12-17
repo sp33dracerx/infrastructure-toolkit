@@ -1,39 +1,34 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:12:38.371Z",
+  "checked_at": "2026-12-17T01:19:29.040Z",
   "status": "changed_verified",
-  "inspected_revision": "48e5674f50d66b77cf33c7cf29d25accadb39aa0",
+  "inspected_revision": "5a9e99473e69a787985e3e60867828f0248cf79d",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived fresh heads/AGENTS/checkpoints/issues/latest CI inspected; no assigned open issues/failures; ERCOT issue1/stale queue owner scope."
+      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected; no assigned issues/failures; ERCOT issue1 and stale queue checkpoint owner scope."
     },
     {
-      "name": "evidence_coverage",
+      "name": "pump_power",
       "result": "passed",
-      "scope": "213 local product tests,8 new synthetic/actual CLI0/1/2 methods and17 harness passed. Public source/test hashes match checked bytes; hosted213 run49948092987 passed."
+      "scope": "221 local product tests,8 new analytical/actual CLI0/2 methods,17 harness passed. Public source/test hashes match checked bytes; hosted221 run49949362518 passed. README actual CLI5000W/4000W loss passed."
     },
     {
       "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Recent00:58UTC workbook47/17 and inventory13/17 runs passed; workbook isolated install0; actual log receipts and exact-commit reports verified. Earlier toolkit execution is historical; current213 recorded separately."
-    },
-    {
-      "name": "current_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual49948337819 passed213 product/17 harness; actual VERIFIED_PUBLICATION and exact report bytes verified. Fresh engineering; partial solely missing separate threat-intel checkpoint. README actual CLI0 confirmed declared coverage without evidence acceptance. Manual execution does not prove scheduled continuity."
+      "scope": "Prior toolkit01:11UTC213/17 and workbook/inventory00:58UTC47/13 plus17 harness reports inspected, product exits0; workbook isolated install0. Current221 toolkit follow-up pending. Toolkit partial solely separate missing threat-intel checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "NIST FIPS180-4 landing page read; WBDG no readable text. No evidence-file/device/upstream data read."
+    "scope": "Three KSB primary pages read; no device/upstream measurements or equipment validation."
   },
   "evidence": {
-    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49948092987",
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49949362518",
     "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49948337819",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
@@ -359,11 +354,29 @@
       "source": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "review_date": "2026-12-17",
       "live_integration": false
+    },
+    "pump_power": {
+      "commit": "5a9e99473e69a787985e3e60867828f0248cf79d",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49949362518",
+      "blobs": {
+        "pump_power.py": "514988b32a7310f593ae869e6ef2435d8f6d41a2",
+        "tests/test_pump_power.py": "aa297427d0512b4739115cbc048899533b984943"
+      },
+      "product_tests": 221,
+      "new_methods": 8,
+      "harness_tests": 17,
+      "sources": [
+        "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/power-input-1117260",
+        "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-efficiency-1116510",
+        "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-affinity-laws-1117584"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
-    "scope": "Offline evidence coverage/tests/README/changelog/handoff",
-    "verification": "Public checked source/test hashes, hosted213 and deployed213/17 verified. Exact receipts/report bytes inspected for all three assigned runtimes at their actual execution times; engineering checkpoints published and exact-head read verified. No upstream/evidence/device data freshness claimed."
+    "scope": "Offline pump power/tests/README/changelog/handoff",
+    "verification": "Public checked source/test hashes and hosted221 verified; current221 deployed follow-up pending; prior receipts retained."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -395,22 +408,23 @@
     "Protocol-shaped span planning does not establish that gap registers are supported by a device.",
     "Count-consistent declared words do not establish wire framing, request association or authentic origin.",
     "Calendar consistency and a completion reference do not establish maintenance performance or interval suitability.",
-    "Complete declared evidence coverage can coexist with failed tasks and nonexistent or unauthenticated files."
+    "Complete declared evidence coverage can coexist with failed tasks and nonexistent or unauthenticated files.",
+    "Zero hydraulic output does not establish zero energized input; pump-set efficiency cannot be double counted as pump-only."
   ],
-  "next_task": "Implement an offline pump hydraulic and electrical power balance from explicit SI flow, head, density and pump/motor/VFD efficiencies. Add unit, zero-flow, finite-value and analytical/actual CLI tests. Do not infer system operating points, equipment suitability or guaranteed savings.",
+  "next_task": "Implement an offline tank and irrigation water-balance simulator with explicit litres, timestep duration, inflow and withdrawal requests, pump-flow limits, initial/capacity bounds, overflow and unmet demand. Use deterministic conservation and synthetic/actual CLI tests. No sensor/network reads or actuation.",
   "task_graph": [
     "fresh owned state",
-    "existing readiness and manifest validation",
-    "original evidence coverage join",
-    "213 product/17 harness/CLI0/1/2",
+    "primary pump power boundaries",
+    "explicit SI and duty efficiencies",
+    "221 product/17 harness/CLI0/2",
     "privacy/license/source review",
-    "public hashes/hosted213",
-    "deployed213/17 exact receipt verified",
-    "hydraulic power next"
+    "public hashes/hosted221",
+    "deployed follow-up",
+    "water balance next"
   ],
   "attempts": {
     "connector": "403 once, no identical retry",
-    "implementation": "First functional213 and17 harness passed, no repair",
-    "browser": "Authorized signed-in UI after stale-tab recovery"
+    "implementation": "First functional221 and17 harness passed, no repair",
+    "browser": "Authorized UI, transient upstream reset recovered with one reload"
   }
 }
