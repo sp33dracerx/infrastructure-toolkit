@@ -14,8 +14,14 @@ UTC_SECONDS = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}
 
 def evaluate(document):
     """Validate supplied event order and return current states without opening evidence."""
-    if not isinstance(document, dict) or set(document) != {'orders'}:
-        raise ValueError('expected exactly orders')
+    if not isinstance(document, dict) or set(document) not in ({'orders'}, {'orders', 'as_of'}):
+        raise ValueError('expected orders and optional as_of')
+    def timestamp(stamp):
+        if not isinstance(stamp, str) or UTC_SECONDS.fullmatch(stamp) is None:
+            raise ValueError('expected UTC timestamp to whole seconds')
+        return datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ')
+
+    horizon = timestamp(document['as_of']) if 'as_of' in document else None
     orders = document['orders']
     if not isinstance(orders, list) or not 1 <= len(orders) <= 1000:
         raise ValueError('expected 1..1000 orders')
@@ -35,6 +41,7 @@ def evaluate(document):
         if total > 10000:
             raise ValueError('more than 10000 total events')
         previous, previous_time = None, None
+        durations = dict.fromkeys(TRANSITIONS, 0)
         for event in events:
             if not isinstance(event, dict) or set(event) != {'state', 'at', 'evidence'}:
                 raise ValueError('invalid event schema')
@@ -44,9 +51,7 @@ def evaluate(document):
             if ((previous is None and state != 'open')
                     or (previous is not None and state not in TRANSITIONS[previous])):
                 raise ValueError('invalid state transition')
-            if not isinstance(stamp, str) or UTC_SECONDS.fullmatch(stamp) is None:
-                raise ValueError('expected UTC timestamp to whole seconds')
-            moment = datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%SZ')
+            moment = timestamp(stamp)
             if previous_time is not None and moment <= previous_time:
                 raise ValueError('event times must strictly increase')
             if evidence is not None and not (isinstance(evidence, str)
@@ -55,14 +60,26 @@ def evaluate(document):
                 raise ValueError('invalid evidence reference')
             if state == 'closed' and evidence is None:
                 raise ValueError('closure requires its own evidence reference')
+            if horizon is not None and previous_time is not None:
+                delta = moment - previous_time
+                durations[previous] += delta.days * 86400 + delta.seconds
             previous, previous_time = state, moment
         counts[previous] += 1
         rows.append(dict(id=key, state=previous, event_count=len(events),
                          last_at=events[-1]['at'],
                          closure_evidence_ref=events[-1]['evidence'] if previous == 'closed' else None))
-    return dict(schema_version=1, orders=sorted(rows, key=lambda row: row['id']),
+        if horizon is not None:
+            if horizon < previous_time:
+                raise ValueError('as_of precedes latest event')
+            delta = horizon - previous_time
+            durations[previous] += delta.days * 86400 + delta.seconds
+            rows[-1]['state_seconds'] = durations
+    result = dict(schema_version=1, orders=sorted(rows, key=lambda row: row['id']),
                 counts=counts, all_closed=counts['closed'] == len(orders),
                 evidence_contents_verified=False, repair_verified=False, equipment_access=False)
+    if horizon is not None:
+        result['as_of'] = document['as_of']
+    return result
 
 
 def main(argv=None):
