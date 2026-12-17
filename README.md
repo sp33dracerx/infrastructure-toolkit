@@ -1,5 +1,24 @@
 # Infrastructure Toolkit
 
+## Offline tank and irrigation water balance
+
+Run `python3 water_balance.py water.json` from this repository on Python3.10+ (stdlib, existing MIT). API: `water_balance.simulate(document)`. Save this original synthetic water.json:
+
+```json
+{"capacity_l":100,"initial_l":20,"pump_l_s":2,"intervals":[{"seconds":10,"inflow_l":100,"demand_l":50},{"seconds":60,"inflow_l":0,"demand_l":100}]}
+```
+
+Interval1 adds100L to20L, spills20L above100L capacity, then serves20L under the2L/s*10s pump limit;80L remains. Interval2 serves80L of100L demand and leaves0L. Totals: inflow100L, demand150L, served100L, unmet50L, overflow20L. Initial20+inflow100 = final0+served100+spill20. Demand=served+unmet. These are volume accounting results, not crop-water requirements or pump-control instructions.
+
+Root requires exactly capacity_l/initial_l/pump_l_s/intervals. Integers only, no bool/float/strings or extra unit labels. Volumes are whole litres, not gallons or cubic metres. capacity_l0..10^12, initial_l0..capacity, pump_l_s0..10^6 litres/second. intervals contains1..10000 array-ordered consecutive records, each exactly seconds1..86400, inflow_l0..10^12 and demand_l0..10^12. Inflow/demand are interval total volumes, NOT rates. seconds affects only pump maximum withdrawal=pump_l_s*seconds. No interpolation, wall clock, timestamps or automatic conversion. Software bounds are not equipment ratings.
+
+Explicit policy fill_spill_then_withdraw: add entire inflow, spill=max(0,stored+inflow-capacity), available=min(capacity,stored+inflow), served=min(available,demand,pump limit), final=available-served. Spilled water is lost before withdrawal, with no recovery. This lumped sequence differs from simultaneous continuous inflow/withdrawal and may overstate overflow or understate service for some timing profiles. Shorter intervals change timing assumptions; no temporal convergence or field accuracy guarantee. Capacity0 spills all inflow and serves nothing, so it does not model a direct flow-through supply. Pump0 serves nothing. There is no reserve/dead storage beyond caller-adjusted usable capacity, leakage/evaporation, rainfall collection, soil/crop/ET model, source availability, water quality, pressure/head/energy, pump curve/minimum run time, restart, sensor validation or electrical integration. Caller volumes and pump capacity are assertions. No actuation, hardware/network reads/writes, credentials, rates or live source data.
+
+Output schema_version1 includes per-interval initial/final storage, inflow/demand/served/unmet/overflow and pump_limit_l; totals and all_demand_served make shortages explicit. Integer per-step and cumulative water conservation checks run before output. Input unchanged. equipment_access/actuation/physical_validation flags false. CLI success0 emits JSON even with unmet demand or overflow; inspect the report. Malformed/schema/bounds/UTF8/read errors exit2 stderr with no partial JSON. Input4MiB and duplicate-key rejection apply. Eight new analytical/generated/actual CLI0/2 methods and229 local product tests pass, including200 deterministic generated conservation intervals, fill/spill ordering, zero pump/capacity, exact capacity, bounds/schema and immutability.
+
+Primary context reviewed2026-12-17UTC: [USGS Circular1308 water-budget publication record,2007](https://www.usgs.gov/publications/water-budgets-foundations-effective-water-resources-and-environmental-management) describes inflow/outflow/storage accounting; [USBR Water Measurement Manual chapter13 section8](https://www.usbr.gov/tsc/techreferences/mands/wmm/chap13_08.html) discusses storage and flow accounting and physical measurement qualifications. USGS Publications Warehouse URL was unavailable; the official USGS record opened successfully. These support conservation context only. The integer schema/fill-spill timing/pump policy is original and not prescribed or validated by those agencies. References linked, no upstream code/prose/figures copied; original MIT code/fixtures, no dependency/license changes.
+
+
 ## Offline pump hydraulic and electrical power
 
 Run `python3 pump_power.py power.json` from this repository on Python3.10+ (stdlib, existing MIT). API: `pump_power.calculate(document)`. Save this original synthetic power.json:
