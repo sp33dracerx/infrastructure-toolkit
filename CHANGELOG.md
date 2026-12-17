@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- Add offline tank/irrigation volume balance with explicit fill-spill-withdraw ordering, pump limits and unmet demand. Eight new analytical/generated/CLI methods,229 product tests; no actuation or physical-delivery guarantee.
+
 ## 0.26.0
 
 - Add offline pump hydraulic/shaft/electrical power and stage-loss estimates with explicit SI inputs/efficiencies. Zero hydraulic duty leaves input power unestimated. Eight new analytical/CLI methods,221 product tests; no operating-point or savings claims.
