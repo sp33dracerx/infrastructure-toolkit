@@ -1,24 +1,29 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:19:11.369Z",
-  "status": "checked_no_change",
-  "inspected_revision": "c14d8d1a545a6e9d6c330db8cd0d3ee19eae4210",
+  "checked_at": "2026-12-17T14:31:54.445Z",
+  "status": "changed_verified",
+  "inspected_revision": "dcd89189b477e3026a2c47a4c99429e715f6d880",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/instructions/domain/runtime/issues/latest CI inspected; assigned clear. ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
+      "scope": "Fresh five owned nonarchived heads/instructions/domain/runtime/issues/latest CI inspected; assigned latest CI success/issues clear. ERCOT issue1/stale runtimes and separate missing threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "Unchanged281 toolkit/17 harness passed; assigned workbook64 plus actual CLI passed and exact public hashes/hosted64 CI50071922785 verified."
+      "scope": "287 toolkit including6 new service-history methods and17 harness passed. Actual work-order CLI0/2 passed. Initial fixture minute60 repaired to advance hours; implementation unchanged."
+    },
+    {
+      "name": "publication",
+      "result": "passed",
+      "scope": "Source61a7e0913f49c343746176cb52c4f7f03661bef5/test30a393d5b383308d7385832d90e8514a688c5cc9 match checked bytes; hosted287 CI50075921327 passed. README/CHANGELOG0.36.0/HANDOFF public."
     },
     {
       "name": "runtime_inspection",
       "result": "passed",
-      "scope": "Existing13:16:48UTC toolkit50061744629 passed281/17, partial solely separate missing threat-intel checkpoint; inventory13:17:47UTC50061883688 passed18/17 and healthy. These remain prior under2h executions. Fresh workbook50073685518 passed64/17, isolated install0, exact-commit report and deployed source/test hashes verified; checked_no_change with fresh engineering age180.281458seconds. No live freshness/scheduled-continuity claim."
+      "scope": "Existing toolkit13:16:48UTC50061744629 covers prior281/17 only, partial solely missing separate threat-intel checkpoint. New capability deployed follow-up pending. Workbook14:17:47UTC50073685518 passed64/17 and inventory13:17:47UTC50061883688 passed18/17; earlier under2h executions, no new local tests or freshness claim."
     }
   ],
   "source_freshness": {
@@ -593,11 +598,25 @@
       "scope": "Full acceptance/source ledger in workbook HANDOFF.",
       "runtime_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50073685518",
       "runtime_publication_commit": "a04dd6dd5253d382f7401dd42aaa38fe7c1a77f0"
+    },
+    "work_order_history": {
+      "commit": "dcd89189b477e3026a2c47a4c99429e715f6d880",
+      "source_blob": "61a7e0913f49c343746176cb52c4f7f03661bef5",
+      "test_blob": "30a393d5b383308d7385832d90e8514a688c5cc9",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50075921327",
+      "product_tests": 287,
+      "harness_tests": 17,
+      "source_urls": [
+        "https://learn.microsoft.com/en-us/dynamics365/field-service/work-order-status-booking-status",
+        "https://learn.microsoft.com/en-us/dynamics365/field-service/post-work-order-invoice"
+      ],
+      "upstream_measurements": null,
+      "live_integration": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Assigned workbook source/test, hosted64 and fresh deployed64 verified; toolkit code unchanged, continuation/engineering health updated."
+    "scope": "Exact service source/test, hosted287 and documentation verified; new-capability deployed follow-up pending."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -606,21 +625,26 @@
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
-    "Fresh engineering timestamps cannot refresh prior deployed executions."
+    "Fresh engineering timestamps cannot refresh prior deployed executions.",
+    "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Implement an offline service work-order history validator with explicit allowed state transitions, strictly increasing UTC event times and evidence required for closure. Add original synthetic/actual CLI tests, reject invalid transitions without claiming verified repair, and keep dispatch, messages and equipment access out of scope.",
+  "next_task": "Extend offline work-order histories with an optional explicit as_of UTC time and per-state elapsed durations. Reject as_of before the latest event, preserve current history/state validation, add analytical and actual CLI tests, and avoid interpreting elapsed state time as labor, SLA compliance or verified repair.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "281_product_17_harness",
-      "workbook_coordinate_node_verified",
-      "authoritative_continuation",
-      "workbook_deployed64_verified"
+      "primary_service_review_context",
+      "explicit_local_policy",
+      "287_product_17_harness_CLI",
+      "public_hashes_hosted287",
+      "durable_continuation"
     ],
-    "next": "service_work_order_history"
+    "next": "verify_new_service_deployed_runtime"
   },
   "attempts": {
-    "checks": "281 toolkit/17 harness passed; workbook64 after24 failing regression subcases, no implementation repair.",
-    "publication": "Connector403 once in workbook; signed-in UI recovered hydration. Other owner files untouched."
+    "implementation": 1,
+    "fixture_repair": 1,
+    "connector_probe": "403_once_no_retry",
+    "browser_publication": "succeeded",
+    "deployed_followup": "pending"
   }
 }
