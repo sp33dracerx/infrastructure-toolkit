@@ -1,5 +1,21 @@
 # Infrastructure Toolkit
 
+## Offline motor synchronous speed and signed slip
+
+Python3.10+, standard library only, existing project MIT license. From this repository run `python3 motor_speed.py motor.json`. API: `motor_speed.calculate(document)`. Save this original synthetic motor.json:
+
+```json
+{"frequency_hz":60,"poles":4,"rotor_rpm":1755}
+```
+
+Returns synchronous_rpm1800, slip_rpm45, slip_fraction0.025 and slip_percent2.5. Exact root fields are frequency_hz/poles/rotor_rpm; extra fields reject. Frequency is finite positive stator supply fundamental Hz, including a declared drive output fundamental, never PWM carrier or rotor-current frequency. Poles is an even integer2..1024 (original software bound, not an equipment limit). Rotor speed is finite signed rpm, positive in the rotating field's direction. Integers/floats accepted except bool; strings/null/nonfinite values reject. No unit guessing or conversion from angular speed. Zero supply frequency rejects because slip normalization would be undefined; zero rotor speed is valid.
+
+Formula Ns=120*f/p, difference=Ns-Nr, slip=difference/Ns, percent=100*slip. Results are ordinary floating-point calculations; overflow, nonpositive computed Ns or nonfinite results reject, and extreme values can fail despite alternative representable arithmetic. No certified interval/uncertainty or rounding-error bound. Input unchanged. For60Hz/four poles, rotor1800 gives0%, rotor0 gives100%, rotor1890 gives-5%, rotor-1800 gives200%. Signs are retained, without classifying motoring/generation/braking, torque, efficiency or safety. Measured rpm, frequency, pole count and direction are caller assertions, not verified device data. Frequency alone does not establish actual shaft speed. Not a VFD setting recommendation, motor rating/thermal/mechanical suitability check or equipment authorization. No network/device calls, writes, credentials or service rate limits.
+
+Success0 emits JSON; unreadable/non-UTF8/duplicate-key/invalid schema/numeric-range/over4MiB input exits2 with a fixed diagnostic and no partial JSON. API raises ValueError. Existing readiness JSON helper is reused unchanged; no dependencies added. Six analytical/synthetic/actual CLI methods and256 product tests plus17 harness passed locally. Tests include DOE example arithmetic, frequency/pole relationships, sign boundaries, input immutability, malformed data and numerical failures. No live or physical validation.
+
+Primary sources read2026-12-17UTC: [DOE-HDBK-1011/4-92, June1992, Module12 printed pages5-6, PDFpages25-26](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf), equations12-1/12-2; [Continuous Energy Improvement in Motor Driven Systems, printed4-5/PDF59](https://www.energy.gov/sites/default/files/2014/04/f15/amo_motors_guidebook_web.pdf), synchronous speed and supply frequency. The older handbook's frequency variable label mentions rotor current, inconsistent with its60Hz supply example; this tool uses stator supply frequency, corroborated by the guidebook. Signed extension is explicit algebra, not an operating-mode validation. Technical facts referenced only; no prose, figures, paid standards, tables, source code or private data copied. PDFs not redistributed; upstream and third-party rights remain with their sources. Original Python/fixtures covered by project MIT. URL folder dates do not establish document publication/measurement freshness.
+
 ## Commissioning deficiency closure bookkeeping
 
 Run `python3 punch_list.py punch.json` from this repository on Python3.10+; standard library only, existing project MIT license. API: `punch_list.evaluate(document)`. Save this original synthetic punch.json:
