@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T01:10:48.453Z",
+  "checked_at": "2026-12-17T01:12:38.371Z",
   "status": "changed_verified",
-  "inspected_revision": "e36dc287ee3fbf43a645590a033b6169565d2192",
+  "inspected_revision": "48e5674f50d66b77cf33c7cf29d25accadb39aa0",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -18,7 +18,12 @@
     {
       "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Actual00:56-00:58UTC reports inspected: all assigned product exits0; workbook isolated install0. Toolkit partial solely missing separate threat-intel checkpoint. New213 toolkit runtime follow-up pending; old execution is not refreshed by checkpoint."
+      "scope": "Recent00:58UTC workbook47/17 and inventory13/17 runs passed; workbook isolated install0; actual log receipts and exact-commit reports verified. Earlier toolkit execution is historical; current213 recorded separately."
+    },
+    {
+      "name": "current_deployed_runtime",
+      "result": "passed",
+      "scope": "Manual49948337819 passed213 product/17 harness; actual VERIFIED_PUBLICATION and exact report bytes verified. Fresh engineering; partial solely missing separate threat-intel checkpoint. README actual CLI0 confirmed declared coverage without evidence acceptance. Manual execution does not prove scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -29,7 +34,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49948092987",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49938338469",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49948337819",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -135,32 +140,32 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49938338469",
-      "publication_commit": "0674d5ebb2c656d83d9b5a7d1e49a655ebcc206d",
-      "runtime_blob": "e6e4da86499e5c423673dcc9d26cb64f0ecead2a",
-      "checked_at": "2026-12-17T00:08:20.204409+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49948337819",
+      "publication_commit": "48e5674f50d66b77cf33c7cf29d25accadb39aa0",
+      "runtime_blob": "772741bb0d0e84d1ccc78ac1512f11512443fc7d",
+      "checked_at": "2026-12-17T01:11:44.777525+00:00",
       "status": "partial",
-      "product_tests": 205,
+      "product_tests": 213,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report verified; manual dispatch. Missing separate threat-intel checkpoint remains explicit."
+      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report verified; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
         "repository": "excel-copy",
-        "run": 49928344469,
-        "publication_commit": "a2300a24c84461c2f67982ba28fb63ad9319a5b4",
-        "runtime_blob": "83e8588acbefb4fd892273682f6cdb0a5391a50a",
-        "checked_at": "2026-12-16T23:08:49.882527+00:00",
+        "run": 49946255645,
+        "publication_commit": "50c15a73c051f6a9220415e5434c93f0597bfbe2",
+        "runtime_blob": "2bce46d8d8322ab008048c202858f01fe1fa0e0a",
+        "checked_at": "2026-12-17T00:58:07.543713+00:00",
         "status": "checked_no_change",
         "product_tests": 47,
         "harness_tests": 17
       },
       {
         "repository": "Scepscrap",
-        "run": 49928320316,
-        "publication_commit": "dade02945526e5de85aa15320e0a825d7de7ba58",
-        "runtime_blob": "546bd046866e18584ae456203325a416c34d5f3f",
-        "checked_at": "2026-12-16T23:08:42.528361+00:00",
+        "run": 49946359823,
+        "publication_commit": "cdb0a6d6be1fc4e02b05cd8bb6102b0f17a75850",
+        "runtime_blob": "f642f28cf92695f102278db5239a2903b22e7acb",
+        "checked_at": "2026-12-17T00:58:51.043969+00:00",
         "status": "checked_no_change",
         "product_tests": 13,
         "harness_tests": 17
@@ -358,7 +363,7 @@
   },
   "publication": {
     "scope": "Offline evidence coverage/tests/README/changelog/handoff",
-    "verification": "Public checked source/test hashes and hosted213 verified; current213 deployed follow-up pending; prior receipts retained."
+    "verification": "Public checked source/test hashes, hosted213 and deployed213/17 verified. Exact receipts/report bytes inspected for all three assigned runtimes at their actual execution times; engineering checkpoints published and exact-head read verified. No upstream/evidence/device data freshness claimed."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -400,7 +405,7 @@
     "213 product/17 harness/CLI0/1/2",
     "privacy/license/source review",
     "public hashes/hosted213",
-    "deployed follow-up",
+    "deployed213/17 exact receipt verified",
     "hydraulic power next"
   ],
   "attempts": {
