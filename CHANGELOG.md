@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.37.0
+
+- Add optional explicit as_of UTC work-order state duration bookkeeping, accumulating rework and closed residency without labor/SLA claims. Legacy output preserved on omission.
+- Six new analytical/actual CLI methods;293 product and17 harness tests pass.
+
 ## 0.36.0
 
 Original offline service work-order history validator: five explicit states, strictly increasing whole-second UTC events, bounded histories and closure-specific evidence reference. Rework allowed before terminal closure; no repair/authorship verification, dispatch, messages or equipment access. Six synthetic/actual CLI methods bring the toolkit to287 product tests.
