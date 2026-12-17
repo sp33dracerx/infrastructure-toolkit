@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T08:07:49.280Z",
+  "checked_at": "2026-12-17T09:10:21.796Z",
   "status": "changed_verified",
-  "inspected_revision": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
+  "inspected_revision": "7b56a89395780a44bd76d5da8237b7601988e441",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest CI clear; ERCOT issue1/stale queue and separate missing threat-intel checkpoint remain owner scope."
+      "scope": "Fresh five owned heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "256 product/17 harness passed first functional run;6 new analytical/synthetic/actual CLI0/2 methods. Documented CLI1800rpm/2.5percent verified. Negative slip/zero rotor/opposite direction, invalid units/schema/numeric boundaries and input immutability checked."
+      "scope": "263 product/17 harness passed;7 new analytical/synthetic/actual CLI0/2 methods. Documented CLI35C verified. Unequal cp energy balance, zero/equal boundaries, immutable inputs, order/scaling and numeric/error privacy checked."
     },
     {
       "name": "publication",
       "result": "passed",
-      "scope": "Source3664eb775e219c1d2ff5bdfe805e2359bdac4df4/testf1376c11aad8d3a24a1e8a443dd5788d93728e65 match checked bytes; hosted256 CI50006508386 passed. README/CHANGELOG0.31.0/HANDOFF public."
+      "scope": "Mixing source/test hashes match checked bytes; hosted263 CI50017316441 passed. README/CHANGELOG0.32.0/HANDOFF published."
     },
     {
-      "name": "current_toolkit_deployed_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Manual50006844992 passed256 product/17 harness. VERIFIED_PUBLICATION and exact-commit report verified; engineering fresh changed_verified age61.54802seconds. Overall partial solely missing separate threat-intel checkpoint. Existing workbook07:23 and inventory07:26UTC reports remain passing earlier executions, no new local suite claim. Manual run does not prove scheduled continuity."
+      "scope": "Toolkit08:07UTC256 and workbook/inventory07:23/07:26UTC checks passed. These are earlier executions; fresh assigned follow-ups pending. No local workbook/inventory suite or source-data refresh claimed."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "Primary DOE formula references read; no field/source-data refresh."
+    "scope": "Primary educational conservation reference read; no upstream measurement or field data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -509,35 +509,49 @@
       "runtime_publication_commit": "34e96afb798caf117cbdcb85f2d31b7a552e0afc",
       "runtime_blob": "1e1a8be054c0a85f8e84633c603397b7949dde39",
       "runtime_checked_at": "2026-12-17T08:07:13.115020+00:00"
+    },
+    "sensible_mixing": {
+      "commit": "7b56a89395780a44bd76d5da8237b7601988e441",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50017316441",
+      "blobs": {
+        "mixing.py": "c90de579112cb4101a13e36210da2ecb832d6474",
+        "tests/test_mixing.py": "c16b90abdd97085d0797677af89aaebeaf8abe08"
+      },
+      "tests": 263,
+      "new_methods": 7,
+      "harness_tests": 17,
+      "source": "https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/",
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Motor source/test hashes, hosted256 CI50006508386, README/CHANGELOG/HANDOFF and deployed256 runtime50006844992 verified. No release object or live validation."
+    "scope": "Mixing source/test hashes, hosted263, docs/handoff/changelog verified. Fresh deployed follow-up pending; no release object."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Supply frequency/poles/rotor speed/direction are unverified assertions.",
-    "No motor efficiency, torque, VFD setting, physical suitability or operational authorization."
+    "No fluid property, compatibility, phase, pressure, uncertainty or physical validation.",
+    "No device access, controls or operational authorization."
   ],
   "lessons": [
-    "Cross-check variable labels against examples and another primary source; supply fundamental frequency differs from rotor current and PWM carrier."
+    "Mass weighting assumes equal heat capacity; unequal cp needs explicit additive enthalpy/no-heat-of-mixing assumptions.",
+    "Derive consistent units and indices from conservation rather than copy malformed rendered labels."
   ],
-  "next_task": "Implement an offline two-stream sensible mixing balance with explicit mass flows kg/s, heat capacities kJ/(kg K) and inlet temperatures Celsius, energy-weighted outlet temperature, zero-total heat-capacity-rate rejection and analytical/actual CLI tests. No phase change, fluid compatibility, property verification or equipment control.",
+  "next_task": "Implement an offline spare-parts stock and reorder planner with explicit on-hand/reserved/on-order quantities, caller-assumed lead-time demand and safety stock, visible shortages and deterministic suggested reorder quantities. Define inventory-position and rounding conventions, test synthetic/actual CLI cases; no forecasting, purchasing or dispatch.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_formula_counterevidence",
-      "signed_slip_contract",
-      "256_product_17_harness_CLI",
-      "public_hashes_hosted256",
-      "deployed256_runtime_receipt_verified"
+      "primary_conservation_context",
+      "two_stream_contract",
+      "263_product_17_harness_CLI",
+      "public_hashes_hosted263"
     ],
-    "next": "two_stream_sensible_mixing_balance"
+    "next": "fresh_assigned_runtime_receipts_then_stock_planner"
   },
   "attempts": {
-    "connector": "Expected-SHA same-content probe403 once, no retry. CLI unauthenticated; browser plugin unavailable.",
-    "implementation": "First functional256/17 passed; no repair.",
-    "browser": "Signed-in publication succeeded after expired browser handle reinitialization; no access/identity/history changes."
+    "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "First functional263/17 passed; no repair.",
+    "browser": "Signed-in publication succeeded after expired/missing tab recovered through current inventory. No access/identity/history changes."
   }
 }
