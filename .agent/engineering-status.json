@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T09:12:32.451Z",
+  "checked_at": "2026-12-17T10:13:58.121Z",
   "status": "changed_verified",
-  "inspected_revision": "5fe2509896fa08767f2d08024928acaef45138c5",
+  "inspected_revision": "4877b92882c53ce11defcf168526e50a11bdc301",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -13,24 +13,24 @@
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "263 product/17 harness passed;7 new analytical/synthetic/actual CLI0/2 methods. Documented CLI35C verified. Unequal cp energy balance, zero/equal boundaries, immutable inputs, order/scaling and numeric/error privacy checked."
+      "scope": "269 product/17 harness passed first functional run;6 new analytical/synthetic/actual CLI0/2 methods. Documented CLI suggestion10 verified. Signed position, reservation shortfalls, pack boundaries, exact integer bounds, immutable ordering and private-error checks passed."
     },
     {
       "name": "publication",
       "result": "passed",
-      "scope": "Mixing source/test hashes match checked bytes; hosted263 CI50017316441 passed. README/CHANGELOG0.32.0/HANDOFF published."
+      "scope": "Parts source/test hashes match checked bytes; hosted269 CI50028772064 passed. README/CHANGELOG0.33.0/HANDOFF public."
     },
     {
-      "name": "fresh_deployed_runtime",
+      "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Manual50017705609 passed263 product/17 harness; actual VERIFIED_PUBLICATION and exact-commit report inspected. Engineering fresh changed_verified age54.692522seconds, overall partial solely missing separate threat-intel checkpoint. Fresh workbook53/17 isolated install0 and inventory18/17 passed independently. No new source-data freshness or scheduled-continuity guarantee."
+      "scope": "Assigned09:11UTC reports passed263 toolkit/53 workbook/18 inventory with17 harness and workbook isolated install0. These remain prior executions, not new local checks or source freshness; new269 follow-up pending."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "Primary educational conservation reference read; no upstream measurement or field data refresh."
+    "scope": "Primary inventory terminology/timing context read; no stock/demand/receipt measurements refreshed."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -527,37 +527,52 @@
       "runtime_publication_commit": "5fe2509896fa08767f2d08024928acaef45138c5",
       "runtime_blob": "15a5f5b8a27a34dac2b6c99564a13afffb320fc2",
       "runtime_checked_at": "2026-12-17T09:11:16.488522+00:00"
+    },
+    "parts_stock": {
+      "commit": "4877b92882c53ce11defcf168526e50a11bdc301",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50028772064",
+      "blobs": {
+        "parts_stock.py": "8f1d93956f657e69875c1ed0a4dcd9483cd3add5",
+        "tests/test_parts_stock.py": "f47b44ce594bc93a12b440355df136d6388b3e3b"
+      },
+      "tests": 269,
+      "new_methods": 6,
+      "harness_tests": 17,
+      "sources": [
+        "https://learn.microsoft.com/en-us/dynamics365/supply-chain/inventory/inventory-on-hand-list",
+        "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment"
+      ],
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Mixing source/test hashes, hosted263 CI50017316441, README/CHANGELOG/HANDOFF and deployed263 runtime50017705609 verified. No release object or live validation."
+    "scope": "Parts source/test hashes, hosted269, docs/changelog/handoff verified. New269 deployed follow-up pending; no release object."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "No fluid property, compatibility, phase, pressure, uncertainty or physical validation.",
-    "No device access, controls or operational authorization."
+    "Stock/compatibility/demand/arrival assumptions unverified; no within-horizon sequencing or delivery guarantee.",
+    "No purchasing, forecasting, dispatch or equipment authorization."
   ],
   "lessons": [
-    "Mass weighting assumes equal heat capacity; unequal cp needs explicit additive enthalpy/no-heat-of-mixing assumptions.",
-    "Derive consistent units and indices from conservation rather than copy malformed rendered labels."
+    "Signed inventory position must preserve unmet commitments; incoming quantities do not become available now.",
+    "Identical on-order labels can have opposite direction across systems; define schema rather than imply ERP mapping."
   ],
-  "next_task": "Implement an offline spare-parts stock and reorder planner with explicit on-hand/reserved/on-order quantities, caller-assumed lead-time demand and safety stock, visible shortages and deterministic suggested reorder quantities. Define inventory-position and rounding conventions, test synthetic/actual CLI cases; no forecasting, purchasing or dispatch.",
+  "next_task": "Rotate to excel-copy: investigate --strict-sheet-references acceptance of a valid worksheet root containing foreign-namespace sheetData/row/c elements. Add a minimal synthetic regression, define a bounded supported child-structure policy before implementation, preserve default behavior/source immutability/no-clobber output, and verify actual CLI. No full schema or hostile-resource guarantee.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_conservation_context",
-      "two_stream_contract",
-      "263_product_17_harness_CLI",
-      "public_hashes_hosted263",
-      "deployed263_receipt_verified",
-      "fresh_workbook_inventory_execution"
+      "primary_inventory_counterexamples",
+      "whole_unit_position_pack_contract",
+      "269_product_17_harness_CLI",
+      "public_hashes_hosted269"
     ],
-    "next": "spare_parts_stock_reorder_planner"
+    "next": "deployed269_receipt_then_workbook_child_namespace_investigation"
   },
   "attempts": {
-    "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated/browser plugin unavailable.",
-    "implementation": "First functional263/17 passed; no repair.",
-    "browser": "Signed-in publication succeeded after expired/missing tab recovered through current inventory. No access/identity/history changes."
+    "connector": "Expected-SHA same-content probe403 once, no retry; CLI unauthenticated/browser plugin unavailable.",
+    "implementation": "First functional269/17 passed; no repair.",
+    "browser": "Signed-in publication succeeded after expired handle/current inventory recovery; no access/identity/history changes."
   }
 }
