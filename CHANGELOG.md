@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.36.0
+
+Original offline service work-order history validator: five explicit states, strictly increasing whole-second UTC events, bounded histories and closure-specific evidence reference. Rework allowed before terminal closure; no repair/authorship verification, dispatch, messages or equipment access. Six synthetic/actual CLI methods bring the toolkit to287 product tests.
+
 ## 0.35.0
 
 Add offline generator fuel-limited critical-load runtime with explicit usable fuel, load-specific constant consumption, AC power limit and parasitics. Separate power infeasibility from fuel exhaustion, retain fuel on refusal, report target/served/unserved durations. Six analytical/synthetic/actual CLI methods;281 product tests. No inferred fuel curve, dispatch, transfer or equipment authorization. Original MIT, unchanged dependencies/APIs.
