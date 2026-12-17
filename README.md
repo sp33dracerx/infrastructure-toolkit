@@ -1,5 +1,22 @@
 # Infrastructure Toolkit
 
+## Offline pump hydraulic and electrical power
+
+Run `python3 pump_power.py power.json` from this repository on Python3.10+ (stdlib, existing MIT). API: `pump_power.calculate(document)`. Save this original synthetic power.json:
+
+```json
+{"flow_m3_s":0.01,"head_m":10,"density_kg_m3":1000,"gravity_m_s2":10,"pump_efficiency":0.5,"motor_efficiency":0.8,"drive_efficiency":0.5}
+```
+
+Synthetic gravity10m/s2 is deliberately rounded, not a default local value. Returns hydraulic1000W, shaft2000W, motor_input2500W, electrical_input5000W and pump/motor/drive losses1000/500/2500W, total4000W. All seven fields required, no extras. SI only: flow m3/s (not m3/h or L/s), head metres of pumped fluid (total pump head rise at the declared duty, not merely static elevation), density kg/m3, gravity m/s2. Numeric finite int/float only, no booleans/strings. Flow/head nonnegative; density/gravity positive; efficiencies fractions in(0,1], not percentages.
+
+pump_efficiency means useful fluid power/pump shaft input, motor_efficiency shaft output/motor terminal input, drive_efficiency motor terminal input/drive supply input. Do not count combined pump-set efficiency as pump-only and then count motor/drive losses again. Efficiencies must apply to the same duty/speed/fluid/temperature;1 means an explicit idealization, not equipment defaults. For positive flow/head: hydraulic=density*gravity*flow*head; shaft=hydraulic/pump_efficiency; motor_input=shaft/motor_efficiency; electrical_input=motor_input/drive_efficiency. Adjacent differences are stage losses; total_loss=electrical_input-hydraulic. Outputs W, normalized inputs, schema_version1 and state estimated_positive_duty. Binary floats reject observed intermediate overflow or zero underflow; another operation order might represent a rejected extreme case. Small loss differences may round to zero. Losses are balance estimates, not heat-location predictions.
+
+Zero flow OR zero head returns hydraulic_w0, state not_estimated_zero_hydraulic_duty and null shaft/motor/electrical/loss fields. Zero hydraulic output does not mean zero energized input; constant positive-efficiency inversion does not model shutoff/idle losses. Other inputs still validate. CLI exit0 JSON for both states, inspect state/nulls; schema/value/UTF8/read/arithmetic failures exit2 stderr with no partial JSON. Input4MiB, duplicate keys reject, input unchanged. equipment_access, operating_point_verified and equipment_suitability_verified remain false. Existing affinity/curve tools unchanged. No flow/head selection, system intersection, speed scaling, guaranteed savings, annual energy, tariff, parasitics/standby/cable/transformer losses, power factor/kVA, transient/inrush, cavitation/NPSH, compressibility, viscosity, motor cooling or equipment ratings validation. No operational authorization, network/device access, credentials, service rates or upstream measurements. Eight analytical/actual CLI0/2 methods and221 local product tests pass.
+
+Primary KSB references read2026-12-17UTC: [power input](https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/power-input-1117260), [pump efficiency](https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-efficiency-1116510), [affinity laws](https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-affinity-laws-1117584). Shaft/fluid boundaries, explicit zero-flow input and density/gravity/flow/head relation; no publication version/date shown. Motor/drive stages use caller-declared output/input ratios. References linked only, no upstream code/prose/figures or paid standards copied. Original MIT implementation/fixtures, no dependency/license changes or inherited manufacturer validation.
+
+
 ## Offline commissioning evidence-reference coverage
 
 Run `python3 evidence_coverage.py coverage.json` from this repository (Python3.10+, stdlib, existing MIT). API: `evidence_coverage.evaluate(document)`. Save this original synthetic coverage.json:
