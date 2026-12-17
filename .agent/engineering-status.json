@@ -1,31 +1,17 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:36:31.544Z",
+  "checked_at": "2026-12-17T15:17:00Z",
   "status": "changed_verified",
-  "inspected_revision": "be64041015fc6081020896b2228fc423dfb5459c",
+  "inspected_revision": "77f6e00ceb8de791f3e84bde648a26296571b6b5",
   "execution": "scheduled_engineering",
-  "checks": [
-    {
-      "name": "owned_health",
-      "result": "passed",
-      "scope": "Fresh five owned nonarchived heads/instructions/domain/runtime/issues/latest CI inspected; assigned latest CI success/issues clear. ERCOT issue1/stale runtimes and separate missing threat-intel checkpoint remain owner scope."
-    },
-    {
-      "name": "local_behavior",
-      "result": "passed",
-      "scope": "287 toolkit including6 new service-history methods and17 harness passed. Actual work-order CLI0/2 passed. Initial fixture minute60 repaired to advance hours; implementation unchanged."
-    },
-    {
-      "name": "publication",
-      "result": "passed",
-      "scope": "Source61a7e0913f49c343746176cb52c4f7f03661bef5/test30a393d5b383308d7385832d90e8514a688c5cc9 match checked bytes; hosted287 CI50075921327 passed. README/CHANGELOG0.36.0/HANDOFF public."
-    },
-    {
-      "name": "deployed_runtime",
-      "result": "passed",
-      "scope": "Manual50076905972 succeeded:287 product/17 harness, product exit0. Actual owner/repository VERIFIED_PUBLICATION22e9a609e4bae9dab9bfdb9e4430cae4e914377d and exact-commit JSON inspected; blob3739b4a5baad8bb1fe5a2fc128594891af54a58e. checked_at14:33:17.617475UTC, engineering fresh changed_verified age83.172475seconds. Overall partial solely separate missing threat-intel checkpoint. Exact deployed source/test match checked hashes, shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged. Workbook14:17:47UTC64/17 and inventory13:17:47UTC18/17 remain prior under2h executions; no new data freshness claim."
-    }
-  ],
+  "checks": {
+    "product_tests": 293,
+    "harness_tests": 17,
+    "actual_cli": "0/2 passed in tests",
+    "baseline": "six methods: one failure/four errors before implementation",
+    "review": "original MIT stdlib; narrow diff, privacy, secret-pattern and licensing reviewed",
+    "workbook": "64 passed in isolated existing environment; blank default environment lacked dependencies"
+  },
   "source_freshness": {
     "measurement": null,
     "publication": null,
@@ -625,41 +611,49 @@
         "overall_status": "partial",
         "gap": "separate missing threat-intel checkpoint"
       }
+    },
+    "work_order_durations": {
+      "commit": "025a78e59b6a23a7675331f9b7261967d613efaf",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50085502397",
+      "source_blob": "c78d3d1a66fb40adb54f11880e37e6cacf51d98b",
+      "test_blob": "fd24fa695028fb5db180e3bb512c0e5ed08b98c0",
+      "product_tests": 293,
+      "harness_tests": 17,
+      "live_integration": false,
+      "source": "https://docs.python.org/3.12/library/datetime.html#timedelta-objects",
+      "review_date": "2026-12-17",
+      "upstream_measurements": null
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Service source/test match checked bytes; hosted287 CI50075921327 and fresh deployed287 runtime50076905972/report receipt verified. README/CHANGELOG0.36.0/HANDOFF public; no release object or field validation."
+    "scope": "source/test exact hashes match locally tested bytes; hosted293 CI50085502397 passed; README/CHANGELOG0.37.0/HANDOFF public; no release object/field validation"
   },
   "unresolved_gaps": [
-    "Separate threat-intel checkpoint missing, owner untouched.",
-    "Fuel/rate/ratings/load conditions unverified; no transfer/dispatch/physical validation.",
-    "Constant-rate scenario does not infer a fuel curve or predict changing-load operation."
+    "Separate missing threat-intel checkpoint remains owner scope.",
+    "Elapsed state residency does not verify labor, SLA compliance, clock accuracy or repair.",
+    "Fresh293 deployed runtime follow-up pending; previous15:04 runtime executed287 product tests."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Extend offline work-order histories with an optional explicit as_of UTC time and per-state elapsed durations. Reject as_of before the latest event, preserve current history/state validation, add analytical and actual CLI tests, and avoid interpreting elapsed state time as labor, SLA compliance or verified repair.",
+  "next_task": "Rotate to Scepscrap: recover fresh instructions/head/status and current candidate URL policy/tests; implement a bounded offline inventory improvement only for a demonstrated gap. Preserve no-fetch/no-enrollment/no-content-trust boundaries.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "primary_service_review_context",
-      "explicit_local_policy",
-      "287_product_17_harness_CLI",
-      "public_hashes_hosted287",
-      "durable_continuation",
-      "assigned_engineering_checkpoints",
-      "deployed287_report_receipt_bytes_verified"
+      "baseline_duration_regressions",
+      "implementation",
+      "293_product_17_harness_CLI",
+      "public_hashes_hosted293",
+      "documentation_handoff"
     ],
-    "next": "work_order_state_duration_bookkeeping"
+    "next": "fresh_runtime_followup_then_inventory_review"
   },
   "attempts": {
     "implementation": 1,
-    "fixture_repair": 1,
-    "connector_probe": "403_once_no_retry",
-    "browser_publication": "succeeded",
-    "deployed_followup": "one_dispatch_success_receipt_verified"
+    "connector_probe": "403 once, no retry",
+    "browser": "source/test/docs published; no identity/history/access changes"
   }
 }
