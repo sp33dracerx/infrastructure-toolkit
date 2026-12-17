@@ -1,5 +1,24 @@
 # Infrastructure Toolkit
 
+## Offline commissioning evidence-reference coverage
+
+Run `python3 evidence_coverage.py coverage.json` from this repository (Python3.10+, stdlib, existing MIT). API: `evidence_coverage.evaluate(document)`. Save this original synthetic coverage.json:
+
+```json
+{"plan":{"tasks":[{"id":"test1","status":"fail","requires":[],"evidence":["e1"]}]},"bindings":[{"id":"e1","path":"test.txt","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}],"manifest":{"files":[{"path":"test.txt","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}]}}
+```
+
+This returns all_references_bound true and reference state declared_binding even though the task reports fail. Coverage never changes pass/fail/unknown or approves evidence. The repeated digest is synthetic metadata, not a file hash computed by this tool. No evidence files or URLs are opened, no bytes hashed, no filesystem existence inferred. byte_consistency_verified, evidence_accepted, evidence_authenticated, readiness_evaluated and equipment_access remain false. Existing readiness and manifest tools are unchanged; their separate outputs are not accepted as proof of authority.
+
+Root requires exactly plan/bindings/manifest. plan is the existing readiness input with1..10000 tasks, at most100 evidence references/task and100000 prerequisite edges. Its schema/DAG is validated through the existing evaluator; derived readiness results are discarded. This coverage schema additionally requires evidence references to be ASCII IDs [A-Za-z0-9_-] of1..64 characters, not URLs or arbitrary readiness text. manifest is the original evidence_manifest input {files:[{path,sha256}]}, not its verification report, with1..1000 unique paths. Paths/digests use its existing narrow relative slash-path and64 lowercase hexadecimal contract. bindings allows0..1000 records, exactly id/path/sha256 each. IDs must be unique; two IDs for the same case-sensitive path reject as ambiguous, even with matching digests. This is a conservative original policy, not a universal evidence-model rule. The same evidence ID may be referenced by multiple tasks. Distinct path strings may still name aliases; this tool cannot discover those.
+
+Per reference: no binding -> missing_binding; bound path absent from manifest -> missing_manifest_path; conflicting declared digests -> digest_conflict; otherwise declared_binding. Missing binding reports null path/digest. Empty task evidence yields missing_references and incomplete coverage, never a vacuous success. Otherwise task state is covered or incomplete. Tasks sort by id and references by id. Output includes unreferenced_bindings for audit; unused bindings and manifest entries do not block reference coverage. All entries still validate, including unused ones. Inputs retained without mutation. No required-evidence completeness beyond supplied lists, content validation, physical test verification, signatures, timestamps, acceptance, certification, energization permission or equipment/network access. No credentials, API rates or upstream data apply.
+
+CLI exit0 means every task has nonempty declared coverage; exit1 emits a valid incomplete report; exit2 emits stderr/no partial JSON for malformed schema/DAG/IDs/paths/digests/UTF8/read errors. Input4MiB; duplicate JSON keys reject. Eight new synthetic/actual CLI0/1/2 methods and213 local product tests pass. Coverage may be complete for failed/unknown tasks and missing physical files; interpret the report literally.
+
+Primary reference read2026-12-17UTC: [NIST FIPS180-4, August2015](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), secure-hash digest context, including its revision-planning note. This tool compares declared digest strings only and makes no FIPS-validation claim. WBDG commissioning-documents page yielded no readable text; no newly verified process guidance claimed. Original join/schema/policies and MIT fixtures; no upstream code/prose/standards material copied or new dependency/license change. Technical sources linked only.
+
+
 ## Offline maintenance due dates
 
 Run `python3 maintenance_due.py maintenance.json` from this repository on Python3.10+ (stdlib, existing MIT). API: `maintenance_due.evaluate(document)`. Save this original synthetic maintenance.json:
