@@ -42,8 +42,7 @@ def main(argv=None):
             raise ValueError('input limit')
         result = decode(json.loads(raw.decode('utf-8'), object_pairs_hook=_unique_object))
     except (OSError, ValueError, RecursionError):
-        parser.exit(2, 'error: invalid or unreadable response document
-')
+        parser.exit(2, 'error: invalid or unreadable response document\n')
     print(json.dumps(result, sort_keys=True, allow_nan=False))
     return 0
 
