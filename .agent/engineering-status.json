@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T18:19:45Z",
+  "checked_at": "2026-12-17T19:16:39.247Z",
   "status": "changed_verified",
-  "inspected_revision": "a92c3434f6921b829cf8f525ab816b1d02c05e6f",
+  "inspected_revision": "abd4d92b8a4350c3d1d4a541619295e01fb50a95",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,18 +649,18 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval.",
+  "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
-      "baseline_duration_regressions",
-      "implementation",
-      "293_product_17_harness_CLI",
-      "public_hashes_hosted293",
-      "documentation_handoff",
-      "deployed293_log_and_runtime_receipt_verified"
+      "primary_sources_bounded_contract",
+      "baseline_failure",
+      "312_product_17_harness_64_workbook_22_inventory_CLI",
+      "license_privacy_review",
+      "public_hashes_hosted312",
+      "documentation_handoff"
     ],
-    "next": "inventory_policy_gap_review"
+    "next": "deployed312_receipt_then_workbook_value_policy_audit"
   },
   "attempts": {
     "implementation": 1,
@@ -669,56 +669,42 @@
   },
   "current_run": {
     "checks": [
-      "305 toolkit tests including6 new analytical/synthetic/actualCLI0/2 methods passed",
+      "Fresh five owned heads/instructions/issues/latestCI/runtime inspected; assigned issues clear",
+      "312 toolkit tests including7 new analytical/synthetic/actualCLI methods passed",
       "17 harness,22 inventory and64 isolated workbook tests passed",
-      "README example30J/TH passed; exact public source/test hashes matched",
-      "Five owned heads/instructions/checkpoints/latestCI/runtime/issues inspected; no open issues returned",
-      "Original MIT/std lib, privacy, credential-pattern and whitespace review passed",
-      "Fresh deployed305/17 passed; report consumed fresh changed_verified engineering checkpoint"
+      "README actual counterflow CLI0 gives34.76059496782207K and2.876820724517809kW/K",
+      "Published source/test blobs match checked bytes; hosted50135366864 and50135730885 passed",
+      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed"
     ],
     "source_freshness": {
       "sources": [
-        "https://www.nist.gov/glossary-term/34606",
-        "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes",
-        "https://support.bitmain.com/hc/en-us/articles/24967960325785-T21-Specifications"
+        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1018-93_VOL1.pdf#page=75",
+        "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL2.pdf#page=58"
       ],
       "read_date_utc": "2026-12-17",
-      "vendor_update": "2024-08-28",
       "upstream_measurements": null,
-      "scope": "Primary units/terminology references; no measurement refresh"
+      "scope": "Historical primary technical references; no measurement/publication freshness inferred"
     },
     "publication": {
       "status": "verified_public",
-      "commit": "f663e41e106d3f1e4cd7f1278b497d089d616f79",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50123373929",
-      "source_blob": "34b83f8176cfc3c847397b3ac50ec0674ca5ea89",
-      "test_blob": "72b3aaa903499087cb23de17896ff44f6f98ff8c",
-      "README_blob": "0cb2d102d5154cf9cd04a50f721d1d1712e08bc9"
+      "commit": "48ad0d906c697a597cf7a71d1f9caf8cfee05edd",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50135366864",
+      "source_blob": "6f835a9e80a063d9d69c54f699e3e65b5eb8b01a",
+      "test_blob": "32e9075df49c14cc0592028cd9ac77e22b945aed",
+      "README_blob": "39d76c499a833cf9c0a0c3cbb4be2e3ba6c6e14e"
     },
     "attempts": {
+      "baseline": "missing-module import failed",
       "implementation": 1,
-      "baseline": "missing-module import failure",
       "repair": 0,
       "connector": "403 once/no retry",
       "browser": "published"
     },
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope",
-      "No live measurement/interval/physical verification"
+      "No stream enthalpy/physical/measurement validation",
+      "New312-test deployed runtime verification pending; prior18:19 report is305 tests"
     ],
-    "next_task": "Rotate to cooling: inspect current heat/flow/uncertainty contracts and primary heat-exchanger guidance, then implement a bounded offline parallel/counterflow terminal-temperature LMTD and UA calculator if absent. Include equal-difference limit, pinch/crossing policy, explicit units and synthetic/actual CLI tests; no physical sizing or operating approval.",
-    "deployed": {
-      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50124470780",
-      "publication_commit": "d2a5e99e89b7620a133b4da8534a9ad6c72a0bb1",
-      "runtime_blob": "6c23285785d15d8b0c30e7ab59db75a80cafdfbd",
-      "checked_at": "2026-12-17T18:19:13.921593+00:00",
-      "inspected_revision": "865faa73291baea48e4c9e4cf43427582b5380b8",
-      "product_tests": 305,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint",
-      "receipt": "Observed actual job VERIFIED_PUBLICATION and public report"
-    }
+    "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim."
   }
 }
