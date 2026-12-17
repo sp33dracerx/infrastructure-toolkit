@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T12:15:49.460Z",
-  "status": "partial",
-  "inspected_revision": "e9c6065e833cdbacab48ff7dba92d155241a30a2",
+  "checked_at": "2026-12-17T12:17:10.247Z",
+  "status": "changed_verified",
+  "inspected_revision": "45cf15c465441634e2a803152b7c66c9eea7f550",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -18,7 +18,12 @@
     {
       "name": "public_bytes",
       "result": "passed",
-      "scope": "Corrected source4b9b1f3743bcf2a3e6a25b67ae0f70e94c8072dc and teste332a2f6993c3ef5107aa2407821e20f581b9244 match locally checked bytes. Initial editor escape caused failed hosted runs; final hosted/deployed verification pending."
+      "scope": "Corrected source/test match checked bytes; hosted275 CI50050341947 passed; README/CHANGELOG0.34.0/HANDOFF public."
+    },
+    {
+      "name": "hosted_behavior",
+      "result": "passed",
+      "scope": "Corrected revision0d0799e453caccd364003442cc9dfcca13a2e84e CI50050341947 passed275 tests; subsequent handoff/checkpoint CI50050522248/50050619575 also passed. Exact source/test blobs match checked bytes."
     }
   ],
   "source_freshness": {
@@ -562,12 +567,13 @@
       "source": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15",
       "version": "V1.1b3 April26,2012 sections6.3/6.4 pages15-16",
       "review_date": "2026-12-17",
-      "live_integration": false
+      "live_integration": false,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050341947"
     }
   },
   "publication": {
-    "status": "public_verification_pending",
-    "scope": "Exact corrected bytes published; final hosted and new275 deployed run pending. No claim from prior failed hosted transfer."
+    "status": "verified_public",
+    "scope": "Corrected exact source/test, hosted275, documentation and handoff verified. New275 deployed runtime follow-up pending; prior269 runtime remains historical."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -584,9 +590,10 @@
       "fresh_owned_health",
       "official_protocol",
       "275_product_17_harness_CLI",
-      "corrected_public_hashes"
+      "corrected_public_hashes",
+      "hosted275_verified"
     ],
-    "next": "verify_hosted_and_deployed275_then_generator_model"
+    "next": "verify_deployed275_then_generator_planning"
   },
   "attempts": {
     "connector": "Same-content expected-SHA403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
