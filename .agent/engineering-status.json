@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T15:22:00Z",
-  "status": "changed_verified",
-  "inspected_revision": "77f6e00ceb8de791f3e84bde648a26296571b6b5",
+  "checked_at": "2026-12-17T16:13:00Z",
+  "status": "checked_no_change",
+  "inspected_revision": "4a1c5c28f5ed84e93249a522c05312c74080aad4",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to Scepscrap: recover fresh instructions/head/status and current candidate URL policy/tests; implement a bounded offline inventory improvement only for a demonstrated gap. Preserve no-fetch/no-enrollment/no-content-trust boundaries.",
+  "next_task": "Inspect toolkit Modbus PDU contracts and official TCP guide; demonstrate the gap then implement a bounded offline single-response MBAP envelope inspector with explicit request transaction/unit/function/quantity checks. No polling or authenticated-association claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -666,5 +666,20 @@
     "implementation": 1,
     "connector_probe": "403 once, no retry",
     "browser": "source/test/docs published; no identity/history/access changes"
+  },
+  "current_run": {
+    "checks": [
+      "293 toolkit and17 shared harness tests passed locally",
+      "Fresh five owned heads/runtime/recent CI inspected; no open issues returned",
+      "Prior15:20 runtime passed293; separate missing threat-intel checkpoint remains"
+    ],
+    "publication": "Engineering heartbeat only; toolkit source unchanged",
+    "source_freshness": "No upstream measurements or toolkit source-data refresh",
+    "coordinated_change": "Scepscrap prejoin escape correction verified; full source ledger/evidence in its HANDOFF",
+    "next_task": "Inspect toolkit Modbus PDU contracts and official TCP guide; demonstrate the gap then implement a bounded offline single-response MBAP envelope inspector with explicit request transaction/unit/function/quantity checks. No polling or authenticated-association claim.",
+    "blockers": [
+      "Connector write403; signed-in browser publication works",
+      "Separate threat-intel owner checkpoint missing; no path edits"
+    ]
   }
 }
