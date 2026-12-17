@@ -1,5 +1,21 @@
 # Infrastructure Toolkit
 
+## Offline Modbus read response PDU inspection
+
+Run python3 modbus_pdu.py response.json from this repository on Python3.10+; standard library only, existing MIT license. API modbus_pdu.decode(document). Save this original synthetic response.json:
+
+```json
+{"function":3,"quantity":3,"pdu_hex":"030600008001ffff"}
+```
+
+Returns status normal, words [0,32769,65535] and exception_code null. Root requires exactly function, quantity and pdu_hex. Function is exact integer3 or4; quantity exact integer1..125, never bool/float/string. Hex is contiguous ASCII byte pairs, uppercase/lowercase allowed,2..252 bytes; spaces, prefixes, odd length, Unicode hex and trailing newlines reject. Normal PDU function must equal the declared request function, byte count must equal2*quantity, total bytes exactly2+2*quantity. Each returned register is unsigned16-bit, high byte first. No signed/multi-register/unit/scaling inference. Existing modbus_decode/modbus_responses APIs remain separate and unchanged; no automatic pipeline integration.
+
+A two-byte response with function+128 returns status exception, numeric exception_code0..255 and words null. Unknown/reserved codes, including0, are preserved as reported bytes, not certified valid protocol meanings. Change pdu_hex to8302 for a reported exception2 with function3. Exception and normal inspection both exit0 because valid inspection succeeded; callers MUST inspect status. No silent zero-word substitution. Wrong-function exceptions, trailing bytes, truncation, wrong byte counts and concatenated PDUs reject. This is not a request encoder or TCP/RTU/ASCII ADU parser. Supply only one already-extracted response PDU with independently established request association. No starting address, device/unit ID, MBAP/transaction, CRC/LRC, transport boundaries, timing, freshness, authenticity or physical mapping verification. A response PDU cannot independently establish which address/device produced the words. request_association_verified, authenticity_verified, device_access and transport_validated remain false. No polling, network/device writes, credentials, rate limits or live integration.
+
+Input bytes are unchanged. UTF-8 JSON maximum4MiB; duplicate keys reject. CLI malformed/unreadable/non-UTF8/oversized/schema errors exit2 with a fixed diagnostic and no partial JSON; API raises ValueError. No hostile-resource guarantee. Reuses unchanged readiness JSON helpers. Six new synthetic/actual CLI methods and275 product/17 harness tests pass. Covers both functions,1/125-register boundaries, endian values, normal/exception distinctions, malformed/extra bytes, lexical/type checks and private-error exclusion. One first-run test incorrectly expected valid8302 to reject for function3; changed the wrong-function fixture to8402 and all275 passed. No implementation repair or live compatibility claim.
+
+Primary source read2026-12-17UTC: [Modbus Application Protocol V1.1b3, April26,2012, sections6.3/6.4, pages15-16](https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15). Direct URL retrieval failed; indexed official page references opened successfully. Source defines two-byte high-first registers, quantities and normal/exception envelopes. The broader numeric exception preservation is explicit original inspection policy, not protocol conformance. Technical facts referenced only; no PDF/prose/code/figures or private captures redistributed. Original MIT code/schema/fixtures; no dependency/license/workflow/shared-harness pin change. Documentation fetch time is not measurement/publication freshness.
+
 ## Offline spare-parts stock and reorder planner
 
 Python3.10+, standard library only, existing project MIT license. From this repository run `python3 parts_stock.py parts.json`; API `parts_stock.plan(document)`. Save this original synthetic parts.json:
