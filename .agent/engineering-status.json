@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-16T23:09:42.912Z",
+  "checked_at": "2026-12-17T00:07:23.652Z",
   "status": "changed_verified",
-  "inspected_revision": "3f462ed765cc2affd4ddf1889cf75d8a124a0624",
+  "inspected_revision": "8cc16361ff7f29b75f86085c3e1e67db87ad7ce0",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived heads/instructions/state/issues/latest CI inspected; no assigned issues/failed CI. ERCOT issue1 and stale queue domain remain owner scope."
+      "scope": "Five owned nonarchived heads/AGENTS/checkpoints/issues/latest CI inspected; no assigned issues/failures. ERCOT MCP issue1 and stale queue remain owner scope."
     },
     {
-      "name": "modbus_responses",
+      "name": "maintenance_due",
       "result": "passed",
-      "scope": "198 product tests,7 new synthetic/actual CLI0/2 methods and17 harness tests locally passed. Public source/test hashes match checked bytes; hosted198 run49927953616 passed. Initial wrong harness-discovery directory corrected; no implementation repair."
+      "scope": "205 local product tests including7 new synthetic/actual CLI0/2 methods;17 harness passed. Public source/test hashes match checked bytes; hosted205 CI49938067317 passed."
     },
     {
-      "name": "deployed_follow_up",
+      "name": "prior_deployed_checks",
       "result": "passed",
-      "scope": "Manual run49928408612 passed198 product/17 harness; exact receipt/report verified. Workbook49928344469 passed47 plus isolated install; inventory49928320316 passed13;17 harness each. All engineering checkpoints fresh. Toolkit partial solely missing separate threat-intel checkpoint. Manual execution does not prove scheduled continuity."
+      "scope": "Actual prior reports inspected: toolkit23:09UTC198/17 partial solely separate missing threat-intel; workbook23:08UTC47/17 with isolated install and inventory13/17 healthy. New205 toolkit follow-up pending, not implied by fresh checkpoint."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
-    "upstream_fetch": "2026-12-16",
-    "scope": "Official Modbus V1.1b3 sections6.3/6.4 read; no device or upstream data readings."
+    "upstream_fetch": "2026-12-17",
+    "scope": "Python3.12 date documentation read; DOE fetch unavailable. No upstream/device data or equipment interval validation."
   },
   "evidence": {
-    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49927953616",
+    "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49938067317",
     "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49928408612",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
@@ -259,7 +259,7 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-16T22:26:27.492849+00:00",
+      "ercot_mcp_checked_at": "2026-12-16T23:27:56.481987+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
       "scope": "Owner states inspected partial; queue checkpoint stale. No ERCOT or threat-intel edits."
     },
@@ -326,11 +326,25 @@
       "source": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf#page=15",
       "review_date": "2026-12-16",
       "live_integration": false
+    },
+    "maintenance_due": {
+      "commit": "8cc16361ff7f29b75f86085c3e1e67db87ad7ce0",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49938067317",
+      "blobs": {
+        "maintenance_due.py": "0a8c743380172d430082ce9196d81ec6009b1465",
+        "tests/test_maintenance_due.py": "69f0541d71c3f0d7c9cb7882febbce63d864afc3"
+      },
+      "product_tests": 205,
+      "new_methods": 7,
+      "harness_tests": 17,
+      "source": "https://docs.python.org/3.12/library/datetime.html#date-objects",
+      "review_date": "2026-12-17",
+      "live_integration": false
     }
   },
   "publication": {
-    "scope": "Offline batch response tool/tests/README/changelog/handoff",
-    "verification": "Public source/test hashes, hosted198 and deployed198/17 verified. All three assigned runtime receipts and exact-commit report bytes inspected; fresh engineering domains. Manual dispatch, not scheduled continuity."
+    "scope": "Offline maintenance calculator/tests/README/changelog/handoff",
+    "verification": "Public source/test hashes and hosted205 verified; new deployed205 follow-up pending; earlier runtime receipts retained."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -360,22 +374,23 @@
     "Matching caller-declared hashes is byte consistency, not trusted provenance or accepted commissioning evidence.",
     "A stored-energy floor applies to critical battery discharge too; reserve retention cannot establish continuity.",
     "Protocol-shaped span planning does not establish that gap registers are supported by a device.",
-    "Count-consistent declared words do not establish wire framing, request association or authentic origin."
+    "Count-consistent declared words do not establish wire framing, request association or authentic origin.",
+    "Calendar consistency and a completion reference do not establish maintenance performance or interval suitability."
   ],
-  "next_task": "Implement an offline service maintenance due-date tracker with explicit UTC as-of and last-completed dates, positive day intervals, due/overdue/unknown states and synthetic/actual CLI tests. Missing completion evidence must remain unknown; no work-order dispatch or equipment operation.",
+  "next_task": "Implement an offline commissioning evidence-reference coverage validator joining declared evidence IDs to manifest paths and digests. Reject ambiguous bindings and report missing references explicitly; keep byte consistency separate from evidence acceptance, authenticity and readiness. Add synthetic and actual CLI tests, with no equipment access.",
   "task_graph": [
     "fresh owned state",
-    "primary protocol response count",
-    "existing map/planner/decoder dependencies",
-    "198 product/17 harness/CLI0/2",
+    "primary date arithmetic",
+    "strict original UTC-day policy",
+    "205 product/17 harness/CLI0/2",
     "privacy/license/source review",
-    "public hashes/hosted198",
+    "public hashes/hosted205",
     "deployed follow-up",
-    "service maintenance next"
+    "evidence coverage next"
   ],
   "attempts": {
-    "connector": "403 once, no identical retry",
-    "implementation": "First functional198 passed; initial harness discovery directory error corrected,17 passed",
-    "browser": "Authorized signed-in UI; stale tab recovered without access changes"
+    "connector": "403 once; no identical retry",
+    "implementation": "First functional205 and17 harness passed; no repair",
+    "browser": "Authorized signed-in UI; kernel bindings recovered"
   }
 }
