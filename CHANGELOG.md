@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0
+
+- Add offline single Modbus TCP03/04 response ADU inspection with strict MBAP protocol/length and declared transaction/unit checks. Reuse existing PDU validation; no network or authenticated association.
+- Six new synthetic/actual CLI methods;299 toolkit and17 harness tests pass.
+
 ## 0.37.0
 
 - Add optional explicit as_of UTC work-order state duration bookkeeping, accumulating rework and closed residency without labor/SLA claims. Legacy output preserved on omission.
