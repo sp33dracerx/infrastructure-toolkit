@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.0
+
+- Add offline pump hydraulic/shaft/electrical power and stage-loss estimates with explicit SI inputs/efficiencies. Zero hydraulic duty leaves input power unestimated. Eight new analytical/CLI methods,221 product tests; no operating-point or savings claims.
+
 ## 0.25.0
 
 - Add offline commissioning evidence-reference coverage, explicit missing/conflicting bindings and ambiguity rejection. Eight new synthetic/CLI methods,213 product tests; declared coverage does not validate file bytes or evidence acceptance.
