@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T14:31:54.445Z",
+  "checked_at": "2026-12-17T14:36:31.544Z",
   "status": "changed_verified",
-  "inspected_revision": "dcd89189b477e3026a2c47a4c99429e715f6d880",
+  "inspected_revision": "be64041015fc6081020896b2228fc423dfb5459c",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,16 +21,17 @@
       "scope": "Source61a7e0913f49c343746176cb52c4f7f03661bef5/test30a393d5b383308d7385832d90e8514a688c5cc9 match checked bytes; hosted287 CI50075921327 passed. README/CHANGELOG0.36.0/HANDOFF public."
     },
     {
-      "name": "runtime_inspection",
+      "name": "deployed_runtime",
       "result": "passed",
-      "scope": "Existing toolkit13:16:48UTC50061744629 covers prior281/17 only, partial solely missing separate threat-intel checkpoint. New capability deployed follow-up pending. Workbook14:17:47UTC50073685518 passed64/17 and inventory13:17:47UTC50061883688 passed18/17; earlier under2h executions, no new local tests or freshness claim."
+      "scope": "Manual50076905972 succeeded:287 product/17 harness, product exit0. Actual owner/repository VERIFIED_PUBLICATION22e9a609e4bae9dab9bfdb9e4430cae4e914377d and exact-commit JSON inspected; blob3739b4a5baad8bb1fe5a2fc128594891af54a58e. checked_at14:33:17.617475UTC, engineering fresh changed_verified age83.172475seconds. Overall partial solely separate missing threat-intel checkpoint. Exact deployed source/test match checked hashes, shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged. Workbook14:17:47UTC64/17 and inventory13:17:47UTC18/17 remain prior under2h executions; no new data freshness claim."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": null,
-    "scope": "Toolkit code unchanged, assigned health and workbook coordination only; no new domain measurements."
+    "sources_read_date_utc": "2026-12-17",
+    "scope": "Public service process documentation read for local-policy context; no upstream measurements or data refresh. Exact source-fetch timestamp not recorded."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -611,12 +612,24 @@
         "https://learn.microsoft.com/en-us/dynamics365/field-service/post-work-order-invoice"
       ],
       "upstream_measurements": null,
-      "live_integration": false
+      "live_integration": false,
+      "deployed": {
+        "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50076905972",
+        "publication_commit": "22e9a609e4bae9dab9bfdb9e4430cae4e914377d",
+        "runtime_blob": "3739b4a5baad8bb1fe5a2fc128594891af54a58e",
+        "checked_at": "2026-12-17T14:33:17.617475+00:00",
+        "inspected_revision": "be64041015fc6081020896b2228fc423dfb5459c",
+        "product_tests": 287,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "overall_status": "partial",
+        "gap": "separate missing threat-intel checkpoint"
+      }
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Exact service source/test, hosted287 and documentation verified; new-capability deployed follow-up pending."
+    "scope": "Service source/test match checked bytes; hosted287 CI50075921327 and fresh deployed287 runtime50076905972/report receipt verified. README/CHANGELOG0.36.0/HANDOFF public; no release object or field validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -636,15 +649,17 @@
       "explicit_local_policy",
       "287_product_17_harness_CLI",
       "public_hashes_hosted287",
-      "durable_continuation"
+      "durable_continuation",
+      "assigned_engineering_checkpoints",
+      "deployed287_report_receipt_bytes_verified"
     ],
-    "next": "verify_new_service_deployed_runtime"
+    "next": "work_order_state_duration_bookkeeping"
   },
   "attempts": {
     "implementation": 1,
     "fixture_repair": 1,
     "connector_probe": "403_once_no_retry",
     "browser_publication": "succeeded",
-    "deployed_followup": "pending"
+    "deployed_followup": "one_dispatch_success_receipt_verified"
   }
 }
