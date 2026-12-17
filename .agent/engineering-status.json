@@ -1,41 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T06:14:35.261Z",
+  "checked_at": "2026-12-17T07:17:27.162Z",
   "status": "changed_verified",
-  "inspected_revision": "06964827fa424d3aa77639814d4278c9f931bee5",
+  "inspected_revision": "809f715ce1c4c0d68e455508f737b0dfe71fd2a7",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "owned_health",
       "result": "passed",
-      "scope": "Five owned nonarchived fresh heads/AGENTS/state/issues/latest CI inspected. Assigned issues/latest failures clear; ERCOT issue1/stale queue and separate missing threat-intel checkpoint remain owner scope."
+      "scope": "Fresh five owned nonarchived heads/AGENTS/domain/runtime/issues/latest CI inspected. Assigned issues/latest CI clear; ERCOT issue1/stale queue and missing separate threat-intel checkpoint remain owner scope."
     },
     {
       "name": "local_behavior",
       "result": "passed",
-      "scope": "242 product,6 new synthetic/actual CLI0/2 methods and17 harness passed first functional run. Actual README CLI index0/Alive/counts10,2,1 verified; privacy allowlist/error-output exclusion and input immutability checked."
+      "scope": "250 product tests including8 new synthetic/actual CLI0/1/2 methods and17 harness passed. README actual CLI0/closed_supported verified. Input immutability, retained rejected claims, stale revision/prerequisite and fixed private-error checks passed."
     },
     {
       "name": "publication",
       "result": "passed",
-      "scope": "Toolkit POOLS source0e38f9b000ba0f9c0f75aafe05d3ab568e192a0d/test23a111f257b23783dfe40938df428c29237f1836 match checked bytes. Hosted242 CI49989639186 passed. README/HANDOFF/CHANGELOG0.29.0 public."
+      "scope": "Public source/test blobs match checked bytes. Hosted250 CI49999085728 and final capability CI49999126838 passed. README/CHANGELOG0.30.0/HANDOFF published. No release object or live validation."
     },
     {
       "name": "prior_runtime_inspection",
       "result": "passed",
-      "scope": "Earlier05:12-05:13UTC reports passed236 toolkit/53 workbook/18 inventory and17 harness, workbook isolated install0. These predate242 toolkit; fresh toolkit follow-up recorded separately. No execution/source freshness from heartbeat."
-    },
-    {
-      "name": "current_toolkit_deployed_runtime",
-      "result": "passed",
-      "scope": "Manual49990117380 passed242 product/17 harness. Actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified; engineering fresh changed_verified. Overall partial solely missing separate threat-intel checkpoint. Prior workbook/inventory05:12UTC53/18 plus17 harness and isolated install passed; those retain earlier execution times. Shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged. Manual run does not establish scheduled continuity."
+      "scope": "Toolkit06:13UTC242/17 passed; workbook/inventory05:12UTC53/18 plus17 harness and isolated install passed. Workbook/inventory executions are now older than2h; fresh manual follow-up pending. Heartbeat does not refresh execution or source data."
     }
   ],
   "source_freshness": {
     "measurement": null,
     "publication": null,
     "upstream_fetch": "2026-12-17",
-    "scope": "Upstream master/API source/docs/license inspected at pinned revision; no live miner data or firmware validation."
+    "scope": "WBDG legacy primary process context read; current endpoint unreadable. No upstream dataset/field evidence refreshed."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -279,9 +274,9 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-17T02:30:27.911467+00:00",
+      "ercot_mcp_checked_at": "2026-12-17T06:30:26.427784+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "scope": "Owner states partial; queue stale. No other-owner edits."
+      "scope": "Owner partial states; queue stale. No other-owner edits."
     },
     "evidence_manifest": {
       "commit": "2c13888f7a1bfca84a809dc9735f98a47af39957",
@@ -475,37 +470,50 @@
       "runtime_publication_commit": "06964827fa424d3aa77639814d4278c9f931bee5",
       "runtime_blob": "2bfdbf6223e12f47be31a946d9e48f455c55782d",
       "runtime_checked_at": "2026-12-17T06:13:47.598966+00:00"
+    },
+    "deficiency_closure": {
+      "commit": "809f715ce1c4c0d68e455508f737b0dfe71fd2a7",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49999085728",
+      "blobs": {
+        "punch_list.py": "d174fa0349b123bd7d2d5232b780748fa2cdf43c",
+        "tests/test_punch_list.py": "d5c2577a4c774ae7c62ad470f8276d302316ee51"
+      },
+      "product_tests": 250,
+      "new_methods": 8,
+      "harness_tests": 17,
+      "source": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
+      "review_date": "2026-12-17",
+      "live_validation": false
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "POOLS source/test bytes, hosted242 CI49989639186, docs/handoff and deployed242 runtime49990117380 verified. No release object created."
+    "scope": "Deficiency closure source/test hashes and hosted250 CI verified; README/CHANGELOG/HANDOFF public. Fresh deployed follow-up pending."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
-    "Nonzero gaps can include unsupported registers; no mapping/readability/operational safety validation.",
-    "Device labels are not Unit Identifiers; framing, routing, responses, polling and authenticity remain outside scope."
+    "Closure/evidence/acceptance are metadata, not authenticated or engineering substance validation.",
+    "No commissioning completeness, certification or equipment authorization."
   ],
   "lessons": [
-    "Absent counters are unknown, not zero; response-local indices do not establish identity across reconfiguration.",
-    "Allowlist output and fixed CLI errors avoid echoing connection/worker/free-text fields, including duplicate JSON keys."
+    "Preserve closed claims and rejection reasons; a superseded pass cannot support current closure.",
+    "Effective current prerequisite acceptance constrains closure; evidence presence does not authenticate it."
   ],
-  "next_task": "Implement an offline commissioning deficiency/punch-list validator with unique deficiency IDs, open/closed states, closure evidence references and links to current retest revisions. Preserve open deficiencies and reject missing/stale closure references using synthetic histories and actual CLI tests; no evidence authentication, certification or energization approval.",
+  "next_task": "Implement an offline motor synchronous-speed and slip calculator with explicit frequency in Hz, even pole count and measured rpm, signed slip, unit/domain checks and synthetic/actual CLI tests. No torque, efficiency, motor suitability or drive-setting validation; no equipment access.",
   "task_graph": {
     "completed": [
       "recover_heads_instructions_health",
-      "primary_api_contract_license_review",
-      "original_pools_allowlist",
-      "242_product_17_harness_53_workbook_18_inventory",
+      "primary_process_context",
+      "current_revision_closure_contract",
+      "250_product_17_harness_actual_CLI",
       "privacy_license_review",
-      "public_hashes_hosted242",
-      "deployed242_receipt_verified"
+      "public_hashes_hosted250"
     ],
-    "next": "commissioning_deficiency_closure_validator"
+    "next": "fresh_assigned_runtime_receipts_then_motor_slip_calculator"
   },
   "attempts": {
-    "connector": "Toolkit expected-SHA same-content probe403 once, no identical retry.",
-    "implementation": "First functional242 and17 harness passed, no code repair.",
-    "browser": "Authorized signed-in publication succeeded; no credential/access/identity/history changes."
+    "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated; browser plugin unavailable.",
+    "implementation": "First functional250 product/17 harness passed. Reconstructed missing local checkout before tests; initial missing-file read was not a test.",
+    "browser": "Authorized signed-in publication succeeded, no access/identity/history changes."
   }
 }
