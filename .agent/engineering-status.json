@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T07:17:27.162Z",
+  "checked_at": "2026-12-17T07:20:54.668Z",
   "status": "changed_verified",
-  "inspected_revision": "809f715ce1c4c0d68e455508f737b0dfe71fd2a7",
+  "inspected_revision": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Public source/test blobs match checked bytes. Hosted250 CI49999085728 and final capability CI49999126838 passed. README/CHANGELOG0.30.0/HANDOFF published. No release object or live validation."
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "current_deployed_runtime",
       "result": "passed",
-      "scope": "Toolkit06:13UTC242/17 passed; workbook/inventory05:12UTC53/18 plus17 harness and isolated install passed. Workbook/inventory executions are now older than2h; fresh manual follow-up pending. Heartbeat does not refresh execution or source data."
+      "scope": "Manual49999598775 passed250 product/17 harness; VERIFIED_PUBLICATION and exact-commit runtime report verified. Engineering fresh age109.516479s changed_verified. Overall partial solely missing separate threat-intel checkpoint. Workbook53/17 with isolated installation and inventory18/17 fresh runs independently passed. Manual dispatch is not evidence of scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -140,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49990117380",
-      "publication_commit": "06964827fa424d3aa77639814d4278c9f931bee5",
-      "runtime_blob": "2bfdbf6223e12f47be31a946d9e48f455c55782d",
-      "checked_at": "2026-12-17T06:13:47.598966+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49999598775",
+      "publication_commit": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
+      "runtime_blob": "d368c7bff5175bf80a05f7bcf43868e251909eb2",
+      "checked_at": "2026-12-17T07:19:16.678479+00:00",
       "status": "partial",
-      "product_tests": 242,
+      "product_tests": 250,
       "harness_tests": 17,
-      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit runtime bytes verified; manual dispatch."
+      "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit bytes inspected; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -483,12 +483,16 @@
       "harness_tests": 17,
       "source": "https://legacy.wbdg.org/building-commissioning/commissioning-documents",
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49999598775",
+      "runtime_publication_commit": "ce7e28614d4a4c1b25c8e182fa236688b394c73c",
+      "runtime_blob": "d368c7bff5175bf80a05f7bcf43868e251909eb2",
+      "runtime_checked_at": "2026-12-17T07:19:16.678479+00:00"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Deficiency closure source/test hashes and hosted250 CI verified; README/CHANGELOG/HANDOFF public. Fresh deployed follow-up pending."
+    "scope": "Deficiency closure source/test hashes, hosted250 CI49999085728/final49999126838, README/CHANGELOG/HANDOFF and deployed250 runtime49999598775 verified. No release object or live validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -507,9 +511,11 @@
       "current_revision_closure_contract",
       "250_product_17_harness_actual_CLI",
       "privacy_license_review",
-      "public_hashes_hosted250"
+      "public_hashes_hosted250",
+      "deployed250_receipt_verified",
+      "three_assigned_fresh_runtime_checks"
     ],
-    "next": "fresh_assigned_runtime_receipts_then_motor_slip_calculator"
+    "next": "motor_synchronous_speed_slip_calculator"
   },
   "attempts": {
     "connector": "Expected-SHA same-content probe403 once; no retry. CLI unauthenticated; browser plugin unavailable.",
