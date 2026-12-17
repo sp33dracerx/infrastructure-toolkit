@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T10:13:58.121Z",
+  "checked_at": "2026-12-17T10:16:07.360Z",
   "status": "changed_verified",
-  "inspected_revision": "4877b92882c53ce11defcf168526e50a11bdc301",
+  "inspected_revision": "95bace60656b605934098107ba0e127fd029d8fb",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Parts source/test hashes match checked bytes; hosted269 CI50028772064 passed. README/CHANGELOG0.33.0/HANDOFF public."
     },
     {
-      "name": "prior_runtime_inspection",
+      "name": "current_toolkit_deployed_runtime",
       "result": "passed",
-      "scope": "Assigned09:11UTC reports passed263 toolkit/53 workbook/18 inventory with17 harness and workbook isolated install0. These remain prior executions, not new local checks or source freshness; new269 follow-up pending."
+      "scope": "Manual50029248351 passed269 product/17 harness. VERIFIED_PUBLICATION and exact-commit report inspected; engineering fresh changed_verified age74.755857seconds. Overall partial solely missing separate threat-intel checkpoint. Existing workbook/inventory09:11UTC53/18 plus17 harness/isolated install0 remain prior passing executions under2h; no new local suites or upstream data refresh. Manual run does not guarantee scheduled continuity."
     }
   ],
   "source_freshness": {
@@ -140,12 +140,12 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50017705609",
-      "publication_commit": "5fe2509896fa08767f2d08024928acaef45138c5",
-      "runtime_blob": "15a5f5b8a27a34dac2b6c99564a13afffb320fc2",
-      "checked_at": "2026-12-17T09:11:16.488522+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50029248351",
+      "publication_commit": "95bace60656b605934098107ba0e127fd029d8fb",
+      "runtime_blob": "d9e582cc66a870253e80863a5c69ea361c92324b",
+      "checked_at": "2026-12-17T10:15:12.876857+00:00",
       "status": "partial",
-      "product_tests": 263,
+      "product_tests": 269,
       "harness_tests": 17,
       "publication_receipt": "Actual VERIFIED_PUBLICATION and exact-commit report inspected; manual dispatch."
     },
@@ -543,12 +543,16 @@
         "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/safety-stock-replenishment"
       ],
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50029248351",
+      "runtime_publication_commit": "95bace60656b605934098107ba0e127fd029d8fb",
+      "runtime_blob": "d9e582cc66a870253e80863a5c69ea361c92324b",
+      "runtime_checked_at": "2026-12-17T10:15:12.876857+00:00"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Parts source/test hashes, hosted269, docs/changelog/handoff verified. New269 deployed follow-up pending; no release object."
+    "scope": "Parts source/test hashes, hosted269 CI50028772064, README/CHANGELOG/HANDOFF and deployed269 runtime50029248351 verified. No release object or live stock validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing; owner path untouched.",
@@ -566,9 +570,10 @@
       "primary_inventory_counterexamples",
       "whole_unit_position_pack_contract",
       "269_product_17_harness_CLI",
-      "public_hashes_hosted269"
+      "public_hashes_hosted269",
+      "deployed269_runtime_receipt_verified"
     ],
-    "next": "deployed269_receipt_then_workbook_child_namespace_investigation"
+    "next": "workbook_child_namespace_regression_investigation"
   },
   "attempts": {
     "connector": "Expected-SHA same-content probe403 once, no retry; CLI unauthenticated/browser plugin unavailable.",
