@@ -1,5 +1,23 @@
 # Infrastructure Toolkit
 
+## Offline cgminer POOLS telemetry
+
+Run `python3 cgminer_pools.py pools.json` from this repository on Python3.10+ (stdlib, existing MIT); no package install. API `cgminer_pools.normalize(document)`. Save this original synthetic pools.json:
+
+```json
+{"id":1,"STATUS":[{"STATUS":"S","Code":7,"When":100}],"POOLS":[{"POOL":0,"Status":"Alive","Accepted":10,"Rejected":2,"Stale":1}]}
+```
+
+Output contains pool_index0, reported_status Alive, accepted_shares10, rejected_shares2 and stale_shares1. This is an offline direct-response subset, not a wire parser or vendor compatibility guarantee. Require root object, exact integer id1, exactly one STATUS object with STATUS S, integer Code7 and When integer0..2^63-1. POOLS must have1..4096 objects, each unique integer POOL0..2^31-1 and Status exactly Alive, Dead, Disabled, Rejecting or Unknown. Result sorts by pool_index. Indices are local to this response, not stable pool/device identities; no mapping across reconfiguration/removal is inferred. Error/no-pool Code8, empty lists, wrapped multi-command responses and unsupported status labels reject. Status success is only a reported command result.
+
+Accepted/Rejected/Stale are optional reported share counts, each integer0..2^63-1 if present. Missing becomes null; explicit null, bool, float, string, negative or out-of-range rejects. Zero is retained. Counts are not difficulty-weighted work, probabilities, revenue or accepted-share rates. No reset epoch, duration, deltas, aggregation or hashrate is inferred. When is retained as source_request_time_unix_seconds, a source-reported request clock value, not measurement time or freshness proof. measurement_time remains null; freshness_verified, authenticity_verified and device_access are false. No polling, network/device calls, controls, credentials, endpoint access or live integration test.
+
+Only the listed output fields are emitted. URL, User, Proxy, Stratum URL, passwords, worker identifiers, status Msg/Description and all unknown fields are discarded without inspection or normalization. This is an output allowlist, not proof that arbitrary retained numeric/status fields cannot encode sensitive information. Do not publish private captures or assume raw input files have been sanitized. CLI errors use a fixed diagnostic rather than echoing capture contents or JSON keys; argument-parser usage errors remain ordinary local CLI diagnostics. Inputs are not modified. CLI0 emits JSON; unreadable/invalid UTF8/JSON/schema/byte-limit errors exit2 with no partial JSON. JSON input maximum4MiB, duplicate keys reject, including ignored fields. API raises ValueError for supported validation failures. No total CPU/memory sandbox guarantee.
+
+Six synthetic/actual CLI0/2 methods cover sorting, missing-versus-invalid counters, counter bounds, all statuses, envelope/index/duplicate/limit rejection, immutable input and private-field/error-output exclusion.242 product tests and17 harness pass. Existing SUMMARY/DEVS APIs unchanged. No live firmware compatibility, pool availability, hardware health, network latency, power/temperature or time authenticity claims.
+
+Primary sources read2026-12-17UTC at upstream revision b8491c66e7e22f23a9edf095dd1337ee581e88bd, freshly resolved from master: [api.c poolstatus, status constants and MSG_POOL7](https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c), [API-README](https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/API-README), [COPYING GPLv3](https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/COPYING). Source blobs12e6f073586ad8a17323af06d73bfa23946ea3c3/9cfcc8d78f8ebd2c3c519acb202d1c9fd8fcb0d4. Upstream fields/code7/status vocabulary provide interoperability facts. API-README prose example spells Pool, while actual JSON source emits POOL; this helper follows the pinned implementation. Original Python implementation/schema/fixtures use existing project MIT; no upstream C code, documentation prose, license text or datasets copied/vendored/relicensed. Technical references linked only. No new dependency/license/workflow pin changes. No service API credentials/rate limits apply to offline execution; documentation fetch date is not measurement freshness.
+
 ## Inverse cooling flow uncertainty
 
 Run from this repository on Python3.10+; standard library only, existing MIT license. API: cooling_flow_uncertainty.estimate with keyword names matching flags using underscores. Existing cooling.py and forward cooling_uncertainty.py APIs are unchanged.
