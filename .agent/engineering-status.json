@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T19:19:16.558Z",
-  "status": "changed_verified",
-  "inspected_revision": "abd4d92b8a4350c3d1d4a541619295e01fb50a95",
+  "checked_at": "2026-12-17T20:12:27.131Z",
+  "status": "checked_no_change",
+  "inspected_revision": "c66e058efb6f2cd18c59e90caf069e10d5cf3d77",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to excel-copy: recover fresh head/instructions/status and audit duplicate or conflicting cell value/formula child elements under the existing opt-in worksheet policy. Demonstrate any gap with minimal synthetic failing fixtures before changing code; define a bounded policy, preserve defaults, captured source immutability and no-clobber publication, and verify actual CLI. No full OOXML schema/authenticity claim.",
+  "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -720,5 +720,22 @@
       "gap": "Separate missing threat-intel checkpoint",
       "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching report blob at exact publication commit"
     }
+  },
+  "current_run_health": {
+    "checks": [
+      "Fresh owned head/instructions/state/issues/latestCI inspected; no open issue returned",
+      "312 toolkit and17 harness tests passed locally",
+      "19:44 deployed runtime report inspected: product checks pass, partial solely separate missing threat-intel checkpoint",
+      "Workbook cell policy published with69 tests; implementation handoff in excel-copy/HANDOFF.md"
+    ],
+    "source_freshness": "Offline tests only; no toolkit data refresh",
+    "publication": "Engineering heartbeat only; toolkit code unchanged",
+    "unresolved_gaps": [
+      "Separate missing threat-intel checkpoint remains owner scope"
+    ],
+    "next_task": "Recover toolkit cooling/exchanger contracts and implement an offline two-stream sensible heat-balance comparison with explicit mass flow, heat capacity, terminal temperatures and absolute mismatch tolerance. Report both duties and residual without inferring UA or certifying field performance; analytical/synthetic/actual CLI tests and primary sources required.",
+    "blockers": [
+      "Connector403; authorized signed-in browser publishing works"
+    ]
   }
 }
