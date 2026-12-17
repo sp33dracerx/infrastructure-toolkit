@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T17:12:29Z",
+  "checked_at": "2026-12-17T17:17:31Z",
   "status": "changed_verified",
   "inspected_revision": "e6eba91492ab824a63b5d5baffafce3d8e7725ce",
   "execution": "scheduled_engineering",
@@ -673,7 +673,8 @@
       "17 harness,22 inventory and64 isolated workbook tests passed",
       "README normal example passed; source/test exact published hashes matched",
       "Fresh five owned heads/instructions/status/runtime/latestCI/issues inspected; no open issues returned",
-      "Original MIT/std lib, privacy, credential patterns and whitespace reviewed"
+      "Original MIT/std lib, privacy, credential patterns and whitespace reviewed",
+      "Fresh deployed299/17 passed and published report consumed fresh engineering checkpoint"
     ],
     "source_freshness": {
       "source": "https://www.modbus.org/docs/Modbus_Messaging_Implementation_Guide_V1_0b.pdf#page=32",
@@ -698,10 +699,22 @@
       "browser": "published"
     },
     "unresolved_gaps": [
-      "Fresh299 deployed runtime follow-up pending; prior15:20 report ran293",
       "Separate missing threat-intel checkpoint remains owner scope",
       "No live device/transport/authentication validation"
     ],
-    "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim."
+    "next_task": "Rotate to mining telemetry: inspect existing cgminer/fleet contracts, demonstrate the efficiency gap, then implement a separate offline per-snapshot hash/power efficiency summary with explicit co-timed measured electrical watts and hashrate assumptions. Preserve missing/zero-power/hash distinctions; no polling, hardware-health or savings claim.",
+    "deployed": {
+      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50111656863",
+      "publication_commit": "f8fcfd4ffca2097c6c104857c8422bb5b14aacc5",
+      "runtime_blob": "6eb8d6b2d62890b08006e190921b472acf68aa92",
+      "checked_at": "2026-12-17T17:17:01.866947+00:00",
+      "inspected_revision": "15d5653a84aab3fa7c02f32c4d311d8329c9dfbc",
+      "product_tests": 299,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "status": "partial",
+      "gap": "Separate missing threat-intel checkpoint",
+      "receipt": "Observed VERIFIED_PUBLICATION in actual workflow job log; public runtime report inspected"
+    }
   }
 }
