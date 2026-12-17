@@ -1,5 +1,36 @@
 # Infrastructure Toolkit
 
+## Commissioning deficiency closure bookkeeping
+
+Run `python3 punch_list.py punch.json` from this repository on Python3.10+; standard library only, existing project MIT license. API: `punch_list.evaluate(document)`. Save this original synthetic punch.json:
+
+```json
+{"history":{"tasks":[{"id":"test","requires":[],"attempts":[{"revision":1,"status":"pass","evidence":["synthetic-record"],"accepted":true,"prerequisite_revisions":{}}]}]},"deficiencies":[{"id":"item","status":"closed","closure":{"task":"test","revision":1,"evidence":"synthetic-record"}}]}
+```
+
+This returns state closed_supported and CLI exit0. Change status to open and closure to null to retain an open item with exit1. A claimed closed item with closure null remains reported closed but derives closure_rejected with missing_closure. No claim or open item is silently removed or automatically closed.
+
+Root fields must be exactly history and deficiencies. History uses the unchanged [retest revision schema](READINESS_HISTORY.md), including optional all-or-none chronology metadata and existing bounds/prerequisite validation. Deficiencies is a nonempty array of1..10000 objects with exactly id/status/closure. IDs are unique ASCII letters/digits/underscore/hyphen,1..64 characters. Status is exactly open or closed. An open item requires closure null. A closed item allows null or exactly task/revision/evidence. Task uses the same ID syntax; revision is an integer1..100, never boolean. Evidence is a trimmed nonblank string1..2048 characters without ASCII control characters. References are exact case-sensitive strings, never opened, fetched or authenticated. Multiple deficiencies may explicitly cite the same test/evidence; the tool does not establish that a test addresses each deficiency's engineering substance.
+
+| Declared closure condition | Derived state/reason |
+| --- | --- |
+| Open with null closure | open |
+| Closed with null closure | closure_rejected / missing_closure |
+| Unknown task | closure_rejected / missing_task |
+| Revision lower than task's current revision | closure_rejected / stale_revision |
+| Revision higher than current revision | closure_rejected / unknown_revision |
+| Current revision but effective retest is not pass | closure_rejected / retest_not_passed |
+| Current revision but evidence absent from that attempt | closure_rejected / missing_evidence |
+| Current effective pass with matching evidence | closed_supported |
+
+Check presence, then revision equality, then current effective status and evidence. Only the final two reasons can occur together, in the listed order. There is no fallback to a superseded pass. Effective status reuses readiness_history, including accepted metadata, current prerequisite revision pins and transitive prerequisite status. Rejected closure claims retain their declared closure and reported_status. current_revision is supplied for a known linked task; otherwise null. Output sorts by deficiency ID, supplies state counts and all_deficiencies_closed only when every declared deficiency derives closed_supported. This is structural consistency of asserted metadata, not authenticated closure, review, acceptance, commissioning completeness or equipment authorization. Project-specific acceptance and level conventions remain external; no universal commissioning levels, waivers or protection settings are defined.
+
+CLI0 means all declared deficiencies structurally supported;1 means a valid report has open or rejected items. Invalid/unreadable/duplicate-key/non-UTF8/over4MiB documents or invalid histories exit2 with no partial JSON and a fixed diagnostic. API validation failures raise ValueError. No network/device access or production writes, credential or rate-limit requirement. Declared references may contain private information; do not publish private input/output. Byte/record limits are not a hostile-resource sandbox.
+
+Eight new synthetic/actual CLI0/1/2 methods cover historical failure followed by current pass, preserved open/rejected items, missing/stale/future links, current failure/unaccepted state, stale prerequisites, missing evidence, ordering/immutability and malformed-input/error privacy.250 product tests and17 harness tests passed locally. Existing readiness APIs, dependencies, licensing and workflow pins unchanged.
+
+Primary process context read2026-12-17UTC: [WBDG commissioning documents](https://legacy.wbdg.org/building-commissioning/commissioning-documents), describing project-specific review/acceptance and issues/resolution documentation. Current [WBDG URL](https://www.wbdg.org/building-commissioning/commissioning-documents) returned no readable text during this check. Original schema, algorithm and synthetic examples implement a bounded bookkeeping convention, not a prescribed WBDG/ASHRAE procedure. No source prose, tables, paid standards or project records copied or redistributed. External materials retain their rights; link only. Documentation fetch time establishes no measurement freshness, field test result or source publication date.
+
 ## Offline cgminer POOLS telemetry
 
 Run `python3 cgminer_pools.py pools.json` from this repository on Python3.10+ (stdlib, existing MIT); no package install. API `cgminer_pools.normalize(document)`. Save this original synthetic pools.json:
