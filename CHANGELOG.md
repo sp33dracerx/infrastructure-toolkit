@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.0
+
+Add offline inverse-flow cooling uncertainty helper with positive-box interval endpoints, explicit independent first-order standard propagation and seven analytical/actual CLI methods. Existing forward APIs unchanged;236 product tests pass. No physical-validation or coverage-probability claim.
+
 ## 0.27.0
 
 - Add offline tank/irrigation volume balance with explicit fill-spill-withdraw ordering, pump limits and unmet demand. Eight new analytical/generated/CLI methods,229 product tests; no actuation or physical-delivery guarantee.
