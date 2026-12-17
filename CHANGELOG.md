@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.0
+
+Add offline cgminer POOLS normalization with response-local indices, reported status and optional share counters. Explicit missing values and output allowlist omit connection/worker fields. Six synthetic/actual CLI methods;242 product tests. No polling or identity/freshness/health claim.
+
 ## 0.28.0
 
 Add offline inverse-flow cooling uncertainty helper with positive-box interval endpoints, explicit independent first-order standard propagation and seven analytical/actual CLI methods. Existing forward APIs unchanged;236 product tests pass. No physical-validation or coverage-probability claim.
