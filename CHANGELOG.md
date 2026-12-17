@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0
+
+- Add offline single-snapshot mining J/TH calculation with explicit AC boundary and matched-interval assertion. Missing/unmatched/zero readings remain distinct unavailable states.
+- Six new analytical/actual CLI methods;305 toolkit and17 harness tests pass. No polling, aggregation, physical verification or savings claim.
+
 ## 0.38.0
 
 - Add offline single Modbus TCP03/04 response ADU inspection with strict MBAP protocol/length and declared transaction/unit checks. Reuse existing PDU validation; no network or authenticated association.
