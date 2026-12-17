@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T13:15:23.221Z",
+  "checked_at": "2026-12-17T13:18:32.460Z",
   "status": "changed_verified",
-  "inspected_revision": "826ca51268441c0ef8eb096179545d690652370c",
+  "inspected_revision": "62951584a011d6d1ab55bcd50a8def5757896fb8",
   "execution": "scheduled_engineering",
   "checks": [
     {
@@ -21,9 +21,9 @@
       "scope": "Source/test blobs match checked bytes; hosted281 CI50061037431 passed, README/CHANGELOG0.35.0/HANDOFF public."
     },
     {
-      "name": "runtime_inspection",
-      "result": "pending",
-      "scope": "Prior toolkit12:17:52UTC275/17 report is earlier execution. Workbook/inventory11:17-11:19UTC59/18 plus17 harness approach2h; deployed refresh pending, no freshness claim from engineering heartbeat."
+      "name": "deployed_runtime",
+      "result": "passed",
+      "scope": "Manual50061744629 passed281 product/17 harness, deployed source exact hash verified. Actual owner/repository receipt and exact-commit JSON inspected. Engineering fresh changed_verified age85.028933seconds; overall partial solely separate missing threat-intel checkpoint. Workbook50061806777 fresh59/17 and isolated install0 verified; inventory refresh still pending at this checkpoint."
     }
   ],
   "source_freshness": {
@@ -140,14 +140,14 @@
       "source": "https://github.com/ckolivas/cgminer/blob/b8491c66e7e22f23a9edf095dd1337ee581e88bd/api.c"
     },
     "runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50050933869",
-      "publication_commit": "7d84c16fda69c7ebf5cc14291fcc28eccd98b644",
-      "runtime_blob": "d3d607b869b1812deba70c1f294a164338f2c896",
-      "checked_at": "2026-12-17T12:17:52.817157+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50061744629",
+      "publication_commit": "62951584a011d6d1ab55bcd50a8def5757896fb8",
+      "runtime_blob": "24edeb5b25364c9d627f512a08bbcd3929fa9c7a",
+      "checked_at": "2026-12-17T13:16:48.249933+00:00",
       "status": "partial",
-      "product_tests": 275,
+      "product_tests": 281,
       "harness_tests": 17,
-      "publication_receipt": "Exact owner/repository VERIFIED_PUBLICATION and report at returned commit inspected; manual dispatch."
+      "publication_receipt": "Actual repository-scoped log receipt and exact-commit report verified; manual dispatch."
     },
     "assigned_runtime_runs": [
       {
@@ -587,12 +587,14 @@
         "https://www.energy.gov/cmei/femp/equipment-operations-and-maintenance-summaries"
       ],
       "review_date": "2026-12-17",
-      "live_validation": false
+      "live_validation": false,
+      "runtime_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50061744629",
+      "runtime_publication_commit": "62951584a011d6d1ab55bcd50a8def5757896fb8"
     }
   },
   "publication": {
     "status": "verified_public",
-    "scope": "Generator exact source/test and hosted281 verified; new281 deployed execution follow-up pending. No release object."
+    "scope": "Generator source/test exact hashes, hosted281, README/CHANGELOG0.35.0/HANDOFF and deployed281 verified. No release object or live generator/fuel validation."
   },
   "unresolved_gaps": [
     "Separate threat-intel checkpoint missing, owner untouched.",
@@ -601,7 +603,8 @@
   ],
   "lessons": [
     "Fuel availability cannot resolve an instantaneous power deficit.",
-    "Consumption rate is conditional on load; changing demand requires independent fuel-rate data."
+    "Consumption rate is conditional on load; changing demand requires independent fuel-rate data.",
+    "Manual dispatch verifies one observed execution, not scheduled continuity or live source-data freshness."
   ],
   "next_task": "Rotate to excel-copy: audit optional strict-sheet-references row indices and A1 cell-coordinate consistency with minimal synthetic fixtures. Define a bounded supported policy before changing code, preserve default behavior, source capture and no-clobber output, and verify actual CLI. No full OOXML schema or document-authenticity claim.",
   "task_graph": {
@@ -609,9 +612,10 @@
       "fresh_owned_health",
       "primary_generator_counterexamples",
       "281_product_17_harness_CLI",
-      "public_hashes_hosted281"
+      "public_hashes_hosted281",
+      "deployed281_receipt_and_exact_source_verified"
     ],
-    "next": "verify_three_assigned_runtime_reports_then_workbook_coordinates"
+    "next": "workbook_coordinate_consistency_audit"
   },
   "attempts": {
     "connector": "Expected-SHA same-content403 once/no retry; CLI unauthenticated/browser plugin unavailable.",
