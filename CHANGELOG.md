@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.33.0
+
+Add offline whole-unit spare-parts planning with retained reservation shortfalls, signed inventory position and deterministic pack-multiple reorder suggestions. Six analytical/actual CLI methods;269 product tests. No purchasing, forecasting or delivery guarantee.
+
 ## 0.32.0
 
 Add offline two-stream sensible mixing with explicit mass flows, constant heat capacities and Celsius temperatures. Seven analytical/actual CLI methods;263 product tests. No fluid compatibility, phase/property validation or equipment controls.
