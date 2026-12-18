@@ -1,5 +1,12 @@
 # Engineering handoff
 
+## Authoritative continuation, PEM envelope rotation complete, 2026-12-18 UTC
+
+Offline PEM envelope capability published in Scepscrap. Domain implementation, exact acceptance, source/license ledger, baseline failure and34-test evidence reside in https://github.com/sp33dracerx/Scepscrap/blob/main/HANDOFF.md . Hosted CI50322300029 passed; source37162e1d9af03e173685a0145f60b35ccd97b9c5/testca1032c4bfa5d4bef588dda9072f70eebe196d82 match locally checked bytes. All34 inventory/412 toolkit/17 harness/74 workbook tests pass locally. No toolkit domain code change or other-owner path edits. Three engineering checkpoints and deployed receipts recorded separately; stale workbook/inventory executions must be refreshed. Shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged.
+
+Prioritized backlog: PEM envelopes complete -> inverse cooling correlation -> telemetry/commissioning candidates. Exact next task: Extend infrastructure-toolkit/cooling_flow_uncertainty.py standard mode with optional declared heat/delta-T correlation and independent density/cp assertion. Read primary metrology guidance, derive the negative cross term for the quotient, preserve prior independent/interval behavior, and test signed/perfect/near-perfect correlation, input conflicts, finite-range/underflow and actual CLI. No coverage, measurement validity or equipment authorization claim. Earlier continuations historical; recurring engineering maintenance remains active.
+
+
 ## Authoritative continuation, correlated cooling uncertainty, 2026-12-18 UTC
 
 Initial source/test commits a70851b7883ad95be969dd2b9337495ad7b0a74a/cbfd6332fd9047824cae5f679cdccd0641ee62ba superseded by a tested numerical-range correction. Final sourcebccd17b02c94eb0483e2932767e177b1e747dab4/test321e37675406fac0d2eba4879d1a9b0bf4b790a5 match locally checked bytes; final public CI/deployed receipts in engineering-status. Hosted CI https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118 passed with412 discovered tests. Seven new methods cover analytical signs/zero/perfect/near-perfect correlation, independent property component, prior API equivalence, strict semantics/range, actual CLI0/2. All412 product/17 harness/74 workbook/27 inventory tests passed locally. Four independent60-digit Decimal cases differ by less than7.2e-15kW, selected checks not global bound. Updated COOLING_UNCERTAINTY/README/CHANGELOG0.54.0 public; runtime and checkpoint receipts in engineering-status.
