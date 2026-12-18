@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T01:18:58.546Z",
+  "checked_at": "2026-12-18T01:22:04.033Z",
   "status": "changed_verified",
   "inspected_revision": "a39959ec9a8fb4cf957ee62e03a72d9c6311b86f",
   "execution": "scheduled_engineering",
@@ -690,7 +690,7 @@
     "implementation": "passed",
     "verification": "330 product,17 harness, published-byte match and hosted CI passed",
     "publication": "public_verified",
-    "deployed": "pending fresh runtime",
+    "deployed": "verified330 product/17 harness; fresh engineering domain; partial solely separate missing threat-intel checkpoint",
     "next": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval."
   },
   "attempts": {
@@ -748,7 +748,8 @@
       "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50199362013",
       "source_blob": "9124f20e0369b567ff56bbd58aa60717ee3f1559",
       "test_blob": "91295877718de1a0237e129d5a68156aff747d99",
-      "access": "authorized signed-in browser; connector403 known; CLI unauthenticated"
+      "access": "authorized signed-in browser; connector403 known; CLI unauthenticated",
+      "final_checkpoint": "Fresh runtime evidence recorded after byte-verified publication; this metadata update does not claim another runtime execution."
     },
     "attempts": {
       "absent_module_regression": "failed before implementation as expected",
@@ -767,8 +768,22 @@
     ],
     "next_task": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval.",
     "deployed": {
-      "status": "pending fresh toolkit runtime; prior report is separate execution",
-      "previous_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50184925514"
+      "status": "product passed; runtime overall partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50200192428",
+      "runtime_checked_at": "2026-12-18T01:20:06.673612+00:00",
+      "inspected_revision": "d85943094e86c53ae44db3f96bc59f7516265b32",
+      "product_tests": 330,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_domain": {
+        "fresh": true,
+        "status": "changed_verified",
+        "age_seconds": 68.127612
+      },
+      "verified_publication": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/950b434cb73ba1231f24439b836900534d45d466",
+      "runtime_blob": "e9418df69e4af743841e16de4e569f6040f81b38",
+      "receipt": "exact-commit GET bytes matched current runtime file; workflow log confirmed VERIFIED_PUBLICATION",
+      "source_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -785,6 +800,24 @@
       "certificate_inventory": 27
     },
     "other_owner_paths": "untouched",
-    "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e"
+    "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "deployed": {
+      "status": "product passed; runtime overall partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50200192428",
+      "runtime_checked_at": "2026-12-18T01:20:06.673612+00:00",
+      "inspected_revision": "d85943094e86c53ae44db3f96bc59f7516265b32",
+      "product_tests": 330,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_domain": {
+        "fresh": true,
+        "status": "changed_verified",
+        "age_seconds": 68.127612
+      },
+      "verified_publication": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/950b434cb73ba1231f24439b836900534d45d466",
+      "runtime_blob": "e9418df69e4af743841e16de4e569f6040f81b38",
+      "receipt": "exact-commit GET bytes matched current runtime file; workflow log confirmed VERIFIED_PUBLICATION",
+      "source_data_refreshed": false
+    }
   }
 }
