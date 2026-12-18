@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T12:18:09.950Z",
+  "checked_at": "2026-12-18T13:16:07.372Z",
   "status": "changed_verified",
-  "inspected_revision": "c313104e0956dd80d5284ec474100ba9b7c56eee",
+  "inspected_revision": "cebe64d0a7efbd36ccada509b2943ea187901b36",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "local product suite",
-      "tests": 398,
+      "tests": 405,
       "result": "passed"
     },
     {
-      "name": "owned head instructions issues latest CI",
-      "result": "inspected; assigned open issues0, latestCI success"
+      "name": "owned head instructions open issues latestCI",
+      "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
     },
     {
       "name": "shared harness",
@@ -20,23 +20,23 @@
       "result": "passed"
     },
     {
-      "name": "public source/test hashes and hostedCI50292781580",
-      "result": "matched/passed"
+      "name": "hostedCI50302842123 actual discovered count",
+      "tests": 405,
+      "result": "passed"
     },
     {
-      "name": "three60-digit Decimal comparisons",
-      "result": "differences below3e-16m; selected checks only"
+      "name": "public source/discovered test bytes",
+      "result": "matched f9c428ff70a9d69f68028cfb3f68e47a617d45bd/d9987882d94e75de9b0395f9b8c28df08f462a85"
     },
     {
-      "name": "deployed product/harness and exact-commit runtime receipt",
-      "result": "passed",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012"
+      "name": "three60-digit Decimal cases",
+      "result": "differences below4.8e-15m; selected checks not global bound"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic inputs; no field measurements or live adapters",
+    "kind": "offline synthetic; no live measurements/adapters",
     "measurement_time": null,
-    "source_review": "2026-12-18UTC EPA EPANET2.2 and AFT Impulse10; README ledger"
+    "review": "2026-12-18UTC EPA EPANET2.2 chapters3/12; README ledger"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -819,31 +819,24 @@
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
+    },
+    "pipe_series": {
+      "source_blob": "f9c428ff70a9d69f68028cfb3f68e47a617d45bd",
+      "test_blob": "d9987882d94e75de9b0395f9b8c28df08f462a85",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50302842123"
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": {
-      "run": 50293469012,
-      "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
-      "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
-      "checked_at": "2026-12-18T12:17:12.868761+00:00",
-      "status": "partial",
-      "product_tests": 398,
-      "harness_tests": 17,
-      "gap": "Separate missing threat-intel checkpoint",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
-    },
-    "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
-    "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
+    "runtime": "new deployed toolkit receipt pending",
+    "prior_runtime": null,
+    "source_commit": "593f78702bc8f811841464889c62b435350a82c9",
+    "test_commit": "1e936ce25452e3c3d3f8a165de4ccef9311cf21a",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50302842123"
   },
   "unresolved_gaps": [
-    "Separate missing threat-intel checkpoint; owner paths untouched",
-    "Declared factors/regime/physical applicability unverified"
+    "Separate missing threat-intel checkpoint; other-owner paths untouched",
+    "Declared topology/factors/regime and physical applicability unverified"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -855,34 +848,37 @@
     "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance.",
     "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque.",
     "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance.",
-    "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis."
+    "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis.",
+    "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage."
   ],
-  "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
+  "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
   "task_graph": {
     "completed": [
-      "fresh state/instructions/owned heads/issues/CI",
-      "local product verification",
-      "public code/tests/CI where changed",
-      "deployed passing checks and exact-commit runtime receipt"
+      "fresh owned heads/instructions/state/issues/CI",
+      "primary conservation/K basis where applicable",
+      "local product checks",
+      "public bytes and hosted discovery where changed"
     ],
-    "pending": [],
-    "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
+    "pending": [
+      "new deployed toolkit receipt"
+    ],
+    "next": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim."
   },
   "attempts": {
     "implementation": 1,
     "product_repairs": 0,
-    "verification_fixture_corrections": 1
+    "publication_path_correction": 1
   },
   "current_run": {
     "checks": [
       {
         "name": "local product suite",
-        "tests": 398,
+        "tests": 405,
         "result": "passed"
       },
       {
-        "name": "owned head instructions issues latest CI",
-        "result": "inspected; assigned open issues0, latestCI success"
+        "name": "owned head instructions open issues latestCI",
+        "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
       },
       {
         "name": "shared harness",
@@ -890,53 +886,41 @@
         "result": "passed"
       },
       {
-        "name": "public source/test hashes and hostedCI50292781580",
-        "result": "matched/passed"
+        "name": "hostedCI50302842123 actual discovered count",
+        "tests": 405,
+        "result": "passed"
       },
       {
-        "name": "three60-digit Decimal comparisons",
-        "result": "differences below3e-16m; selected checks only"
+        "name": "public source/discovered test bytes",
+        "result": "matched f9c428ff70a9d69f68028cfb3f68e47a617d45bd/d9987882d94e75de9b0395f9b8c28df08f462a85"
       },
       {
-        "name": "deployed product/harness and exact-commit runtime receipt",
-        "result": "passed",
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012"
+        "name": "three60-digit Decimal cases",
+        "result": "differences below4.8e-15m; selected checks not global bound"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic inputs; no field measurements or live adapters",
+      "kind": "offline synthetic; no live measurements/adapters",
       "measurement_time": null,
-      "source_review": "2026-12-18UTC EPA EPANET2.2 and AFT Impulse10; README ledger"
+      "review": "2026-12-18UTC EPA EPANET2.2 chapters3/12; README ledger"
     },
     "publication": {
       "status": "published_verified",
-      "runtime": {
-        "run": 50293469012,
-        "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
-        "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
-        "checked_at": "2026-12-18T12:17:12.868761+00:00",
-        "status": "partial",
-        "product_tests": 398,
-        "harness_tests": 17,
-        "gap": "Separate missing threat-intel checkpoint",
-        "result": "success",
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
-        "engineering_fresh": true,
-        "exact_commit_bytes_verified": true
-      },
-      "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
-      "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
+      "runtime": "new deployed toolkit receipt pending",
+      "prior_runtime": null,
+      "source_commit": "593f78702bc8f811841464889c62b435350a82c9",
+      "test_commit": "1e936ce25452e3c3d3f8a165de4ccef9311cf21a",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50302842123"
     },
     "attempts": {
       "implementation": 1,
       "product_repairs": 0,
-      "verification_fixture_corrections": 1
+      "publication_path_correction": 1
     },
-    "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
+    "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
     "unresolved_gaps": [
-      "Separate missing threat-intel checkpoint; owner paths untouched",
-      "Declared factors/regime/physical applicability unverified"
+      "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "Declared topology/factors/regime and physical applicability unverified"
     ]
   },
   "current_run_health": {
