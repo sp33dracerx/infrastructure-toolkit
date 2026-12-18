@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T05:10:52.490Z",
+  "checked_at": "2026-12-18T06:20:23.595Z",
   "status": "changed_verified",
-  "inspected_revision": "84f9bb949a9685e2f8d675266f3d4b0cc7ceb4f2",
+  "inspected_revision": "7c2d9a47b25cbed7957a3fec3deea7d3a6f91c61",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite with actual CLI",
-      "tests": 356,
+      "name": "local product suite including six fee methods and actual CLI0/2",
+      "tests": 362,
       "result": "passed"
     },
     {
@@ -17,24 +17,20 @@
     },
     {
       "name": "published source/test bytes",
-      "result": "matched tested local bytes"
+      "result": "matched local9453630b9e931b864746540f5e51ad9edc2318ad/9ef9cf49720a91fe4948365904010b0b5ba5ee4d"
     },
     {
-      "name": "hosted CI50229532162",
-      "result": "success;356 tests confirmed in logs"
+      "name": "hosted CI50238773069",
+      "result": "success;362 tests confirmed in logs"
     },
     {
-      "name": "valid financed/unfinanced output",
-      "result": "byte-identical to API serialization; source immutable"
-    },
-    {
-      "name": "size boundary and private duplicate/file errors",
-      "result": "passed4194304/4194305 bytes and actual CLI0/2 checks"
+      "name": "prior omitted-fee financed and unfinanced compatibility",
+      "result": "exact result equality against prior implementation"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic input checks; no live financial or engineering data refresh",
-    "primary_source": "Official Python JSON docs read2026-12-18 UTC; MINING_COMPARE.md ledger",
+    "kind": "offline synthetic scenarios; no market quotes, offers or physical measurements",
+    "primary_source": "CFPB upfront charges and interest/APR pages read2026-12-18UTC; MINING_COMPARE.md ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -652,47 +648,55 @@
         "status": "partial",
         "gap": "Separate missing threat-intel checkpoint"
       }
+    },
+    "upfront_fee": {
+      "source_blob": "9453630b9e931b864746540f5e51ad9edc2318ad",
+      "test_blob": "9ef9cf49720a91fe4948365904010b0b5ba5ee4d",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50238773069"
     }
   },
   "publication": {
-    "status": "repair_public_verified",
-    "code_change": true,
-    "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-    "capability_commit": "9df237a94afd305d8472fbb6af9ba5fbd7e6b134",
-    "source_blob": "3a58b6df8b7e6aba78c58e70f5a9dc1d2bd5214a",
-    "test_blob": "9a508d367376274cec34618e7288eb1af0053f77",
-    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50229532162"
+    "status": "published_verified",
+    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b22766ff242a3f67ce2e235014413d8e8204eb2a",
+    "documentation_commit": "6ee32a189a3c4869fbd6fbb31f9e091d46ec49ef",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50238773069",
+    "runtime": "fresh deployed verification pending after this checkpoint"
   },
   "unresolved_gaps": [
-    "Input byte bound is not CPU/memory isolation or hostile-file sandbox.",
-    "Financial assumptions unchanged; loan fees/taxes/irregular accrual and market/lending suitability remain excluded.",
-    "Separate threat-intel checkpoint remains outside this owner scope."
+    "No APR, capitalized/other loan fees, lender rounding, taxes or live finance verification",
+    "Separate missing threat-intel checkpoint remains other-owner scope"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
-    "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
+    "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars.",
+    "Cash-paid loan fees change matched initial owner capital without changing amortization; do not subtract them again at terminal."
   ],
-  "next_task": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations.",
+  "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation.",
   "task_graph": {
-    "recover": "passed",
-    "research": "official JSON object-pairs/resource documentation read",
-    "implementation": "passed",
-    "verification": "356 product/17 harness, actual CLI boundaries0/2, remote byte match and hosted CI",
-    "publication": "public_verified",
-    "deployed": "356 product/17 harness passed; runtime bytes verified; separate threat-intel gap explicit",
-    "next": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations."
+    "completed": [
+      "fresh five owned heads/instructions/state/issues/CI",
+      "official primary sources and explicit fee convention",
+      "baseline rejection and original additive code",
+      "362 product/17 harness/74 workbook/27 inventory tests",
+      "compatibility/diff/license/privacy review",
+      "remote source/test hashes and hosted362"
+    ],
+    "pending": [
+      "fresh deployed runtime verification"
+    ],
+    "next": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403 once, no retry",
-    "browser": "source/test/docs published; no identity/history/access changes"
+    "product_repairs": 0,
+    "baseline": "six new methods fail before implementation; buying_btc excluded from unchanged schedule-field assertion before implementation"
   },
   "current_run": {
     "checks": [
       {
-        "name": "local product suite with actual CLI",
-        "tests": 356,
+        "name": "local product suite including six fee methods and actual CLI0/2",
+        "tests": 362,
         "result": "passed"
       },
       {
@@ -702,82 +706,47 @@
       },
       {
         "name": "published source/test bytes",
-        "result": "matched tested local bytes"
+        "result": "matched local9453630b9e931b864746540f5e51ad9edc2318ad/9ef9cf49720a91fe4948365904010b0b5ba5ee4d"
       },
       {
-        "name": "hosted CI50229532162",
-        "result": "success;356 tests confirmed in logs"
+        "name": "hosted CI50238773069",
+        "result": "success;362 tests confirmed in logs"
       },
       {
-        "name": "valid financed/unfinanced output",
-        "result": "byte-identical to API serialization; source immutable"
-      },
-      {
-        "name": "size boundary and private duplicate/file errors",
-        "result": "passed4194304/4194305 bytes and actual CLI0/2 checks"
+        "name": "prior omitted-fee financed and unfinanced compatibility",
+        "result": "exact result equality against prior implementation"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic input checks; no live financial or engineering data refresh",
-      "primary_source": "Official Python JSON docs read2026-12-18 UTC; MINING_COMPARE.md ledger",
+      "kind": "offline synthetic scenarios; no market quotes, offers or physical measurements",
+      "primary_source": "CFPB upfront charges and interest/APR pages read2026-12-18UTC; MINING_COMPARE.md ledger",
       "measurement_time": null
     },
     "publication": {
-      "status": "repair_public_verified",
-      "code_change": true,
-      "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-      "capability_commit": "9df237a94afd305d8472fbb6af9ba5fbd7e6b134",
-      "source_blob": "3a58b6df8b7e6aba78c58e70f5a9dc1d2bd5214a",
-      "test_blob": "9a508d367376274cec34618e7288eb1af0053f77",
-      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50229532162"
+      "status": "published_verified",
+      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b22766ff242a3f67ce2e235014413d8e8204eb2a",
+      "documentation_commit": "6ee32a189a3c4869fbd6fbb31f9e091d46ec49ef",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50238773069",
+      "runtime": "fresh deployed verification pending after this checkpoint"
     },
     "attempts": {
       "implementation": 1,
-      "failed_repairs": 0
+      "product_repairs": 0,
+      "baseline": "six new methods fail before implementation; buying_btc excluded from unchanged schedule-field assertion before implementation"
     },
     "unresolved_gaps": [
-      "Input byte bound is not CPU/memory isolation or hostile-file sandbox.",
-      "Financial assumptions unchanged; loan fees/taxes/irregular accrual and market/lending suitability remain excluded.",
-      "Separate threat-intel checkpoint remains outside this owner scope."
+      "No APR, capitalized/other loan fees, lender rounding, taxes or live finance verification",
+      "Separate missing threat-intel checkpoint remains other-owner scope"
     ],
-    "next_task": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations.",
-    "deployed": {
-      "status": "passed product; partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50230093649",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/5ae07da2e48b5ed278ab0b192eaeab75e44e7f0c",
-      "runtime_blob": "431a62d6775a97e2e695001aadc0dde05316e6c6",
-      "runtime_checked_at": "2026-12-18T05:10:14.978586+00:00",
-      "product_tests": 356,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_fresh": true,
-      "engineering_status": "changed_verified",
-      "engineering_age_seconds": 101.171586,
-      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
-      "domain_data_refreshed": false
-    }
+    "next_task": "Harden water_balance.py CLI rejection privacy: preserve valid output and simulation semantics; replace raw exception/path details with a fixed diagnostic, add real-subprocess UTF-8/duplicate/schema/missing-path/byte-boundary regressions, and verify CLI0/2 plus full product/harness suites. Keep local water accounting separate from pump or valve actuation."
   },
   "current_run_health": {
-    "owned_non_archived": true,
-    "initial_latest_ci": "success",
+    "ownership": "five inspected repositories owned and nonarchived",
     "assigned_open_issues": 0,
-    "local_product_tests": 356,
-    "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "status": "passed product; partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50230093649",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/5ae07da2e48b5ed278ab0b192eaeab75e44e7f0c",
-      "runtime_blob": "431a62d6775a97e2e695001aadc0dde05316e6c6",
-      "runtime_checked_at": "2026-12-18T05:10:14.978586+00:00",
-      "product_tests": 356,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_fresh": true,
-      "engineering_status": "changed_verified",
-      "engineering_age_seconds": 101.171586,
-      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
-      "domain_data_refreshed": false
-    }
+    "initial_latest_ci": "all five inspected latest runs successful",
+    "workbook_local_tests": 74,
+    "inventory_local_tests": 27,
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "other_owner_paths": "untouched"
   }
 }
