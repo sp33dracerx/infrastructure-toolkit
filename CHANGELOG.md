@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.53.0
+
+- Extend pipe head loss with explicit series-segment API/CLI mode, per-segment velocities and coefficients, strict identifiers/count bounds and compensated loss totals.
+- Add seven analytical/validation/overflow/actual CLI regression methods; existing single-pipe behavior retained.
+
 ## 0.52.0
 
 - Add offline explicit-Darcy circular pipe head-loss calculator with SI inputs, separate major/minor losses, strict validation and private CLI errors.
