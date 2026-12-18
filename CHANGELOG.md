@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.46.0
+
+Extend mining_compare with optional fixed-rate end-period equipment financing, matched owner down-payment/period budgets, explicit debt service and terminal debt-adjusted equity. Eight analytical/synthetic/actual CLI methods bring toolkit to350 tests;17 harness tests pass. Existing unfinanced example output matches the prior implementation exactly. No loan fees, tax, lending suitability, market forecast or transaction claims. Original MIT/stdlib; no dependencies/workflows added.
+
 ## 0.45.0
 
 Add offline fixed-step thermal-buffer duty-profile evaluator, with cumulative requests, covered/uncovered energy, retained deficits and explicit first-depletion interval bounds. Six analytical/synthetic/actual CLI methods bring toolkit to342 tests;17 harness tests pass. Zero-duty/boundary/empty-storage and finite-resolution cases are explicit. No recharge, heat-loss, discharge-power validation or equipment access. MIT/stdlib, no dependency or workflow changes.
