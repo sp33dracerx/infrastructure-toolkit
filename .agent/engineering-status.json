@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T03:12:14.204Z",
+  "checked_at": "2026-12-18T04:16:10.655Z",
   "status": "changed_verified",
-  "inspected_revision": "3ef9256bc1af18b7ee76a0831a94b0eb135930b4",
+  "inspected_revision": "84a7a9606d9ef515140673fca9f66f1082029705",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "local product suite including actual CLI",
-      "tests": 342,
+      "tests": 350,
       "result": "passed"
     },
     {
@@ -17,16 +17,24 @@
     },
     {
       "name": "remote source/test bytes",
-      "result": "matched checked bytes"
+      "result": "matched tested bytes"
     },
     {
-      "name": "hosted CI50214744239",
-      "result": "success;342 tests confirmed in logs"
+      "name": "hosted CI50222960927",
+      "result": "success;350 tests in logs"
+    },
+    {
+      "name": "original unfinanced example",
+      "result": "exact output equality versus inspected prior implementation"
+    },
+    {
+      "name": "privacy whitespace dependency license and diff review",
+      "result": "passed; original MIT stdlib; no dependency/workflow changes"
     }
   ],
   "source_freshness": {
     "kind": "offline synthetic fixtures; no live-data refresh",
-    "primary_source": "README source ledger; Sandia sensible-storage equation reread2026-12-18 UTC",
+    "primary_source": "numpy-financial PMT/CFPB primary references read2026-12-18 UTC; MINING_COMPARE.md ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -650,30 +658,30 @@
     "status": "capability_public_verified",
     "code_change": true,
     "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-    "capability_commit": "f07374629fa3d2eab6a2f6b25f95cc8ddb675adc",
-    "source_blob": "fc645bbfbce6504912e8d1992da9dc739873d616",
-    "test_blob": "2d4210842ffcd8aa374584ea492c3c8cdc45e77e",
-    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50214744239"
+    "capability_commit": "16a7744ea1b243b2bb978a779f2914501a59b084",
+    "source_blob": "0eb993432f84a947d921c34e8b9d62e98a6ce03b",
+    "test_blob": "aca16b37eb9bd1037269db2e3542bf1adb65d4ab",
+    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50222960927"
   },
   "unresolved_gaps": [
-    "Energy-only profile coverage is not validated cooling service or discharge power.",
-    "No recharge, losses, stratification, phase change or equipment/network/control access.",
-    "Separate threat-intel checkpoint remains outside this owner scope."
+    "Fixed per-period end-payment loan only; no fees, taxes, irregular accrual, balloons, lender quotes or eligibility validation.",
+    "Floating planning arithmetic is not settlement accounting; legacy CLI parsing lacks size/duplicate-key protections and is next task.",
+    "Separate missing threat-intel checkpoint remains with its owner."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims.",
+  "next_task": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies.",
   "task_graph": {
     "recover": "passed",
-    "research": "primary sensible-storage basis read; sampled policy original",
+    "research": "primary PMT formula and amortization context read",
     "implementation": "passed",
-    "verification": "342 product/17 harness, actual CLI0/2, byte match and hosted CI passed",
+    "verification": "350 product/17 harness, actual CLI0/2, original unfinanced equality, remote byte match and hosted CI",
     "publication": "public_verified",
-    "deployed": "verified342 product/17 harness; fresh engineering domain; separate threat-intel gap explicit",
-    "next": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims."
+    "deployed": "pending fresh runtime",
+    "next": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies."
   },
   "attempts": {
     "implementation": 1,
@@ -684,7 +692,7 @@
     "checks": [
       {
         "name": "local product suite including actual CLI",
-        "tests": 342,
+        "tests": 350,
         "result": "passed"
       },
       {
@@ -694,75 +702,55 @@
       },
       {
         "name": "remote source/test bytes",
-        "result": "matched checked bytes"
+        "result": "matched tested bytes"
       },
       {
-        "name": "hosted CI50214744239",
-        "result": "success;342 tests confirmed in logs"
+        "name": "hosted CI50222960927",
+        "result": "success;350 tests in logs"
+      },
+      {
+        "name": "original unfinanced example",
+        "result": "exact output equality versus inspected prior implementation"
+      },
+      {
+        "name": "privacy whitespace dependency license and diff review",
+        "result": "passed; original MIT stdlib; no dependency/workflow changes"
       }
     ],
     "source_freshness": {
       "kind": "offline synthetic fixtures; no live-data refresh",
-      "primary_source": "README source ledger; Sandia sensible-storage equation reread2026-12-18 UTC",
+      "primary_source": "numpy-financial PMT/CFPB primary references read2026-12-18 UTC; MINING_COMPARE.md ledger",
       "measurement_time": null
     },
     "publication": {
       "status": "capability_public_verified",
       "code_change": true,
       "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-      "capability_commit": "f07374629fa3d2eab6a2f6b25f95cc8ddb675adc",
-      "source_blob": "fc645bbfbce6504912e8d1992da9dc739873d616",
-      "test_blob": "2d4210842ffcd8aa374584ea492c3c8cdc45e77e",
-      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50214744239"
+      "capability_commit": "16a7744ea1b243b2bb978a779f2914501a59b084",
+      "source_blob": "0eb993432f84a947d921c34e8b9d62e98a6ce03b",
+      "test_blob": "aca16b37eb9bd1037269db2e3542bf1adb65d4ab",
+      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50222960927"
     },
     "attempts": {
       "implementation": 1,
-      "failed_repairs": 0,
-      "review_addition": "remaining-balance resolution rejection with regression"
+      "failed_repairs": 0
     },
     "unresolved_gaps": [
-      "Energy-only profile coverage is not validated cooling service or discharge power.",
-      "No recharge, losses, stratification, phase change or equipment/network/control access.",
-      "Separate threat-intel checkpoint remains outside this owner scope."
+      "Fixed per-period end-payment loan only; no fees, taxes, irregular accrual, balloons, lender quotes or eligibility validation.",
+      "Floating planning arithmetic is not settlement accounting; legacy CLI parsing lacks size/duplicate-key protections and is next task.",
+      "Separate missing threat-intel checkpoint remains with its owner."
     ],
-    "next_task": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims.",
+    "next_task": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies.",
     "deployed": {
-      "status": "passed product; partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50215213577",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/cd5e5f3430c485e6d49950c46d0c651dfc3fb811",
-      "runtime_blob": "aa8cd19c5dde1015a86094ba6c7b5f727dbf3a36",
-      "runtime_checked_at": "2026-12-18T03:11:37.882416+00:00",
-      "product_tests": 342,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_fresh": true,
-      "engineering_status": "changed_verified",
-      "engineering_age_seconds": 72.413416,
-      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
-      "domain_data_refreshed": false
+      "status": "pending fresh assigned runtime; prior runs are not claimed as new"
     }
   },
   "current_run_health": {
     "owned_non_archived": true,
     "initial_latest_ci": "success",
     "assigned_open_issues": 0,
-    "local_product_tests": 342,
+    "local_product_tests": 350,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "status": "passed product; partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50215213577",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/cd5e5f3430c485e6d49950c46d0c651dfc3fb811",
-      "runtime_blob": "aa8cd19c5dde1015a86094ba6c7b5f727dbf3a36",
-      "runtime_checked_at": "2026-12-18T03:11:37.882416+00:00",
-      "product_tests": 342,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_fresh": true,
-      "engineering_status": "changed_verified",
-      "engineering_age_seconds": 72.413416,
-      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
-      "domain_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
