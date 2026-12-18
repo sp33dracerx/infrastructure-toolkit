@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T10:17:52.176Z",
+  "checked_at": "2026-12-18T11:14:42.180Z",
   "status": "changed_verified",
-  "inspected_revision": "bcf6e365d4214185ac583fefa7b7e7d131515166",
+  "inspected_revision": "b682d1cc7df45650c70559be200cefdd31ef4a51",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "local product suite including six new analytical/actual CLI methods",
-      "tests": 386,
+      "tests": 392,
       "result": "passed"
     },
     {
@@ -17,25 +17,20 @@
     },
     {
       "name": "published source/test bytes",
-      "result": "matched865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1/e9be10d0ad7fa4e32624171183b6945e3ac7822b"
+      "result": "matched d00000f0e514cd209d892bb6b6d8b6130f74932d/a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d"
     },
     {
-      "name": "hosted CI50273609366",
+      "name": "hosted CI50283154576",
       "result": "success"
     },
     {
       "name": "60-digit Decimal reference on three analytical cases",
-      "result": "absolute difference below3.1e-14Nm; selected check not global bound"
-    },
-    {
-      "name": "fresh deployed product/harness and runtime publication",
-      "result": "passed; exact receipt verified",
-      "run": 50274205133
+      "result": "difference below3.5e-16m, selected check not global bound"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic steady shaft operating points; no live data or measurements",
-    "primary_source": "DOE sourcebook PDF footerFebruary2014 and NIST SP811 AppendixB.9 updated2025-08-18 read2026-12-18UTC; README ledger",
+    "kind": "offline synthetic static-reservoir assumptions; no live data or measurements",
+    "primary_source": "Yamada handbook labeled2014 and DOE TipSheet2 October2005 read2026-12-18UTC; README ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -768,18 +763,23 @@
         "overall_status": "partial",
         "remaining_gap": "Separate missing threat-intel checkpoint"
       }
+    },
+    "npsh_available": {
+      "source_blob": "d00000f0e514cd209d892bb6b6d8b6130f74932d",
+      "test_blob": "a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576"
     }
   },
   "publication": {
     "status": "published_verified",
-    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
-    "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
-    "runtime": "fresh deployed execution passed; receipt exact bytes verified"
+    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
+    "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
+    "runtime": "new toolkit deployed verification pending; workbook/inventory prior reports fresh"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
-    "No starting torque, loss, motor/drive ratings or field suitability validation"
+    "No liquid-property, NPSH-required, safety-margin or pump-suitability validation"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -789,21 +789,23 @@
     "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics.",
     "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved.",
     "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance.",
-    "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque."
+    "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque.",
+    "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance."
   ],
-  "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
+  "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
   "task_graph": {
     "completed": [
       "fresh five owned heads/instructions/state/issues/latestCI",
-      "DOE/NIST primary sources and explicit SI convention",
+      "primary pump pressure/elevation/acceleration context",
       "missing-module baseline and six analytical/CLI methods",
-      "386 product/17 harness/74 workbook/27 inventory",
-      "independent Decimal/diff/privacy/license review",
-      "remote source/test bytes and hostedCI",
-      "fresh assigned deployed runs and receipt exact bytes"
+      "392 product/17 harness/74 workbook/27 inventory",
+      "independent Decimal/privacy/license review",
+      "public source/test hashes and hostedCI"
     ],
-    "pending": [],
-    "next": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment."
+    "pending": [
+      "new deployed toolkit receipt"
+    ],
+    "next": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access."
   },
   "attempts": {
     "implementation": 1,
@@ -814,7 +816,7 @@
     "checks": [
       {
         "name": "local product suite including six new analytical/actual CLI methods",
-        "tests": 386,
+        "tests": 392,
         "result": "passed"
       },
       {
@@ -824,59 +826,39 @@
       },
       {
         "name": "published source/test bytes",
-        "result": "matched865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1/e9be10d0ad7fa4e32624171183b6945e3ac7822b"
+        "result": "matched d00000f0e514cd209d892bb6b6d8b6130f74932d/a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d"
       },
       {
-        "name": "hosted CI50273609366",
+        "name": "hosted CI50283154576",
         "result": "success"
       },
       {
         "name": "60-digit Decimal reference on three analytical cases",
-        "result": "absolute difference below3.1e-14Nm; selected check not global bound"
-      },
-      {
-        "name": "fresh deployed product/harness and runtime publication",
-        "result": "passed; exact receipt verified",
-        "run": 50274205133
+        "result": "difference below3.5e-16m, selected check not global bound"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic steady shaft operating points; no live data or measurements",
-      "primary_source": "DOE sourcebook PDF footerFebruary2014 and NIST SP811 AppendixB.9 updated2025-08-18 read2026-12-18UTC; README ledger",
+      "kind": "offline synthetic static-reservoir assumptions; no live data or measurements",
+      "primary_source": "Yamada handbook labeled2014 and DOE TipSheet2 October2005 read2026-12-18UTC; README ledger",
       "measurement_time": null
     },
     "publication": {
       "status": "published_verified",
-      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
-      "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
-      "runtime": "fresh deployed execution passed; receipt exact bytes verified"
+      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
+      "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
+      "runtime": "new toolkit deployed verification pending; workbook/inventory prior reports fresh"
     },
     "attempts": {
       "implementation": 1,
       "repairs": 0,
       "baseline": "missing module failed before implementation"
     },
-    "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
+    "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
-      "No starting torque, loss, motor/drive ratings or field suitability validation"
-    ],
-    "deployed": {
-      "execution": "github_actions",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50274205133",
-      "result": "success",
-      "harness_tests": 17,
-      "product_tests": 386,
-      "product_exit_code": 0,
-      "checked_at": "2026-12-18T10:16:12.711512+00:00",
-      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/579fc5733e420e1e5f602a579b93da5b97d9262c",
-      "runtime_blob": "b1bab6a07de62c08b874d0257512264fe7d7cea5",
-      "receipt_bytes_verified": true,
-      "engineering_fresh": true,
-      "overall_status": "partial",
-      "remaining_gap": "Separate missing threat-intel checkpoint"
-    }
+      "No liquid-property, NPSH-required, safety-margin or pump-suitability validation"
+    ]
   },
   "current_run_health": {
     "assigned_open_issues": 0,
