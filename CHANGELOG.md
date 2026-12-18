@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.44.0
+
+Add offline constant-property sensible thermal-buffer energy/runtime model with explicit volume, density, heat capacity, temperature window, usable fraction and thermal duty. Six analytical/synthetic/actual CLI methods bring toolkit to336 tests;17 harness tests pass. Strict schema, numerical limits and private errors; no heat-loss, phase-change, discharge-rate or equipment validation. Original MIT/stdlib, no dependency/workflow changes.
+
 ## 0.43.0
 
 Add offline common-reference sinusoidal import-load aggregation with signed reactive totals, combined apparent magnitude and separate scalar-sum diagnostic. Six analytical/synthetic/actual CLI methods;330 toolkit and17 harness tests pass. Explicit assumptions, strict schemas and finite-result checks; no device, measurement or equipment-capacity verification. Original MIT/stdlib; existing APIs, dependencies and workflows unchanged.
