@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T17:13:41.930Z",
+  "checked_at": "2026-12-18T19:08:21.175Z",
   "status": "checked_no_change",
-  "inspected_revision": "715c090a63c365a9bda9f6f2d95bf2141a968297",
-  "execution": "Engineering run; local tests executed separately from timestamped Actions runtime reports",
+  "inspected_revision": "d10b64a3a59095d944d05f931a9f6423363929a9",
+  "execution": "Engineering recovery run; fresh local checks separate from timestamped deployed runtime",
   "checks": [
     {
       "name": "local product suite",
@@ -11,11 +11,11 @@
       "result": "passed"
     },
     {
-      "name": "five owned heads/instructions/issues/latest CI",
-      "result": "assigned issues0/latest CI success; other-owner paths untouched"
+      "name": "five owned heads/instructions/issues/latestCI",
+      "result": "owned/nonarchived; assigned issues0; latestCI success; other-owner paths untouched"
     },
     {
-      "name": "local harness",
+      "name": "local harness rejection suite",
       "tests": 17,
       "result": "passed"
     }
@@ -24,7 +24,7 @@
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository state and local synthetic checks; no upstream domain-data refresh"
+    "description": "No live measurements or upstream data refresh. Previously verified primary implementation references retained; this run recovered the patch and fresh repository state."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -882,7 +882,7 @@
     "source_commit": "01dcdb315efc13ec93787468d7e2a7999675386c",
     "test_commit": "5bcd497eeead44291671598032a6a0da73377234",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335419434",
-    "runtime_followup": "prior fresh receipt retained with original execution time"
+    "runtime_followup": "prior deployed receipt retains original execution time; report inspected fresh"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -904,33 +904,34 @@
     "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction.",
     "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation."
   ],
-  "next_task": "Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output.",
+  "next_task": "Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim.",
   "task_graph": {
     "completed": [
-      "fresh heads/state/instructions/CI",
-      "local product checks"
+      "fresh heads/instructions/checkpoints/issues/CI",
+      "recovered archive hash/manifest",
+      "fresh local checks"
     ],
     "pending": [],
-    "next": "Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output."
+    "next": "Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim."
   },
   "attempts": {
     "implementation": 0,
-    "publication_repair": 0,
+    "publication_recovery": 0,
     "denied_connector_retries": 0
   },
   "current_run": {
     "product_tests": 419,
     "harness_tests": 17,
     "result": "passed",
-    "feature": "engineering health checkpoint",
-    "failures": [],
+    "feature": "owner health checkpoint",
+    "prior_failures": [],
     "equipment_authorization": "none"
   },
   "current_run_health": {
     "assigned_issues": 0,
     "latest_ci": "success",
     "other_owners": "untouched",
-    "runtime": {
+    "prior_runtime": {
       "run": 50335987636,
       "publication_commit": "644531ec18cfaf592174d7ebea924eef95547876",
       "runtime_blob": "dfd72b22d456352897bc264aec67cafa63390ddb",
