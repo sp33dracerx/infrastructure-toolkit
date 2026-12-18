@@ -1,5 +1,9 @@
 # Infrastructure Toolkit
 
+## Optional equipment financing for mining scenarios
+
+`mining_compare.compare` and the existing CLI now accept optional fixed-rate end-period equipment financing. The buying path receives the same owner down payment and recurring budgets; mining pays scheduled debt service, and terminal equity deducts remaining debt. Unfinanced results remain unchanged. See [MINING_COMPARE.md](MINING_COMPARE.md) for the runnable synthetic example, per-period rate/timing contract, primary sources and exclusions. Original MIT/stdlib; no added dependencies or transactions.
+
 ## Offline thermal-buffer duty profile
 
 Python3.10+, stdlib, original MIT. Save as profile.json and run `python thermal_profile.py profile.json` or call `thermal_profile.evaluate(document)`:
