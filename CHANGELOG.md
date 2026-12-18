@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0
+
+- Add optional offline per-device Accepted, Rejected and Hardware Errors counts with strict integer bounds, explicit missing/reset unknowns and unchanged default schema.
+- Add five synthetic regression methods including actual CLI success/rejection, scoped identities and input immutability. No device/network access or interval-rate inference.
+
 ## 0.55.0
 
 - Add declared heat/delta-T correlation to inverse-flow standard uncertainty with explicit independent property assertions and quotient sensitivity signs.
