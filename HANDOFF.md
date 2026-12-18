@@ -1,5 +1,44 @@
 # Engineering handoff
 
+## Current continuation: optional DEVS counters
+
+Implemented the bounded queued telemetry node: cgminer_devs.py adds keyword-only
+include_counters=True and --include-counters. Default output is unchanged.
+Selected Accepted/Rejected/Hardware Errors fields require exact nonboolean integer
+0..2^63-1; missing fields and reset epoch are null. Invalid present fields reject
+the whole response. Counter scope follows ASC/PGA index within this response only.
+No network/device writes, rate/lifetime/health inference or vendor support claim.
+
+Acceptance: preserve default fixture output; retain zero and boundary counts;
+reject malformed selected counters/options; preserve device scope and source;
+pass five new synthetic/API/actual-CLI0/2 methods plus existing suite; verify
+remote source/test bytes and actual hosted checks before marking changed_verified.
+Five methods failed before implementation; all424 product tests pass locally.
+Source blob58a1c980fa881dd16727783e0a5a6d0aa75d7868 and test blob
+be3c338241ee772147d538919f28c86d5eba1405 identify the checked local bytes.
+Publication, hosted CI and deployed runtime gates are recorded separately in
+.agent/engineering-status.json. Existing deterministic runtime is not an AI run.
+
+Primary reference: upstream cgminer b8491c66e7e22f23a9edf095dd1337ee581e88bd
+API-README/api.c/COPYING fetched and inspected; immutable blob ledger and scope
+in CGMINER_DEVS.md. API field construction is distinct from verified device
+behavior. Original MIT code/fixtures, no copied GPL implementation or new deps.
+Graph: upstream facts -> regressions -> implementation/local pass -> published
+bytes/hosted checks -> owner checkpoint/deployed receipt. Preserve other owners
+and shared harness pin267e7a486c53603aa1c9cbd7271f7582d213281e.
+Lesson: absent count is unknown, reported zero is data, and request time does
+not establish reset epoch or measurement time. Do not compute ratios from these
+three counts without a separately justified interpretation.
+
+Prioritized backlog: after completing publication gates, define and implement
+offline two-snapshot DEVS counter comparison requiring explicit caller-supplied
+device/session bindings and increasing sample times. Reject mismatched bindings;
+report counter decrease/reset/unknown as unknown, never silently wrap or infer
+loss percentages. Synthetic fixtures only. Workbook XML parser resource hardening
+and remaining mining finance/DOGE scenarios remain candidates.
+Exact next task: implement that bounded offline counter-comparison contract with
+reset/missing/identity/time regressions and a runnable CLI; no live polling.
+
 ## Current continuation: underflow documentation recovered
 
 Workbook underflow guard source/test are verified public in excel-copy; current policy, original source/license ledger, failures and83-test evidence reside in https://github.com/sp33dracerx/excel-copy/blob/main/HANDOFF.md . Hashesabf047b3d92b5a6b34eb47639c6d0b8cb44415c4/bd2adf423507cde375590a261d55598508a6025c match locally checked bytes; hosted CI50377810588 ran83 tests. Pending docs recovered and published without redoing product code. Fresh83 workbook/419 toolkit/39 inventory/17 harness checks pass. No toolkit domain code, other-owner path or shared pin changes. Owner checkpoints track documentation and deployed gates separately; stale runtime reports require observation/refresh, not relabeling.
