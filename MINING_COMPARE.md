@@ -52,7 +52,7 @@ Save this synthetic example as scenario.json, then run `python mining_compare.py
 
 These values are chosen for arithmetic verification, not real equipment or market recommendations. Expected result: both paths receive $1,100 external capital. Mining consumes $30 operating costs, produces 0.01 BTC and buys 0.007 BTC with the $70 surplus. Its terminal value is $670 including assumed $500 net salvage. Buying holds 0.11 BTC, worth $1,100 at the terminal scenario price. The modeled difference is minus $430 for mining.
 
-## Cash-flow contract
+## Cash-flow contract without financing
 
 At time zero mining spends capex_usd on equipment; buying spends the same amount on BTC at initial_btc_price_usd. Every period both paths receive exactly budget_usd of new external capital. Mining uses that budget to fund electricity and fixed costs, and buys BTC with any surplus at the period price. Buying spends its whole period budget on BTC at that same price. Mining rewards are retained in BTC; they are not sold to pay costs or reinvested in hashrate. No returns compound automatically.
 
