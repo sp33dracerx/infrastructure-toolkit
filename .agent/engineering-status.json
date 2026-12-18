@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T02:16:46.443Z",
+  "checked_at": "2026-12-18T02:19:25.741Z",
   "status": "changed_verified",
   "inspected_revision": "a4d7dfe9298f3489c2a96d0529fad7d77d76a6e5",
   "execution": "scheduled_engineering",
@@ -671,7 +671,7 @@
     "implementation": "passed",
     "local_verification": "336 product/17 harness; actual CLI0/2; privacy/license reviewed",
     "publication": "remote source/test bytes match; hosted CI passed",
-    "deployed": "pending fresh runtime",
+    "deployed": "336 product/17 harness passed; report bytes verified; separate threat-intel gap explicit",
     "next": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures."
   },
   "attempts": {
@@ -724,7 +724,18 @@
     ],
     "next_task": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures.",
     "deployed": {
-      "status": "awaiting fresh assigned runtime; prior executions not claimed as new"
+      "run": 50208241885,
+      "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
+      "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
+      "checked_at": "2026-12-18T02:18:08.868346+00:00",
+      "tests": 336,
+      "status": "partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -734,6 +745,20 @@
     "owned_non_archived": true,
     "open_issues_returned": 0,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched"
+    "other_owner_paths": "untouched",
+    "deployed": {
+      "run": 50208241885,
+      "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
+      "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
+      "checked_at": "2026-12-18T02:18:08.868346+00:00",
+      "tests": 336,
+      "status": "partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
+    }
   }
 }
