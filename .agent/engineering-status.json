@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T16:15:17.309Z",
+  "checked_at": "2026-12-18T16:17:46.348Z",
   "status": "changed_verified",
-  "inspected_revision": "0ebfb09011e8ab3ee7a6f042871b0b658f88bf1e",
+  "inspected_revision": "644531ec18cfaf592174d7ebea924eef95547876",
   "execution": "Engineering run; local checks executed. GitHub Actions runtime evidence is reported with its own original timestamp.",
   "checks": [
     {
@@ -23,13 +23,21 @@
       "name": "public source/test bytes and hosted CI",
       "result": "matched checked local blobs; hosted419 passed",
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335419434"
+    },
+    {
+      "name": "deployed product/harness and exact-commit runtime receipt",
+      "tests": 419,
+      "harness_tests": 17,
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335987636"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
-    "fetch_time": "2026-12-18T16:15:17.309Z",
-    "description": "NIST CUU combination primary guidance read; AppendixA equation from official indexed text, full-page fetch unavailable. No upstream measurements or domain-data refresh."
+    "fetch_time": null,
+    "description": "NIST CUU combination primary guidance read; AppendixA equation from official indexed text, full-page fetch unavailable. No upstream measurements or domain-data refresh.",
+    "reference_retrieval": "Primary guidance retrieved during this engineering run; exact external retrieval timestamp not retained. No measurement freshness claim."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -870,23 +878,24 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50322929764,
-      "publication_commit": "10c49df332196a0192327fb57d614501e131dc17",
-      "runtime_blob": "75b0b3af6350530baee1f45084d1c1143baf4330",
-      "checked_at": "2026-12-18T15:08:24.159331+00:00",
+      "run": 50335987636,
+      "publication_commit": "644531ec18cfaf592174d7ebea924eef95547876",
+      "runtime_blob": "dfd72b22d456352897bc264aec67cafa63390ddb",
+      "checked_at": "2026-12-18T16:16:43.063469+00:00",
       "status": "partial",
-      "product_tests": 412,
+      "product_tests": 419,
       "harness_tests": 17,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335987636",
       "engineering_fresh": true,
+      "engineering_age_seconds": 85.754469,
       "exact_commit_bytes_verified": true
     },
     "source_commit": "01dcdb315efc13ec93787468d7e2a7999675386c",
     "test_commit": "5bcd497eeead44291671598032a6a0da73377234",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335419434",
-    "runtime_followup": "pending fresh toolkit execution; prior runtime receipt below retains original time"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -914,11 +923,11 @@
       "fresh heads/instructions/checkpoints/issues/CI/runtime inspected",
       "local product checks",
       "primary derivation and baseline regression",
-      "public bytes and hosted419"
+      "public bytes and hosted419",
+      "three assigned engineering checkpoints byte-verified",
+      "fresh deployed419/17 and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed toolkit runtime receipt"
-    ],
+    "pending": [],
     "next": "Extend Scepscrap/pem_envelopes.py with opt-in SHA-256 fingerprints of decoded envelope bytes and duplicate groups. Preserve default schema and existing size/wrapping limits; test equal payloads with LF/CRLF, unequal payloads, multiple blocks, opt-in conflicts and actual CLI. Use synthetic payloads only; no X.509, trust or identity-validation claim."
   },
   "attempts": {
@@ -947,17 +956,18 @@
     "latest_ci": "success",
     "other_owners": "untouched",
     "runtime": {
-      "run": 50322929764,
-      "publication_commit": "10c49df332196a0192327fb57d614501e131dc17",
-      "runtime_blob": "75b0b3af6350530baee1f45084d1c1143baf4330",
-      "checked_at": "2026-12-18T15:08:24.159331+00:00",
+      "run": 50335987636,
+      "publication_commit": "644531ec18cfaf592174d7ebea924eef95547876",
+      "runtime_blob": "dfd72b22d456352897bc264aec67cafa63390ddb",
+      "checked_at": "2026-12-18T16:16:43.063469+00:00",
       "status": "partial",
-      "product_tests": 412,
+      "product_tests": 419,
       "harness_tests": 17,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335987636",
       "engineering_fresh": true,
+      "engineering_age_seconds": 85.754469,
       "exact_commit_bytes_verified": true
     }
   }
