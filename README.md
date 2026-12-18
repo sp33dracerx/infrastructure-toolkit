@@ -789,3 +789,19 @@ See [single and balanced three-phase budget](AC_CAPACITY.md). Explicit RMS volta
 ## Battery-only critical-load runtime
 
 See [constant-load battery runtime](BATTERY_RUNTIME.md). Explicit usable DC energy, one-way efficiency, inverter AC limit and critical/parasitic AC loads. Distinguishes power infeasibility from energy exhaustion; no guaranteed field runtime or control. Eight new analytical/CLI methods; 153 product tests.
+
+## Explicit-factor pipe head loss
+
+Run with Python3.12+, no new dependencies: save the synthetic document below as pipe.json, then run `python pipe_head_loss.py pipe.json`. API: `from pipe_head_loss import calculate`; pass the same dictionary. JSON success exits0; invalid/unreadable local input exits2 with a fixed diagnostic. Input remains unchanged. Maximum4MiB UTF-8, duplicate keys reject.
+
+```json
+{"internal_diameter_m":0.1,"length_m":10,"flow_m3_s":0.015707963267948967,"gravity_m_s2":10,"darcy_friction_factor":0.02,"minor_loss_coefficient":3}
+```
+
+Expected velocity approximately2m/s, major loss0.4m, minor loss0.6m, total1m. Exact six fields required. Diameter, gravity and Darcy factor positive; length, flow magnitude and summed K nonnegative; all finite numbers, booleans rejected. No unit defaults/conversions. Outputs meters of liquid head, not pressure.
+
+Original SI balance: area=pi D^2/4, velocity=Q/area, major=f_D(L/D)v^2/(2g), minor=K v^2/(2g), total=major+minor. Use internal diameter. K must reference this same pipe velocity; do not sum coefficients referenced to different bore velocities without converting their basis. Fanning factors cannot be substituted directly for Darcy factors; the schema accepts only an explicitly named Darcy factor and cannot detect mislabeled numbers. Factors are caller assumptions at the specified flow. Holding them constant for scaling tests does not establish physical flow-regime validity. Zero flow returns zero losses without estimating a limiting friction factor. Zero length is allowed, retaining minor losses.
+
+Steady single-phase incompressible full circular pipe only. No viscosity/Reynolds/roughness/factor lookup, compressibility, elevation head, pressure rating, pump/network operating point, NPSH margin or suitability inference. No equipment/network access. Coefficient/regime/suitability verification flags remain false. Positive binary intermediates that overflow or collapse to zero reject explicitly; some mathematically finite cases exceed this evaluation range. No certified rounding or hostile-input sandbox.
+
+Primary ledger reviewed2026-12-18UTC: EPA EPANET2.2 network model, Pipes/Minor Losses, https://usepa.github.io/EPANET2.2/3_network_model.html (full-pipe head loss and common-velocity K basis); AFT Impulse10 Pressure Drop in Pipes, https://docs.aft.com/impulse10/Pressure_Drop_in_Pipes.html (explicit Darcy factors and distinct Fanning convention; site update2026-11-13, page publication date unknown). Formula image retrieval and USACE PDF retrieval unavailable; no copied equations images/tables/prose/code. Original implementation MIT; upstream rights retained, no redistribution permission inferred. No credentials, API quota, measurements or live validation.
