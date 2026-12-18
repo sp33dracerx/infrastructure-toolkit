@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.46.1
+
+Harden mining_compare CLI with a4MiB UTF-8 read bound, duplicate-object-key rejection and fixed private input/file errors. Six actual CLI regression methods bring toolkit to356 tests;17 harness tests pass. Valid financed/unfinanced output is byte-identical to API serialization; financial calculation unchanged. Original MIT helper reuse; no dependencies/workflows/permissions added. Bounds do not establish hostile-input resource isolation.
+
 ## 0.46.0
 
 Extend mining_compare with optional fixed-rate end-period equipment financing, matched owner down-payment/period budgets, explicit debt service and terminal debt-adjusted equity. Eight analytical/synthetic/actual CLI methods bring toolkit to350 tests;17 harness tests pass. Existing unfinanced example output matches the prior implementation exactly. No loan fees, tax, lending suitability, market forecast or transaction claims. Original MIT/stdlib; no dependencies/workflows added.
