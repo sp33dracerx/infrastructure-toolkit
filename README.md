@@ -1,5 +1,9 @@
 # Infrastructure Toolkit
 
+## Optional upfront loan fee
+
+Mining comparison accepts an optional cash-paid upfront_fee_usd inside financing. Both paths receive the same down-payment-plus-fee owner capital; the fee does not change the loan schedule. Synthetic tests reconcile its cost separately from interest. See [MINING_COMPARE.md](MINING_COMPARE.md) for the runnable example, explicit assumptions and primary sources. No APR, lending offer or live transaction.
+
 ## Mining CLI input validation
 
 The existing mining comparison CLI now enforces a4MiB UTF-8 input bound, rejects duplicate JSON keys at every nesting level and returns fixed private error text. Valid financed/unfinanced JSON output and calculation semantics remain unchanged. See [MINING_COMPARE.md](MINING_COMPARE.md) for exact boundaries, exit codes, API behavior and limitations. No added dependencies, permissions or financial features.
