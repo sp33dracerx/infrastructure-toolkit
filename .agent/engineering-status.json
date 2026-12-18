@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T07:13:55.338Z",
+  "checked_at": "2026-12-18T07:16:50.438Z",
   "status": "changed_verified",
   "inspected_revision": "8630909edd7bda3991ff67ded792dbeb392c4f6e",
   "execution": "scheduled_engineering",
@@ -677,7 +677,27 @@
     "water_cli": {
       "source_blob": "f4756991149d9a306c1b802ccebf0ba57db47a98",
       "test_blob": "224a740a3e1a731d29ac0c70a658dad2890eed6d",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152",
+      "deployed": {
+        "execution": "github_actions",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246620430",
+        "result": "success",
+        "harness_tests": 17,
+        "product_tests": 368,
+        "product_exit_code": 0,
+        "checked_at": "2026-12-18T07:15:52.137676+00:00",
+        "inspected_revision": "09492db353baa01862ea54d44130fd127e57496b",
+        "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/3e4d9a2b6b56e095393971983065893d70550b74",
+        "runtime_blob": "6494044d0bcb2d3c7627e9be703d551416090f2b",
+        "receipt_bytes_verified": true,
+        "engineering": {
+          "fresh": true,
+          "status": "changed_verified",
+          "age_seconds": 116.799676
+        },
+        "overall_status": "partial",
+        "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
+      }
     }
   },
   "publication": {
@@ -685,7 +705,7 @@
     "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b6ab083a86ceed8c35ae93462c4ec2a856219410",
     "test_commit": "9a6bdb6fe567dc8580036cda747fcd0af04aae0e",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152",
-    "runtime": "new deployed verification pending"
+    "runtime": "deployed50246620430 passed; receipt exact bytes verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
@@ -706,11 +726,10 @@
       "two-line diagnostic repair",
       "368 product/17 harness/74 workbook/27 inventory",
       "diff/license/privacy review",
-      "public source/test exact hashes and successful CI"
+      "public source/test exact hashes and successful CI",
+      "deployed17/368 and fresh engineering domain; exact receipt bytes"
     ],
-    "pending": [
-      "new deployed verification"
-    ],
+    "pending": [],
     "next": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation."
   },
   "attempts": {
@@ -741,6 +760,10 @@
       {
         "name": "valid output and source immutability; CLI0/2 and exact byte boundary",
         "result": "passed"
+      },
+      {
+        "name": "independent simulate/_integer AST comparison against inspected source",
+        "result": "unchanged"
       }
     ],
     "source_freshness": {
@@ -753,7 +776,7 @@
       "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b6ab083a86ceed8c35ae93462c4ec2a856219410",
       "test_commit": "9a6bdb6fe567dc8580036cda747fcd0af04aae0e",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152",
-      "runtime": "new deployed verification pending"
+      "runtime": "deployed50246620430 passed; receipt exact bytes verified"
     },
     "attempts": {
       "implementation": 1,
@@ -764,7 +787,27 @@
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
       "Byte limit is not a hostile-input resource sandbox; water accounting is not physical validation"
-    ]
+    ],
+    "deployed": {
+      "execution": "github_actions",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246620430",
+      "result": "success",
+      "harness_tests": 17,
+      "product_tests": 368,
+      "product_exit_code": 0,
+      "checked_at": "2026-12-18T07:15:52.137676+00:00",
+      "inspected_revision": "09492db353baa01862ea54d44130fd127e57496b",
+      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/3e4d9a2b6b56e095393971983065893d70550b74",
+      "runtime_blob": "6494044d0bcb2d3c7627e9be703d551416090f2b",
+      "receipt_bytes_verified": true,
+      "engineering": {
+        "fresh": true,
+        "status": "changed_verified",
+        "age_seconds": 116.799676
+      },
+      "overall_status": "partial",
+      "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
+    }
   },
   "current_run_health": {
     "assigned_open_issues": 0,
