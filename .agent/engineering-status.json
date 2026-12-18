@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T15:06:49.793Z",
+  "checked_at": "2026-12-18T15:09:39.200Z",
   "status": "checked_no_change",
   "inspected_revision": "0f5f8fb2a44a3824f64a4fe69817e1c950e5cd9c",
   "execution": "scheduled_engineering",
@@ -18,6 +18,11 @@
       "name": "shared harness",
       "tests": 17,
       "result": "passed"
+    },
+    {
+      "name": "deployed product/harness and exact-commit runtime receipt",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764"
     }
   ],
   "source_freshness": {
@@ -845,11 +850,38 @@
         "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
         "exact_commit_bytes_verified": true
       }
+    },
+    "pem_run_runtime": {
+      "run": 50322929764,
+      "publication_commit": "10c49df332196a0192327fb57d614501e131dc17",
+      "runtime_blob": "75b0b3af6350530baee1f45084d1c1143baf4330",
+      "checked_at": "2026-12-18T15:08:24.159331+00:00",
+      "status": "partial",
+      "product_tests": 412,
+      "harness_tests": 17,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": "fresh deployed verification pending; do not refresh prior execution timestamps"
+    "runtime": {
+      "run": 50322929764,
+      "publication_commit": "10c49df332196a0192327fb57d614501e131dc17",
+      "runtime_blob": "75b0b3af6350530baee1f45084d1c1143baf4330",
+      "checked_at": "2026-12-18T15:08:24.159331+00:00",
+      "status": "partial",
+      "product_tests": 412,
+      "harness_tests": 17,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -875,11 +907,10 @@
     "completed": [
       "fresh five heads/instructions/state/issues/CI/runtime",
       "local product suites",
-      "primary framing guidance/public bytes/hosted34 where changed"
+      "primary framing guidance/public bytes/hosted34 where changed",
+      "fresh deployed checks and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed runtime receipt"
-    ],
+    "pending": [],
     "next": "Extend infrastructure-toolkit/cooling_flow_uncertainty.py standard mode with optional declared heat/delta-T correlation and independent density/cp assertion. Read primary metrology guidance, derive the negative cross term for the quotient, preserve prior independent/interval behavior, and test signed/perfect/near-perfect correlation, input conflicts, finite-range/underflow and actual CLI. No coverage, measurement validity or equipment authorization claim."
   },
   "attempts": {
@@ -902,6 +933,11 @@
         "name": "shared harness",
         "tests": 17,
         "result": "passed"
+      },
+      {
+        "name": "deployed product/harness and exact-commit runtime receipt",
+        "result": "passed",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764"
       }
     ],
     "source_freshness": {
@@ -911,7 +947,20 @@
     },
     "publication": {
       "status": "published_verified",
-      "runtime": "fresh deployed verification pending; do not refresh prior execution timestamps"
+      "runtime": {
+        "run": 50322929764,
+        "publication_commit": "10c49df332196a0192327fb57d614501e131dc17",
+        "runtime_blob": "75b0b3af6350530baee1f45084d1c1143baf4330",
+        "checked_at": "2026-12-18T15:08:24.159331+00:00",
+        "status": "partial",
+        "product_tests": 412,
+        "harness_tests": 17,
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "result": "success",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      }
     },
     "attempts": {
       "implementation": 0,
