@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.0
+
+Add optional cash-paid upfront_fee_usd to equipment-financed BTC comparison. Initial owner capital includes the fee equally on both paths; debt principal, interest and installment schedules remain unchanged. Six analytical/actual CLI methods bring toolkit to362 tests;17 harness tests pass. Omitted-fee and unfinanced behavior preserved. Explicit audit fields, finite-resolution checks and primary-source assumptions documented. No APR, capitalized fees, live quotes or transactions; MIT stdlib and runtime pins unchanged.
+
 ## 0.46.1
 
 Harden mining_compare CLI with a4MiB UTF-8 read bound, duplicate-object-key rejection and fixed private input/file errors. Six actual CLI regression methods bring toolkit to356 tests;17 harness tests pass. Valid financed/unfinanced output is byte-identical to API serialization; financial calculation unchanged. Original MIT helper reuse; no dependencies/workflows/permissions added. Bounds do not establish hostile-input resource isolation.
