@@ -35,6 +35,8 @@ class CorrelationTests(unittest.TestCase):
         got=estimate(**inputs(flow_delta_t_correlation=r))['combined_standard_uncertainty_kw']
         self.assertGreater(got,0);self.assertAlmostEqual(got,40*math.sqrt(2*(1+r)))
         self.assertAlmostEqual(estimate(**inputs(flow_delta_t_correlation=-1,u_delta_t_k=0))['combined_standard_uncertainty_kw'],40)
+        with self.assertRaises(ValueError):
+            estimate(**inputs(flow_delta_t_correlation=r,u_flow_m3h=3.6e-319,u_delta_t_k=1e-319))
 
     def test_semantics_conflicts_and_invalid_correlation(self):
         for v in (True,None,'0',float('nan'),float('inf'),-1.000001,1.000001,10**400):
