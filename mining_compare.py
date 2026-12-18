@@ -33,11 +33,12 @@ def compare(scenario):
     if not isinstance(periods, list) or not 1 <= len(periods) <= 1200:
         raise ValueError('provide 1..1200 periods')
     financed = 'financing' in scenario
-    balance = payment = rate = interest_total = payment_total = 0.0
+    balance = payment = rate = interest_total = payment_total = upfront_fee = 0.0
     down = s['capex_usd']
     if financed:
         f = scenario['financing']
-        if not isinstance(f, dict) or set(f) != {'principal_usd', 'rate_per_period', 'term_periods', 'payment_timing'}:
+        fields = {'principal_usd', 'rate_per_period', 'term_periods', 'payment_timing'}
+        if not isinstance(f, dict) or set(f) not in (fields, fields | {'upfront_fee_usd'}):
             raise ValueError('invalid financing schema')
         balance = value(f['principal_usd'], 'principal_usd', positive=True)
         rate = value(f['rate_per_period'], 'rate_per_period', fraction=True)
@@ -47,10 +48,14 @@ def compare(scenario):
         if balance > down:
             raise ValueError('loan principal exceeds equipment capex')
         down -= balance
+        upfront_fee = value(f.get('upfront_fee_usd', 0), 'upfront_fee_usd')
         payment = balance/term if rate == 0 else balance*rate/(-math.expm1(-term*math.log1p(rate)))
         if not math.isfinite(payment) or payment <= 0:
             raise ValueError('loan payment exceeds numerical range')
-    bought = down * (1-s['buy_fee']) / s['initial_btc_price_usd']
+    initial_capital = down+upfront_fee
+    if not math.isfinite(initial_capital) or (upfront_fee > 0 and initial_capital <= down) or (down > 0 and upfront_fee > 0 and initial_capital <= upfront_fee):
+        raise ValueError('initial owner capital loses finite numerical resolution')
+    bought = initial_capital * (1-s['buy_fee']) / s['initial_btc_price_usd']
     mined = contributions = expenses = 0.0
     rows = []
     for i, raw in enumerate(periods, 1):
@@ -90,7 +95,7 @@ def compare(scenario):
             rows[-1].update(debt_payment_usd=debt_payment, debt_interest_usd=debt_interest, debt_balance_usd=balance)
             payment_total += debt_payment
             interest_total += debt_interest
-    total = down+contributions
+    total = initial_capital+contributions
     final_price = p['btc_price_usd']
     mining_value = mined*final_price+s['salvage_usd']-balance
     buying_value = bought*final_price
@@ -110,6 +115,10 @@ def compare(scenario):
                                    interest_usd=interest_total, outstanding_usd=balance)
         result['limitations'][1] = 'Fixed-rate end-period debt only; no taxes, loan fees, penalties, refinancing or dispatch.'
         result['limitations'].append('Terminal mining value is equity after remaining debt; rates are per model period, not inferred annual rates.')
+        if 'upfront_fee_usd' in f:
+            result['financing'].update(upfront_fee_usd=upfront_fee, initial_owner_capital_usd=initial_capital)
+        if upfront_fee > 0:
+            result['limitations'][1] = 'Fixed-rate debt with declared upfront fee only; no taxes, other loan fees, penalties, refinancing or dispatch.'
     # Fail explicitly rather than serialize overflow as Infinity/NaN.
     json.dumps(result, allow_nan=False)
     return result
