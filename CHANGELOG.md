@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.49.0
+
+Add original offline line-to-line RMS voltage maximum-deviation calculator, strict finite-positive schema, explicit volts/percent audit values and private-error JSON CLI. Six analytical/actual CLI methods bring toolkit to380 tests;17 harness pass. Normalize before summation to avoid balanced-input overflow; reject unsupported finite-resolution cases. No negative-sequence calculation, motor derating, threshold or equipment-setting recommendation. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged.
+
 ## 0.48.0
 
 Add optional strict per-interval pump_available to offline water balance. Unavailable intervals serve zero while inflow/spill/storage/unmet accounting continues; omitted input preserves legacy output exactly. Explicit flags are echoed and pump_limit_l reports effective capacity. Six analytical/actual CLI methods bring toolkit to374 tests, plus17 harness checks. No physical flow/control or reliability claims, new dependencies, license or runtime-pin changes.
