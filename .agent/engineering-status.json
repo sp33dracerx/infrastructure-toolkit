@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T21:07:23.877Z",
+  "checked_at": "2026-12-18T21:09:26.437Z",
   "status": "checked_no_change",
-  "inspected_revision": "1a40d66febf1b8130b9ffe7c8104c886346405c3",
+  "inspected_revision": "1501722361a3d2f1b74e275cb61f6176d41f3eeb",
   "execution": "Engineering recovery run; fresh local checks distinct from timestamped GitHub Actions runtime",
   "checks": [
     {
@@ -18,6 +18,11 @@
       "name": "local harness rejection suite",
       "tests": 17,
       "result": "passed"
+    },
+    {
+      "name": "fresh deployed checks and exact-commit published bytes",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50388710689"
     }
   ],
   "source_freshness": {
@@ -865,24 +870,24 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50335987636,
-      "publication_commit": "644531ec18cfaf592174d7ebea924eef95547876",
-      "runtime_blob": "dfd72b22d456352897bc264aec67cafa63390ddb",
-      "checked_at": "2026-12-18T16:16:43.063469+00:00",
+      "run": 50388710689,
+      "publication_commit": "1501722361a3d2f1b74e275cb61f6176d41f3eeb",
+      "runtime_blob": "144d4e0197c6dca2cc0c1007608f9aec45aa68e6",
+      "checked_at": "2026-12-18T21:08:31.146520+00:00",
       "status": "partial",
       "product_tests": 419,
       "harness_tests": 17,
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335987636",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50388710689",
       "engineering_fresh": true,
-      "engineering_age_seconds": 85.754469,
-      "exact_commit_bytes_verified": true
+      "engineering_age_seconds": 67.26952,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
     "source_commit": "01dcdb315efc13ec93787468d7e2a7999675386c",
     "test_commit": "5bcd497eeead44291671598032a6a0da73377234",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335419434",
-    "runtime_followup": "pending fresh deployed receipt; old receipt retains original execution timestamp"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -909,11 +914,11 @@
     "completed": [
       "fresh heads/instructions/durable checkpoint",
       "fresh local checks",
-      "public code/test bytes unchanged"
+      "public code/test bytes unchanged",
+      "three owner heartbeats published",
+      "fresh deployed product/harness and exact-commit runtime receipt"
     ],
-    "pending": [
-      "fresh deployed checks and exact-commit receipt"
-    ],
+    "pending": [],
     "next": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim."
   },
   "attempts": {
@@ -933,6 +938,20 @@
     "assigned_issues": 0,
     "latest_ci": "success",
     "other_owners": "untouched",
-    "runtime": "stale execution requires refresh; original evidence retained"
+    "runtime": {
+      "run": 50388710689,
+      "publication_commit": "1501722361a3d2f1b74e275cb61f6176d41f3eeb",
+      "runtime_blob": "144d4e0197c6dca2cc0c1007608f9aec45aa68e6",
+      "checked_at": "2026-12-18T21:08:31.146520+00:00",
+      "status": "partial",
+      "product_tests": 419,
+      "harness_tests": 17,
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50388710689",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 67.26952,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+    }
   }
 }
