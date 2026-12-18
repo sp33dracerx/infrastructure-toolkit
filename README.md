@@ -1,5 +1,28 @@
 # Infrastructure Toolkit
 
+## Offline shaft torque from mechanical power
+
+Python3.12+, standard library and existing repository helpers only. Save torque.json and run `python shaft_torque.py torque.json`:
+
+```json
+{"shaft_kw":15,"rpm":1500}
+```
+
+Expected torque_nm about95.4929658551372 N m and angular_speed_rad_s about157.07963267949 rad/s. These are steady magnitudes at the same declared shaft operating point. Inputs are exact keys shaft_kw (finite nonnegative mechanical shaft-output kW) and rpm (finite positive shaft revolutions/minute). Do not substitute electrical input kW or synchronous speed. No efficiency or slip is inferred.
+
+T=P/omega, omega=rpm*2*pi/60 and P_W=1000*shaft_kw; equivalently T_Nm=(shaft_kw/rpm)*60000/(2*pi). The implementation uses math.tau and divides before scaling to reduce avoidable intermediate overflow. No rounded9550 or horsepower constant is used. Zero shaft power at positive speed returns zero modeled transmitted torque; this is an arithmetic assumption, not a friction/coasting model. Zero speed rejects: this relationship cannot determine starting or stall torque. Negative direction/regeneration, transients, inertia, acceleration, gearbox/loss curves, thermal limits, motor/drive ratings and equipment suitability are outside scope. No motor/drive settings, network access or actuation.
+
+Output includes input audit values, angular speed and torque with explicit units; electrical_input_inferred, starting_torque_calculated, measurement_verified and equipment_access are false. Binary floating estimates are not certified bounds or field validation. Extreme input combinations with overflow or positive-result underflow reject; some mathematically finite cases can exceed the chosen evaluation range.
+
+CLI reads immutable local UTF-8 JSON, maximum4MiB, rejects duplicate keys/deep/malformed/schema/numerical/file errors and returns fixed `error: invalid or unreadable shaft torque document` plus newline on stderr, exit2 and empty stdout. Successful sorted JSON exits0; standard argparse syntax/help remains. calculate(document) provides detailed ValueError diagnostics. No output file is created; byte bound is not a hostile-input resource sandbox. Run `python -m unittest discover -s tests -p test_shaft_torque.py` or the full suite. Six new analytical/scaling/zero/validation/range/actual CLI methods bring toolkit to386 tests;17 harness tests pass. Three independent60-digit Decimal reference cases differ by less than3.1e-14 N m, a selected check rather than a universal error bound.
+
+Primary source ledger, read2026-12-18UTC:
+
+- [DOE Improving Motor and Drive System Performance](https://www.energy.gov/sites/prod/files/2014/04/f15/amo_motors_sourcebook_web.pdf), motor operating characteristics/shaft horsepower context and torque-speed-power relation; PDF footer February2014. No current equipment-rating or standard applicability asserted.
+- [NIST SP811 AppendixB.9](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9), rpm to rad/s and minute to second conventions; page updated2025-08-18. Original SI derivation uses2*pi radians/revolution,60 seconds/minute and1000W/kW.
+
+Original code/fixtures use existing MIT license and finite/JSON helpers. No upstream prose, tables, figures, code or paid standards copied; source rights remain upstream. Dependencies/workflows/pinned harness unchanged. No credentials, API rate-limit contract, live measurements or source-data refresh. Retrieval time is not measurement freshness.
+
 ## Offline voltage imbalance metric
 
 Python3.12+, no dependency installation. Save this synthetic volts.json and run `python voltage_imbalance.py volts.json`:
