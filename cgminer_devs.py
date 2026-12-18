@@ -7,7 +7,10 @@ from cgminer_summary import _integer, _single
 from readiness import MAX_INPUT_BYTES, _unique_object
 
 
-def normalize(document):
+def normalize(document, *, include_counters=False):
+    """Normalize a fixture, optionally retaining reported counts with unknown epoch."""
+    if type(include_counters) is not bool:
+        raise ValueError("include_counters must be boolean")
     if not isinstance(document, dict) or type(document.get("id")) is not int or document["id"] != 1:
         raise ValueError("complete direct response id=1 required")
     status = _single(document, "STATUS")
@@ -48,6 +51,13 @@ def normalize(document):
                      "reported_enabled": enabled == "Y", "hashrate_average_hps": hashes,
                      "temperature_reported": temperature, "temperature_unit": None,
                      "temperature_semantics_verified": False, "power_w": None})
+        if include_counters:
+            rows[-1]["counters"] = {
+                name: _integer(device[field], field) if field in device else None
+                for field, name in (("Accepted", "accepted_shares"),
+                                    ("Rejected", "rejected_shares"),
+                                    ("Hardware Errors", "hardware_errors"))}
+            rows[-1]["counters"]["reset_epoch"] = None
     return {"schema_version": 1, "dialect": "cgminer-devs-mhs",
             "devices": sorted(rows, key=lambda row: (row["kind"], row["index"])),
             "source_request_time_unix_seconds": when, "freshness_verified": False,
@@ -57,13 +67,16 @@ def normalize(document):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("response", help="local UTF-8 JSON, at most 4 MiB")
+    parser.add_argument("--include-counters", action="store_true",
+                        help="include reported per-device counts; missing values/reset epoch unknown")
     args = parser.parse_args(argv)
     try:
         with open(args.response, "rb") as stream:
             raw = stream.read(MAX_INPUT_BYTES + 1)
         if len(raw) > MAX_INPUT_BYTES:
             raise ValueError("response exceeds 4 MiB")
-        result = normalize(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object))
+        result = normalize(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object),
+                           include_counters=args.include_counters)
     except (OSError, ValueError, RecursionError) as exc:
         parser.exit(2, "error: " + str(exc) + "\n")
     print(json.dumps(result, indent=2, allow_nan=False))
