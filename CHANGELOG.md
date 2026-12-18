@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.48.0
+
+Add optional strict per-interval pump_available to offline water balance. Unavailable intervals serve zero while inflow/spill/storage/unmet accounting continues; omitted input preserves legacy output exactly. Explicit flags are echoed and pump_limit_l reports effective capacity. Six analytical/actual CLI methods bring toolkit to374 tests, plus17 harness checks. No physical flow/control or reliability claims, new dependencies, license or runtime-pin changes.
+
 ## 0.47.1
 
 Replace water_balance CLI raw exception details with fixed private rejection text. Six actual CLI regression methods cover malformed/unreadable/duplicate/oversized inputs, exact byte boundary and unchanged valid output;368 product/17 harness tests pass. Simulation, schema, API diagnostics, input immutability, MIT license, dependencies and runtime pins unchanged. No equipment writes or new source-data freshness.
