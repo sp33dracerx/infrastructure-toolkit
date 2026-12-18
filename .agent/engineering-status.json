@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T04:18:56.468Z",
+  "checked_at": "2026-12-18T05:08:33.807Z",
   "status": "changed_verified",
-  "inspected_revision": "84a7a9606d9ef515140673fca9f66f1082029705",
+  "inspected_revision": "84f9bb949a9685e2f8d675266f3d4b0cc7ceb4f2",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite including actual CLI",
-      "tests": 350,
+      "name": "local product suite with actual CLI",
+      "tests": 356,
       "result": "passed"
     },
     {
@@ -16,25 +16,25 @@
       "result": "passed"
     },
     {
-      "name": "remote source/test bytes",
-      "result": "matched tested bytes"
+      "name": "published source/test bytes",
+      "result": "matched tested local bytes"
     },
     {
-      "name": "hosted CI50222960927",
-      "result": "success;350 tests in logs"
+      "name": "hosted CI50229532162",
+      "result": "success;356 tests confirmed in logs"
     },
     {
-      "name": "original unfinanced example",
-      "result": "exact output equality versus inspected prior implementation"
+      "name": "valid financed/unfinanced output",
+      "result": "byte-identical to API serialization; source immutable"
     },
     {
-      "name": "privacy whitespace dependency license and diff review",
-      "result": "passed; original MIT stdlib; no dependency/workflow changes"
+      "name": "size boundary and private duplicate/file errors",
+      "result": "passed4194304/4194305 bytes and actual CLI0/2 checks"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic fixtures; no live-data refresh",
-    "primary_source": "numpy-financial PMT/CFPB primary references read2026-12-18 UTC; MINING_COMPARE.md ledger",
+    "kind": "offline synthetic input checks; no live financial or engineering data refresh",
+    "primary_source": "Official Python JSON docs read2026-12-18 UTC; MINING_COMPARE.md ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -655,33 +655,33 @@
     }
   },
   "publication": {
-    "status": "capability_public_verified",
+    "status": "repair_public_verified",
     "code_change": true,
     "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-    "capability_commit": "16a7744ea1b243b2bb978a779f2914501a59b084",
-    "source_blob": "0eb993432f84a947d921c34e8b9d62e98a6ce03b",
-    "test_blob": "aca16b37eb9bd1037269db2e3542bf1adb65d4ab",
-    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50222960927"
+    "capability_commit": "9df237a94afd305d8472fbb6af9ba5fbd7e6b134",
+    "source_blob": "3a58b6df8b7e6aba78c58e70f5a9dc1d2bd5214a",
+    "test_blob": "9a508d367376274cec34618e7288eb1af0053f77",
+    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50229532162"
   },
   "unresolved_gaps": [
-    "Fixed per-period end-payment loan only; no fees, taxes, irregular accrual, balloons, lender quotes or eligibility validation.",
-    "Floating planning arithmetic is not settlement accounting; legacy CLI parsing lacks size/duplicate-key protections and is next task.",
-    "Separate missing threat-intel checkpoint remains with its owner."
+    "Input byte bound is not CPU/memory isolation or hostile-file sandbox.",
+    "Financial assumptions unchanged; loan fees/taxes/irregular accrual and market/lending suitability remain excluded.",
+    "Separate threat-intel checkpoint remains outside this owner scope."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies.",
+  "next_task": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations.",
   "task_graph": {
     "recover": "passed",
-    "research": "primary PMT formula and amortization context read",
+    "research": "official JSON object-pairs/resource documentation read",
     "implementation": "passed",
-    "verification": "350 product/17 harness, actual CLI0/2, original unfinanced equality, remote byte match and hosted CI",
+    "verification": "356 product/17 harness, actual CLI boundaries0/2, remote byte match and hosted CI",
     "publication": "public_verified",
-    "deployed": "350 product/17 harness passed, report bytes verified; separate threat-intel gap explicit",
-    "next": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies."
+    "deployed": "pending fresh runtime",
+    "next": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations."
   },
   "attempts": {
     "implementation": 1,
@@ -691,8 +691,8 @@
   "current_run": {
     "checks": [
       {
-        "name": "local product suite including actual CLI",
-        "tests": 350,
+        "name": "local product suite with actual CLI",
+        "tests": 356,
         "result": "passed"
       },
       {
@@ -701,81 +701,56 @@
         "result": "passed"
       },
       {
-        "name": "remote source/test bytes",
-        "result": "matched tested bytes"
+        "name": "published source/test bytes",
+        "result": "matched tested local bytes"
       },
       {
-        "name": "hosted CI50222960927",
-        "result": "success;350 tests in logs"
+        "name": "hosted CI50229532162",
+        "result": "success;356 tests confirmed in logs"
       },
       {
-        "name": "original unfinanced example",
-        "result": "exact output equality versus inspected prior implementation"
+        "name": "valid financed/unfinanced output",
+        "result": "byte-identical to API serialization; source immutable"
       },
       {
-        "name": "privacy whitespace dependency license and diff review",
-        "result": "passed; original MIT stdlib; no dependency/workflow changes"
+        "name": "size boundary and private duplicate/file errors",
+        "result": "passed4194304/4194305 bytes and actual CLI0/2 checks"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic fixtures; no live-data refresh",
-      "primary_source": "numpy-financial PMT/CFPB primary references read2026-12-18 UTC; MINING_COMPARE.md ledger",
+      "kind": "offline synthetic input checks; no live financial or engineering data refresh",
+      "primary_source": "Official Python JSON docs read2026-12-18 UTC; MINING_COMPARE.md ledger",
       "measurement_time": null
     },
     "publication": {
-      "status": "capability_public_verified",
+      "status": "repair_public_verified",
       "code_change": true,
       "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
-      "capability_commit": "16a7744ea1b243b2bb978a779f2914501a59b084",
-      "source_blob": "0eb993432f84a947d921c34e8b9d62e98a6ce03b",
-      "test_blob": "aca16b37eb9bd1037269db2e3542bf1adb65d4ab",
-      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50222960927"
+      "capability_commit": "9df237a94afd305d8472fbb6af9ba5fbd7e6b134",
+      "source_blob": "3a58b6df8b7e6aba78c58e70f5a9dc1d2bd5214a",
+      "test_blob": "9a508d367376274cec34618e7288eb1af0053f77",
+      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50229532162"
     },
     "attempts": {
       "implementation": 1,
       "failed_repairs": 0
     },
     "unresolved_gaps": [
-      "Fixed per-period end-payment loan only; no fees, taxes, irregular accrual, balloons, lender quotes or eligibility validation.",
-      "Floating planning arithmetic is not settlement accounting; legacy CLI parsing lacks size/duplicate-key protections and is next task.",
-      "Separate missing threat-intel checkpoint remains with its owner."
+      "Input byte bound is not CPU/memory isolation or hostile-file sandbox.",
+      "Financial assumptions unchanged; loan fees/taxes/irregular accrual and market/lending suitability remain excluded.",
+      "Separate threat-intel checkpoint remains outside this owner scope."
     ],
-    "next_task": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies.",
+    "next_task": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations.",
     "deployed": {
-      "run": 50223534224,
-      "commit": "b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
-      "blob": "2576a11e4773f9d77cdcd664436d46e871e87b4a",
-      "checked_at": "2026-12-18T04:17:38.399938+00:00",
-      "tests": 350,
-      "status": "partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50223534224",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
+      "status": "pending fresh356-test runtime; prior execution is separate"
     }
   },
   "current_run_health": {
     "owned_non_archived": true,
     "initial_latest_ci": "success",
     "assigned_open_issues": 0,
-    "local_product_tests": 350,
+    "local_product_tests": 356,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "run": 50223534224,
-      "commit": "b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
-      "blob": "2576a11e4773f9d77cdcd664436d46e871e87b4a",
-      "checked_at": "2026-12-18T04:17:38.399938+00:00",
-      "tests": 350,
-      "status": "partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50223534224",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
