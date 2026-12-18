@@ -1,5 +1,16 @@
 # BTC mining versus buying: matched-budget scenarios
 
+## CLI input validation
+
+The existing `python mining_compare.py scenario.json` command now reads only local UTF-8 JSON, at most4MiB (4194304 bytes). It reads at most limit+1 bytes to reject oversized input before JSON decoding. A valid document padded with JSON whitespace to exactly the limit is accepted; one byte beyond is rejected. The source file is never modified and no output file is created. Output JSON and the compare(scenario) API are unchanged for valid financed/unfinanced scenarios.
+
+Duplicate keys are rejected in every object, including periods and financing. Keys are compared after JSON escape decoding: buy_fee and buy_\u0066ee therefore collide. Invalid UTF-8, malformed/deep JSON, invalid schemas/numbers, numerical failures and unreadable files exit2 with no stdout and exactly `error: invalid or unreadable mining scenario` plus newline on stderr. This intentionally replaces detailed legacy validation/path errors with fixed text. Standard argparse help and usage handling remain for command-line syntax. Successful evaluation exits0 and emits the same indented JSON as before. Importable main(argv=None) returns0 on success; compare() retains its detailed ValueError behavior for API callers.
+
+Six new real-subprocess methods cover valid-output equality, source immutability, top/nested/escaped duplicates, malformed UTF-8/JSON/schema/depth, exact byte boundary and missing/directory paths. Existing financing/engineering assumptions are unchanged. The byte bound is an application limit, not a hostile-input CPU/memory sandbox, file-type isolation or certified security guarantee.
+
+Technical source read2026-12-18 UTC: official Python json documentation https://docs.python.org/3/library/json.html , object_pairs_hook semantics and decoder resource warning. The fetched page identifies Python3.15.3; object_pairs_hook has existed since3.1. Implementation uses existing readiness.py MAX_INPUT_BYTES/_unique_object under the repository MIT license, with no new dependency. No upstream code/prose is copied; publisher rights remain. This local validation repair does not refresh financial sources, market data, loan offers or physical measurements, and requires no credentials/API calls/rate-limit contract.
+
+
 ## Optional equipment financing
 
 Existing scenarios without financing retain their calculation/output contract. Add exactly this optional financing object to use a fixed-rate amortizing loan: principal_usd>0 no greater than capex_usd; rate_per_period finite in[0,1]; term_periods a non-boolean integer1..1200; payment_timing exactly end. Other loan fields/timing modes are rejected. The rate is a fraction per scenario period, not an APR, annual rate or percentage. Each period is one equal contractual interest/payment interval even if its days field varies for mining/energy calculations; this is an explicit abstract convention, not day-count accrual. Match those assumptions to the intended scenario. No automatic month/calendar inference.
