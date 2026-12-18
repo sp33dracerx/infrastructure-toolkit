@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.0
+
+Add offline common-reference sinusoidal import-load aggregation with signed reactive totals, combined apparent magnitude and separate scalar-sum diagnostic. Six analytical/synthetic/actual CLI methods;330 toolkit and17 harness tests pass. Explicit assumptions, strict schemas and finite-result checks; no device, measurement or equipment-capacity verification. Original MIT/stdlib; existing APIs, dependencies and workflows unchanged.
+
 ## 0.42.0
 
 Add offline sinusoidal load power triangle with explicit displacement PF, leading/lagging convention, zero-load unknown angle and stable near-unity Q. Six analytical/synthetic/actual CLI methods;324 toolkit/17 harness tests pass. No harmonic/measurement/protection/capacity or equipment access claim. Original MIT/std lib; existing APIs/dependencies/workflows unchanged.
