@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T10:14:38.096Z",
+  "checked_at": "2026-12-18T10:17:52.176Z",
   "status": "changed_verified",
   "inspected_revision": "bcf6e365d4214185ac583fefa7b7e7d131515166",
   "execution": "scheduled_engineering",
@@ -26,6 +26,11 @@
     {
       "name": "60-digit Decimal reference on three analytical cases",
       "result": "absolute difference below3.1e-14Nm; selected check not global bound"
+    },
+    {
+      "name": "fresh deployed product/harness and runtime publication",
+      "result": "passed; exact receipt verified",
+      "run": 50274205133
     }
   ],
   "source_freshness": {
@@ -747,7 +752,22 @@
     "shaft_torque": {
       "source_blob": "865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1",
       "test_blob": "e9be10d0ad7fa4e32624171183b6945e3ac7822b",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
+      "deployed": {
+        "execution": "github_actions",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50274205133",
+        "result": "success",
+        "harness_tests": 17,
+        "product_tests": 386,
+        "product_exit_code": 0,
+        "checked_at": "2026-12-18T10:16:12.711512+00:00",
+        "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/579fc5733e420e1e5f602a579b93da5b97d9262c",
+        "runtime_blob": "b1bab6a07de62c08b874d0257512264fe7d7cea5",
+        "receipt_bytes_verified": true,
+        "engineering_fresh": true,
+        "overall_status": "partial",
+        "remaining_gap": "Separate missing threat-intel checkpoint"
+      }
     }
   },
   "publication": {
@@ -755,7 +775,7 @@
     "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
     "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
-    "runtime": "new assigned deployed verification pending; workbook/inventory prior reports stale"
+    "runtime": "fresh deployed execution passed; receipt exact bytes verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
@@ -779,11 +799,10 @@
       "missing-module baseline and six analytical/CLI methods",
       "386 product/17 harness/74 workbook/27 inventory",
       "independent Decimal/diff/privacy/license review",
-      "remote source/test bytes and hostedCI"
+      "remote source/test bytes and hostedCI",
+      "fresh assigned deployed runs and receipt exact bytes"
     ],
-    "pending": [
-      "fresh assigned deployed reports"
-    ],
+    "pending": [],
     "next": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment."
   },
   "attempts": {
@@ -814,6 +833,11 @@
       {
         "name": "60-digit Decimal reference on three analytical cases",
         "result": "absolute difference below3.1e-14Nm; selected check not global bound"
+      },
+      {
+        "name": "fresh deployed product/harness and runtime publication",
+        "result": "passed; exact receipt verified",
+        "run": 50274205133
       }
     ],
     "source_freshness": {
@@ -826,7 +850,7 @@
       "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
       "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
-      "runtime": "new assigned deployed verification pending; workbook/inventory prior reports stale"
+      "runtime": "fresh deployed execution passed; receipt exact bytes verified"
     },
     "attempts": {
       "implementation": 1,
@@ -837,7 +861,22 @@
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
       "No starting torque, loss, motor/drive ratings or field suitability validation"
-    ]
+    ],
+    "deployed": {
+      "execution": "github_actions",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50274205133",
+      "result": "success",
+      "harness_tests": 17,
+      "product_tests": 386,
+      "product_exit_code": 0,
+      "checked_at": "2026-12-18T10:16:12.711512+00:00",
+      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/579fc5733e420e1e5f602a579b93da5b97d9262c",
+      "runtime_blob": "b1bab6a07de62c08b874d0257512264fe7d7cea5",
+      "receipt_bytes_verified": true,
+      "engineering_fresh": true,
+      "overall_status": "partial",
+      "remaining_gap": "Separate missing threat-intel checkpoint"
+    }
   },
   "current_run_health": {
     "assigned_open_issues": 0,
