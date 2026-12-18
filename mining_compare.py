@@ -2,7 +2,8 @@
 import argparse
 import json
 import math
-from pathlib import Path
+import sys
+from readiness import MAX_INPUT_BYTES, _unique_object
 
 TOP = {'capex_usd', 'initial_btc_price_usd', 'hashrate_ths', 'power_kw',
        'idle_kw', 'pool_fee', 'buy_fee', 'salvage_usd', 'periods'}
@@ -114,16 +115,21 @@ def compare(scenario):
     return result
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('scenario', help='JSON scenario file; see MINING_COMPARE.md')
-    args = parser.parse_args()
+    parser.add_argument('scenario', help='UTF-8 JSON scenario, maximum 4 MiB; see MINING_COMPARE.md')
+    args = parser.parse_args(argv)
     try:
-        result = compare(json.loads(Path(args.scenario).read_text()))
-    except (ValueError, OSError, OverflowError, RecursionError) as exc:
-        parser.error(str(exc))
+        with open(args.scenario, 'rb') as stream:
+            raw = stream.read(MAX_INPUT_BYTES + 1)
+        if len(raw) > MAX_INPUT_BYTES:
+            raise ValueError('input exceeds byte limit')
+        result = compare(json.loads(raw.decode('utf-8'), object_pairs_hook=_unique_object))
+    except (ValueError, OSError, OverflowError, RecursionError):
+        parser.exit(2, 'error: invalid or unreadable mining scenario\n')
     print(json.dumps(result, indent=2, allow_nan=False))
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
