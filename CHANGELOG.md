@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.51.0
+
+Add original offline static-reservoir NPSH-available head calculator with absolute-pressure SI schema, signed elevation/results and explicit liquid/gravity/loss assumptions. Six analytical/signed/validation/range/actual CLI methods bring toolkit to392 tests;17 harness pass. No fluid lookup, NPSH-required/margin/suitability inference or equipment access. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged.
+
 ## 0.50.0
 
 Add original offline mechanical shaft-power/rpm to torque calculator with SI units, strict finite input schema and fixed private-error JSON CLI. Six analytical/scaling/zero/range/actual CLI methods bring toolkit to386 tests;17 harness tests pass. Keep electrical input, starting torque, efficiency and motor/drive suitability explicitly unverified. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged; no equipment writes.
