@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T09:17:21.993Z",
+  "checked_at": "2026-12-18T10:14:38.096Z",
   "status": "changed_verified",
-  "inspected_revision": "c70d1cdd99db6db89e4ae4f1921daf2c28d5b36b",
+  "inspected_revision": "bcf6e365d4214185ac583fefa7b7e7d131515166",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite with six new analytical/actual CLI methods",
-      "tests": 380,
+      "name": "local product suite including six new analytical/actual CLI methods",
+      "tests": 386,
       "result": "passed"
     },
     {
@@ -17,20 +17,20 @@
     },
     {
       "name": "published source/test bytes",
-      "result": "matched e7be0b85288007df7af1415aee784d126e608af8/f404f8e07952563e61b892981a3ba04e0c0fbf6b"
+      "result": "matched865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1/e9be10d0ad7fa4e32624171183b6945e3ac7822b"
     },
     {
-      "name": "hosted CI50263982959",
+      "name": "hosted CI50273609366",
       "result": "success"
     },
     {
-      "name": "60-digit Decimal reference for three analytical cases",
-      "result": "maximum selected difference6.4e-15 percentage points; not global error bound"
+      "name": "60-digit Decimal reference on three analytical cases",
+      "result": "absolute difference below3.1e-14Nm; selected check not global bound"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic voltage magnitudes; no field measurements or live data refresh",
-    "primary_source": "DOE Motor Systems Tip Sheet7 read2026-12-18UTC, PDF footerNovember2012; README ledger",
+    "kind": "offline synthetic steady shaft operating points; no live data or measurements",
+    "primary_source": "DOE sourcebook PDF footerFebruary2014 and NIST SP811 AppendixB.9 updated2025-08-18 read2026-12-18UTC; README ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -743,18 +743,23 @@
         "overall_status": "partial",
         "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
       }
+    },
+    "shaft_torque": {
+      "source_blob": "865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1",
+      "test_blob": "e9be10d0ad7fa4e32624171183b6945e3ac7822b",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366"
     }
   },
   "publication": {
     "status": "published_verified",
-    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/dabc081e7e3d643f70ff270805eff4c98f392254",
-    "test_commit": "60926a07e4f07821ea0fde81e1a561c2295db2a9",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50263982959",
-    "runtime": "deployed50264527598 passed and receipt exact bytes verified"
+    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
+    "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
+    "runtime": "new assigned deployed verification pending; workbook/inventory prior reports stale"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
-    "No physical consistency, sequence ratio, equipment suitability or uncertainty verification"
+    "No starting torque, loss, motor/drive ratings or field suitability validation"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -763,21 +768,23 @@
     "Cash-paid loan fees change matched initial owner capital without changing amortization; do not subtract them again at terminal.",
     "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics.",
     "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved.",
-    "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance."
+    "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance.",
+    "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque."
   ],
-  "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
+  "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
   "task_graph": {
     "completed": [
       "fresh five owned heads/instructions/state/issues/latestCI",
-      "DOE primary formula/context",
+      "DOE/NIST primary sources and explicit SI convention",
       "missing-module baseline and six analytical/CLI methods",
-      "380 product/17 harness/74 workbook/27 inventory",
+      "386 product/17 harness/74 workbook/27 inventory",
       "independent Decimal/diff/privacy/license review",
-      "remote source/test hashes and hostedCI",
-      "deployed380/17, fresh engineering checkpoint and exact receipt bytes"
+      "remote source/test bytes and hostedCI"
     ],
-    "pending": [],
-    "next": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls."
+    "pending": [
+      "fresh assigned deployed reports"
+    ],
+    "next": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment."
   },
   "attempts": {
     "implementation": 1,
@@ -787,8 +794,8 @@
   "current_run": {
     "checks": [
       {
-        "name": "local product suite with six new analytical/actual CLI methods",
-        "tests": 380,
+        "name": "local product suite including six new analytical/actual CLI methods",
+        "tests": 386,
         "result": "passed"
       },
       {
@@ -798,59 +805,39 @@
       },
       {
         "name": "published source/test bytes",
-        "result": "matched e7be0b85288007df7af1415aee784d126e608af8/f404f8e07952563e61b892981a3ba04e0c0fbf6b"
+        "result": "matched865c4361b3a3bd69c08cf3afb8b5578a65f7c2d1/e9be10d0ad7fa4e32624171183b6945e3ac7822b"
       },
       {
-        "name": "hosted CI50263982959",
+        "name": "hosted CI50273609366",
         "result": "success"
       },
       {
-        "name": "60-digit Decimal reference for three analytical cases",
-        "result": "maximum selected difference6.4e-15 percentage points; not global error bound"
+        "name": "60-digit Decimal reference on three analytical cases",
+        "result": "absolute difference below3.1e-14Nm; selected check not global bound"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic voltage magnitudes; no field measurements or live data refresh",
-      "primary_source": "DOE Motor Systems Tip Sheet7 read2026-12-18UTC, PDF footerNovember2012; README ledger",
+      "kind": "offline synthetic steady shaft operating points; no live data or measurements",
+      "primary_source": "DOE sourcebook PDF footerFebruary2014 and NIST SP811 AppendixB.9 updated2025-08-18 read2026-12-18UTC; README ledger",
       "measurement_time": null
     },
     "publication": {
       "status": "published_verified",
-      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/dabc081e7e3d643f70ff270805eff4c98f392254",
-      "test_commit": "60926a07e4f07821ea0fde81e1a561c2295db2a9",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50263982959",
-      "runtime": "deployed50264527598 passed and receipt exact bytes verified"
+      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ffdaaf29fdf69be2362c184b6819ad1b4d4d2aa9",
+      "test_commit": "3b7b161200cd1d0cfee13ed0a6e33b543b4f97b2",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50273609366",
+      "runtime": "new assigned deployed verification pending; workbook/inventory prior reports stale"
     },
     "attempts": {
       "implementation": 1,
       "repairs": 0,
       "baseline": "missing module failed before implementation"
     },
-    "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
+    "next_task": "Implement an offline NPSH-available calculator for a single static supply reservoir with caller-declared absolute surface pressure, absolute vapor pressure, liquid density, gravity, liquid-surface elevation relative to pump datum and suction head loss. Verify the pressure/head convention against official primary pump guidance before implementation; add signed-elevation, absolute-versus-gauge unit and analytical/CLI tests. Do not infer fluid properties, NPSH required, a safety margin or pump suitability, and do not operate equipment.",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
-      "No physical consistency, sequence ratio, equipment suitability or uncertainty verification"
-    ],
-    "deployed": {
-      "execution": "github_actions",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50264527598",
-      "result": "success",
-      "product_tests": 380,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "checked_at": "2026-12-18T09:16:29.785520+00:00",
-      "inspected_revision": "a17ba27c2b19d17a6416da79df828c3cfe18bae4",
-      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/ef4ef01e156c8707aca1cd4ecedacffc175eac08",
-      "runtime_blob": "82a0b9374cfad841ce0c28fb3966b5fa42386fd8",
-      "receipt_bytes_verified": true,
-      "engineering": {
-        "fresh": true,
-        "status": "changed_verified",
-        "age_seconds": 81.88952
-      },
-      "overall_status": "partial",
-      "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
-    }
+      "No starting torque, loss, motor/drive ratings or field suitability validation"
+    ]
   },
   "current_run_health": {
     "assigned_open_issues": 0,
