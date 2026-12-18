@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T03:10:25.469Z",
+  "checked_at": "2026-12-18T03:12:14.204Z",
   "status": "changed_verified",
   "inspected_revision": "3ef9256bc1af18b7ee76a0831a94b0eb135930b4",
   "execution": "scheduled_engineering",
@@ -672,7 +672,7 @@
     "implementation": "passed",
     "verification": "342 product/17 harness, actual CLI0/2, byte match and hosted CI passed",
     "publication": "public_verified",
-    "deployed": "pending fresh runtime",
+    "deployed": "verified342 product/17 harness; fresh engineering domain; separate threat-intel gap explicit",
     "next": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims."
   },
   "attempts": {
@@ -727,21 +727,19 @@
     ],
     "next_task": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims.",
     "deployed": {
-      "status": "pending fresh342-test runtime; previous execution is separate",
-      "prior": {
-        "run": 50208241885,
-        "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
-        "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
-        "checked_at": "2026-12-18T02:18:08.868346+00:00",
-        "tests": 336,
-        "status": "partial solely separate missing threat-intel checkpoint",
-        "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
-        "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
-        "product_exit_code": 0,
-        "harness_tests": 17,
-        "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-        "domain_data_refreshed": false
-      }
+      "status": "passed product; partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50215213577",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/cd5e5f3430c485e6d49950c46d0c651dfc3fb811",
+      "runtime_blob": "aa8cd19c5dde1015a86094ba6c7b5f727dbf3a36",
+      "runtime_checked_at": "2026-12-18T03:11:37.882416+00:00",
+      "product_tests": 342,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_fresh": true,
+      "engineering_status": "changed_verified",
+      "engineering_age_seconds": 72.413416,
+      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
+      "domain_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -750,6 +748,21 @@
     "assigned_open_issues": 0,
     "local_product_tests": 342,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched"
+    "other_owner_paths": "untouched",
+    "deployed": {
+      "status": "passed product; partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50215213577",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/cd5e5f3430c485e6d49950c46d0c651dfc3fb811",
+      "runtime_blob": "aa8cd19c5dde1015a86094ba6c7b5f727dbf3a36",
+      "runtime_checked_at": "2026-12-18T03:11:37.882416+00:00",
+      "product_tests": 342,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_fresh": true,
+      "engineering_status": "changed_verified",
+      "engineering_age_seconds": 72.413416,
+      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
+      "domain_data_refreshed": false
+    }
   }
 }
