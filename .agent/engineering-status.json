@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T05:08:33.807Z",
+  "checked_at": "2026-12-18T05:10:52.490Z",
   "status": "changed_verified",
   "inspected_revision": "84f9bb949a9685e2f8d675266f3d4b0cc7ceb4f2",
   "execution": "scheduled_engineering",
@@ -680,7 +680,7 @@
     "implementation": "passed",
     "verification": "356 product/17 harness, actual CLI boundaries0/2, remote byte match and hosted CI",
     "publication": "public_verified",
-    "deployed": "pending fresh runtime",
+    "deployed": "356 product/17 harness passed; runtime bytes verified; separate threat-intel gap explicit",
     "next": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations."
   },
   "attempts": {
@@ -742,7 +742,19 @@
     ],
     "next_task": "Define optional upfront loan origination fees for financed mining scenarios: explicit nonnegative fee paid at time zero, matched owner down-payment-plus-fee capital on the buying side, separate fee audit output and unchanged zero-fee results. Research primary fee/amortization guidance, then test fee effects, input limits and terminal debt reconciliation. Exclude capitalized fees, APR inference, taxes and lending recommendations.",
     "deployed": {
-      "status": "pending fresh356-test runtime; prior execution is separate"
+      "status": "passed product; partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50230093649",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/5ae07da2e48b5ed278ab0b192eaeab75e44e7f0c",
+      "runtime_blob": "431a62d6775a97e2e695001aadc0dde05316e6c6",
+      "runtime_checked_at": "2026-12-18T05:10:14.978586+00:00",
+      "product_tests": 356,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_fresh": true,
+      "engineering_status": "changed_verified",
+      "engineering_age_seconds": 101.171586,
+      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
+      "domain_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -751,6 +763,21 @@
     "assigned_open_issues": 0,
     "local_product_tests": 356,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched"
+    "other_owner_paths": "untouched",
+    "deployed": {
+      "status": "passed product; partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50230093649",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/5ae07da2e48b5ed278ab0b192eaeab75e44e7f0c",
+      "runtime_blob": "431a62d6775a97e2e695001aadc0dde05316e6c6",
+      "runtime_checked_at": "2026-12-18T05:10:14.978586+00:00",
+      "product_tests": 356,
+      "harness_tests": 17,
+      "product_exit_code": 0,
+      "engineering_fresh": true,
+      "engineering_status": "changed_verified",
+      "engineering_age_seconds": 101.171586,
+      "verification": "workflow success; VERIFIED_PUBLICATION log; exact-commit GET matched current runtime bytes",
+      "domain_data_refreshed": false
+    }
   }
 }
