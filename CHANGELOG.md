@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.50.0
+
+Add original offline mechanical shaft-power/rpm to torque calculator with SI units, strict finite input schema and fixed private-error JSON CLI. Six analytical/scaling/zero/range/actual CLI methods bring toolkit to386 tests;17 harness tests pass. Keep electrical input, starting torque, efficiency and motor/drive suitability explicitly unverified. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged; no equipment writes.
+
 ## 0.49.0
 
 Add original offline line-to-line RMS voltage maximum-deviation calculator, strict finite-positive schema, explicit volts/percent audit values and private-error JSON CLI. Six analytical/actual CLI methods bring toolkit to380 tests;17 harness pass. Normalize before summation to avoid balanced-input overflow; reject unsupported finite-resolution cases. No negative-sequence calculation, motor derating, threshold or equipment-setting recommendation. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged.
