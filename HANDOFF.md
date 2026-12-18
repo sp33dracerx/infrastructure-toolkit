@@ -30,14 +30,12 @@ Lesson: absent count is unknown, reported zero is data, and request time does
 not establish reset epoch or measurement time. Do not compute ratios from these
 three counts without a separately justified interpretation.
 
-Prioritized backlog: after completing publication gates, define and implement
-offline two-snapshot DEVS counter comparison requiring explicit caller-supplied
-device/session bindings and increasing sample times. Reject mismatched bindings;
-report counter decrease/reset/unknown as unknown, never silently wrap or infer
-loss percentages. Synthetic fixtures only. Workbook XML parser resource hardening
-and remaining mining finance/DOGE scenarios remain candidates.
-Exact next task: implement that bounded offline counter-comparison contract with
-reset/missing/identity/time regressions and a runnable CLI; no live polling.
+Prioritized backlog: extend existing fleet_compare.py, which already compares
+accepted/rejected counts under caller-declared id/generation/counter_epoch and
+increasing UTC observations. It currently has no hardware-error/missing-count
+comparison. Preserve that implementation and its default contract. Workbook XML
+parser resource hardening and mining finance/DOGE remain candidates.
+Exact next task: Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling.
 
 ## Current continuation: underflow documentation recovered
 
