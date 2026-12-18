@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T08:12:30.912Z",
+  "checked_at": "2026-12-18T09:15:07.896Z",
   "status": "changed_verified",
-  "inspected_revision": "5ecf98b2b5d3dd7446a52706aec413ce9951932f",
+  "inspected_revision": "c70d1cdd99db6db89e4ae4f1921daf2c28d5b36b",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite with six new availability methods and actual CLI0/2",
-      "tests": 374,
+      "name": "local product suite with six new analytical/actual CLI methods",
+      "tests": 380,
       "result": "passed"
     },
     {
@@ -17,25 +17,20 @@
     },
     {
       "name": "published source/test bytes",
-      "result": "matched bfcf0099e3d914313839232ff0bff9959c871af2/26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c"
+      "result": "matched e7be0b85288007df7af1415aee784d126e608af8/f404f8e07952563e61b892981a3ba04e0c0fbf6b"
     },
     {
-      "name": "hosted CI50253772830",
+      "name": "hosted CI50263982959",
       "result": "success"
     },
     {
-      "name": "omitted-field result comparison against previous implementation",
-      "result": "exact equality"
-    },
-    {
-      "name": "fresh deployed product/harness and runtime publication",
-      "result": "passed; receipt verified",
-      "run": 50254331963
+      "name": "60-digit Decimal reference for three analytical cases",
+      "result": "maximum selected difference6.4e-15 percentage points; not global error bound"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic sampled-availability assumptions; no field measurements or live-data refresh",
-    "primary_source": "EPA EPANET2.2 status/analysis manual read2026-12-18UTC, publication times unknown; README ledger",
+    "kind": "offline synthetic voltage magnitudes; no field measurements or live data refresh",
+    "primary_source": "DOE Motor Systems Tip Sheet7 read2026-12-18UTC, PDF footerNovember2012; README ledger",
     "measurement_time": null
   },
   "evidence": {
@@ -723,18 +718,23 @@
         "overall_status": "partial",
         "remaining_gap": "Separate missing threat-intel checkpoint"
       }
+    },
+    "voltage_imbalance": {
+      "source_blob": "e7be0b85288007df7af1415aee784d126e608af8",
+      "test_blob": "f404f8e07952563e61b892981a3ba04e0c0fbf6b",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50263982959"
     }
   },
   "publication": {
     "status": "published_verified",
-    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
-    "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
-    "runtime": "fresh deployed run passed and receipt verified"
+    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/dabc081e7e3d643f70ff270805eff4c98f392254",
+    "test_commit": "60926a07e4f07821ea0fde81e1a561c2295db2a9",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50263982959",
+    "runtime": "fresh toolkit execution pending; workbook/inventory prior reports fresh"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
-    "Sampled availability does not establish hydraulic performance or physical readiness"
+    "No physical consistency, sequence ratio, equipment suitability or uncertainty verification"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -742,33 +742,34 @@
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars.",
     "Cash-paid loan fees change matched initial owner capital without changing amortization; do not subtract them again at terminal.",
     "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics.",
-    "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved."
+    "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved.",
+    "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance."
   ],
-  "next_task": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation.",
+  "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
   "task_graph": {
     "completed": [
-      "fresh five owned heads/instructions/issues/latestCI/state",
-      "primary EPA status/hydraulic counterexamples",
-      "failing synthetic baseline",
-      "optional strict availability capacity gate",
-      "374 product/17 harness/74 workbook/27 inventory",
-      "compatibility/diff/privacy/license review",
-      "remote bytes and hostedCI",
-      "fresh assigned deployed runs and exact receipt verification"
+      "fresh five owned heads/instructions/state/issues/latestCI",
+      "DOE primary formula/context",
+      "missing-module baseline and six analytical/CLI methods",
+      "380 product/17 harness/74 workbook/27 inventory",
+      "independent Decimal/diff/privacy/license review",
+      "remote source/test hashes and hostedCI"
     ],
-    "pending": [],
-    "next": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation."
+    "pending": [
+      "fresh deployed toolkit receipt"
+    ],
+    "next": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls."
   },
   "attempts": {
     "implementation": 1,
     "repairs": 0,
-    "baseline": "six methods:four errors/one failure against old implementation"
+    "baseline": "missing module failed before implementation"
   },
   "current_run": {
     "checks": [
       {
-        "name": "local product suite with six new availability methods and actual CLI0/2",
-        "tests": 374,
+        "name": "local product suite with six new analytical/actual CLI methods",
+        "tests": 380,
         "result": "passed"
       },
       {
@@ -778,67 +779,47 @@
       },
       {
         "name": "published source/test bytes",
-        "result": "matched bfcf0099e3d914313839232ff0bff9959c871af2/26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c"
+        "result": "matched e7be0b85288007df7af1415aee784d126e608af8/f404f8e07952563e61b892981a3ba04e0c0fbf6b"
       },
       {
-        "name": "hosted CI50253772830",
+        "name": "hosted CI50263982959",
         "result": "success"
       },
       {
-        "name": "omitted-field result comparison against previous implementation",
-        "result": "exact equality"
-      },
-      {
-        "name": "fresh deployed product/harness and runtime publication",
-        "result": "passed; receipt verified",
-        "run": 50254331963
+        "name": "60-digit Decimal reference for three analytical cases",
+        "result": "maximum selected difference6.4e-15 percentage points; not global error bound"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic sampled-availability assumptions; no field measurements or live-data refresh",
-      "primary_source": "EPA EPANET2.2 status/analysis manual read2026-12-18UTC, publication times unknown; README ledger",
+      "kind": "offline synthetic voltage magnitudes; no field measurements or live data refresh",
+      "primary_source": "DOE Motor Systems Tip Sheet7 read2026-12-18UTC, PDF footerNovember2012; README ledger",
       "measurement_time": null
     },
     "publication": {
       "status": "published_verified",
-      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
-      "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
-      "runtime": "fresh deployed run passed and receipt verified"
+      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/dabc081e7e3d643f70ff270805eff4c98f392254",
+      "test_commit": "60926a07e4f07821ea0fde81e1a561c2295db2a9",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50263982959",
+      "runtime": "fresh toolkit execution pending; workbook/inventory prior reports fresh"
     },
     "attempts": {
       "implementation": 1,
       "repairs": 0,
-      "baseline": "six methods:four errors/one failure against old implementation"
+      "baseline": "missing module failed before implementation"
     },
-    "next_task": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation.",
+    "next_task": "Implement an offline motor shaft-torque calculator from declared shaft_kW and positive rpm using T=P/omega with explicit SI conversion. Verify against an official primary motor reference before implementation, add analytical/scaling/strict-input/actual-CLI tests, and distinguish shaft output from electrical input, starting torque and equipment suitability. No motor or drive controls.",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
-      "Sampled availability does not establish hydraulic performance or physical readiness"
-    ],
-    "deployed": {
-      "execution": "github_actions",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50254331963",
-      "result": "success",
-      "harness_tests": 17,
-      "product_tests": 374,
-      "product_exit_code": 0,
-      "checked_at": "2026-12-18T08:10:38.197023+00:00",
-      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/c0dbfb6aa8d5d565122fb6b4460436150d169fb0",
-      "runtime_blob": "d530cc7fd203f1df5aacb9445bbe95aff5ddf181",
-      "receipt_bytes_verified": true,
-      "engineering_fresh": true,
-      "overall_status": "partial",
-      "remaining_gap": "Separate missing threat-intel checkpoint"
-    }
+      "No physical consistency, sequence ratio, equipment suitability or uncertainty verification"
+    ]
   },
   "current_run_health": {
     "assigned_open_issues": 0,
     "ercot_mcp_open_issues": 1,
-    "latest_ci": "five latest inspected success",
-    "other_owner_paths": "untouched",
-    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
+    "latest_ci": "five inspected latest success",
     "workbook_local_tests": 74,
-    "inventory_local_tests": 27
+    "inventory_local_tests": 27,
+    "other_owner_paths": "untouched",
+    "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e"
   }
 }
