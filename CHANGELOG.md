@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.47.1
+
+Replace water_balance CLI raw exception details with fixed private rejection text. Six actual CLI regression methods cover malformed/unreadable/duplicate/oversized inputs, exact byte boundary and unchanged valid output;368 product/17 harness tests pass. Simulation, schema, API diagnostics, input immutability, MIT license, dependencies and runtime pins unchanged. No equipment writes or new source-data freshness.
+
 ## 0.47.0
 
 Add optional cash-paid upfront_fee_usd to equipment-financed BTC comparison. Initial owner capital includes the fee equally on both paths; debt principal, interest and installment schedules remain unchanged. Six analytical/actual CLI methods bring toolkit to362 tests;17 harness tests pass. Omitted-fee and unfinanced behavior preserved. Explicit audit fields, finite-resolution checks and primary-source assumptions documented. No APR, capitalized fees, live quotes or transactions; MIT stdlib and runtime pins unchanged.
