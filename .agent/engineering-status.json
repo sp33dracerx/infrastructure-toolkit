@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T14:12:26.324Z",
+  "checked_at": "2026-12-18T14:16:14.153Z",
   "status": "changed_verified",
   "inspected_revision": "e0e520f19815d4dfb5153f1bf29a7e7dc3effd69",
   "execution": "scheduled_engineering",
@@ -20,17 +20,17 @@
       "result": "passed"
     },
     {
-      "name": "hostedCI50312389118 discovered count",
-      "tests": 412,
-      "result": "passed"
-    },
-    {
-      "name": "public source/test bytes",
-      "result": "matched6dd511f2381df0b54416344f45e177193e67c025/89c12d6e042dd13ab4b2aecc87069de226a7f90d"
-    },
-    {
       "name": "four60-digit Decimal cases",
       "result": "differences below7.2e-15kW; selected checks not global bound"
+    },
+    {
+      "name": "corrected public source/test and hostedCI50313226032",
+      "result": "matched bccd17b02c94eb0483e2932767e177b1e747dab4/321e37675406fac0d2eba4879d1a9b0bf4b790a5; CI success"
+    },
+    {
+      "name": "corrected full product suite including demonstrated underflow regression",
+      "tests": 412,
+      "result": "passed"
     }
   ],
   "source_freshness": {
@@ -840,18 +840,18 @@
       }
     },
     "cooling_correlation": {
-      "source_blob": "6dd511f2381df0b54416344f45e177193e67c025",
-      "test_blob": "89c12d6e042dd13ab4b2aecc87069de226a7f90d",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
+      "source_blob": "bccd17b02c94eb0483e2932767e177b1e747dab4",
+      "test_blob": "321e37675406fac0d2eba4879d1a9b0bf4b790a5",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313226032"
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": "new deployed toolkit receipt pending",
+    "runtime": "corrected-code deployed verification pending; prior execution superseded",
     "prior_runtime": null,
-    "source_commit": "a70851b7883ad95be969dd2b9337495ad7b0a74a",
-    "test_commit": "cbfd6332fd9047824cae5f679cdccd0641ee62ba",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
+    "source_commit": "e3512c8d92cb1efb49c3d7edcf4fca86db678c3c",
+    "test_commit": "fa2b76eabb6488c6bdd0f23f40abe9a6b26a3ff1",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313226032"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -869,7 +869,8 @@
     "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance.",
     "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis.",
     "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage.",
-    "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty."
+    "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty.",
+    "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction."
   ],
   "next_task": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access.",
   "task_graph": {
@@ -877,16 +878,17 @@
       "fresh owned heads/instructions/state/issues/CI",
       "primary covariance guidance where changed",
       "local product checks",
-      "public bytes and hosted discovered412 where changed"
+      "public bytes and hosted discovered412 where changed",
+      "supplemental underflow regression failed before fix; corrected412 suite/public bytes/CI pass"
     ],
     "pending": [
-      "new deployed toolkit receipt"
+      "corrected-code deployed receipt"
     ],
     "next": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access."
   },
   "attempts": {
     "implementation": 1,
-    "product_repairs": 0,
+    "product_repairs": 1,
     "publication_corrections": 0
   },
   "current_run": {
@@ -906,17 +908,17 @@
         "result": "passed"
       },
       {
-        "name": "hostedCI50312389118 discovered count",
-        "tests": 412,
-        "result": "passed"
-      },
-      {
-        "name": "public source/test bytes",
-        "result": "matched6dd511f2381df0b54416344f45e177193e67c025/89c12d6e042dd13ab4b2aecc87069de226a7f90d"
-      },
-      {
         "name": "four60-digit Decimal cases",
         "result": "differences below7.2e-15kW; selected checks not global bound"
+      },
+      {
+        "name": "corrected public source/test and hostedCI50313226032",
+        "result": "matched bccd17b02c94eb0483e2932767e177b1e747dab4/321e37675406fac0d2eba4879d1a9b0bf4b790a5; CI success"
+      },
+      {
+        "name": "corrected full product suite including demonstrated underflow regression",
+        "tests": 412,
+        "result": "passed"
       }
     ],
     "source_freshness": {
@@ -926,15 +928,15 @@
     },
     "publication": {
       "status": "published_verified",
-      "runtime": "new deployed toolkit receipt pending",
+      "runtime": "corrected-code deployed verification pending; prior execution superseded",
       "prior_runtime": null,
-      "source_commit": "a70851b7883ad95be969dd2b9337495ad7b0a74a",
-      "test_commit": "cbfd6332fd9047824cae5f679cdccd0641ee62ba",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
+      "source_commit": "e3512c8d92cb1efb49c3d7edcf4fca86db678c3c",
+      "test_commit": "fa2b76eabb6488c6bdd0f23f40abe9a6b26a3ff1",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313226032"
     },
     "attempts": {
       "implementation": 1,
-      "product_repairs": 0,
+      "product_repairs": 1,
       "publication_corrections": 0
     },
     "next_task": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access.",
