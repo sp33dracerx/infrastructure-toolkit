@@ -1,5 +1,30 @@
 # Infrastructure Toolkit
 
+## Offline static-reservoir NPSH available
+
+Python3.12+, no dependency installation. Save npsh.json and run `python npsh_available.py npsh.json`:
+
+```json
+{"surface_pressure_pa_abs":101000,"vapor_pressure_pa_abs":1000,"density_kg_m3":1000,"gravity_m_s2":10,"surface_elevation_m":2,"suction_loss_m":1}
+```
+
+This synthetic arithmetic fixture returns pressure_head_margin_m10 and npsha_m11, both meters of the declared liquid. It is not a water-property table or site scenario. Exact six-field schema; all numbers finite and nonboolean. Surface absolute pressure, density and gravity must be positive; absolute vapor pressure and suction loss nonnegative. Elevation is signed: free surface above pump datum positive, below negative. No defaults or automatic pressure/unit/property conversion. Gauge-named keys reject, but mislabeled numeric values cannot be detected. Supply absolute surface pressure directly, including the atmospheric contribution where applicable; no atmosphere lookup or second atmospheric term.
+
+NPSHa=(P_surface_abs-P_vapor_abs)/(density*gravity)+surface_elevation-suction_loss. This is a single static supply-reservoir balance with negligible free-surface velocity and steady incompressible liquid. The datum must be the applicable pump suction reference. Supply density/vapor pressure for the same fluid, temperature and condition, and dissipative suction losses for the intended flow. The flow, piping and losses are not solved. There is no separate suction velocity-head subtraction in this reservoir formulation. It is not a suction-gauge measurement formula or closed-loop network solver.
+
+Signed and zero results are retained: changing elevation to-20 yields-11m. Neither positive nor negative arithmetic establishes pump suitability, a safety margin or actual phase stability. NPSH required is not supplied or inferred; no comparison, acceptance verdict or cavitation-free claim. No fluid lookup, uncertainty, dissolved gas, compressibility, transient/acceleration head, diaphragm-pump performance, tank depletion, live instrumentation or equipment controls. Outputs retain all declared inputs; npsh_required_known, pump_suitability_verified, properties_verified and equipment_access are false.
+
+Implementation divides the pressure difference by density then gravity and uses math.fsum for the signed head terms. Nonfinite results and a nonzero pressure difference lost to zero head reject. Some mathematically finite extreme cases exceed this evaluation range. Binary floating estimates are not certified bounds. Three selected60-digit Decimal comparisons differed by less than3.5e-16m; not a universal error bound.
+
+CLI reads immutable local UTF-8 JSON up to4MiB, rejects duplicates/malformed/deep/schema/numerical/file errors, exits2 with empty stdout and exactly `error: invalid or unreadable NPSH document` plus newline. Successful sorted JSON exits0; standard argparse syntax/help and detailed calculate(document) ValueError diagnostics remain. Byte limit is not a hostile-input resource sandbox. Run `python -m unittest discover -s tests -p test_npsh_available.py` or the full suite. Six analytical/signed/pressure/elevation/loss/range/actual CLI methods bring toolkit to392 tests;17 harness tests pass.
+
+Primary source ledger read2026-12-18UTC:
+
+- [Yamada Engineering Handbook2014](https://www.yamadapump.com/assets/literature/guides/YAMADA%20Engineering%20Handbook%202014.pdf), printed page5/PDF page8 NPSH pressure/elevation/pipe-loss convention; following acceleration-head discussion supplies an explicit limit of this steady model. File labeled2014; exact publication date unverified. No pump compatibility claim.
+- [DOE Pump Selection Considerations](https://www.energy.gov/sites/default/files/2014/05/f16/pump_selection.pdf), Pumping Systems Tip Sheet2, October2005, fluid-property and operating-range context. No source rule-of-thumb margin is implemented or presented as a universal requirement.
+
+Formula context only; original SI implementation and synthetic fixtures use existing MIT project license/shared finite/JSON helpers. No upstream prose, figures, tables, code or paid standards copied; upstream rights retained. No dependencies/workflows/pins/permissions changed, credentials/API rate-limit contract/live upstream data or field measurements used. Retrieval time is not operational freshness.
+
 ## Offline shaft torque from mechanical power
 
 Python3.12+, standard library and existing repository helpers only. Save torque.json and run `python shaft_torque.py torque.json`:
