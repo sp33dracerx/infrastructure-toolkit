@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T04:16:10.655Z",
+  "checked_at": "2026-12-18T04:18:56.468Z",
   "status": "changed_verified",
   "inspected_revision": "84a7a9606d9ef515140673fca9f66f1082029705",
   "execution": "scheduled_engineering",
@@ -680,7 +680,7 @@
     "implementation": "passed",
     "verification": "350 product/17 harness, actual CLI0/2, original unfinanced equality, remote byte match and hosted CI",
     "publication": "public_verified",
-    "deployed": "pending fresh runtime",
+    "deployed": "350 product/17 harness passed, report bytes verified; separate threat-intel gap explicit",
     "next": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies."
   },
   "attempts": {
@@ -742,7 +742,18 @@
     ],
     "next_task": "Harden mining_compare CLI parsing with a bounded local UTF-8 JSON read, duplicate-key rejection and fixed private error text. Preserve valid financed/unfinanced outputs and exits0/2. Add malformed UTF-8, duplicate top/nested keys, oversized input and source-immutability actual CLI regressions; no new financial features or dependencies.",
     "deployed": {
-      "status": "pending fresh assigned runtime; prior runs are not claimed as new"
+      "run": 50223534224,
+      "commit": "b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
+      "blob": "2576a11e4773f9d77cdcd664436d46e871e87b4a",
+      "checked_at": "2026-12-18T04:17:38.399938+00:00",
+      "tests": 350,
+      "status": "partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50223534224",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
     }
   },
   "current_run_health": {
@@ -751,6 +762,20 @@
     "assigned_open_issues": 0,
     "local_product_tests": 350,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched"
+    "other_owner_paths": "untouched",
+    "deployed": {
+      "run": 50223534224,
+      "commit": "b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
+      "blob": "2576a11e4773f9d77cdcd664436d46e871e87b4a",
+      "checked_at": "2026-12-18T04:17:38.399938+00:00",
+      "tests": 350,
+      "status": "partial solely separate missing threat-intel checkpoint",
+      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50223534224",
+      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b82920dd57aba230d56e52bdfbaf0b62bbc35f5b",
+      "product_exit_code": 0,
+      "harness_tests": 17,
+      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+      "domain_data_refreshed": false
+    }
   }
 }
