@@ -1,5 +1,29 @@
 # BTC mining versus buying: matched-budget scenarios
 
+## Optional equipment financing
+
+Existing scenarios without financing retain their calculation/output contract. Add exactly this optional financing object to use a fixed-rate amortizing loan: principal_usd>0 no greater than capex_usd; rate_per_period finite in[0,1]; term_periods a non-boolean integer1..1200; payment_timing exactly end. Other loan fields/timing modes are rejected. The rate is a fraction per scenario period, not an APR, annual rate or percentage. Each period is one equal contractual interest/payment interval even if its days field varies for mining/energy calculations; this is an explicit abstract convention, not day-count accrual. Match those assumptions to the intended scenario. No automatic month/calendar inference.
+
+Time-zero down_payment_usd=capex_usd minus principal_usd. Mining obtains full equipment capex from this contribution plus borrowing; buying receives only the same down payment for BTC. Borrowed principal is not counted as external owner contributions or given to the buying path. Each period both paths receive the same budget_usd. Mining pays electricity/fixed opex and scheduled debt service before any surplus BTC purchase; buying spends its entire same budget on BTC. Rewards remain held and cannot fund a shortfall. Period cash-flow price conventions remain as below; there is no interest paid on temporarily unspent budgets.
+
+Payment magnitude A=P*r/(1-(1+r)^(-n)), with A=P/n when r=0. Implementation uses log1p/expm1 for the denominator. End-period interest=prior balance*r, principal repayment=payment minus interest. The final term payment clears the remaining represented balance plus interest; tiny floating adjustment is possible. No more payments after payoff. A horizon shorter than the loan term retains outstanding debt; mining_terminal_usd and mining_net_usd then represent equity after subtracting that balance from BTC value plus assumed net equipment salvage. Equity may be negative. The balance deduction is a mark-to-model liability, not a lender payoff quote or a cash-funded extra payment. operating_costs_usd excludes principal and interest; financing reports them separately, and period rows expose debt_payment_usd, debt_interest_usd and debt_balance_usd.
+
+Runnable synthetic zero-rate example, save as financed.json:
+
+```json
+{"capex_usd":1000,"initial_btc_price_usd":10000,"hashrate_ths":1000,"power_kw":0,"idle_kw":0,"pool_fee":0,"buy_fee":0,"salvage_usd":1000,"financing":{"principal_usd":800,"rate_per_period":0,"term_periods":2,"payment_timing":"end"},"periods":[{"days":30,"budget_usd":500,"btc_price_usd":10000,"hashprice_usd_ph_day":0,"uptime":1,"electricity_usd_kwh":0,"fixed_opex_usd":0},{"days":30,"budget_usd":500,"btc_price_usd":10000,"hashprice_usd_ph_day":0,"uptime":1,"electricity_usd_kwh":0,"fixed_opex_usd":0}]}
+```
+
+Run `python mining_compare.py financed.json` and `python -m unittest discover -s tests`. Both paths receive1200 USD owner capital:200 down plus two500 budgets. Mining pays400 per period, acquires0.02 BTC from surplus, owes0 and has1200 terminal equity including1000 assumed salvage. Buying holds0.12 BTC worth1200. These values test arithmetic, not equipment realism. Changing rate_per_period to0.1 gives about460.952381 per installment and121.904762 total interest; with the same unchanged-price/no-revenue/salvage assumptions, mining trails buying by that interest. This is a conditional reconciliation, not a market prediction.
+
+Primary source ledger, read2026-12-18 UTC:
+
+- numpy-financial PMT official documentation: https://numpy.org/numpy-financial/latest/_api_stubs/numpy_financial.pmt.html . Periodic compounding, end-payment convention, zero-rate equation and PMT equation. Publication time unknown. Formula context only; no package dependency or copied implementation/source prose.
+- CFPB, How does paying down a mortgage work?: https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/ . Page reviewed2026-11-20, modified2026-11-25. Explains principal/interest allocation and fixed-payment amortization. General concept reference, not a claim that equipment loans follow mortgage rules or lender terms.
+
+Upstream rights retained; original code/tests use existing MIT. No API credentials/rate limits or live quotes/data fetched. Retrieval time is not market freshness. Counterevidence: actual loan fees, rounding, taxes, insurance, irregular accrual, penalties, balloons, refinancing and eligibility can change cash flows; they are not modeled. Fixed opex must not double-count modeled loan payments. Results are floating planning estimates, not settlement accounting, a credit offer, investment advice or verified lending suitability. Nonfinite payment/outputs or amortization that loses positive principal reduction fail explicitly; even mathematically valid extreme loans may exceed this finite-resolution model. Existing unfinanced exclusions remain applicable where no financing object is supplied. BTC only; DOGE/merged mining remain unimplemented. No transactions, applications, live equipment or production writes.
+
+
 Python 3.10+, standard library only. Existing MIT license applies. This is an offline scenario model, not a forecast, trading service or return guarantee. No personal holdings, credentials or external API calls are used.
 
 Save this synthetic example as scenario.json, then run `python mining_compare.py scenario.json` and `python -m unittest discover -s tests -v`:
@@ -36,7 +60,7 @@ Inputs are fixed within each period. Days must be whole numbers from 1 to 366; 1
 
 Energy_kWh = 24 * days * (power_kw * uptime + idle_kw * (1 - uptime)). Include all running cooling/auxiliary demand in power_kw and downtime demand in idle_kw. Fixed costs apply even at zero uptime. Gross_reward_USD = hashrate_ths / 1000 * hashprice_usd_ph_day * days * uptime. Apply pool_fee once, then divide by period BTC price to obtain expected reward BTC. Supply gross hashprice before pool fees. Buy_fee is a fraction of each purchase budget deducted before acquiring BTC. Fractions are 0..1, not percentages.
 
-If operating costs exceed the period budget, the model fails explicitly. It does not secretly add money, sell rewards or optimize curtailment. Supply a sufficient equal budget to both paths, or use a separate model for reward-funded operation. Initial capex should include installation and required infrastructure. No debt, interest, taxes, depreciation deductions, pool payout variance, payout/network fees, capital upgrades or liquidation fees are modeled. Fixed costs can include recurring maintenance, but major replacements need a future extension. Floating-point arithmetic is for planning, not settlement accounting.
+If operating costs exceed the period budget, the model fails explicitly. It does not secretly add money, sell rewards or optimize curtailment. Supply a sufficient equal budget to both paths, or use a separate model for reward-funded operation. Initial capex should include installation and required infrastructure. Without financing, no debt or interest is modeled. Neither mode includes taxes, depreciation deductions, pool payout variance, payout/network fees, capital upgrades or liquidation fees are modeled. Fixed costs can include recurring maintenance, but major replacements need a future extension. Floating-point arithmetic is for planning, not settlement accounting.
 
 ## Source ledger and interpretation
 
@@ -45,7 +69,7 @@ Consulted 2026-12-12; no publication dates shown on retrieved pages:
 - Luxor, Hashprice: https://docs.luxor.tech/hashrateindex/hashprice . Defines expected revenue per PH/s per day and the 1 PH/s = 1,000 TH/s conversion. BTC price, network difficulty, subsidy and transaction fees affect hashprice. The input path must express those assumptions consistently; do not apply a second difficulty adjustment on top of it.
 - Bitcoin Developer Guide, Mining: https://developer.bitcoin.org/devguide/mining.html . Describes pooled rewards and differing distribution systems; modeled expected revenue does not replicate every pool contract or variance.
 
-Only definitions and technical links are referenced; no market data, source text or proprietary datasets are bundled. Provider rights remain applicable. The matched-budget contract is an original modeling choice, not a claim prescribed by either source. The current tool models BTC only; DOGE/merged mining and financing remain unimplemented.
+Only definitions and technical links are referenced; no market data, source text or proprietary datasets are bundled. Provider rights remain applicable. The matched-budget contract is an original modeling choice, not a claim prescribed by either source. The tool models BTC only; DOGE/merged mining remain unimplemented. Optional equipment financing is documented above.
 
 ## Verification and changelog
 
