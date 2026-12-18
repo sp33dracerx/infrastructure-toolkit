@@ -1,5 +1,14 @@
 # Engineering handoff
 
+## Current continuation: PEM fingerprint rotation complete
+
+Optional decoded-payload SHA-256 and digest-match groups are public in Scepscrap. Domain acceptance, source ledger, limits and publication-literal repair are recorded in https://github.com/sp33dracerx/Scepscrap/blob/main/HANDOFF.md . Source5d31c9e08d9903a9d2cfcb26be7d5a6c001f79b2/test8da3fedf310fe4dcec336cb1ab2b592e2c2370ed match checked bytes; hosted CI50346233960 ran39 tests successfully. Local419 toolkit/17 harness/74 workbook/39 inventory checks passed. No toolkit domain-code or other-owner edits; existing MIT and shared harness pin unchanged. Engineering checkpoints separate fresh local checks from timestamped runtime reports. Recurring maintenance remains active; prior feature work is complete.
+
+Exact next task: Audit excel-copy numeric-cell handling with synthetic XLSX fixtures for NaN, infinities and overflowing exponents. Establish whether parsing/export silently changes nonfinite values; add a bounded explicit rejection policy and regression tests if demonstrated, preserving valid finite numbers, source immutability and no-clobber output.
+
+Lesson: browser-published escape sequences need exact-byte verification; payload digests make no certificate-validity or trust claim. Prioritized graph: fingerprint node complete -> numeric literal audit -> broader telemetry/commissioning candidates. Earlier continuations historical.
+
+
 ## Current continuation: inverse-flow correlation verified
 
 Declared heat/delta-T correlation is public in cooling_flow_uncertainty.py. Existing interval and independent standard behavior remains. The standard quotient has a negative covariance cross term; a nonnegative factorization avoids subtracting nearly equal variance terms. Density/cp independence requires an explicit assertion. Perfect positive correlation may cancel equal computed relative heat/temperature uncertainties at first order; no zero physical uncertainty or coverage claim follows.
