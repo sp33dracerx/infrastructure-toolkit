@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.52.0
+
+- Add offline explicit-Darcy circular pipe head-loss calculator with SI inputs, separate major/minor losses, strict validation and private CLI errors.
+- Add six analytical/scaling/zero/range/actual CLI regression methods; no factor lookup, network or equipment access.
+
 ## 0.51.0
 
 Add original offline static-reservoir NPSH-available head calculator with absolute-pressure SI schema, signed elevation/results and explicit liquid/gravity/loss assumptions. Six analytical/signed/validation/range/actual CLI methods bring toolkit to392 tests;17 harness pass. No fluid lookup, NPSH-required/margin/suitability inference or equipment access. Existing APIs, MIT stdlib/dependencies/workflows/pins unchanged.
