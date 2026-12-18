@@ -1,5 +1,16 @@
 # Engineering handoff
 
+## Current continuation: saved numeric-literal fix published
+
+Workbook strict numeric validation is PUBLIC in excel-copy; domain contract, primary sources, original license, implementation failures/repair and verified79-test evidence reside in https://github.com/sp33dracerx/excel-copy/blob/main/HANDOFF.md . Source6733d3cc78dea6dac87f8074ceb824db8aa38981/test54913ffab8f06c4ac9c766864a61142ae81e21ec match locally checked bytes; hosted CI50367545179 passed with79 discovered tests. Fresh79 workbook/419 toolkit/39 inventory/17 harness local checks passed. Previously blocked browser publication recovered; no toolkit domain-code or other-owner changes. Prior blocked patch is superseded by verified public bytes. Shared pin unchanged; runtime evidence stays separate in engineering-status.
+
+Graph: saved patch -> fresh head reconciliation -> tests -> public bytes/hosted79 complete; checkpoints/deployed verification in owner status. Lesson: finite float overflow can silently serialize as blank; retain explicit strict-mode scope and prior blank/formula semantics.
+
+Exact next task: Audit numeric underflow-to-zero in excel-copy strict-sheet-references with synthetic XLSX values such as1e-9999. Distinguish exact decimal zero from nonzero values rounded to zero; define a bounded rejection policy with zero/negative-zero/exponent/chunk/CLI and no-clobber tests if loss is demonstrated. No arbitrary precision or OOXML conformance claim.
+
+Prioritized backlog: overflow fixed -> underflow investigation -> telemetry/commissioning candidates. Earlier continuations historical; recurring maintenance remains active.
+
+
 ## Current continuation: PEM fingerprint rotation complete
 
 Optional decoded-payload SHA-256 and digest-match groups are public in Scepscrap. Domain acceptance, source ledger, limits and publication-literal repair are recorded in https://github.com/sp33dracerx/Scepscrap/blob/main/HANDOFF.md . Source5d31c9e08d9903a9d2cfcb26be7d5a6c001f79b2/test8da3fedf310fe4dcec336cb1ab2b592e2c2370ed match checked bytes; hosted CI50346233960 ran39 tests successfully. Local419 toolkit/17 harness/74 workbook/39 inventory checks passed. No toolkit domain-code or other-owner edits; existing MIT and shared harness pin unchanged. Engineering checkpoints separate fresh local checks from timestamped runtime reports. Recurring maintenance remains active; prior feature work is complete.
