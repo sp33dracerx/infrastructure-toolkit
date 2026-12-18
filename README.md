@@ -1,5 +1,28 @@
 # Infrastructure Toolkit
 
+## Offline thermal-buffer duty profile
+
+Python3.10+, stdlib, original MIT. Save as profile.json and run `python thermal_profile.py profile.json` or call `thermal_profile.evaluate(document)`:
+
+```json
+{"storage":{"volume_m3":1,"density_kg_m3":1000,"cp_kj_kg_k":4,"delta_t_k":10,"usable_fraction":0.9,"properties_note":"Synthetic constants"},"timestep_seconds":600,"duties_kw":[10,20,40]}
+```
+
+Synthetic result:36000 kJ initial usable storage;42000 kJ requested;6000 kJ uncovered in the final interval; first depletion bounds[1200,1800] seconds, index2. This is energy accounting, not measured or guaranteed cooling service. Run `python -m unittest discover -s tests` for analytical and actual CLI checks.
+
+Exact root keys: storage, timestep_seconds, duties_kw. Storage has exactly the six fields in the example, validated through thermal_buffer.py without a user duty field; its positive constant-property numeric limits and bounded nonblank property note apply. The internal1 kW validation duty is a numerical implementation detail, not a profile load. timestep_seconds is finite positive non-boolean, duties_kw a list of1..1000 finite nonnegative non-boolean thermal kW values. Array order defines contiguous equal-duration intervals starting at0 seconds. Each sample is a constant duty across its interval, not an instantaneous point requiring interpolation. Zero duty draws no energy. No recharge or negative duty.
+
+Requested interval kJ=duty_kW*timestep_seconds. Cumulative requests use math.fsum; remaining=max(initial minus cumulative requests,0). Energy covered per interval is min(previous remaining,request), and uncovered=request minus covered. Rows retain both requests and deficits after depletion. energy_covered means every request fits this energy-only model; no heat-transfer power constraint is validated.
+
+first_depletion_interval is the first inclusive interval bounding exhaustion, not an estimated subinterval time. Exact end-boundary exhaustion belongs to the interval ending there, even if later duty is zero. No exhaustion within horizon returns null. Initially zero storage returns index:null and bounds[0,0], even with zero demand; zero-demand profiles can still be energy_covered. These are original output conventions.
+
+Overflow, positive energy/time underflow, lost cumulative-demand resolution and a positive covered draw that fails to reduce the represented remaining balance are rejected. Floating estimates can still round; no certified interval arithmetic, no inferred wall-clock timestamps, no hostile-resource sandbox. CLI reads local UTF-8 JSON up to4MiB; duplicate keys/schema/type/size/UTF-8 failures exit2 with fixed private error text and no JSON, valid evaluation exits0 including an energy deficit. Input is immutable; no output files or equipment/network operations.
+
+Primary source reread2026-12-18 UTC: DOE Energy Storage Handbook Chapter12 Thermal Energy Storage Technologies, Sandia-hosted, section2.1 equation1 printed page4: https://www.sandia.gov/ess-ssl/wp-content/uploads/2020/12/ESHB_Ch12_Thermal_Ho.pdf . Supports sensible-storage basis inherited from thermal_buffer; this sampled draw policy is original. Source publication timestamp unknown; URL path does not establish it. Publisher retains upstream rights; no prose, tables or source code copied. Original code/fixtures reuse existing MIT modules with no new dependencies. No credentials/rate limits or live-data freshness claims.
+
+Counterevidence: real losses, temperature changes, stratification and discharge/heat-exchanger limits can invalidate energy-only coverage. Model excludes them, phase change, charging, thermal parasitic inference, pressure/temperature safety validation and controls. Properties, profile and applicability remain user assertions; model_applicability_verified and equipment_access remain false. Thermal kW/kJ are distinct from electrical backup power/energy. See the constant-duty thermal-buffer section below for property definitions.
+
+
 ## Offline sensible thermal buffer
 
 Python 3.10+, standard library, original repository MIT license. Save this synthetic scenario as buffer.json, then run `python thermal_buffer.py buffer.json` or call `thermal_buffer.calculate(document)`:
