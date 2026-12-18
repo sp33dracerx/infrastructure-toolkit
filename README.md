@@ -1,5 +1,15 @@
 # Infrastructure Toolkit
 
+## Optional per-device cgminer counters
+
+`python3 cgminer_devs.py --include-counters response.json` retains reported
+Accepted, Rejected and Hardware Errors counts for offline ASC/PGA fixtures.
+Missing counters and reset epoch remain null; present values require exact
+nonnegative integers in 0..2^63-1. Default output stays unchanged.
+See [CGMINER_DEVS.md](CGMINER_DEVS.md) for the synthetic input, source ledger,
+validation and limits. No device access, interval/error-rate calculation or
+verified counter epoch, freshness, authenticity or vendor compatibility.
+
 ## Offline static-reservoir NPSH available
 
 Python3.12+, no dependency installation. Save npsh.json and run `python npsh_available.py npsh.json`:
