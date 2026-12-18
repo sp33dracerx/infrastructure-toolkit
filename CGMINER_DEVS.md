@@ -44,3 +44,46 @@ status labels, malformed/ambiguous fields, bounds, immutability and real CLI 0/2
 No live integration was tested. Full test/CI and public hashes are recorded in the
 engineering checkpoint. Next: define timestamped offline fleet-snapshot comparison
 with explicit counter-reset/device-identity rules before computing interval deltas.
+
+## Optional reported counters
+
+Run `python3 cgminer_devs.py --include-counters response.json`, or call
+`normalize(document, include_counters=True)`. The keyword must be a literal bool.
+The default output remains unchanged, including ignoring unselected extensions.
+Opt-in adds a `counters` object to every device:
+
+```json
+{"accepted_shares":0,"rejected_shares":12,"hardware_errors":null,"reset_epoch":null}
+```
+
+Accepted maps to accepted_shares, Rejected to rejected_shares, and Hardware Errors
+to hardware_errors. Each present value must be an exact nonboolean integer in
+0..2^63-1. This is an application validation bound, not a claimed device counter
+width. Missing fields produce null; present null, fractions, strings, negatives
+and out-of-bound integers reject the whole selected response with CLI exit2.
+Zero is a reported count and remains zero. Counts are retained per response-scoped
+ASC/PGA identity; sorting and source immutability remain unchanged.
+
+These are reported cumulative counts over an unknown counting epoch. reset_epoch
+is always null. Restart/reset/rollover behavior and physical identities are not
+verified. Hardware errors are a separate count, not a subset of rejected shares.
+Difficulty Accepted/Rejected and rate fields are not substituted. No totals,
+percentages, interval deltas, share difficulty, health or lifetime counts are
+inferred. STATUS.When remains request time, not counter epoch or measurement time.
+No network, credentials, runtime rate limits or live hardware integration.
+
+Source ledger reviewed 2026-12-18 UTC: upstream master still resolves to
+b8491c66e7e22f23a9edf095dd1337ee581e88bd. API-README blob
+9cfcc8d78f8ebd2c3c519acb202d1c9fd8fcb0d4 describes DEVS/ASC/PGA.
+api.c blob12e6f073586ad8a17323af06d73bfa23946ea3c3 constructs distinct integer
+Accepted, Rejected and Hardware Errors fields in ASC/PGA status. References above
+are immutable at that revision. COPYING blob94a9ed024d3859793618152ea559a168bbcbb5e2
+remains GPLv3. No upstream code, prose, device captures or paid standards copied;
+only field facts inform original MIT implementation and synthetic fixtures. No
+dependency, workflow, shared-harness pin or license changes.
+
+Five new regression methods fail before implementation and pass afterward; they
+exercise default compatibility, zero/missing/bounds/types, device scoping, input
+immutability and actual CLI0/2. Full toolkit424, workbook83 and inventory39
+tests pass locally. Harness and hosted evidence are recorded separately in the engineering
+checkpoint. No vendor compatibility or live integration is established.
