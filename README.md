@@ -1,5 +1,9 @@
 # Infrastructure Toolkit
 
+## Offline import-load power aggregation
+
+Calculate common-reference sinusoidal import-load totals with `python power_aggregate.py loads.json`. Real and signed reactive components are added separately; the report retains `scalar_sum_kva` alongside combined apparent power. Requires explicit common-reference and sinusoidal assertions; no measured cancellation, imbalance or equipment-capacity claim. See [POWER_AGGREGATE.md](POWER_AGGREGATE.md) for the runnable synthetic example, strict schema, formulas, source ledger and limitations. Python 3.10+, original MIT, no added dependencies.
+
 ## Offline sinusoidal power triangle
 
 Python3.10+, stdlib, existing MIT. Save the following as power.json:
