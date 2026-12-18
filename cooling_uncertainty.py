@@ -62,6 +62,9 @@ def estimate(*, mode, density_kg_m3, cp_kj_kg_k, flow_m3h, delta_t_k,
             # PSD factorization of a^2+b^2+2*r*a*b; avoids negative variance.
             relative = math.hypot(ratios[0], ratios[1], a+r*b,
                                   b*math.sqrt((1-r)*(1+r)))
+        if (correlated and relative == 0 and any(uncertainties) and
+                not (r == -1 and ratios[2] == ratios[3] and not any(ratios[:2]))):
+            raise ValueError('correlated uncertainty underflows without exact cancellation')
         combined = nominal * relative
         if (not math.isfinite(combined) or any(u > 0 and r == 0 for u, r in zip(uncertainties, ratios))
                 or ((relative > 0 if correlated else any(uncertainties)) and combined == 0)):
