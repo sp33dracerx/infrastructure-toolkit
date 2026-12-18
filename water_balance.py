@@ -23,22 +23,29 @@ def simulate(document):
     rows = []
     totals = dict(inflow_l=0, demand_l=0, served_l=0, unmet_l=0, overflow_l=0)
     for ordinal, row in enumerate(intervals):
-        if not isinstance(row, dict) or set(row) != {'seconds', 'inflow_l', 'demand_l'}:
-            raise ValueError('interval requires exactly seconds, inflow_l and demand_l')
+        fields = {'seconds', 'inflow_l', 'demand_l'}
+        if not isinstance(row, dict) or set(row) not in (fields, fields | {'pump_available'}):
+            raise ValueError('interval requires seconds, inflow_l, demand_l and optional pump_available')
         seconds = _integer(row['seconds'], 1, 86400, 'seconds')
         inflow = _integer(row['inflow_l'], 0, 10**12, 'inflow_l')
         demand = _integer(row['demand_l'], 0, 10**12, 'demand_l')
+        pump_available = row.get('pump_available', True)
+        if type(pump_available) is not bool:
+            raise ValueError('pump_available must be a boolean')
+        pump_limit = pump*seconds if pump_available else 0
         initial = stored
         overflow = max(0, stored+inflow-capacity)
         available = min(capacity, stored+inflow)
-        served = min(available, demand, pump*seconds)
+        served = min(available, demand, pump_limit)
         stored = available-served
         values = dict(inflow_l=inflow, demand_l=demand, served_l=served,
                       unmet_l=demand-served, overflow_l=overflow)
         if initial+inflow != stored+served+overflow or not 0 <= stored <= capacity:
             raise ValueError('internal water conservation failure')
         rows.append(dict(values, index=ordinal, seconds=seconds, initial_l=initial,
-                         final_l=stored, pump_limit_l=pump*seconds))
+                         final_l=stored, pump_limit_l=pump_limit))
+        if 'pump_available' in row:
+            rows[-1]['pump_available'] = pump_available
         for key in totals:
             totals[key] += values[key]
     if document['initial_l']+totals['inflow_l'] != stored+totals['served_l']+totals['overflow_l']:
