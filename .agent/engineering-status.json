@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T23:15:14.553Z",
+  "checked_at": "2026-12-18T00:08:02.594Z",
   "status": "checked_no_change",
-  "inspected_revision": "9d08e8922810479add2826dc82fc95d1a230758b",
+  "inspected_revision": "08679c7f0fb9a234de5ce57333615a520af29a7d",
   "execution": "scheduled_engineering",
   "checks": {
     "product_tests": 293,
@@ -649,7 +649,7 @@
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
+  "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
   "task_graph": {
     "completed": [
       "fresh_owned_health",
@@ -724,16 +724,16 @@
   "current_run_health": {
     "checks": [
       "Fresh owned head/instructions/state/latestCI/runtime inspected; no open issue returned",
-      "324 toolkit and17 harness tests passed",
-      "22:14 deployed324/17 report inspected; partial solely separate missing threat-intel checkpoint",
-      "Inventory query policy published with27 passing tests; handoff in Scepscrap/HANDOFF.md"
+      "324 toolkit/17 harness tests passed",
+      "Prior23:38 product runtime report inspected; partial solely separate missing threat-intel checkpoint",
+      "Workbook Boolean literal check published with74 passing tests; handoff in excel-copy/HANDOFF.md"
     ],
-    "source_freshness": "Offline synthetic checks only; no domain data refresh",
-    "publication": "Engineering heartbeat only; toolkit code unchanged",
+    "source_freshness": "Offline synthetic tests only; no domain data refresh",
+    "publication": "Engineering heartbeat only; toolkit source unchanged",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains owner scope"
     ],
-    "next_task": "Rotate to excel-copy: audit Boolean literal cells under the opt-in worksheet policy using minimal synthetic fixtures. Demonstrate any ambiguous or coerced t=b values before implementing a bounded explicit 0/1 literal check from the captured snapshot. Preserve default behavior/source immutability/no-clobber, test unselected sheets and actual CLI; no formula evaluation or full OOXML claim.",
+    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
     "blockers": [
       "Connector403; authorized browser publishing works"
     ]
