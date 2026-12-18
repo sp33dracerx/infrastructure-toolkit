@@ -823,3 +823,21 @@ Primary ledger reviewed2026-12-18UTC: https://usepa.github.io/EPANET2.2/3_networ
 ### Cooling correlation propagation
 
 `cooling_uncertainty.py --mode standard --flow-delta-t-correlation 0.5 --properties-independent ...` supports one declared flow/delta-T correlation with density/cp independent of all other inputs. Use the full runnable example and applicability/source ledger in [COOLING_UNCERTAINTY.md](COOLING_UNCERTAINTY.md#optional-flowdelta-t-correlation). Existing interval/independent modes remain. No coverage claim or field correlation validation.
+
+
+### Inverse cooling-flow correlation
+
+The standard mode in cooling_flow_uncertainty.py accepts an explicitly supplied heat/delta-T correlation. Density and heat capacity must be asserted independent of each other and of both correlated inputs. Use Python 3.11+; no installation dependencies.
+
+
+~~~sh
+python cooling_flow_uncertainty.py --mode standard --heat-kw 400 --density-kg-m3 1000 --cp-kj-kg-k 4 --delta-t-k 10 --u-heat-kw 40 --u-density-kg-m3 0 --u-cp-kj-kg-k 0 --u-delta-t-k 1 --heat-delta-t-correlation 0.5 --properties-independent --properties-note 'Synthetic constants'
+~~~
+
+This synthetic case produces nominal flow 36 m3/h and first-order combined standard uncertainty 3.6 m3/h. For V = 3600 H/(rho cp dT), let a = uH/H and b = uT/dT. The relative variance is (uRho/rho)^2 + (uCp/cp)^2 + a^2 + b^2 - 2 r a b. The cross term is negative because heat and delta-T have opposite sensitivity signs in this quotient. Evaluation uses the nonnegative factorization (a-r b)^2 + b^2(1-r)(1+r), with hypot for the property components; no negative-variance clamp.
+
+Correlation must be finite in [-1,1]. The API requires properties_independent=True with heat_delta_t_correlation; the CLI requires --properties-independent. Combining this with --independent, interval mode, or an absent coefficient is rejected. Existing independent and interval modes retain their schema and semantics. Overflow, lost nonzero input ratios and uncancelled underflow are rejected. Perfect positive correlation can cancel equal computed heat/temperature ratios at first order when property uncertainties are zero; this does not establish zero physical uncertainty. Higher-order effects, arbitrary covariance matrices, coverage probabilities, instrument validity and equipment authorization remain outside scope. Inputs and correlation are declarations, not verified measurements.
+
+Verification: seven synthetic regression methods cover signed/perfect/near-perfect correlation, property contribution, API immutability, invalid assertions and numerical range, legacy behavior and actual CLI success/error exits. Four separate 60-digit Decimal references agreed within 2.9e-16 m3/h for selected ordinary cases; this is not a global accuracy bound.
+
+Source ledger: [NIST uncertainty combination guidance](https://physics.nist.gov/cuu/Uncertainty/combination.html) was read during implementation. [NIST TN 1297 Appendix A](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty) supplies the general covariance propagation law; its equation was retrieved from the official indexed result, while direct full-page retrieval was unavailable. The quotient signs and factorization above are original derivations. Source material was cited, not redistributed; upstream rights are retained. No third-party code or dependencies were added. No live measurements, data service credentials, network adapter or rate-limit contract is involved.
