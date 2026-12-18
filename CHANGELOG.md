@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.45.0
+
+Add offline fixed-step thermal-buffer duty-profile evaluator, with cumulative requests, covered/uncovered energy, retained deficits and explicit first-depletion interval bounds. Six analytical/synthetic/actual CLI methods bring toolkit to342 tests;17 harness tests pass. Zero-duty/boundary/empty-storage and finite-resolution cases are explicit. No recharge, heat-loss, discharge-power validation or equipment access. MIT/stdlib, no dependency or workflow changes.
+
 ## 0.44.0
 
 Add offline constant-property sensible thermal-buffer energy/runtime model with explicit volume, density, heat capacity, temperature window, usable fraction and thermal duty. Six analytical/synthetic/actual CLI methods bring toolkit to336 tests;17 harness tests pass. Strict schema, numerical limits and private errors; no heat-loss, phase-change, discharge-rate or equipment validation. Original MIT/stdlib, no dependency/workflow changes.
