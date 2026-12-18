@@ -1,35 +1,44 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T21:09:26.437Z",
-  "status": "checked_no_change",
-  "inspected_revision": "1501722361a3d2f1b74e275cb61f6176d41f3eeb",
-  "execution": "Engineering recovery run; fresh local checks distinct from timestamped GitHub Actions runtime",
+  "checked_at": "2026-12-18T22:15:16.421Z",
+  "status": "changed_verified",
+  "inspected_revision": "20eece1a430fef412c6133d820b6ce9ebf78b14a",
+  "execution": "Engineering run; offline local checks distinct from deployed GitHub Actions runtime",
   "checks": [
     {
       "name": "local product suite",
-      "tests": 419,
+      "tests": 424,
       "result": "passed"
     },
     {
-      "name": "owned heads/instructions/checkpoints/issues/latestCI",
-      "result": "assigned issues0; latestCI success; ERCOT/threat-intel paths untouched"
+      "name": "owned heads/instructions/checkpoints/issues/latest CI",
+      "result": "owner/nonarchived scope verified; assigned open issues0/latest CI success; ERCOT inspected read-only"
     },
     {
-      "name": "local harness rejection suite",
+      "name": "shared harness rejection suite",
       "tests": 17,
-      "result": "passed"
+      "result": "passed; intentional nested failing fixture rejected"
     },
     {
-      "name": "fresh deployed checks and exact-commit published bytes",
-      "result": "passed",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50388710689"
+      "name": "primary source semantics and license",
+      "result": "upstream API-README/api.c/COPYING inspected; original MIT implementation, no new dependencies"
+    },
+    {
+      "name": "regression before/after and actual CLI",
+      "result": "five methods failed before; all424 pass after; default and selected CLI0, malformed counter CLI2, immutable fixture"
+    },
+    {
+      "name": "exact public source/test blobs and hosted CI",
+      "result": "matched checked local bytes; hosted424 tests including all five new methods pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399304389"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No upstream measurements/data refresh. Prior primary implementation references retained; this run recovered documentation and verified repository state."
+    "description": "Official upstream source fetched this run; exact fetch instant not recorded. No upstream measurements or device data refreshed.",
+    "revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -865,6 +874,21 @@
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50322929764",
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
+    },
+    "devs_counters": {
+      "source_blob": "58a1c980fa881dd16727783e0a5a6d0aa75d7868",
+      "test_blob": "be3c338241ee772147d538919f28c86d5eba1405",
+      "documentation_blob": "442723cd915904502c9c66a4580ec22724655b4e",
+      "upstream_revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd",
+      "api_readme_blob": "9cfcc8d78f8ebd2c3c519acb202d1c9fd8fcb0d4",
+      "api_source_blob": "12e6f073586ad8a17323af06d73bfa23946ea3c3",
+      "upstream_license_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399304389",
+      "ci_commit": "20eece1a430fef412c6133d820b6ce9ebf78b14a",
+      "product_tests": 424,
+      "new_methods": 5,
+      "cli": "actual subprocess0/2; no live device/protocol integration",
+      "compatibility": "default output unchanged; selected missing counters/reset epoch null"
     }
   },
   "publication": {
@@ -884,14 +908,16 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "01dcdb315efc13ec93787468d7e2a7999675386c",
-    "test_commit": "5bcd497eeead44291671598032a6a0da73377234",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50335419434",
-    "runtime_followup": "completed verified"
+    "source_commit": "150067dbb6985ea2815e6412679434401248fd59",
+    "test_commit": "e92b424539e3f35565fda40e33c7a49a5e143f94",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399304389",
+    "runtime_followup": "pending fresh deployed424-test verification; previous receipt remains historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
-    "Restricted asserted covariance only; no measurement/correlation/nonlinear/coverage validation"
+    "Restricted asserted covariance only; no measurement/correlation/nonlinear/coverage validation",
+    "Counters are reported assertions; reset epoch/device identity/vendor behavior unverified; no rate or lifetime inference",
+    "Fresh deployed424-test runtime verification pending"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -907,51 +933,43 @@
     "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage.",
     "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty.",
     "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction.",
-    "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation."
+    "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation.",
+    "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch."
   ],
-  "next_task": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim.",
+  "next_task": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling.",
   "task_graph": {
     "completed": [
-      "fresh heads/instructions/durable checkpoint",
-      "fresh local checks",
-      "public code/test bytes unchanged",
-      "three owner heartbeats published",
-      "fresh deployed product/harness and exact-commit runtime receipt"
+      "fresh heads/instructions/checkpoints/health",
+      "primary facts and source/license ledger",
+      "five failing regressions",
+      "implementation424 local tests plus17 harness",
+      "source/test exact public bytes and hosted424 checks"
     ],
-    "pending": [],
-    "next": "Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim."
+    "pending": [
+      "fresh deployed runtime receipt after owner checkpoint"
+    ],
+    "next": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling."
   },
   "attempts": {
-    "implementation": 0,
-    "publication_recovery": 0,
-    "denied_connector_retries": 0
+    "implementation": 1,
+    "connector_write_probe": 1,
+    "connector_result": "403 Resource not accessible by integration; no retry loop",
+    "browser_publication": 1
   },
   "current_run": {
-    "product_tests": 419,
+    "product_tests": 424,
     "harness_tests": 17,
     "result": "passed",
-    "scope": "owner health and continuation",
-    "product_code_changes": 0,
+    "scope": "offline DEVS optional counters",
+    "product_code_changes": 1,
     "equipment_authorization": "none"
   },
   "current_run_health": {
+    "inspected_revision": "20eece1a430fef412c6133d820b6ce9ebf78b14a",
     "assigned_issues": 0,
-    "latest_ci": "success",
-    "other_owners": "untouched",
-    "runtime": {
-      "run": 50388710689,
-      "publication_commit": "1501722361a3d2f1b74e275cb61f6176d41f3eeb",
-      "runtime_blob": "144d4e0197c6dca2cc0c1007608f9aec45aa68e6",
-      "checked_at": "2026-12-18T21:08:31.146520+00:00",
-      "status": "partial",
-      "product_tests": 419,
-      "harness_tests": 17,
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50388710689",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 67.26952,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
-    }
+    "recent_ci": "success",
+    "ownership": "authenticated-user-owned nonarchived",
+    "other_owner_paths": "untouched",
+    "runtime": "prior timestamped receipt retained; not relabeled as this engineering run"
   }
 }
