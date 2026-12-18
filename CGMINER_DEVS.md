@@ -42,8 +42,8 @@ b8491c66e7e22f23a9edf095dd1337ee581e88bd, API 3.7:
 Six new test methods cover conversion, raw/missing temperature, scoped identities,
 status labels, malformed/ambiguous fields, bounds, immutability and real CLI 0/2.
 No live integration was tested. Full test/CI and public hashes are recorded in the
-engineering checkpoint. Next: define timestamped offline fleet-snapshot comparison
-with explicit counter-reset/device-identity rules before computing interval deltas.
+engineering checkpoint. Next: extend existing fleet_compare.py with optional hardware-error deltas and
+missing-counter unknowns, retaining explicit identity/epoch/time gates.
 
 ## Optional reported counters
 
