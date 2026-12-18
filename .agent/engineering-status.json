@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T11:14:42.180Z",
+  "checked_at": "2026-12-18T11:18:23.771Z",
   "status": "changed_verified",
   "inspected_revision": "b682d1cc7df45650c70559be200cefdd31ef4a51",
   "execution": "scheduled_engineering",
@@ -26,6 +26,13 @@
     {
       "name": "60-digit Decimal reference on three analytical cases",
       "result": "difference below3.5e-16m, selected check not global bound"
+    },
+    {
+      "name": "deployed toolkit product/harness and exact-commit runtime receipt",
+      "result": "passed",
+      "product_tests": 392,
+      "harness_tests": 17,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035"
     }
   ],
   "source_freshness": {
@@ -767,7 +774,20 @@
     "npsh_available": {
       "source_blob": "d00000f0e514cd209d892bb6b6d8b6130f74932d",
       "test_blob": "a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
+      "deployed": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035",
+        "status": "success",
+        "product_tests": 392,
+        "harness_tests": 17,
+        "receipt_commit": "91b2f9c6b7bb5139d590615057bbbe5736009518",
+        "runtime_blob": "d910bb4bf7d4252da33b846dd2bae9d5c3d72f29",
+        "runtime_checked_at": "2026-12-18T11:17:46.175887+00:00",
+        "runtime_status": "partial",
+        "engineering_domain": "fresh changed_verified",
+        "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "verification": "Published runtime bytes matched exact receipt commit"
+      }
     }
   },
   "publication": {
@@ -775,7 +795,19 @@
     "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
     "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
-    "runtime": "new toolkit deployed verification pending; workbook/inventory prior reports fresh"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035",
+      "status": "success",
+      "product_tests": 392,
+      "harness_tests": 17,
+      "receipt_commit": "91b2f9c6b7bb5139d590615057bbbe5736009518",
+      "runtime_blob": "d910bb4bf7d4252da33b846dd2bae9d5c3d72f29",
+      "runtime_checked_at": "2026-12-18T11:17:46.175887+00:00",
+      "runtime_status": "partial",
+      "engineering_domain": "fresh changed_verified",
+      "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "verification": "Published runtime bytes matched exact receipt commit"
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
@@ -800,11 +832,10 @@
       "missing-module baseline and six analytical/CLI methods",
       "392 product/17 harness/74 workbook/27 inventory",
       "independent Decimal/privacy/license review",
-      "public source/test hashes and hostedCI"
+      "public source/test hashes and hostedCI",
+      "deployed392 product/17 harness and exact-commit runtime receipt"
     ],
-    "pending": [
-      "new deployed toolkit receipt"
-    ],
+    "pending": [],
     "next": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access."
   },
   "attempts": {
@@ -835,6 +866,13 @@
       {
         "name": "60-digit Decimal reference on three analytical cases",
         "result": "difference below3.5e-16m, selected check not global bound"
+      },
+      {
+        "name": "deployed toolkit product/harness and exact-commit runtime receipt",
+        "result": "passed",
+        "product_tests": 392,
+        "harness_tests": 17,
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035"
       }
     ],
     "source_freshness": {
@@ -847,7 +885,19 @@
       "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
       "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
-      "runtime": "new toolkit deployed verification pending; workbook/inventory prior reports fresh"
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035",
+        "status": "success",
+        "product_tests": 392,
+        "harness_tests": 17,
+        "receipt_commit": "91b2f9c6b7bb5139d590615057bbbe5736009518",
+        "runtime_blob": "d910bb4bf7d4252da33b846dd2bae9d5c3d72f29",
+        "runtime_checked_at": "2026-12-18T11:17:46.175887+00:00",
+        "runtime_status": "partial",
+        "engineering_domain": "fresh changed_verified",
+        "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "verification": "Published runtime bytes matched exact receipt commit"
+      }
     },
     "attempts": {
       "implementation": 1,
