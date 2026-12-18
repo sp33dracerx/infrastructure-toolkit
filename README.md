@@ -1,5 +1,24 @@
 # Infrastructure Toolkit
 
+## Offline sensible thermal buffer
+
+Python 3.10+, standard library, original repository MIT license. Save this synthetic scenario as buffer.json, then run `python thermal_buffer.py buffer.json` or call `thermal_buffer.calculate(document)`:
+
+```json
+{"volume_m3":1,"density_kg_m3":1000,"cp_kj_kg_k":4,"delta_t_k":10,"usable_fraction":0.9,"thermal_duty_kw":10,"properties_note":"Synthetic constant properties"}
+```
+
+Result:1000 kg mass,40000 kJ gross sensible energy,36000 kJ (10 kWh thermal) usable energy and3600 seconds at10 kW thermal duty. Properties are synthetic, not a water/fluid recommendation. Run `python -m unittest discover -s tests` for analytical and actual CLI regressions.
+
+Exact schema: all seven fields above, no extras. Finite non-boolean numbers; volume_m3>=0, density_kg_m3/cp_kj_kg_k/delta_t_k/thermal_duty_kw>0, usable_fraction in[0,1]. properties_note is nonblank text up to2000 characters describing fluid, concentration and representative temperature interval. No fluid defaults. delta_t_k is a positive temperature-window magnitude, not an absolute temperature or measured supply/return difference. Volume is participating fluid volume before the explicit usable-energy fraction; do not derate it twice unless independently justified. Zero volume/fraction yields zero usable energy and runtime. Zero duty is rejected rather than reporting infinite runtime.
+
+Model: mass=rho*V; gross kJ=mass*cp*deltaT; usable kJ=gross*f; kWh=usable/3600; seconds=usable_kJ/thermal_duty_kW. Density and heat capacity are representative constants. The usable fraction is an asserted planning factor, not a measured efficiency, heat-loss model or heat-exchanger rating. Constant thermal duty includes any thermal parasitic load the scenario intends to cover. Electrical parasitics are not automatically converted to thermal duty or electrical backup runtime.
+
+Primary source read2026-12-18 UTC: DOE Energy Storage Handbook Chapter12, Thermal Energy Storage Technologies, Sandia National Laboratories, section2.1 equation1, printed page4: https://www.sandia.gov/ess-ssl/wp-content/uploads/2020/12/ESHB_Ch12_Thermal_Ho.pdf . Source expresses sensible storage with a temperature integral; this tool uses its constant-property specialization. The2020/12 URL is not a verified publication timestamp. Upstream rights remain with publisher; no source prose, tables or code redistributed. Schema, tests and usable-fraction convention are original. No API credentials/rate limits or live measurements; retrieval time is not data freshness.
+
+Counterevidence/applicability: storage energy alone does not establish discharge power or useful temperature at a load. Heat-transfer rate, stratification, mixing, ambient loss, temperature-varying properties, phase change, charging, pressure, freeze/boil limits and equipment safety are excluded. No flow/network/control operations or verified runtime guarantee. properties_verified, model_applicability_verified and equipment_access remain false. Input is immutable; CLI reads local UTF-8 JSON up to4MiB, rejects duplicate keys, invalid schemas and finite-range/zero-underflow failures with fixed private error text, exit2 and no JSON. Success exits0. Intermediate overflow may reject a mathematically representable final answer; floating estimates are not certified intervals or a hostile-input sandbox.
+
+
 ## Offline import-load power aggregation
 
 Calculate common-reference sinusoidal import-load totals with `python power_aggregate.py loads.json`. Real and signed reactive components are added separately; the report retains `scalar_sum_kva` alongside combined apparent power. Requires explicit common-reference and sinusoidal assertions; no measured cancellation, imbalance or equipment-capacity claim. See [POWER_AGGREGATE.md](POWER_AGGREGATE.md) for the runnable synthetic example, strict schema, formulas, source ledger and limitations. Python 3.10+, original MIT, no added dependencies.
