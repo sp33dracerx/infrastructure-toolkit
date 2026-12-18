@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T14:16:14.153Z",
+  "checked_at": "2026-12-18T14:17:40.256Z",
   "status": "changed_verified",
   "inspected_revision": "e0e520f19815d4dfb5153f1bf29a7e7dc3effd69",
   "execution": "scheduled_engineering",
@@ -31,6 +31,13 @@
       "name": "corrected full product suite including demonstrated underflow regression",
       "tests": 412,
       "result": "passed"
+    },
+    {
+      "name": "corrected deployed product/harness and exact-commit runtime receipt",
+      "result": "passed",
+      "product_tests": 412,
+      "harness_tests": 17,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313472295"
     }
   ],
   "source_freshness": {
@@ -842,12 +849,41 @@
     "cooling_correlation": {
       "source_blob": "bccd17b02c94eb0483e2932767e177b1e747dab4",
       "test_blob": "321e37675406fac0d2eba4879d1a9b0bf4b790a5",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313226032"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313226032",
+      "deployed": {
+        "run": 50313472295,
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313472295",
+        "result": "success",
+        "product_tests": 412,
+        "harness_tests": 17,
+        "publication_commit": "e0eb83aae74d313f6744750094f7ebda5e05864f",
+        "runtime_blob": "25a10c380e18034248c5a38f2320d6166c5d8271",
+        "checked_at": "2026-12-18T14:16:59.412827+00:00",
+        "inspected_revision": "a2797889731ed8a467a9bbf505bd586d2ae461f6",
+        "engineering_fresh": true,
+        "status": "partial",
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "exact_commit_bytes_verified": true
+      }
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": "corrected-code deployed verification pending; prior execution superseded",
+    "runtime": {
+      "run": 50313472295,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313472295",
+      "result": "success",
+      "product_tests": 412,
+      "harness_tests": 17,
+      "publication_commit": "e0eb83aae74d313f6744750094f7ebda5e05864f",
+      "runtime_blob": "25a10c380e18034248c5a38f2320d6166c5d8271",
+      "checked_at": "2026-12-18T14:16:59.412827+00:00",
+      "inspected_revision": "a2797889731ed8a467a9bbf505bd586d2ae461f6",
+      "engineering_fresh": true,
+      "status": "partial",
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "exact_commit_bytes_verified": true
+    },
     "prior_runtime": null,
     "source_commit": "e3512c8d92cb1efb49c3d7edcf4fca86db678c3c",
     "test_commit": "fa2b76eabb6488c6bdd0f23f40abe9a6b26a3ff1",
@@ -879,11 +915,10 @@
       "primary covariance guidance where changed",
       "local product checks",
       "public bytes and hosted discovered412 where changed",
-      "supplemental underflow regression failed before fix; corrected412 suite/public bytes/CI pass"
+      "supplemental underflow regression failed before fix; corrected412 suite/public bytes/CI pass",
+      "corrected deployed412 product/17 harness and exact-commit receipt"
     ],
-    "pending": [
-      "corrected-code deployed receipt"
-    ],
+    "pending": [],
     "next": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access."
   },
   "attempts": {
@@ -919,6 +954,13 @@
         "name": "corrected full product suite including demonstrated underflow regression",
         "tests": 412,
         "result": "passed"
+      },
+      {
+        "name": "corrected deployed product/harness and exact-commit runtime receipt",
+        "result": "passed",
+        "product_tests": 412,
+        "harness_tests": 17,
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313472295"
       }
     ],
     "source_freshness": {
@@ -928,7 +970,21 @@
     },
     "publication": {
       "status": "published_verified",
-      "runtime": "corrected-code deployed verification pending; prior execution superseded",
+      "runtime": {
+        "run": 50313472295,
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50313472295",
+        "result": "success",
+        "product_tests": 412,
+        "harness_tests": 17,
+        "publication_commit": "e0eb83aae74d313f6744750094f7ebda5e05864f",
+        "runtime_blob": "25a10c380e18034248c5a38f2320d6166c5d8271",
+        "checked_at": "2026-12-18T14:16:59.412827+00:00",
+        "inspected_revision": "a2797889731ed8a467a9bbf505bd586d2ae461f6",
+        "engineering_fresh": true,
+        "status": "partial",
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "exact_commit_bytes_verified": true
+      },
       "prior_runtime": null,
       "source_commit": "e3512c8d92cb1efb49c3d7edcf4fca86db678c3c",
       "test_commit": "fa2b76eabb6488c6bdd0f23f40abe9a6b26a3ff1",
