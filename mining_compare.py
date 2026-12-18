@@ -23,15 +23,33 @@ def value(x, name, positive=False, fraction=False):
 
 
 def compare(scenario):
-    if not isinstance(scenario, dict) or set(scenario) != TOP:
+    if not isinstance(scenario, dict) or set(scenario) not in (TOP, TOP | {'financing'}):
         raise ValueError('scenario must have exactly these keys: ' + ', '.join(sorted(TOP)))
     s = {k: value(v, k, positive=k in ('initial_btc_price_usd', 'hashrate_ths'),
                   fraction=k in ('pool_fee', 'buy_fee'))
-         for k, v in scenario.items() if k != 'periods'}
+         for k, v in scenario.items() if k not in ('periods', 'financing')}
     periods = scenario['periods']
     if not isinstance(periods, list) or not 1 <= len(periods) <= 1200:
         raise ValueError('provide 1..1200 periods')
-    bought = s['capex_usd'] * (1-s['buy_fee']) / s['initial_btc_price_usd']
+    financed = 'financing' in scenario
+    balance = payment = rate = interest_total = payment_total = 0.0
+    down = s['capex_usd']
+    if financed:
+        f = scenario['financing']
+        if not isinstance(f, dict) or set(f) != {'principal_usd', 'rate_per_period', 'term_periods', 'payment_timing'}:
+            raise ValueError('invalid financing schema')
+        balance = value(f['principal_usd'], 'principal_usd', positive=True)
+        rate = value(f['rate_per_period'], 'rate_per_period', fraction=True)
+        term = f['term_periods']
+        if isinstance(term, bool) or not isinstance(term, int) or not 1 <= term <= 1200 or f['payment_timing'] != 'end':
+            raise ValueError('require integer term 1..1200 and end-period payments')
+        if balance > down:
+            raise ValueError('loan principal exceeds equipment capex')
+        down -= balance
+        payment = balance/term if rate == 0 else balance*rate/(-math.expm1(-term*math.log1p(rate)))
+        if not math.isfinite(payment) or payment <= 0:
+            raise ValueError('loan payment exceeds numerical range')
+    bought = down * (1-s['buy_fee']) / s['initial_btc_price_usd']
     mined = contributions = expenses = 0.0
     rows = []
     for i, raw in enumerate(periods, 1):
@@ -44,11 +62,20 @@ def compare(scenario):
         opex = energy*p['electricity_usd_kwh'] + p['fixed_opex_usd']
         if not math.isfinite(opex):
             raise ValueError('operating costs exceed numerical range')
-        if opex > p['budget_usd']:
-            raise ValueError(f'period {i} budget cannot fund operating costs; no extra contributions or reward sales are assumed')
+        debt_interest = debt_payment = 0.0
+        if financed and balance > 0:
+            debt_interest = balance*rate
+            debt_payment = balance+debt_interest if i == term else min(payment, balance+debt_interest)
+            principal_paid = debt_payment-debt_interest
+            next_balance = max(balance-principal_paid, 0.0)
+            if not all(math.isfinite(x) for x in (debt_interest, debt_payment, next_balance)) or principal_paid <= 0 or next_balance >= balance:
+                raise ValueError('amortization loses finite numerical resolution')
+            balance = next_balance
+        if not math.isfinite(opex+debt_payment) or opex+debt_payment > p['budget_usd']:
+            raise ValueError(f'period {i} budget cannot fund operating costs and scheduled debt service; no extra contributions or reward sales are assumed')
         gross = (s['hashrate_ths']/1000)*p['hashprice_usd_ph_day']*p['days']*p['uptime']
         reward = gross*(1-s['pool_fee'])/p['btc_price_usd']
-        surplus = p['budget_usd']-opex
+        surplus = p['budget_usd']-opex-debt_payment
         miner_buy = surplus*(1-s['buy_fee'])/p['btc_price_usd']
         direct_buy = p['budget_usd']*(1-s['buy_fee'])/p['btc_price_usd']
         mined += reward+miner_buy
@@ -58,9 +85,13 @@ def compare(scenario):
         rows.append(dict(period=i, assumptions=p, energy_kwh=energy, opex_usd=opex,
                          gross_reward_usd=gross, reward_btc=reward, surplus_buy_btc=miner_buy,
                          direct_buy_btc=direct_buy, mining_btc=mined, buying_btc=bought))
-    total = s['capex_usd']+contributions
+        if financed:
+            rows[-1].update(debt_payment_usd=debt_payment, debt_interest_usd=debt_interest, debt_balance_usd=balance)
+            payment_total += debt_payment
+            interest_total += debt_interest
+    total = down+contributions
     final_price = p['btc_price_usd']
-    mining_value = mined*final_price+s['salvage_usd']
+    mining_value = mined*final_price+s['salvage_usd']-balance
     buying_value = bought*final_price
     result = dict(model='synthetic scenario; matched external contributions; all BTC held',
                   assumptions=s, periods=rows, external_contributions_usd=total,
@@ -72,6 +103,12 @@ def compare(scenario):
                       'No debt, taxes, liquidation fees, pool variance or automatic dispatch.',
                       'Terminal values are marked to last period price; salvage is assumed net USD.',
                       'Floating-point planning arithmetic, not settlement accounting.'])
+    if financed:
+        result['financing'] = dict(assumptions=dict(f), down_payment_usd=down,
+                                   scheduled_payment_usd=payment, payments_usd=payment_total,
+                                   interest_usd=interest_total, outstanding_usd=balance)
+        result['limitations'][1] = 'Fixed-rate end-period debt only; no taxes, loan fees, penalties, refinancing or dispatch.'
+        result['limitations'].append('Terminal mining value is equity after remaining debt; rates are per model period, not inferred annual rates.')
     # Fail explicitly rather than serialize overflow as Infinity/NaN.
     json.dumps(result, allow_nan=False)
     return result
