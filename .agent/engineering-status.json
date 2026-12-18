@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T08:09:10.718Z",
+  "checked_at": "2026-12-18T08:12:30.912Z",
   "status": "changed_verified",
   "inspected_revision": "5ecf98b2b5d3dd7446a52706aec413ce9951932f",
   "execution": "scheduled_engineering",
@@ -26,6 +26,11 @@
     {
       "name": "omitted-field result comparison against previous implementation",
       "result": "exact equality"
+    },
+    {
+      "name": "fresh deployed product/harness and runtime publication",
+      "result": "passed; receipt verified",
+      "run": 50254331963
     }
   ],
   "source_freshness": {
@@ -702,7 +707,22 @@
     "pump_availability": {
       "source_blob": "bfcf0099e3d914313839232ff0bff9959c871af2",
       "test_blob": "26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
+      "deployed": {
+        "execution": "github_actions",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50254331963",
+        "result": "success",
+        "harness_tests": 17,
+        "product_tests": 374,
+        "product_exit_code": 0,
+        "checked_at": "2026-12-18T08:10:38.197023+00:00",
+        "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/c0dbfb6aa8d5d565122fb6b4460436150d169fb0",
+        "runtime_blob": "d530cc7fd203f1df5aacb9445bbe95aff5ddf181",
+        "receipt_bytes_verified": true,
+        "engineering_fresh": true,
+        "overall_status": "partial",
+        "remaining_gap": "Separate missing threat-intel checkpoint"
+      }
     }
   },
   "publication": {
@@ -710,7 +730,7 @@
     "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
     "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
-    "runtime": "new deployed verification pending; workbook/inventory prior runtime reports stale"
+    "runtime": "fresh deployed run passed and receipt verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
@@ -733,11 +753,10 @@
       "optional strict availability capacity gate",
       "374 product/17 harness/74 workbook/27 inventory",
       "compatibility/diff/privacy/license review",
-      "remote bytes and hostedCI"
+      "remote bytes and hostedCI",
+      "fresh assigned deployed runs and exact receipt verification"
     ],
-    "pending": [
-      "fresh deployed reports in assigned repositories"
-    ],
+    "pending": [],
     "next": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation."
   },
   "attempts": {
@@ -768,6 +787,11 @@
       {
         "name": "omitted-field result comparison against previous implementation",
         "result": "exact equality"
+      },
+      {
+        "name": "fresh deployed product/harness and runtime publication",
+        "result": "passed; receipt verified",
+        "run": 50254331963
       }
     ],
     "source_freshness": {
@@ -780,7 +804,7 @@
       "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
       "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
-      "runtime": "new deployed verification pending; workbook/inventory prior runtime reports stale"
+      "runtime": "fresh deployed run passed and receipt verified"
     },
     "attempts": {
       "implementation": 1,
@@ -791,7 +815,22 @@
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
       "Sampled availability does not establish hydraulic performance or physical readiness"
-    ]
+    ],
+    "deployed": {
+      "execution": "github_actions",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50254331963",
+      "result": "success",
+      "harness_tests": 17,
+      "product_tests": 374,
+      "product_exit_code": 0,
+      "checked_at": "2026-12-18T08:10:38.197023+00:00",
+      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/c0dbfb6aa8d5d565122fb6b4460436150d169fb0",
+      "runtime_blob": "d530cc7fd203f1df5aacb9445bbe95aff5ddf181",
+      "receipt_bytes_verified": true,
+      "engineering_fresh": true,
+      "overall_status": "partial",
+      "remaining_gap": "Separate missing threat-intel checkpoint"
+    }
   },
   "current_run_health": {
     "assigned_open_issues": 0,
