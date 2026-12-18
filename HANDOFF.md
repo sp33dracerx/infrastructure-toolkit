@@ -1,5 +1,22 @@
 # Engineering handoff
 
+## Current continuation: inverse-flow correlation verified
+
+Declared heat/delta-T correlation is public in cooling_flow_uncertainty.py. Existing interval and independent standard behavior remains. The standard quotient has a negative covariance cross term; a nonnegative factorization avoids subtracting nearly equal variance terms. Density/cp independence requires an explicit assertion. Perfect positive correlation may cancel equal computed relative heat/temperature uncertainties at first order; no zero physical uncertainty or coverage claim follows.
+
+Acceptance completed: signed, zero, perfect and near-perfect correlations; property residuals; invalid coefficients/assertions; numeric range and uncancelled subnormal underflow; immutable inputs; old schema; real CLI success/exit2. Seven new test methods were demonstrated failing on baseline (one failure, eighteen subtest errors); implementation passed on first attempt. Local suites:419 toolkit,17 harness,74 workbook,34 inventory. Four independent Decimal60 calculations agreed within2.9e-16 m3/h for selected cases, not a global bound. Published-source whitespace was reconciled locally and14 inverse-flow tests rerun successfully. Source blob bc69e02390f55fb1a3518ec0afafeea793fcf0a3 and test blob79fdbd3da7d78eb55074bf320f54c73c15ea0f48 match checked local bytes. Hosted CI50335419434 ran419 tests successfully at3c1ebf7f35819313cbd480cd84834bf3adc114ba. Source commit01dcdb315efc13ec93787468d7e2a7999675386c; tests5bcd497eeead44291671598032a6a0da73377234. README has runnable example, equations, source ledger and limitations; CHANGELOG0.55.0 records additive change. MIT/stdlib and shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged.
+
+Provenance: NIST CUU combination guidance read; TN1297 AppendixA covariance equation retrieved through official indexed text, direct full-page retrieval unavailable. Quotient signs/factorization original derivation; sources cited without redistribution. No live measurements, data freshness, network adapter, credentials or field authorization claimed. Five owned repository heads/instructions/state/issues/latestCI inspected; assigned issues0 and latestCI successful. ERCOT and threat-intel paths untouched. Existing connector denial remains unresolved; signed-in browser publication worked. Existing commit metadata can expose account identity; no identity/history changes made.
+
+Graph: fresh heads -> primary guidance/derivation -> baseline regressions -> implementation/local checks -> public bytes/hosted419 completed. Engineering checkpoints and fresh toolkit runtime receipt are the remaining verification nodes, tracked in .agent/engineering-status.json. Workbook/inventory prior runtime receipts remain timestamped separately. Toolkit overall runtime partial for separate missing threat-intel checkpoint. Do not duplicate this feature, the Modbus validator, workbook fixes or runtime registrations.
+
+Lesson: algebraic cancellation needs explicit underflow checks and stated first-order semantics; a fresh heartbeat cannot establish fresh measurements or a new deployed run.
+
+Exact next substantive task: Extend Scepscrap/pem_envelopes.py with opt-in SHA-256 fingerprints of decoded envelope bytes and duplicate groups. Preserve default schema and existing size/wrapping limits; test equal payloads with LF/CRLF, unequal payloads, multiple blocks, opt-in conflicts and actual CLI. Use synthetic payloads only; no X.509, trust or identity-validation claim.
+
+Backlog after next task: workbook XML resource-limit audit; further covariance/physical validation only with explicit models. Existing technical backlog and other-owner state remain below.
+
+
 ## Authoritative continuation, PEM envelope rotation complete, 2026-12-18 UTC
 
 Offline PEM envelope capability published in Scepscrap. Domain implementation, exact acceptance, source/license ledger, baseline failure and34-test evidence reside in https://github.com/sp33dracerx/Scepscrap/blob/main/HANDOFF.md . Hosted CI50322300029 passed; source37162e1d9af03e173685a0145f60b35ccd97b9c5/testca1032c4bfa5d4bef588dda9072f70eebe196d82 match locally checked bytes. All34 inventory/412 toolkit/17 harness/74 workbook tests pass locally. No toolkit domain code change or other-owner path edits. Three engineering checkpoints and deployed receipts recorded separately; stale workbook/inventory executions must be refreshed. Shared pin267e7a486c53603aa1c9cbd7271f7582d213281e unchanged.
