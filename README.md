@@ -1,5 +1,21 @@
 # Infrastructure Toolkit
 
+## Sampled pump availability in water balance
+
+Each water_balance.py interval may add pump_available as a strict JSON boolean. Omission defaults true and preserves prior results/output. False sets effective pump_limit_l and served_l to zero for the entire interval; inflow, spill, storage and unmet demand still accumulate. A supplied key is echoed in that output interval; explicit true preserves numeric results and adds only this audit field. Unknown keys, numeric0/1, null and strings reject. All other bounds and private CLI0/2 behavior remain.
+
+Save as water.json and run `python water_balance.py water.json` with Python3.12+; no installation required:
+
+```json
+{"capacity_l":100,"initial_l":50,"pump_l_s":1,"intervals":[{"seconds":10,"inflow_l":60,"demand_l":30,"pump_available":false},{"seconds":20,"inflow_l":0,"demand_l":30,"pump_available":true}]}
+```
+
+Expected totals:60 L inflow,60 L demand,20 L served,40 L unmet,10 L overflow and80 L final storage. First interval serves0; the second recovers to its20 L capacity. Conservation holds per interval and cumulatively. Existing fill-spill-before-withdraw order is unchanged, so simultaneous net-flow assumptions can differ. Whole liters/seconds and declared pump_l_s retain their existing bounds; unavailable pump capacity is0 regardless of nominal rate. Tests: `python -m unittest discover -s tests -p test_water_availability.py` and full suite. Six new analytical/synthetic/actual CLI methods bring toolkit to374 tests;17 harness tests pass. Inputs remain immutable.
+
+Availability is supplied as a constant assumption for each whole interval. Split intervals externally for transitions; no inferred failure/reliability, partial duty, sensor validation, hysteresis, restart delay, head/pressure curves, network hydraulics, power or hydraulic transients are modeled. True does not establish actual flow or readiness. No pump/valve/device/network access or actuation.
+
+Primary ledger read2026-12-18UTC: [EPA EPANET2.2 status conventions](https://usepa.github.io/EPANET2.2/input_keywords.html) distinguish link status and settings; [EPA hydraulic algorithms](https://github.com/USEPA/EPANET2.2/blob/master/User_Manual/docs/12_analysis_algorithms.rst) include head-dependent pump/tank constraints. Release2.2 context; individual page publication times unknown. These are counterexamples to treating availability as guaranteed flow, not this tool schema or an EPANET compatibility claim. This original sampled capacity gate does not implement that solver. No upstream code/prose/tables copied; upstream rights retained. MIT stdlib/dependencies/pins unchanged. No credentials/API rate limits/live data or field measurements; retrieval time is not operational freshness.
+
 ## Water-balance CLI error privacy
 
 `python water_balance.py water.json` now rejects unreadable paths, malformed UTF-8/JSON, duplicate keys, excessive depth, oversized input and invalid schemas with exit2, empty stdout and exactly `error: invalid or unreadable water balance document` plus newline. Input values and paths are excluded from these errors. CLI syntax/help remain argparse behavior; simulate() retains detailed ValueError diagnostics. Valid output and fill-spill-withdraw accounting are unchanged.
