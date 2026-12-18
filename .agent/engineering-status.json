@@ -1,50 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T01:22:04.033Z",
+  "checked_at": "2026-12-18T02:16:46.443Z",
   "status": "changed_verified",
-  "inspected_revision": "a39959ec9a8fb4cf957ee62e03a72d9c6311b86f",
+  "inspected_revision": "a4d7dfe9298f3489c2a96d0529fad7d77d76a6e5",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "toolkit product",
-      "result": "passed",
-      "tests": 330
+      "name": "actual local product suite with CLI checks",
+      "tests": 336,
+      "result": "passed"
     },
     {
       "name": "shared harness",
-      "result": "passed",
-      "tests": 17
-    },
-    {
-      "name": "documented actual aggregation CLI",
-      "result": "passed",
-      "exit_code": 0
-    },
-    {
-      "name": "private invalid-input CLI cases",
-      "result": "passed",
-      "exit_code": 2
+      "tests": 17,
+      "result": "passed"
     },
     {
       "name": "published source/test blobs",
       "result": "matched tested bytes"
     },
     {
-      "name": "hosted product CI50199362013",
+      "name": "hosted CI50207706188",
       "result": "success"
-    },
-    {
-      "name": "privacy whitespace dependency license review",
-      "result": "passed; MIT stdlib; no dependency or workflow changes"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic scenarios; no live measurements",
-    "primary_sources_reviewed_at": "2026-12-18 UTC",
-    "source_publication_times": "CCS/manual unknown; Schneider installation guide rendered revision29655 edited2026-08-05",
-    "ledger": "POWER_AGGREGATE.md",
-    "measurement_time": null,
-    "upstream_data_refreshed": false
+    "kind": "offline synthetic fixtures; no live data refresh",
+    "primary_source": "README thermal-buffer source ledger, read2026-12-18 UTC",
+    "measurement_time": null
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -664,34 +647,32 @@
     }
   },
   "publication": {
-    "status": "public_verified",
-    "source_commit": "7e05690d2f9a35d45403b877c701026d2d8a1aa0",
-    "tests_commit": "e2aa6d725bf761ab505f7046c78e97c4ff4ff133",
-    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50199362013",
-    "source_blob": "9124f20e0369b567ff56bbd58aa60717ee3f1559",
-    "test_blob": "91295877718de1a0237e129d5a68156aff747d99",
-    "access": "authorized signed-in browser; connector403 known; CLI unauthenticated"
+    "status": "capability_public_verified",
+    "code_change": true,
+    "capability_commit": "c3fbc1081677c4f11574b1f33d31fc4fbb20075c",
+    "source_blob": "ee296ab9d0a909da3f2318545944f4924a368bd7",
+    "test_blob": "1a3e79916b000fa3d66c0c2d14e142e56c8f7c09",
+    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50207706188"
   },
   "unresolved_gaps": [
-    "Common reference, sinusoidal conditions, simultaneity and declared PF/direction are unverified assumptions.",
-    "No harmonic, arbitrary phase-imbalance, export or pure-reactive model; no equipment-capacity or protection validation.",
-    "Shared runtime remains partial when separate threat-intel checkpoint is missing; other owner paths untouched."
+    "Constant properties/duty and usable fraction are assertions, not validated heat-transfer or site performance.",
+    "No heat loss, phase change, stratification or equipment controls.",
+    "Separate missing threat-intel checkpoint remains with its owner."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval.",
+  "next_task": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures.",
   "task_graph": {
     "recover": "passed",
-    "primary_sources": "read; source ledger retained",
-    "acceptance": "six synthetic and real CLI methods",
+    "research": "Sandia DOE handbook equation1 read",
     "implementation": "passed",
-    "verification": "330 product,17 harness, published-byte match and hosted CI passed",
-    "publication": "public_verified",
-    "deployed": "verified330 product/17 harness; fresh engineering domain; partial solely separate missing threat-intel checkpoint",
-    "next": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval."
+    "local_verification": "336 product/17 harness; actual CLI0/2; privacy/license reviewed",
+    "publication": "remote source/test bytes match; hosted CI passed",
+    "deployed": "pending fresh runtime",
+    "next": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures."
   },
   "attempts": {
     "implementation": 1,
@@ -701,123 +682,58 @@
   "current_run": {
     "checks": [
       {
-        "name": "toolkit product",
-        "result": "passed",
-        "tests": 330
+        "name": "actual local product suite with CLI checks",
+        "tests": 336,
+        "result": "passed"
       },
       {
         "name": "shared harness",
-        "result": "passed",
-        "tests": 17
-      },
-      {
-        "name": "documented actual aggregation CLI",
-        "result": "passed",
-        "exit_code": 0
-      },
-      {
-        "name": "private invalid-input CLI cases",
-        "result": "passed",
-        "exit_code": 2
+        "tests": 17,
+        "result": "passed"
       },
       {
         "name": "published source/test blobs",
         "result": "matched tested bytes"
       },
       {
-        "name": "hosted product CI50199362013",
+        "name": "hosted CI50207706188",
         "result": "success"
-      },
-      {
-        "name": "privacy whitespace dependency license review",
-        "result": "passed; MIT stdlib; no dependency or workflow changes"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic scenarios; no live measurements",
-      "primary_sources_reviewed_at": "2026-12-18 UTC",
-      "source_publication_times": "CCS/manual unknown; Schneider installation guide rendered revision29655 edited2026-08-05",
-      "ledger": "POWER_AGGREGATE.md",
-      "measurement_time": null,
-      "upstream_data_refreshed": false
+      "kind": "offline synthetic fixtures; no live data refresh",
+      "primary_source": "README thermal-buffer source ledger, read2026-12-18 UTC",
+      "measurement_time": null
     },
     "publication": {
-      "status": "public_verified",
-      "source_commit": "7e05690d2f9a35d45403b877c701026d2d8a1aa0",
-      "tests_commit": "e2aa6d725bf761ab505f7046c78e97c4ff4ff133",
-      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50199362013",
-      "source_blob": "9124f20e0369b567ff56bbd58aa60717ee3f1559",
-      "test_blob": "91295877718de1a0237e129d5a68156aff747d99",
-      "access": "authorized signed-in browser; connector403 known; CLI unauthenticated",
-      "final_checkpoint": "Fresh runtime evidence recorded after byte-verified publication; this metadata update does not claim another runtime execution."
+      "status": "capability_public_verified",
+      "code_change": true,
+      "capability_commit": "c3fbc1081677c4f11574b1f33d31fc4fbb20075c",
+      "source_blob": "ee296ab9d0a909da3f2318545944f4924a368bd7",
+      "test_blob": "1a3e79916b000fa3d66c0c2d14e142e56c8f7c09",
+      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50207706188"
     },
     "attempts": {
-      "absent_module_regression": "failed before implementation as expected",
       "implementation": 1,
-      "repairs": 0,
-      "verification_corrections": [
-        "Added published direct-run unittest entry point locally before rechecking exact bytes.",
-        "Wrong-directory discovery corrected to repository root.",
-        "CI lookup corrected to commit_sha and explicit push event."
-      ]
+      "repairs": 0
     },
     "unresolved_gaps": [
-      "Common reference, sinusoidal conditions, simultaneity and declared PF/direction are unverified assumptions.",
-      "No harmonic, arbitrary phase-imbalance, export or pure-reactive model; no equipment-capacity or protection validation.",
-      "Shared runtime remains partial when separate threat-intel checkpoint is missing; other owner paths untouched."
+      "Constant properties/duty and usable fraction are assertions, not validated heat-transfer or site performance.",
+      "No heat loss, phase change, stratification or equipment controls.",
+      "Separate missing threat-intel checkpoint remains with its owner."
     ],
-    "next_task": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval.",
+    "next_task": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures.",
     "deployed": {
-      "status": "product passed; runtime overall partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50200192428",
-      "runtime_checked_at": "2026-12-18T01:20:06.673612+00:00",
-      "inspected_revision": "d85943094e86c53ae44db3f96bc59f7516265b32",
-      "product_tests": 330,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_domain": {
-        "fresh": true,
-        "status": "changed_verified",
-        "age_seconds": 68.127612
-      },
-      "verified_publication": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/950b434cb73ba1231f24439b836900534d45d466",
-      "runtime_blob": "e9418df69e4af743841e16de4e569f6040f81b38",
-      "receipt": "exact-commit GET bytes matched current runtime file; workflow log confirmed VERIFIED_PUBLICATION",
-      "source_data_refreshed": false
+      "status": "awaiting fresh assigned runtime; prior executions not claimed as new"
     }
   },
   "current_run_health": {
-    "owned_heads_inspected": {
-      "toolkit": "a39959ec9a8fb4cf957ee62e03a72d9c6311b86f",
-      "excel_copy": "ae8d39f2579b27458846eab94d80ea75ffafc468",
-      "certificate_inventory": "96978cf8a73fb60498ea33398a7f6ca66c0977e3",
-      "ercot_mcp": "0d0ac48dba5acce115dbcb0b2aecdfbfe9928065",
-      "ercot_queue": "67d6607d6ab916d464fc1f5b570e9d15a4237113"
-    },
-    "initial_latest_ci": "success in all five; no open owned issues returned",
-    "other_products": {
-      "excel_copy": 74,
-      "certificate_inventory": 27
-    },
-    "other_owner_paths": "untouched",
+    "product_tests": 336,
+    "local_checks": "passed",
+    "latest_inspected_ci": "success",
+    "owned_non_archived": true,
+    "open_issues_returned": 0,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "deployed": {
-      "status": "product passed; runtime overall partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50200192428",
-      "runtime_checked_at": "2026-12-18T01:20:06.673612+00:00",
-      "inspected_revision": "d85943094e86c53ae44db3f96bc59f7516265b32",
-      "product_tests": 330,
-      "harness_tests": 17,
-      "product_exit_code": 0,
-      "engineering_domain": {
-        "fresh": true,
-        "status": "changed_verified",
-        "age_seconds": 68.127612
-      },
-      "verified_publication": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/950b434cb73ba1231f24439b836900534d45d466",
-      "runtime_blob": "e9418df69e4af743841e16de4e569f6040f81b38",
-      "receipt": "exact-commit GET bytes matched current runtime file; workflow log confirmed VERIFIED_PUBLICATION",
-      "source_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
