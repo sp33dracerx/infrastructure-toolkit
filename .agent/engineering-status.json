@@ -1,23 +1,50 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T00:08:02.594Z",
-  "status": "checked_no_change",
-  "inspected_revision": "08679c7f0fb9a234de5ce57333615a520af29a7d",
+  "checked_at": "2026-12-18T01:18:58.546Z",
+  "status": "changed_verified",
+  "inspected_revision": "a39959ec9a8fb4cf957ee62e03a72d9c6311b86f",
   "execution": "scheduled_engineering",
-  "checks": {
-    "product_tests": 293,
-    "harness_tests": 17,
-    "actual_cli": "0/2 passed in tests",
-    "baseline": "six methods: one failure/four errors before implementation",
-    "review": "original MIT stdlib; narrow diff, privacy, secret-pattern and licensing reviewed",
-    "workbook": "64 passed in isolated existing environment; blank default environment lacked dependencies"
-  },
+  "checks": [
+    {
+      "name": "toolkit product",
+      "result": "passed",
+      "tests": 330
+    },
+    {
+      "name": "shared harness",
+      "result": "passed",
+      "tests": 17
+    },
+    {
+      "name": "documented actual aggregation CLI",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "name": "private invalid-input CLI cases",
+      "result": "passed",
+      "exit_code": 2
+    },
+    {
+      "name": "published source/test blobs",
+      "result": "matched tested bytes"
+    },
+    {
+      "name": "hosted product CI50199362013",
+      "result": "success"
+    },
+    {
+      "name": "privacy whitespace dependency license review",
+      "result": "passed; MIT stdlib; no dependency or workflow changes"
+    }
+  ],
   "source_freshness": {
-    "measurement": null,
-    "publication": null,
-    "upstream_fetch": null,
-    "sources_read_date_utc": "2026-12-17",
-    "scope": "Public service process documentation read for local-policy context; no upstream measurements or data refresh. Exact source-fetch timestamp not recorded."
+    "kind": "offline synthetic scenarios; no live measurements",
+    "primary_sources_reviewed_at": "2026-12-18 UTC",
+    "source_publication_times": "CCS/manual unknown; Schneider installation guide rendered revision29655 edited2026-08-05",
+    "ledger": "POWER_AGGREGATE.md",
+    "measurement_time": null,
+    "upstream_data_refreshed": false
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -637,32 +664,34 @@
     }
   },
   "publication": {
-    "status": "verified_public",
-    "scope": "Source/test exact public hashes match locally tested bytes; hosted293 CI50085502397 and deployed293 runtime50086860887 passed; runtime publication receipt and fresh engineering domain inspected. README/CHANGELOG0.37.0/HANDOFF public."
+    "status": "public_verified",
+    "source_commit": "7e05690d2f9a35d45403b877c701026d2d8a1aa0",
+    "tests_commit": "e2aa6d725bf761ab505f7046c78e97c4ff4ff133",
+    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50199362013",
+    "source_blob": "9124f20e0369b567ff56bbd58aa60717ee3f1559",
+    "test_blob": "91295877718de1a0237e129d5a68156aff747d99",
+    "access": "authorized signed-in browser; connector403 known; CLI unauthenticated"
   },
   "unresolved_gaps": [
-    "Separate missing threat-intel checkpoint remains owner scope.",
-    "Elapsed state residency does not verify labor, SLA compliance, clock accuracy or repair."
+    "Common reference, sinusoidal conditions, simultaneity and declared PF/direction are unverified assumptions.",
+    "No harmonic, arbitrary phase-imbalance, export or pure-reactive model; no equipment-capacity or protection validation.",
+    "Shared runtime remains partial when separate threat-intel checkpoint is missing; other owner paths untouched."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
+  "next_task": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval.",
   "task_graph": {
-    "completed": [
-      "fresh_owned_health",
-      "primary_sources_counterevidence",
-      "bounded_contract",
-      "baseline_failure",
-      "324_17_69_22_CLI",
-      "privacy_license_review",
-      "public_hashes_hosted324",
-      "documentation_handoff",
-      "deployed324_and_three_runtime_receipts_verified"
-    ],
-    "next": "inventory_query_policy"
+    "recover": "passed",
+    "primary_sources": "read; source ledger retained",
+    "acceptance": "six synthetic and real CLI methods",
+    "implementation": "passed",
+    "verification": "330 product,17 harness, published-byte match and hosted CI passed",
+    "publication": "public_verified",
+    "deployed": "pending fresh runtime",
+    "next": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval."
   },
   "attempts": {
     "implementation": 1,
@@ -671,71 +700,91 @@
   },
   "current_run": {
     "checks": [
-      "Fresh five owned heads/instructions/state/runtime/latestCI inspected; no open issues returned",
-      "324 toolkit including6 new analytical/synthetic/actual CLI methods passed",
-      "17 harness/69 isolated workbook/22 inventory tests passed",
-      "Actual CLI80kW PF0.8 lagging gives100kVA and+60kvar",
-      "Published source/test hashes match checked bytes; hosted324 CI50169889285 passed",
-      "Original MIT/std lib, narrow whitespace/privacy/credential-pattern/license review passed",
-      "Fresh deployed324 product/17 harness passed; actual receipt and public report bytes verified at exact commit"
+      {
+        "name": "toolkit product",
+        "result": "passed",
+        "tests": 330
+      },
+      {
+        "name": "shared harness",
+        "result": "passed",
+        "tests": 17
+      },
+      {
+        "name": "documented actual aggregation CLI",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "private invalid-input CLI cases",
+        "result": "passed",
+        "exit_code": 2
+      },
+      {
+        "name": "published source/test blobs",
+        "result": "matched tested bytes"
+      },
+      {
+        "name": "hosted product CI50199362013",
+        "result": "success"
+      },
+      {
+        "name": "privacy whitespace dependency license review",
+        "result": "passed; MIT stdlib; no dependency or workflow changes"
+      }
     ],
     "source_freshness": {
-      "sources": [
-        "https://www.productinfo.schneider-electric.com/pm2200/5afc2b5546e0fb00011e5e9d/PM2200%20series%20User%20Manual/English/NHA2778902-12.pdf#page=88",
-        "https://stacks.cdc.gov/view/cdc/10775/cdc_10775_DS1.pdf#page=22"
-      ],
-      "read_date_utc": "2026-12-17",
-      "upstream_measurements": null,
-      "scope": "Primary sinusoidal/sign-convention references, actual PDF cover identity checked; no domain-data refresh"
+      "kind": "offline synthetic scenarios; no live measurements",
+      "primary_sources_reviewed_at": "2026-12-18 UTC",
+      "source_publication_times": "CCS/manual unknown; Schneider installation guide rendered revision29655 edited2026-08-05",
+      "ledger": "POWER_AGGREGATE.md",
+      "measurement_time": null,
+      "upstream_data_refreshed": false
     },
     "publication": {
-      "status": "verified_public",
-      "commit": "12995d30421c3e59c23845980416901ef6590e14",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50169889285",
-      "source_blob": "2e526f7854f6f25675c54a88adb688a22635580e",
-      "test_blob": "a09299f67aeaf275c7bc976a8c099c3a93d424ca"
+      "status": "public_verified",
+      "source_commit": "7e05690d2f9a35d45403b877c701026d2d8a1aa0",
+      "tests_commit": "e2aa6d725bf761ab505f7046c78e97c4ff4ff133",
+      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50199362013",
+      "source_blob": "9124f20e0369b567ff56bbd58aa60717ee3f1559",
+      "test_blob": "91295877718de1a0237e129d5a68156aff747d99",
+      "access": "authorized signed-in browser; connector403 known; CLI unauthenticated"
     },
     "attempts": {
-      "baseline": "Wrong-root loader setup corrected; missing-module baseline failed",
+      "absent_module_regression": "failed before implementation as expected",
       "implementation": 1,
-      "repair": 0,
-      "connector": "403 once/no retry",
-      "browser": "published"
+      "repairs": 0,
+      "verification_corrections": [
+        "Added published direct-run unittest entry point locally before rechecking exact bytes.",
+        "Wrong-directory discovery corrected to repository root.",
+        "CI lookup corrected to commit_sha and explicit push event."
+      ]
     },
     "unresolved_gaps": [
-      "Separate missing threat-intel checkpoint remains owner scope",
-      "No measured waveform/true-PF/harmonic or physical verification"
+      "Common reference, sinusoidal conditions, simultaneity and declared PF/direction are unverified assumptions.",
+      "No harmonic, arbitrary phase-imbalance, export or pure-reactive model; no equipment-capacity or protection validation.",
+      "Shared runtime remains partial when separate threat-intel checkpoint is missing; other owner paths untouched."
     ],
-    "next_task": "Rotate to Scepscrap: add an opt-in reject-query candidate URL policy while preserving default allow behavior. Count query_disallowed rejections, treat an explicit empty query delimiter consistently before normalization, and cover relative/absolute URLs, fragments, duplicates, synthetic fixtures and actual CLI. No fetching, certificate content/trust or URL-secrecy guarantee.",
+    "next_task": "Implement an offline sensible thermal-buffer energy/runtime calculator with explicit usable fluid volume, density, heat capacity, temperature window and thermal duty. Verify primary thermodynamics sources and synthetic analytical/CLI cases; exclude phase change, heat loss, stratification, pressure and equipment approval.",
     "deployed": {
-      "run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50170522879",
-      "publication_commit": "7853658812746f93e094cca3985fba5a887aeba7",
-      "runtime_blob": "09e885f711a7bf6d7be101294b6e4340a60fb6dd",
-      "checked_at": "2026-12-17T22:14:25.999875+00:00",
-      "inspected_revision": "931c92c2f9ed9c4aeee961e2f52fa18f8a39030d",
-      "product_tests": 324,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint",
-      "receipt": "Observed actual repository VERIFIED_PUBLICATION and matching public blob at exact publication commit"
+      "status": "pending fresh toolkit runtime; prior report is separate execution",
+      "previous_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50184925514"
     }
   },
   "current_run_health": {
-    "checks": [
-      "Fresh owned head/instructions/state/latestCI/runtime inspected; no open issue returned",
-      "324 toolkit/17 harness tests passed",
-      "Prior23:38 product runtime report inspected; partial solely separate missing threat-intel checkpoint",
-      "Workbook Boolean literal check published with74 passing tests; handoff in excel-copy/HANDOFF.md"
-    ],
-    "source_freshness": "Offline synthetic tests only; no domain data refresh",
-    "publication": "Engineering heartbeat only; toolkit source unchanged",
-    "unresolved_gaps": [
-      "Separate missing threat-intel checkpoint remains owner scope"
-    ],
-    "next_task": "Recover toolkit power-triangle contracts and implement bounded offline common-reference sinusoidal load aggregation if absent. Sum signed P/Q rather than scalar kVA, report aggregate apparent power/PF with explicit zero-state handling and shared-bus assumptions. Add cancellation/leading-lagging/units/actual CLI tests and primary sources; no harmonic, imbalance, site-capacity or dispatch claim.",
-    "blockers": [
-      "Connector403; authorized browser publishing works"
-    ]
+    "owned_heads_inspected": {
+      "toolkit": "a39959ec9a8fb4cf957ee62e03a72d9c6311b86f",
+      "excel_copy": "ae8d39f2579b27458846eab94d80ea75ffafc468",
+      "certificate_inventory": "96978cf8a73fb60498ea33398a7f6ca66c0977e3",
+      "ercot_mcp": "0d0ac48dba5acce115dbcb0b2aecdfbfe9928065",
+      "ercot_queue": "67d6607d6ab916d464fc1f5b570e9d15a4237113"
+    },
+    "initial_latest_ci": "success in all five; no open owned issues returned",
+    "other_products": {
+      "excel_copy": 74,
+      "certificate_inventory": 27
+    },
+    "other_owner_paths": "untouched",
+    "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e"
   }
 }
