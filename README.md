@@ -1,5 +1,25 @@
 # Infrastructure Toolkit
 
+## Offline voltage imbalance metric
+
+Python3.12+, no dependency installation. Save this synthetic volts.json and run `python voltage_imbalance.py volts.json`:
+
+```json
+{"v_ab_v":462,"v_bc_v":463,"v_ca_v":455}
+```
+
+Inputs are three positive finite line-to-line RMS magnitudes in volts, declared for the same operating condition. Exact keys only; zero, negatives, booleans, strings, null and nonfinite values reject. Output reports average_v, max_deviation_v and max_deviation_percent with input audit values and verification flags false. Example: average460 V, maximum deviation5 V, about1.08695652173913 percent. Balanced480/480/480 returns0 percent.
+
+The arithmetic metric is100 times maximum absolute deviation from the arithmetic average, divided by that average. Implementation normalizes to the largest input before summing to avoid overflow with large balanced inputs, then rescales voltage outputs. Extreme ratios that underflow to zero or nonrepresentable results reject; binary floating estimates have no certified uncertainty/rounding bounds.
+
+This does not calculate negative-sequence/positive-sequence voltage ratio, phase sequence, angles, harmonic distortion, current imbalance, motor temperature/efficiency or derating. It does not validate physical consistency, simultaneous sampling, instrument accuracy, RMS method or actual operating conditions. Zero-voltage/phase-loss cases are outside this positive-input calculator. No thresholds, pass/fail verdict, motor suitability, code compliance, relay/drive settings or field-measurement instructions. No network/equipment access, dispatch or writes.
+
+CLI reads local UTF-8 JSON up to4MiB, rejects duplicate keys and deep/malformed input, leaves its source immutable and prints sorted JSON on success0. Input/file/schema/numerical errors exit2 with empty stdout and fixed `error: invalid or unreadable voltage imbalance document` plus newline. Argparse syntax/help handling remains standard. calculate(document) retains detailed ValueError API diagnostics. The byte bound is not a hostile-input resource sandbox.
+
+Run `python -m unittest discover -s tests -p test_voltage_imbalance.py` or the full suite. Six new analytical/synthetic/actual CLI methods verify balanced and reference cases, asymmetric deviation, permutation/scale invariance, immutable inputs, schema/numerical rejection and large finite values.380 product/17 harness tests pass. Independent60-digit Decimal comparisons for three analytical inputs differ by at most6.4e-15 percentage points; this selected check is not a general error bound.
+
+Primary ledger read2026-12-18UTC: [DOE Motor Systems Tip Sheet7, Eliminate Voltage Unbalance](https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf), document footer November2012. Formula/example context only; its reference to MG-1-2011 is not a claim about current standards or warranties. No paid standard, upstream prose, tables or figures reproduced. Original implementation/tests use existing MIT project license and existing stdlib/shared helpers. No dependencies/pins/permissions changed, credentials/API rate limits/live data or field measurements used. Retrieval time is not measurement freshness.
+
 ## Sampled pump availability in water balance
 
 Each water_balance.py interval may add pump_available as a strict JSON boolean. Omission defaults true and preserves prior results/output. False sets effective pump_limit_l and served_l to zero for the entire interval; inflow, spill, storage and unmet demand still accumulate. A supplied key is echoed in that output interval; explicit true preserves numeric results and adds only this audit field. Unknown keys, numeric0/1, null and strings reject. All other bounds and private CLI0/2 behavior remain.
