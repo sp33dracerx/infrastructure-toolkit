@@ -1,5 +1,9 @@
 # Infrastructure Toolkit
 
+## Mining CLI input validation
+
+The existing mining comparison CLI now enforces a4MiB UTF-8 input bound, rejects duplicate JSON keys at every nesting level and returns fixed private error text. Valid financed/unfinanced JSON output and calculation semantics remain unchanged. See [MINING_COMPARE.md](MINING_COMPARE.md) for exact boundaries, exit codes, API behavior and limitations. No added dependencies, permissions or financial features.
+
 ## Optional equipment financing for mining scenarios
 
 `mining_compare.compare` and the existing CLI now accept optional fixed-rate end-period equipment financing. The buying path receives the same owner down payment and recurring budgets; mining pays scheduled debt service, and terminal equity deducts remaining debt. Unfinanced results remain unchanged. See [MINING_COMPARE.md](MINING_COMPARE.md) for the runnable synthetic example, per-period rate/timing contract, primary sources and exclusions. Original MIT/stdlib; no added dependencies or transactions.
