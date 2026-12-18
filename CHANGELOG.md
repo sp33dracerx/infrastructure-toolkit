@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.55.0
+
+- Add declared heat/delta-T correlation to inverse-flow standard uncertainty with explicit independent property assertions and quotient sensitivity signs.
+- Preserve existing independent/interval behavior; add seven synthetic regression methods and actual CLI checks covering cancellation, conflicts and numerical range.
+
+
 ## 0.54.0
 
 - Add explicit optional flow/delta-T correlation to standard cooling uncertainty with independent-property assertion, strict coefficient bounds and nonnegative factorized propagation.
