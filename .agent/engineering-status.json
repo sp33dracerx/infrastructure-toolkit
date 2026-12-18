@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T07:16:50.438Z",
+  "checked_at": "2026-12-18T08:09:10.718Z",
   "status": "changed_verified",
-  "inspected_revision": "8630909edd7bda3991ff67ded792dbeb392c4f6e",
+  "inspected_revision": "5ecf98b2b5d3dd7446a52706aec413ce9951932f",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite with six new actual CLI methods",
-      "tests": 368,
-      "result": "passed; before repair15 assertions failed"
+      "name": "local product suite with six new availability methods and actual CLI0/2",
+      "tests": 374,
+      "result": "passed"
     },
     {
       "name": "shared harness",
@@ -17,21 +17,21 @@
     },
     {
       "name": "published source/test bytes",
-      "result": "match f4756991149d9a306c1b802ccebf0ba57db47a98/224a740a3e1a731d29ac0c70a658dad2890eed6d"
+      "result": "matched bfcf0099e3d914313839232ff0bff9959c871af2/26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c"
     },
     {
-      "name": "hosted CI50246072152",
+      "name": "hosted CI50253772830",
       "result": "success"
     },
     {
-      "name": "valid output and source immutability; CLI0/2 and exact byte boundary",
-      "result": "passed"
+      "name": "omitted-field result comparison against previous implementation",
+      "result": "exact equality"
     }
   ],
   "source_freshness": {
-    "kind": "local diagnostic repair; synthetic fixtures, no live source/measurement refresh",
-    "measurement_time": null,
-    "primary_source": "existing module and JSON helper inspection; prior source ledger unchanged"
+    "kind": "offline synthetic sampled-availability assumptions; no field measurements or live-data refresh",
+    "primary_source": "EPA EPANET2.2 status/analysis manual read2026-12-18UTC, publication times unknown; README ledger",
+    "measurement_time": null
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -698,51 +698,59 @@
         "overall_status": "partial",
         "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
       }
+    },
+    "pump_availability": {
+      "source_blob": "bfcf0099e3d914313839232ff0bff9959c871af2",
+      "test_blob": "26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830"
     }
   },
   "publication": {
     "status": "published_verified",
-    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b6ab083a86ceed8c35ae93462c4ec2a856219410",
-    "test_commit": "9a6bdb6fe567dc8580036cda747fcd0af04aae0e",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152",
-    "runtime": "deployed50246620430 passed; receipt exact bytes verified"
+    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
+    "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
+    "runtime": "new deployed verification pending; workbook/inventory prior runtime reports stale"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint remains other-owner scope",
-    "Byte limit is not a hostile-input resource sandbox; water accounting is not physical validation"
+    "Sampled availability does not establish hydraulic performance or physical readiness"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars.",
     "Cash-paid loan fees change matched initial owner capital without changing amortization; do not subtract them again at terminal.",
-    "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics."
+    "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics.",
+    "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved."
   ],
-  "next_task": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation.",
+  "next_task": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation.",
   "task_graph": {
     "completed": [
-      "fresh five owned heads/instructions/issues/CI/state",
-      "six failing regressions",
-      "two-line diagnostic repair",
-      "368 product/17 harness/74 workbook/27 inventory",
-      "diff/license/privacy review",
-      "public source/test exact hashes and successful CI",
-      "deployed17/368 and fresh engineering domain; exact receipt bytes"
+      "fresh five owned heads/instructions/issues/latestCI/state",
+      "primary EPA status/hydraulic counterexamples",
+      "failing synthetic baseline",
+      "optional strict availability capacity gate",
+      "374 product/17 harness/74 workbook/27 inventory",
+      "compatibility/diff/privacy/license review",
+      "remote bytes and hostedCI"
     ],
-    "pending": [],
-    "next": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation."
+    "pending": [
+      "fresh deployed reports in assigned repositories"
+    ],
+    "next": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation."
   },
   "attempts": {
     "implementation": 1,
     "repairs": 0,
-    "baseline_failed_assertions": 15
+    "baseline": "six methods:four errors/one failure against old implementation"
   },
   "current_run": {
     "checks": [
       {
-        "name": "local product suite with six new actual CLI methods",
-        "tests": 368,
-        "result": "passed; before repair15 assertions failed"
+        "name": "local product suite with six new availability methods and actual CLI0/2",
+        "tests": 374,
+        "result": "passed"
       },
       {
         "name": "shared harness",
@@ -751,69 +759,45 @@
       },
       {
         "name": "published source/test bytes",
-        "result": "match f4756991149d9a306c1b802ccebf0ba57db47a98/224a740a3e1a731d29ac0c70a658dad2890eed6d"
+        "result": "matched bfcf0099e3d914313839232ff0bff9959c871af2/26a9ea59a0299194e70f8dbb6d3b702eb11b9b9c"
       },
       {
-        "name": "hosted CI50246072152",
+        "name": "hosted CI50253772830",
         "result": "success"
       },
       {
-        "name": "valid output and source immutability; CLI0/2 and exact byte boundary",
-        "result": "passed"
-      },
-      {
-        "name": "independent simulate/_integer AST comparison against inspected source",
-        "result": "unchanged"
+        "name": "omitted-field result comparison against previous implementation",
+        "result": "exact equality"
       }
     ],
     "source_freshness": {
-      "kind": "local diagnostic repair; synthetic fixtures, no live source/measurement refresh",
-      "measurement_time": null,
-      "primary_source": "existing module and JSON helper inspection; prior source ledger unchanged"
+      "kind": "offline synthetic sampled-availability assumptions; no field measurements or live-data refresh",
+      "primary_source": "EPA EPANET2.2 status/analysis manual read2026-12-18UTC, publication times unknown; README ledger",
+      "measurement_time": null
     },
     "publication": {
       "status": "published_verified",
-      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/b6ab083a86ceed8c35ae93462c4ec2a856219410",
-      "test_commit": "9a6bdb6fe567dc8580036cda747fcd0af04aae0e",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246072152",
-      "runtime": "deployed50246620430 passed; receipt exact bytes verified"
+      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/4c5c0eed6b69442459c89b62ba2940aeda40716d",
+      "test_commit": "5882ace1aea277c699b796efd8ba415b2d433a5c",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50253772830",
+      "runtime": "new deployed verification pending; workbook/inventory prior runtime reports stale"
     },
     "attempts": {
       "implementation": 1,
       "repairs": 0,
-      "baseline_failed_assertions": 15
+      "baseline": "six methods:four errors/one failure against old implementation"
     },
-    "next_task": "Extend existing water_balance simulator with optional per-interval pump_available boolean defaulting true. Unavailable intervals serve zero while inflow/spill/storage accounting continues. Preserve omitted-field results, enforce exact optional schema, add analytical conservation and actual CLI tests, document sampled availability assumptions and no equipment actuation.",
+    "next_task": "Implement an offline three-phase voltage-imbalance calculator from three declared line-to-line RMS voltages: percent maximum absolute deviation from their average, explicit units and strict finite validation. Verify the definition against official primary motor guidance before implementation, add analytical and actual CLI tests, distinguish this metric from negative-sequence unbalance, and make no motor/relay setting or code-compliance recommendation.",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint remains other-owner scope",
-      "Byte limit is not a hostile-input resource sandbox; water accounting is not physical validation"
-    ],
-    "deployed": {
-      "execution": "github_actions",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50246620430",
-      "result": "success",
-      "harness_tests": 17,
-      "product_tests": 368,
-      "product_exit_code": 0,
-      "checked_at": "2026-12-18T07:15:52.137676+00:00",
-      "inspected_revision": "09492db353baa01862ea54d44130fd127e57496b",
-      "publication_receipt": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/3e4d9a2b6b56e095393971983065893d70550b74",
-      "runtime_blob": "6494044d0bcb2d3c7627e9be703d551416090f2b",
-      "receipt_bytes_verified": true,
-      "engineering": {
-        "fresh": true,
-        "status": "changed_verified",
-        "age_seconds": 116.799676
-      },
-      "overall_status": "partial",
-      "remaining_gap": "Separate missing threat-intel checkpoint; owner paths untouched"
-    }
+      "Sampled availability does not establish hydraulic performance or physical readiness"
+    ]
   },
   "current_run_health": {
     "assigned_open_issues": 0,
     "ercot_mcp_open_issues": 1,
-    "latest_ci": "five inspected latest success",
-    "owner_paths": "ERCOT and threat-intel untouched",
+    "latest_ci": "five latest inspected success",
+    "other_owner_paths": "untouched",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "workbook_local_tests": 74,
     "inventory_local_tests": 27
