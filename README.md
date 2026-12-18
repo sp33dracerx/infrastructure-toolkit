@@ -1,5 +1,19 @@
 # Infrastructure Toolkit
 
+## Water-balance CLI error privacy
+
+`python water_balance.py water.json` now rejects unreadable paths, malformed UTF-8/JSON, duplicate keys, excessive depth, oversized input and invalid schemas with exit2, empty stdout and exactly `error: invalid or unreadable water balance document` plus newline. Input values and paths are excluded from these errors. CLI syntax/help remain argparse behavior; simulate() retains detailed ValueError diagnostics. Valid output and fill-spill-withdraw accounting are unchanged.
+
+Runnable synthetic water.json:
+
+```json
+{"capacity_l":100,"initial_l":50,"pump_l_s":1,"intervals":[{"seconds":10,"inflow_l":60,"demand_l":30}]}
+```
+
+Run `python water_balance.py water.json` and `python -m unittest discover -s tests -p test_water_cli_input.py`. Expected:10 L overflow,10 L served,20 L unmet and90 L remaining. All inputs are whole liters/seconds with existing schema bounds. Input files remain immutable; the CLI creates no output file. The existing4MiB read bound accepts valid JSON padded to4194304 bytes and rejects4194305. This is not a hostile-input resource sandbox or equipment validation. No pump/valve/network access.
+
+Six new real-subprocess methods verify exact valid output, source immutability, nested/escaped duplicate keys, invalid UTF-8/JSON/depth/schema/numbers, byte boundary and missing/directory paths. This local diagnostic repair uses the existing module/shared JSON helpers under MIT; no formula/protocol/API changes, new dependencies or external research were required. Prior technical source ledgers and pins remain unchanged; no new source-data or measurement freshness claimed.
+
 ## Optional upfront loan fee
 
 Mining comparison accepts an optional cash-paid upfront_fee_usd inside financing. Both paths receive the same down-payment-plus-fee owner capital; the fee does not change the loan schedule. Synthetic tests reconcile its cost separately from interest. See [MINING_COMPARE.md](MINING_COMPARE.md) for the runnable example, explicit assumptions and primary sources. No APR, lending offer or live transaction.
