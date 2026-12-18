@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T13:17:59.640Z",
+  "checked_at": "2026-12-18T14:12:26.324Z",
   "status": "changed_verified",
-  "inspected_revision": "cebe64d0a7efbd36ccada509b2943ea187901b36",
+  "inspected_revision": "e0e520f19815d4dfb5153f1bf29a7e7dc3effd69",
   "execution": "scheduled_engineering",
   "checks": [
     {
       "name": "local product suite",
-      "tests": 405,
+      "tests": 412,
       "result": "passed"
     },
     {
-      "name": "owned head instructions open issues latestCI",
-      "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
+      "name": "owned heads instructions state issues latestCI",
+      "result": "owned/nonarchived; assigned issues0; latestCI success"
     },
     {
       "name": "shared harness",
@@ -20,30 +20,23 @@
       "result": "passed"
     },
     {
-      "name": "hostedCI50302842123 actual discovered count",
-      "tests": 405,
+      "name": "hostedCI50312389118 discovered count",
+      "tests": 412,
       "result": "passed"
     },
     {
-      "name": "public source/discovered test bytes",
-      "result": "matched f9c428ff70a9d69f68028cfb3f68e47a617d45bd/d9987882d94e75de9b0395f9b8c28df08f462a85"
+      "name": "public source/test bytes",
+      "result": "matched6dd511f2381df0b54416344f45e177193e67c025/89c12d6e042dd13ab4b2aecc87069de226a7f90d"
     },
     {
-      "name": "three60-digit Decimal cases",
-      "result": "differences below4.8e-15m; selected checks not global bound"
-    },
-    {
-      "name": "deployed product/harness and exact-commit runtime receipt",
-      "result": "passed",
-      "product_tests": 405,
-      "harness_tests": 17,
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50303234117"
+      "name": "four60-digit Decimal cases",
+      "result": "differences below7.2e-15kW; selected checks not global bound"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic; no live measurements/adapters",
+    "kind": "offline synthetic; no live data or measurements",
     "measurement_time": null,
-    "review": "2026-12-18UTC EPA EPANET2.2 chapters3/12; README ledger"
+    "source_review": "2026-12-18UTC NIST TN1297 AppendixA and Combining uncertainty components; docs ledger"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -845,32 +838,24 @@
         "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
         "exact_commit_bytes_verified": true
       }
+    },
+    "cooling_correlation": {
+      "source_blob": "6dd511f2381df0b54416344f45e177193e67c025",
+      "test_blob": "89c12d6e042dd13ab4b2aecc87069de226a7f90d",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": {
-      "run": 50303234117,
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50303234117",
-      "result": "success",
-      "product_tests": 405,
-      "harness_tests": 17,
-      "publication_commit": "7169025fd84a562195374bd42b76c70277eb84f3",
-      "runtime_blob": "e67636e65f59f0bf4c1652cb2be06f0252711fa7",
-      "checked_at": "2026-12-18T13:17:27.331885+00:00",
-      "engineering_fresh": true,
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "exact_commit_bytes_verified": true
-    },
+    "runtime": "new deployed toolkit receipt pending",
     "prior_runtime": null,
-    "source_commit": "593f78702bc8f811841464889c62b435350a82c9",
-    "test_commit": "1e936ce25452e3c3d3f8a165de4ccef9311cf21a",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50302842123"
+    "source_commit": "a70851b7883ad95be969dd2b9337495ad7b0a74a",
+    "test_commit": "cbfd6332fd9047824cae5f679cdccd0641ee62ba",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
-    "Declared topology/factors/regime and physical applicability unverified"
+    "Restricted asserted covariance only; no measurement/correlation/nonlinear/coverage validation"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -883,35 +868,37 @@
     "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque.",
     "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance.",
     "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis.",
-    "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage."
+    "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage.",
+    "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty."
   ],
-  "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
+  "next_task": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access.",
   "task_graph": {
     "completed": [
       "fresh owned heads/instructions/state/issues/CI",
-      "primary conservation/K basis where applicable",
+      "primary covariance guidance where changed",
       "local product checks",
-      "public bytes and hosted discovery where changed",
-      "deployed405 product/17 harness with exact-commit publication receipt"
+      "public bytes and hosted discovered412 where changed"
     ],
-    "pending": [],
-    "next": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim."
+    "pending": [
+      "new deployed toolkit receipt"
+    ],
+    "next": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access."
   },
   "attempts": {
     "implementation": 1,
     "product_repairs": 0,
-    "publication_path_correction": 1
+    "publication_corrections": 0
   },
   "current_run": {
     "checks": [
       {
         "name": "local product suite",
-        "tests": 405,
+        "tests": 412,
         "result": "passed"
       },
       {
-        "name": "owned head instructions open issues latestCI",
-        "result": "owned/nonarchived; assigned issues0; inspected latestCI success"
+        "name": "owned heads instructions state issues latestCI",
+        "result": "owned/nonarchived; assigned issues0; latestCI success"
       },
       {
         "name": "shared harness",
@@ -919,61 +906,41 @@
         "result": "passed"
       },
       {
-        "name": "hostedCI50302842123 actual discovered count",
-        "tests": 405,
+        "name": "hostedCI50312389118 discovered count",
+        "tests": 412,
         "result": "passed"
       },
       {
-        "name": "public source/discovered test bytes",
-        "result": "matched f9c428ff70a9d69f68028cfb3f68e47a617d45bd/d9987882d94e75de9b0395f9b8c28df08f462a85"
+        "name": "public source/test bytes",
+        "result": "matched6dd511f2381df0b54416344f45e177193e67c025/89c12d6e042dd13ab4b2aecc87069de226a7f90d"
       },
       {
-        "name": "three60-digit Decimal cases",
-        "result": "differences below4.8e-15m; selected checks not global bound"
-      },
-      {
-        "name": "deployed product/harness and exact-commit runtime receipt",
-        "result": "passed",
-        "product_tests": 405,
-        "harness_tests": 17,
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50303234117"
+        "name": "four60-digit Decimal cases",
+        "result": "differences below7.2e-15kW; selected checks not global bound"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic; no live measurements/adapters",
+      "kind": "offline synthetic; no live data or measurements",
       "measurement_time": null,
-      "review": "2026-12-18UTC EPA EPANET2.2 chapters3/12; README ledger"
+      "source_review": "2026-12-18UTC NIST TN1297 AppendixA and Combining uncertainty components; docs ledger"
     },
     "publication": {
       "status": "published_verified",
-      "runtime": {
-        "run": 50303234117,
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50303234117",
-        "result": "success",
-        "product_tests": 405,
-        "harness_tests": 17,
-        "publication_commit": "7169025fd84a562195374bd42b76c70277eb84f3",
-        "runtime_blob": "e67636e65f59f0bf4c1652cb2be06f0252711fa7",
-        "checked_at": "2026-12-18T13:17:27.331885+00:00",
-        "engineering_fresh": true,
-        "status": "partial",
-        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-        "exact_commit_bytes_verified": true
-      },
+      "runtime": "new deployed toolkit receipt pending",
       "prior_runtime": null,
-      "source_commit": "593f78702bc8f811841464889c62b435350a82c9",
-      "test_commit": "1e936ce25452e3c3d3f8a165de4ccef9311cf21a",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50302842123"
+      "source_commit": "a70851b7883ad95be969dd2b9337495ad7b0a74a",
+      "test_commit": "cbfd6332fd9047824cae5f679cdccd0641ee62ba",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50312389118"
     },
     "attempts": {
       "implementation": 1,
       "product_repairs": 0,
-      "publication_path_correction": 1
+      "publication_corrections": 0
     },
-    "next_task": "Extend cooling_uncertainty.py standard propagation with an optional explicit flow/delta-T correlation coefficient while retaining independent density/heat-capacity assumptions and existing independent-mode behavior. Verify primary metrology guidance first; enforce finite correlation in [-1,1], explicit semantics and nonnegative variance with documented rounding tolerance. Add analytical positive/negative/perfect-correlation, invalid-input and actual CLI regressions. No coverage probability or field measurement validity claim.",
+    "next_task": "Add an offline bounded PEM certificate-envelope inventory to Scepscrap: read local bytes only, validate matching CERTIFICATE delimiters and strict base64 framing, record block indices/decoded lengths and reject malformed/truncated/oversized inputs. Verify RFC7468 primary framing guidance first; preserve link-inventory CLI. Synthetic fixtures and actual CLI must distinguish envelope parsing from ASN.1/X.509/signature/trust validation; no fetching, enrollment or equipment access.",
     "unresolved_gaps": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "Declared topology/factors/regime and physical applicability unverified"
+      "Restricted asserted covariance only; no measurement/correlation/nonlinear/coverage validation"
     ]
   },
   "current_run_health": {
