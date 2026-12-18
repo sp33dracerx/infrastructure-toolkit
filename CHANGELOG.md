@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.54.0
+
+- Add explicit optional flow/delta-T correlation to standard cooling uncertainty with independent-property assertion, strict coefficient bounds and nonnegative factorized propagation.
+- Retain prior interval/independent modes; add seven analytical/semantics/range/actual CLI regression methods. No coverage or measurement-validation claim.
+
 ## 0.53.0
 
 - Extend pipe head loss with explicit series-segment API/CLI mode, per-segment velocities and coefficients, strict identifiers/count bounds and compensated loss totals.
