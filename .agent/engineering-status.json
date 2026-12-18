@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T12:15:30.012Z",
+  "checked_at": "2026-12-18T12:18:09.950Z",
   "status": "changed_verified",
   "inspected_revision": "c313104e0956dd80d5284ec474100ba9b7c56eee",
   "execution": "scheduled_engineering",
@@ -26,6 +26,11 @@
     {
       "name": "three60-digit Decimal comparisons",
       "result": "differences below3e-16m; selected checks only"
+    },
+    {
+      "name": "deployed product/harness and exact-commit runtime receipt",
+      "result": "passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012"
     }
   ],
   "source_freshness": {
@@ -785,12 +790,53 @@
     "pipe_head_loss": {
       "source_blob": "e748a636cabe74ea08578f9111858d43772d6580",
       "test_blob": "2af76bcb21038ae9f63da3ddb408d8e5b58df2c5",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580",
+      "deployed": {
+        "run": 50293469012,
+        "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
+        "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
+        "checked_at": "2026-12-18T12:17:12.868761+00:00",
+        "status": "partial",
+        "product_tests": 398,
+        "harness_tests": 17,
+        "gap": "Separate missing threat-intel checkpoint",
+        "result": "success",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      }
+    },
+    "pipe_loss_runtime": {
+      "run": 50293469012,
+      "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
+      "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
+      "checked_at": "2026-12-18T12:17:12.868761+00:00",
+      "status": "partial",
+      "product_tests": 398,
+      "harness_tests": 17,
+      "gap": "Separate missing threat-intel checkpoint",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
     }
   },
   "publication": {
     "status": "published_verified",
-    "runtime": "new deployed receipts pending in this checkpoint",
+    "runtime": {
+      "run": 50293469012,
+      "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
+      "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
+      "checked_at": "2026-12-18T12:17:12.868761+00:00",
+      "status": "partial",
+      "product_tests": 398,
+      "harness_tests": 17,
+      "gap": "Separate missing threat-intel checkpoint",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    },
     "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
     "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
@@ -816,11 +862,10 @@
     "completed": [
       "fresh state/instructions/owned heads/issues/CI",
       "local product verification",
-      "public code/tests/CI where changed"
+      "public code/tests/CI where changed",
+      "deployed passing checks and exact-commit runtime receipt"
     ],
-    "pending": [
-      "new deployed receipts"
-    ],
+    "pending": [],
     "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
   },
   "attempts": {
@@ -851,6 +896,11 @@
       {
         "name": "three60-digit Decimal comparisons",
         "result": "differences below3e-16m; selected checks only"
+      },
+      {
+        "name": "deployed product/harness and exact-commit runtime receipt",
+        "result": "passed",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012"
       }
     ],
     "source_freshness": {
@@ -860,7 +910,20 @@
     },
     "publication": {
       "status": "published_verified",
-      "runtime": "new deployed receipts pending in this checkpoint",
+      "runtime": {
+        "run": 50293469012,
+        "publication_commit": "192f46058c9dd133871f7165780291dc8cc4e6e2",
+        "runtime_blob": "5094538ba9c8f9a758d434d01269b65f448e09c0",
+        "checked_at": "2026-12-18T12:17:12.868761+00:00",
+        "status": "partial",
+        "product_tests": 398,
+        "harness_tests": 17,
+        "gap": "Separate missing threat-intel checkpoint",
+        "result": "success",
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50293469012",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      },
       "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
       "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
