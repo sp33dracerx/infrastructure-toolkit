@@ -1,5 +1,14 @@
 # Engineering handoff
 
+## Current continuation: underflow documentation recovered
+
+Workbook underflow guard source/test are verified public in excel-copy; current policy, original source/license ledger, failures and83-test evidence reside in https://github.com/sp33dracerx/excel-copy/blob/main/HANDOFF.md . Hashesabf047b3d92b5a6b34eb47639c6d0b8cb44415c4/bd2adf423507cde375590a261d55598508a6025c match locally checked bytes; hosted CI50377810588 ran83 tests. Pending docs recovered and published without redoing product code. Fresh83 workbook/419 toolkit/39 inventory/17 harness checks pass. No toolkit domain code, other-owner path or shared pin changes. Owner checkpoints track documentation and deployed gates separately; stale runtime reports require observation/refresh, not relabeling.
+
+Exact next task: Extend infrastructure-toolkit/cgminer_devs.py with opt-in per-device cumulative Accepted, Rejected and Hardware Errors counters after checking the official upstream API reference. Preserve default schema; use explicit unknown for missing fields, strict nonnegative integer validation and synthetic/API/CLI tests. No live discovery, rate inference, device writes or unverified vendor compatibility claim.
+
+Observed gap for next node: current DEVS normalizer reports status/hashrate/temperature but no per-device share/hardware-error counters. Verify primary API semantics before implementation. Graph: underflow source/test verified -> documentation recovered -> checkpoints/deployed evidence in owner status -> telemetry counters. Lesson: partial publication requires preserving passed bytes and completing affected descendants only. Earlier continuations historical; recurring maintenance remains active.
+
+
 ## Current continuation: saved numeric-literal fix published
 
 Workbook strict numeric validation is PUBLIC in excel-copy; domain contract, primary sources, original license, implementation failures/repair and verified79-test evidence reside in https://github.com/sp33dracerx/excel-copy/blob/main/HANDOFF.md . Source6733d3cc78dea6dac87f8074ceb824db8aa38981/test54913ffab8f06c4ac9c766864a61142ae81e21ec match locally checked bytes; hosted CI50367545179 passed with79 discovered tests. Fresh79 workbook/419 toolkit/39 inventory/17 harness local checks passed. Previously blocked browser publication recovered; no toolkit domain-code or other-owner changes. Prior blocked patch is superseded by verified public bytes. Shared pin unchanged; runtime evidence stays separate in engineering-status.
