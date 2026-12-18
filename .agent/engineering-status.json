@@ -1,14 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T11:18:23.771Z",
+  "checked_at": "2026-12-18T12:15:30.012Z",
   "status": "changed_verified",
-  "inspected_revision": "b682d1cc7df45650c70559be200cefdd31ef4a51",
+  "inspected_revision": "c313104e0956dd80d5284ec474100ba9b7c56eee",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "local product suite including six new analytical/actual CLI methods",
-      "tests": 392,
+      "name": "local product suite",
+      "tests": 398,
       "result": "passed"
+    },
+    {
+      "name": "owned head instructions issues latest CI",
+      "result": "inspected; assigned open issues0, latestCI success"
     },
     {
       "name": "shared harness",
@@ -16,29 +20,18 @@
       "result": "passed"
     },
     {
-      "name": "published source/test bytes",
-      "result": "matched d00000f0e514cd209d892bb6b6d8b6130f74932d/a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d"
+      "name": "public source/test hashes and hostedCI50292781580",
+      "result": "matched/passed"
     },
     {
-      "name": "hosted CI50283154576",
-      "result": "success"
-    },
-    {
-      "name": "60-digit Decimal reference on three analytical cases",
-      "result": "difference below3.5e-16m, selected check not global bound"
-    },
-    {
-      "name": "deployed toolkit product/harness and exact-commit runtime receipt",
-      "result": "passed",
-      "product_tests": 392,
-      "harness_tests": 17,
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035"
+      "name": "three60-digit Decimal comparisons",
+      "result": "differences below3e-16m; selected checks only"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic static-reservoir assumptions; no live data or measurements",
-    "primary_source": "Yamada handbook labeled2014 and DOE TipSheet2 October2005 read2026-12-18UTC; README ledger",
-    "measurement_time": null
+    "kind": "offline synthetic inputs; no field measurements or live adapters",
+    "measurement_time": null,
+    "source_review": "2026-12-18UTC EPA EPANET2.2 and AFT Impulse10; README ledger"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -788,30 +781,23 @@
         "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
         "verification": "Published runtime bytes matched exact receipt commit"
       }
+    },
+    "pipe_head_loss": {
+      "source_blob": "e748a636cabe74ea08578f9111858d43772d6580",
+      "test_blob": "2af76bcb21038ae9f63da3ddb408d8e5b58df2c5",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
     }
   },
   "publication": {
     "status": "published_verified",
-    "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
-    "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035",
-      "status": "success",
-      "product_tests": 392,
-      "harness_tests": 17,
-      "receipt_commit": "91b2f9c6b7bb5139d590615057bbbe5736009518",
-      "runtime_blob": "d910bb4bf7d4252da33b846dd2bae9d5c3d72f29",
-      "runtime_checked_at": "2026-12-18T11:17:46.175887+00:00",
-      "runtime_status": "partial",
-      "engineering_domain": "fresh changed_verified",
-      "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "verification": "Published runtime bytes matched exact receipt commit"
-    }
+    "runtime": "new deployed receipts pending in this checkpoint",
+    "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
+    "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
   },
   "unresolved_gaps": [
-    "Separate missing threat-intel checkpoint remains other-owner scope",
-    "No liquid-property, NPSH-required, safety-margin or pump-suitability validation"
+    "Separate missing threat-intel checkpoint; owner paths untouched",
+    "Declared factors/regime/physical applicability unverified"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -822,33 +808,36 @@
     "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved.",
     "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance.",
     "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque.",
-    "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance."
+    "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance.",
+    "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis."
   ],
-  "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
+  "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
   "task_graph": {
     "completed": [
-      "fresh five owned heads/instructions/state/issues/latestCI",
-      "primary pump pressure/elevation/acceleration context",
-      "missing-module baseline and six analytical/CLI methods",
-      "392 product/17 harness/74 workbook/27 inventory",
-      "independent Decimal/privacy/license review",
-      "public source/test hashes and hostedCI",
-      "deployed392 product/17 harness and exact-commit runtime receipt"
+      "fresh state/instructions/owned heads/issues/CI",
+      "local product verification",
+      "public code/tests/CI where changed"
     ],
-    "pending": [],
-    "next": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access."
+    "pending": [
+      "new deployed receipts"
+    ],
+    "next": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access."
   },
   "attempts": {
     "implementation": 1,
-    "repairs": 0,
-    "baseline": "missing module failed before implementation"
+    "product_repairs": 0,
+    "verification_fixture_corrections": 1
   },
   "current_run": {
     "checks": [
       {
-        "name": "local product suite including six new analytical/actual CLI methods",
-        "tests": 392,
+        "name": "local product suite",
+        "tests": 398,
         "result": "passed"
+      },
+      {
+        "name": "owned head instructions issues latest CI",
+        "result": "inspected; assigned open issues0, latestCI success"
       },
       {
         "name": "shared harness",
@@ -856,58 +845,35 @@
         "result": "passed"
       },
       {
-        "name": "published source/test bytes",
-        "result": "matched d00000f0e514cd209d892bb6b6d8b6130f74932d/a6e0c898fa1f31cabecb2d9e4a2a9f8ae2b1f42d"
+        "name": "public source/test hashes and hostedCI50292781580",
+        "result": "matched/passed"
       },
       {
-        "name": "hosted CI50283154576",
-        "result": "success"
-      },
-      {
-        "name": "60-digit Decimal reference on three analytical cases",
-        "result": "difference below3.5e-16m, selected check not global bound"
-      },
-      {
-        "name": "deployed toolkit product/harness and exact-commit runtime receipt",
-        "result": "passed",
-        "product_tests": 392,
-        "harness_tests": 17,
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035"
+        "name": "three60-digit Decimal comparisons",
+        "result": "differences below3e-16m; selected checks only"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic static-reservoir assumptions; no live data or measurements",
-      "primary_source": "Yamada handbook labeled2014 and DOE TipSheet2 October2005 read2026-12-18UTC; README ledger",
-      "measurement_time": null
+      "kind": "offline synthetic inputs; no field measurements or live adapters",
+      "measurement_time": null,
+      "source_review": "2026-12-18UTC EPA EPANET2.2 and AFT Impulse10; README ledger"
     },
     "publication": {
       "status": "published_verified",
-      "capability_commit": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/722689be2de555e07c7572f85272e6cf97fc1a47",
-      "test_commit": "329faab39bd2a05800982177fa206547c1d135cf",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50283154576",
-      "runtime": {
-        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50284119035",
-        "status": "success",
-        "product_tests": 392,
-        "harness_tests": 17,
-        "receipt_commit": "91b2f9c6b7bb5139d590615057bbbe5736009518",
-        "runtime_blob": "d910bb4bf7d4252da33b846dd2bae9d5c3d72f29",
-        "runtime_checked_at": "2026-12-18T11:17:46.175887+00:00",
-        "runtime_status": "partial",
-        "engineering_domain": "fresh changed_verified",
-        "unresolved": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-        "verification": "Published runtime bytes matched exact receipt commit"
-      }
+      "runtime": "new deployed receipts pending in this checkpoint",
+      "source_commit": "b7038a0d2a101c6f29e4767657f6515244b58412",
+      "test_commit": "909e26cf1f2a55ce789ec95f1256da0408b59030",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50292781580"
     },
     "attempts": {
       "implementation": 1,
-      "repairs": 0,
-      "baseline": "missing module failed before implementation"
+      "product_repairs": 0,
+      "verification_fixture_corrections": 1
     },
-    "next_task": "Implement an offline Darcy-Weisbach pipe head-loss calculator with explicit internal diameter, pipe length, volumetric flow, gravity, caller-declared Darcy friction factor and summed minor-loss coefficient. Verify primary hydraulic guidance before implementation; enforce SI units and distinguish Darcy from Fanning factors. Add analytical/zero/scaling/validation/actual CLI tests. Do not infer friction factor, viscosity, Reynolds regime, pressure rating, NPSH margin or pump suitability; no equipment access.",
+    "next_task": "Extend the offline pipe-loss tool with a bounded series-segment mode: one common declared flow, explicit per-segment internal diameter, length, Darcy factor and K referenced to that segment velocity; preserve per-segment losses and sum them without adding elevation head. Test different diameters, empty/duplicate/invalid segments, zero flow, sum overflow and actual CLI. No factor lookup, branching-network solver or equipment access.",
     "unresolved_gaps": [
-      "Separate missing threat-intel checkpoint remains other-owner scope",
-      "No liquid-property, NPSH-required, safety-margin or pump-suitability validation"
+      "Separate missing threat-intel checkpoint; owner paths untouched",
+      "Declared factors/regime/physical applicability unverified"
     ]
   },
   "current_run_health": {
