@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T02:19:25.741Z",
+  "checked_at": "2026-12-18T03:10:25.469Z",
   "status": "changed_verified",
-  "inspected_revision": "a4d7dfe9298f3489c2a96d0529fad7d77d76a6e5",
+  "inspected_revision": "3ef9256bc1af18b7ee76a0831a94b0eb135930b4",
   "execution": "scheduled_engineering",
   "checks": [
     {
-      "name": "actual local product suite with CLI checks",
-      "tests": 336,
+      "name": "local product suite including actual CLI",
+      "tests": 342,
       "result": "passed"
     },
     {
@@ -16,17 +16,17 @@
       "result": "passed"
     },
     {
-      "name": "published source/test blobs",
-      "result": "matched tested bytes"
+      "name": "remote source/test bytes",
+      "result": "matched checked bytes"
     },
     {
-      "name": "hosted CI50207706188",
-      "result": "success"
+      "name": "hosted CI50214744239",
+      "result": "success;342 tests confirmed in logs"
     }
   ],
   "source_freshness": {
-    "kind": "offline synthetic fixtures; no live data refresh",
-    "primary_source": "README thermal-buffer source ledger, read2026-12-18 UTC",
+    "kind": "offline synthetic fixtures; no live-data refresh",
+    "primary_source": "README source ledger; Sandia sensible-storage equation reread2026-12-18 UTC",
     "measurement_time": null
   },
   "evidence": {
@@ -649,30 +649,31 @@
   "publication": {
     "status": "capability_public_verified",
     "code_change": true,
-    "capability_commit": "c3fbc1081677c4f11574b1f33d31fc4fbb20075c",
-    "source_blob": "ee296ab9d0a909da3f2318545944f4924a368bd7",
-    "test_blob": "1a3e79916b000fa3d66c0c2d14e142e56c8f7c09",
-    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50207706188"
+    "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
+    "capability_commit": "f07374629fa3d2eab6a2f6b25f95cc8ddb675adc",
+    "source_blob": "fc645bbfbce6504912e8d1992da9dc739873d616",
+    "test_blob": "2d4210842ffcd8aa374584ea492c3c8cdc45e77e",
+    "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50214744239"
   },
   "unresolved_gaps": [
-    "Constant properties/duty and usable fraction are assertions, not validated heat-transfer or site performance.",
-    "No heat loss, phase change, stratification or equipment controls.",
-    "Separate missing threat-intel checkpoint remains with its owner."
+    "Energy-only profile coverage is not validated cooling service or discharge power.",
+    "No recharge, losses, stratification, phase change or equipment/network/control access.",
+    "Separate threat-intel checkpoint remains outside this owner scope."
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
     "Fresh engineering timestamps cannot refresh prior deployed executions.",
     "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars."
   ],
-  "next_task": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures.",
+  "next_task": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims.",
   "task_graph": {
     "recover": "passed",
-    "research": "Sandia DOE handbook equation1 read",
+    "research": "primary sensible-storage basis read; sampled policy original",
     "implementation": "passed",
-    "local_verification": "336 product/17 harness; actual CLI0/2; privacy/license reviewed",
-    "publication": "remote source/test bytes match; hosted CI passed",
-    "deployed": "336 product/17 harness passed; report bytes verified; separate threat-intel gap explicit",
-    "next": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures."
+    "verification": "342 product/17 harness, actual CLI0/2, byte match and hosted CI passed",
+    "publication": "public_verified",
+    "deployed": "pending fresh runtime",
+    "next": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims."
   },
   "attempts": {
     "implementation": 1,
@@ -682,8 +683,8 @@
   "current_run": {
     "checks": [
       {
-        "name": "actual local product suite with CLI checks",
-        "tests": 336,
+        "name": "local product suite including actual CLI",
+        "tests": 342,
         "result": "passed"
       },
       {
@@ -692,73 +693,63 @@
         "result": "passed"
       },
       {
-        "name": "published source/test blobs",
-        "result": "matched tested bytes"
+        "name": "remote source/test bytes",
+        "result": "matched checked bytes"
       },
       {
-        "name": "hosted CI50207706188",
-        "result": "success"
+        "name": "hosted CI50214744239",
+        "result": "success;342 tests confirmed in logs"
       }
     ],
     "source_freshness": {
-      "kind": "offline synthetic fixtures; no live data refresh",
-      "primary_source": "README thermal-buffer source ledger, read2026-12-18 UTC",
+      "kind": "offline synthetic fixtures; no live-data refresh",
+      "primary_source": "README source ledger; Sandia sensible-storage equation reread2026-12-18 UTC",
       "measurement_time": null
     },
     "publication": {
       "status": "capability_public_verified",
       "code_change": true,
-      "capability_commit": "c3fbc1081677c4f11574b1f33d31fc4fbb20075c",
-      "source_blob": "ee296ab9d0a909da3f2318545944f4924a368bd7",
-      "test_blob": "1a3e79916b000fa3d66c0c2d14e142e56c8f7c09",
-      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50207706188"
+      "access": "authorized browser verified; known connector403 not assumed repaired; CLI unauthenticated",
+      "capability_commit": "f07374629fa3d2eab6a2f6b25f95cc8ddb675adc",
+      "source_blob": "fc645bbfbce6504912e8d1992da9dc739873d616",
+      "test_blob": "2d4210842ffcd8aa374584ea492c3c8cdc45e77e",
+      "ci_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50214744239"
     },
     "attempts": {
       "implementation": 1,
-      "repairs": 0
+      "failed_repairs": 0,
+      "review_addition": "remaining-balance resolution rejection with regression"
     },
     "unresolved_gaps": [
-      "Constant properties/duty and usable fraction are assertions, not validated heat-transfer or site performance.",
-      "No heat loss, phase change, stratification or equipment controls.",
-      "Separate missing threat-intel checkpoint remains with its owner."
+      "Energy-only profile coverage is not validated cooling service or discharge power.",
+      "No recharge, losses, stratification, phase change or equipment/network/control access.",
+      "Separate threat-intel checkpoint remains outside this owner scope."
     ],
-    "next_task": "Add an offline deterministic thermal-buffer duty-profile evaluator using explicit positive timestep seconds and nonnegative thermal kW samples, cumulative energy draw and first-depletion interval bounds. Reuse validated storage inputs; no recharge, heat loss or equipment controls. Test zero-duty intervals, exact boundary depletion and insufficient storage with synthetic CLI fixtures.",
+    "next_task": "Recover mining_compare.py and define an optional fixed-rate amortizing equipment-loan scenario with explicit principal, down payment, term, rate and payment timing. Match the buying comparator cash flows; preserve existing unfinanced behavior. Research primary amortization guidance and test zero-rate, payoff and budget-infeasible cases before implementation; no forecasts, tax or DOGE claims.",
     "deployed": {
-      "run": 50208241885,
-      "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
-      "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
-      "checked_at": "2026-12-18T02:18:08.868346+00:00",
-      "tests": 336,
-      "status": "partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
+      "status": "pending fresh342-test runtime; previous execution is separate",
+      "prior": {
+        "run": 50208241885,
+        "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
+        "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
+        "checked_at": "2026-12-18T02:18:08.868346+00:00",
+        "tests": 336,
+        "status": "partial solely separate missing threat-intel checkpoint",
+        "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
+        "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
+        "product_exit_code": 0,
+        "harness_tests": 17,
+        "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
+        "domain_data_refreshed": false
+      }
     }
   },
   "current_run_health": {
-    "product_tests": 336,
-    "local_checks": "passed",
-    "latest_inspected_ci": "success",
     "owned_non_archived": true,
-    "open_issues_returned": 0,
+    "initial_latest_ci": "success",
+    "assigned_open_issues": 0,
+    "local_product_tests": 342,
     "shared_pin": "267e7a486c53603aa1c9cbd7271f7582d213281e",
-    "other_owner_paths": "untouched",
-    "deployed": {
-      "run": 50208241885,
-      "commit": "0db8fc673281bdd43da0faa08f9eef23c23e8026",
-      "blob": "0ddc2044e45430d6007536716a4af15c0f73d306",
-      "checked_at": "2026-12-18T02:18:08.868346+00:00",
-      "tests": 336,
-      "status": "partial solely separate missing threat-intel checkpoint",
-      "run_url": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50208241885",
-      "publication_url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/0db8fc673281bdd43da0faa08f9eef23c23e8026",
-      "product_exit_code": 0,
-      "harness_tests": 17,
-      "verification": "workflow success and VERIFIED_PUBLICATION log; exact-commit GET matched runtime bytes; fresh engineering domain",
-      "domain_data_refreshed": false
-    }
+    "other_owner_paths": "untouched"
   }
 }
