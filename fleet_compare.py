@@ -37,9 +37,13 @@ def _snapshot(value, include_hardware_errors=False):
     return instant, indexed
 
 
-def compare(document, *, include_hardware_errors=False):
+def compare(document, *, include_hardware_errors=False, maximum_elapsed_microseconds=None):
     if type(include_hardware_errors) is not bool:
         raise ValueError("include_hardware_errors must be boolean")
+    if maximum_elapsed_microseconds is not None:
+        _integer(maximum_elapsed_microseconds, "maximum_elapsed_microseconds")
+        if maximum_elapsed_microseconds == 0:
+            raise ValueError("maximum_elapsed_microseconds must be positive")
     if not isinstance(document, dict) or set(document) != {"before", "after"}:
         raise ValueError("document fields must be before and after")
     start, before = _snapshot(document["before"], include_hardware_errors)
@@ -48,6 +52,8 @@ def compare(document, *, include_hardware_errors=False):
     elapsed_us = (delta.days * 86400 + delta.seconds) * 1000000 + delta.microseconds
     if elapsed_us <= 0:
         raise ValueError("after must be strictly later than before")
+    if maximum_elapsed_microseconds is not None and elapsed_us > maximum_elapsed_microseconds:
+        raise ValueError("snapshot interval exceeds maximum_elapsed_microseconds")
     rows = []
     for key in sorted(before.keys() | after.keys()):
         old, new = before.get(key), after.get(key)
@@ -88,6 +94,8 @@ def main(argv=None):
     parser.add_argument("document", help="local UTF-8 JSON, maximum 4 MiB")
     parser.add_argument("--include-hardware-errors", action="store_true",
                         help="compare optional declared hardware counts with explicit unknowns")
+    parser.add_argument("--maximum-elapsed-microseconds", type=int, default=None,
+                        help="optional positive integer interval limit, at most 2^63-1")
     args = parser.parse_args(argv)
     try:
         with open(args.document, "rb") as stream:
@@ -95,7 +103,8 @@ def main(argv=None):
         if len(raw) > MAX_INPUT_BYTES:
             raise ValueError("document exceeds 4 MiB")
         result = compare(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object),
-                         include_hardware_errors=args.include_hardware_errors)
+                         include_hardware_errors=args.include_hardware_errors,
+                         maximum_elapsed_microseconds=args.maximum_elapsed_microseconds)
     except (OSError, ValueError, RecursionError) as exc:
         parser.exit(2, "error: " + str(exc) + "\n")
     print(json.dumps(result, indent=2, allow_nan=False))
