@@ -1,49 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T22:17:27.174Z",
+  "checked_at": "2026-12-19T22:18:31.042Z",
   "status": "changed_verified",
-  "inspected_revision": "89c48eda336e392d680f4a9e6061702b6a991a3d",
-  "execution": "Engineering run; offline local checks distinct from deployed GitHub Actions runtime",
+  "inspected_revision": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
+  "execution": "Engineering inspection and local toolkit checks; deployed runtime execution tracked separately",
   "checks": [
     {
-      "name": "local product suite",
-      "tests": 424,
-      "result": "passed"
+      "name": "owned nonarchived head, instructions, checkpoint, open issues and latest CI",
+      "result": "inspected; assigned issues0 and latest CI success; ERCOT read-only"
     },
     {
-      "name": "owned heads/instructions/checkpoints/issues/latest CI",
-      "result": "owner/nonarchived scope verified; assigned open issues0/latest CI success; ERCOT inspected read-only"
+      "name": "source freshness",
+      "result": "no upstream measurements fetched; prior runtime age retained, fresh follow-up pending"
     },
     {
-      "name": "shared harness rejection suite",
-      "tests": 17,
-      "result": "passed; intentional nested failing fixture rejected"
+      "name": "local suite and actual CLI",
+      "result": "430 product/17 harness pass; six regressions failed before implementation; CLI0/2 and input immutability pass"
     },
     {
-      "name": "primary source semantics and license",
-      "result": "upstream API-README/api.c/COPYING inspected; original MIT implementation, no new dependencies"
-    },
-    {
-      "name": "regression before/after and actual CLI",
-      "result": "five methods failed before; all424 pass after; default and selected CLI0, malformed counter CLI2, immutable fixture"
-    },
-    {
-      "name": "exact public source/test blobs and hosted CI",
-      "result": "matched checked local bytes; hosted424 tests including all five new methods pass",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399304389"
-    },
-    {
-      "name": "fresh deployed product/harness and exact-commit runtime report",
-      "result": "passed424/17; engineering fresh changed_verified; overall partial solely missing separate checkpoint",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399888408"
+      "name": "public source/test exact bytes and hosted CI",
+      "result": "matched checked local hashes; hosted430 pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Official upstream source fetched this run; exact fetch instant not recorded. No upstream measurements or device data refreshed.",
-    "revision": "b8491c66e7e22f23a9edf095dd1337ee581e88bd"
+    "description": "Local original bookkeeping extension and repository inspection; no new external technical or upstream-data freshness claim."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -916,6 +900,16 @@
         "CHANGELOG": "403d8f3e9c10f5d44378a0179e84628ba1e26c89",
         "HANDOFF": "06f117074d25df748e107ec2a4a5db64e9bed691"
       }
+    },
+    "fleet_hardware": {
+      "source_blob": "0ee67f066469982214234f766347d026302908f5",
+      "test_blob": "c72ab3978495fed39291a7c45dba24dccba8b2ae",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934",
+      "ci_commit": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
+      "tests": 430,
+      "new_methods": 6,
+      "source_ledger": "FLEET_COMPARE.md; original local convention, prior datetime reference, MIT/std-library unchanged",
+      "limits": "unknown hardware continuity independent of share deltas; no resets/wraps authenticated"
     }
   },
   "publication": {
@@ -937,8 +931,8 @@
     },
     "source_commit": "150067dbb6985ea2815e6412679434401248fd59",
     "test_commit": "e92b424539e3f35565fda40e33c7a49a5e143f94",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399304389",
-    "runtime_followup": "completed verified"
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934",
+    "runtime_followup": "pending fresh430-test deployed receipt"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -960,35 +954,33 @@
     "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty.",
     "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction.",
     "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation.",
-    "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch."
+    "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch.",
+    "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas."
   ],
-  "next_task": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling.",
+  "next_task": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness.",
   "task_graph": {
     "completed": [
-      "fresh heads/instructions/checkpoints/health",
-      "primary facts and source/license ledger",
-      "five failing regressions",
-      "implementation424 local tests plus17 harness",
-      "source/test exact public bytes and hosted424 checks",
-      "three assigned engineering heartbeats published and exact bytes verified",
-      "fresh deployed424 product/17 harness and exact-commit runtime publication"
+      "fresh state/acceptance",
+      "six failing regressions",
+      "local430/17 and actual CLI",
+      "public bytes and hosted430"
     ],
-    "pending": [],
-    "next": "Extend existing fleet_compare.py with opt-in hardware-error deltas and explicit missing-counter unknowns. Preserve default API/output and existing generation, counter-epoch and increasing-timestamp gates; test resets/decreases/missing fields and actual CLI. No implicit DEVS identity binding, rates or live polling."
+    "pending": [
+      "fresh deployed behavior and runtime publication verification"
+    ],
+    "next": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write_probe": 1,
-    "connector_result": "403 Resource not accessible by integration; no retry loop",
+    "connector_probe": "403; no retries",
     "browser_publication": 1
   },
   "current_run": {
-    "product_tests": 424,
-    "harness_tests": 17,
-    "result": "passed",
-    "scope": "offline DEVS optional counters",
-    "product_code_changes": 1,
-    "equipment_authorization": "none"
+    "scope": "optional offline hardware-error deltas",
+    "local_product_tests": 430,
+    "local_harness_tests": 17,
+    "result": "checks passed",
+    "live_equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "20eece1a430fef412c6133d820b6ce9ebf78b14a",
