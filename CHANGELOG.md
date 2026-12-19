@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.58.0
+
+- Add optional positive-integer maximum elapsed microseconds policy to offline fleet comparison, preserving default behavior and output schema.
+- Four new regression methods cover equality/excess, exact UTC arithmetic, strict bounds, source immutability and actual CLI0/2. No verified freshness or equipment integration claim.
+
 ## 0.57.0
 
 - Add opt-in hardware-error deltas to offline fleet comparison with distinct missing/decrease states, strict integers and unchanged default output.
