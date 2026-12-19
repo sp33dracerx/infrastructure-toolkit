@@ -1,38 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T22:21:44.414Z",
+  "checked_at": "2026-12-19T23:09:16.347Z",
   "status": "changed_verified",
-  "inspected_revision": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
-  "execution": "Engineering inspection and local toolkit checks; deployed runtime execution tracked separately",
+  "inspected_revision": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+  "execution": "Engineering inspection and local toolkit checks; GitHub Actions execution recorded separately with original times",
   "checks": [
     {
-      "name": "owned nonarchived head, instructions, checkpoint, open issues and latest CI",
-      "result": "inspected; assigned issues0 and latest CI success; ERCOT read-only"
+      "name": "owned nonarchived head/instructions/checkpoints/issues/latest CI",
+      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
     },
     {
       "name": "source freshness",
-      "result": "no upstream measurements fetched; prior runtime age retained, fresh follow-up pending"
+      "result": "no upstream measurements or source-data refresh"
     },
     {
-      "name": "local suite and actual CLI",
-      "result": "430 product/17 harness pass; six regressions failed before implementation; CLI0/2 and input immutability pass"
+      "name": "local behavior/harness and actual CLI",
+      "result": "434 product/17 harness pass; four regressions failed before; actual CLI0/2 and source immutability pass"
     },
     {
-      "name": "public source/test exact bytes and hosted CI",
-      "result": "matched checked local hashes; hosted430 pass",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934"
-    },
-    {
-      "name": "fresh deployed behavior and exact-commit runtime bytes",
-      "result": "passed 430 product and17 harness; engineering checkpoint fresh",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146"
+      "name": "exact public source/test and hosted CI",
+      "result": "matched checked hashes; hosted434 passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50551840531"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local original bookkeeping extension and repository inspection; no new external technical or upstream-data freshness claim."
+    "description": "Original local interval policy and repository-state inspection; no new external claim or upstream-data freshness."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -927,6 +922,16 @@
         "engineering_fresh": true,
         "exact_commit_bytes_verified": true
       }
+    },
+    "snapshot_interval": {
+      "source_blob": "472b106af5af92d1e3cd1f6ef12e4ad98765b22f",
+      "test_blob": "f89ab5deddf366b25ac49c2a6918114325714be1",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50551840531",
+      "ci_commit": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+      "tests": 434,
+      "new_methods": 4,
+      "policy": "None default; exact positive int1..2^63-1; equality passes/excess rejects; timestamps unverified",
+      "source_ledger": "FLEET_COMPARE.md prior datetime reference; original local convention; no new external claims; MIT/std-library unchanged"
     }
   },
   "publication": {
@@ -943,10 +948,10 @@
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "source_commit": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
-    "test_commit": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934",
-    "runtime_followup": "completed verified"
+    "source_commit": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+    "test_commit": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50551840531",
+    "runtime_followup": "pending fresh434 deployed verification; previous receipt historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -968,48 +973,38 @@
     "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction.",
     "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation.",
     "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch.",
-    "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas."
+    "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas.",
+    "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness."
   ],
-  "next_task": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness.",
+  "next_task": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified.",
   "task_graph": {
     "completed": [
       "fresh state/acceptance",
-      "six failing regressions",
-      "local430/17 and actual CLI",
-      "public bytes and hosted430",
-      "three owner checkpoints published",
-      "fresh deployed product/harness and exact-commit publication verified"
+      "four failing regressions",
+      "local434/17 and CLI",
+      "public hashes and hosted434"
     ],
-    "pending": [],
-    "next": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness."
+    "pending": [
+      "fresh deployed434-test receipt"
+    ],
+    "next": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403; no retries",
+    "connector_probe": "403; no repeated denied writes",
     "browser_publication": 1
   },
   "current_run": {
-    "scope": "optional offline hardware-error deltas",
-    "local_product_tests": 430,
+    "scope": "optional exact snapshot interval bound",
+    "local_product_tests": 434,
     "local_harness_tests": 17,
-    "result": "checks passed",
-    "live_equipment_access": false
+    "equipment_access": false,
+    "result": "checks passed"
   },
   "current_run_health": {
-    "inspected_revision": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
-    "recent_ci": "success",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146",
-      "publication_commit": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
-      "runtime_blob": "89604d791b67dcd65f7dabc40d1297610c603da8",
-      "checked_at": "2026-12-19T22:20:22.053544+00:00",
-      "product_tests": 430,
-      "harness_tests": 17,
-      "result": "success",
-      "status": "partial",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
-    },
-    "other_owner_paths": "untouched"
+    "inspected_revision": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+    "latest_completed_ci": "success",
+    "other_owner_paths": "untouched",
+    "runtime": "fresh434 deployed follow-up pending"
   }
 }
