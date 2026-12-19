@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T01:16:52.109939+00:00",
+  "checked_at": "2026-12-19T07:52:34.195937+00:00",
   "checks": [
     {
       "name": "readme",
@@ -22,7 +22,7 @@
   "consecutive_failed_checks": 0,
   "domain_checkpoints": [
     {
-      "age_seconds": 10764.935939,
+      "age_seconds": 34507.021937,
       "domain": "engineering",
       "fresh": false,
       "status": "changed_verified"
@@ -39,8 +39,8 @@
     "publish": "verify_in_workflow_log",
     "verify": "partial"
   },
-  "inspected_revision": "3723c8bec8cf9d1df973d4f47faf0015f621d121",
-  "last_passing_checks_revision": "3723c8bec8cf9d1df973d4f47faf0015f621d121",
+  "inspected_revision": "2cff51295cee30e01b71a50f3bf8a5ce38e4e828",
+  "last_passing_checks_revision": "2cff51295cee30e01b71a50f3bf8a5ce38e4e828",
   "lessons": [
     "A recent heartbeat does not establish source freshness or product correctness.",
     "Missing, stale or blocked domain checkpoints cannot produce a healthy status."
@@ -52,9 +52,9 @@
   },
   "next_task": "Repair failed checks, then recover missing/stale domain checkpoints.",
   "owner": "infrastructure",
-  "previous_checked_at": "2026-12-18T22:16:35.361311+00:00",
+  "previous_checked_at": "2026-12-19T01:16:52.109939+00:00",
   "repository": "sp33dracerx/infrastructure-toolkit",
   "schema_version": 1,
   "status": "partial",
-  "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50424095697"
+  "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50462057951"
 }
