@@ -1,5 +1,34 @@
 # Engineering handoff
 
+## Current continuation: optional snapshot interval policy
+
+Implemented maximum_elapsed_microseconds=None and CLI
+--maximum-elapsed-microseconds. Default output/behavior unchanged; explicit bound
+must be exact nonboolean int1..2^63-1. Existing parsed UTC elapsed arithmetic
+is retained: positive ordering mandatory, equality passes, excess rejects before
+deltas. Bound applies to empty/discontinuous fleets and optional hardware mode.
+No current-time lookup, verified age/freshness, live data or equipment access.
+
+Acceptance: unchanged defaults; exact equality/excess and one-microsecond/multi-day
+UTC cases; reject invalid/zero/negative/overflow bounds; preserve input; actual
+CLI0/2 and no partial output. Four methods failed before; local434 product and17
+harness pass afterward. Checked source472b106af5af92d1e3cd1f6ef12e4ad98765b22f
+and testf89ab5deddf366b25ac49c2a6918114325714be1 identify local bytes.
+Public bytes, hosted CI and deployed runtime remain separate checkpoint gates.
+FLEET_COMPARE.md records contract, synthetic example and limitations; original
+local policy uses the prior datetime reference, with no new external claim.
+MIT/std-library, dependencies and pinned harness unchanged; no third-party code,
+private materials or personal credits introduced.
+
+Graph: fresh state -> acceptance/regressions -> implementation/local434/17 ->
+public bytes/hosted checks -> three owner checkpoints/deployed receipt.
+Lesson: limiting a declared observation interval does not authenticate timestamps
+or establish measurement freshness. Preserve other owners and passed nodes.
+Backlog: rotate to MISO public-data validation; workbook XML resource hardening
+and remaining economics scenarios stay candidates. MISO schema/terms are not yet
+verified and implementation must follow primary-source inspection.
+Exact next task: Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified.
+
 ## Current continuation: hardware-error snapshot deltas
 
 Queued fleet_compare.py extension implemented with include_hardware_errors=True
