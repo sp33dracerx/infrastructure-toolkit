@@ -54,3 +54,32 @@ Seven new synthetic methods test exact intervals, deltas/discontinuities, additi
 absence, deterministic order, empty snapshots, bounds, invalid timestamps/schema,
 immutability and actual CLI0/2. Published hashes/hosted CI are recorded separately
 in the engineering checkpoint. No live integration or physical validation.
+
+## Optional hardware-error comparison
+
+Run `python3 fleet_compare.py --include-hardware-errors history.json`, or call
+`compare(document, include_hardware_errors=True)`. The option requires a bool.
+Default schemas/output stay unchanged and reject hardware_errors as an extra key.
+Opt-in permits hardware_errors on each device: absent/null means unknown; present
+values must be exact nonboolean integers in0..2^63-1. Accepted/rejected remain required.
+For the synthetic example above, adding hardware_errors:2 before and5 after yields
+hardware_errors_delta:3 and hardware_errors_state:compared. Without either count,
+the hardware delta is null and its state unknown.
+
+Existing state gates take precedence: added, absent_after, replaced, declared_reset
+or share counter_decreased prevent hardware deltas. With those gates satisfied,
+a missing/null hardware count gives unknown, a decrease gives counter_decreased,
+and otherwise subtraction yields a nonnegative delta, including zero. A hardware
+decrease does not erase independently comparable accepted/rejected deltas. No wrap
+repair, automatic epoch/identity binding, percentage, rate or physical-event claim.
+Silent resets that recover above prior counts remain undetectable.
+
+This is an original local bookkeeping extension, not a protocol/API change.
+Prior datetime primary reference above remains applicable; no new external claims
+require source research. Prior cgminer field facts are in CGMINER_DEVS.md; this
+input is caller-declared and is not automatically joined to that normalizer.
+Original MIT implementation and synthetic fixtures; no dependencies/license changes.
+No upstream captures, proprietary materials, credentials, runtime API limits or
+equipment integration. Six regressions failed before and pass afterward; local
+430 product and17 harness checks pass, including actual CLI0/2 and source immutability.
+Published bytes and hosted/runtime evidence are recorded in engineering-status.json.
