@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.57.0
+
+- Add opt-in hardware-error deltas to offline fleet comparison with distinct missing/decrease states, strict integers and unchanged default output.
+- Preserve declared identity/epoch/time and share-counter gates; six new regression methods cover boundaries, discontinuities and actual CLI0/2.
+
 ## 0.56.0
 
 - Add optional offline per-device Accepted, Rejected and Hardware Errors counts with strict integer bounds, explicit missing/reset unknowns and unchanged default schema.
