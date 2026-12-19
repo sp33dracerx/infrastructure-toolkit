@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T22:18:31.042Z",
+  "checked_at": "2026-12-19T22:21:44.414Z",
   "status": "changed_verified",
-  "inspected_revision": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
+  "inspected_revision": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
   "execution": "Engineering inspection and local toolkit checks; deployed runtime execution tracked separately",
   "checks": [
     {
@@ -21,6 +21,11 @@
       "name": "public source/test exact bytes and hosted CI",
       "result": "matched checked local hashes; hosted430 pass",
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934"
+    },
+    {
+      "name": "fresh deployed behavior and exact-commit runtime bytes",
+      "result": "passed 430 product and17 harness; engineering checkpoint fresh",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146"
     }
   ],
   "source_freshness": {
@@ -909,35 +914,43 @@
       "tests": 430,
       "new_methods": 6,
       "source_ledger": "FLEET_COMPARE.md; original local convention, prior datetime reference, MIT/std-library unchanged",
-      "limits": "unknown hardware continuity independent of share deltas; no resets/wraps authenticated"
+      "limits": "unknown hardware continuity independent of share deltas; no resets/wraps authenticated",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146",
+        "publication_commit": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
+        "runtime_blob": "89604d791b67dcd65f7dabc40d1297610c603da8",
+        "checked_at": "2026-12-19T22:20:22.053544+00:00",
+        "product_tests": 430,
+        "harness_tests": 17,
+        "result": "success",
+        "status": "partial",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "run": 50399888408,
-      "publication_commit": "89c48eda336e392d680f4a9e6061702b6a991a3d",
-      "runtime_blob": "bfc85508b701834bfe775d1e377363862932f104",
-      "checked_at": "2026-12-18T22:16:35.361311+00:00",
-      "status": "partial",
-      "product_tests": 424,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146",
+      "publication_commit": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
+      "runtime_blob": "89604d791b67dcd65f7dabc40d1297610c603da8",
+      "checked_at": "2026-12-19T22:20:22.053544+00:00",
+      "product_tests": 430,
       "harness_tests": 17,
       "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50399888408",
+      "status": "partial",
       "engineering_fresh": true,
-      "engineering_age_seconds": 78.940311,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
+      "exact_commit_bytes_verified": true
     },
-    "source_commit": "150067dbb6985ea2815e6412679434401248fd59",
-    "test_commit": "e92b424539e3f35565fda40e33c7a49a5e143f94",
+    "source_commit": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
+    "test_commit": "c620e57a6e1a7815b5aaab6f21066ff85ba2ef67",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50546773934",
-    "runtime_followup": "pending fresh430-test deployed receipt"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
-    "Restricted asserted covariance only; no measurement/correlation/nonlinear/coverage validation",
-    "Counters are reported assertions; reset epoch/device identity/vendor behavior unverified; no rate or lifetime inference"
+    "Counter/epoch/identity assertions and silent resets unverified; no live integration or rate inference"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -963,11 +976,11 @@
       "fresh state/acceptance",
       "six failing regressions",
       "local430/17 and actual CLI",
-      "public bytes and hosted430"
+      "public bytes and hosted430",
+      "three owner checkpoints published",
+      "fresh deployed product/harness and exact-commit publication verified"
     ],
-    "pending": [
-      "fresh deployed behavior and runtime publication verification"
-    ],
+    "pending": [],
     "next": "Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness."
   },
   "attempts": {
@@ -983,11 +996,20 @@
     "live_equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "20eece1a430fef412c6133d820b6ce9ebf78b14a",
-    "assigned_issues": 0,
+    "inspected_revision": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
     "recent_ci": "success",
-    "ownership": "authenticated-user-owned nonarchived",
-    "other_owner_paths": "untouched",
-    "runtime": "Fresh deployed424/17 success, exact-commit report verified; separate missing threat-intel checkpoint remains"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50547102146",
+      "publication_commit": "40151cfa3e364e6875d5c8e5ad92b51595c9ae12",
+      "runtime_blob": "89604d791b67dcd65f7dabc40d1297610c603da8",
+      "checked_at": "2026-12-19T22:20:22.053544+00:00",
+      "product_tests": 430,
+      "harness_tests": 17,
+      "result": "success",
+      "status": "partial",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    },
+    "other_owner_paths": "untouched"
   }
 }
