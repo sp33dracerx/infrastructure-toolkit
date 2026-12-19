@@ -8,7 +8,7 @@ from cgminer_summary import _integer
 from readiness import MAX_INPUT_BYTES, _identifier, _unique_object
 
 
-def _snapshot(value):
+def _snapshot(value, include_hardware_errors=False):
     if not isinstance(value, dict) or set(value) != {"observed_at", "devices"}:
         raise ValueError("snapshot fields must be observed_at and devices")
     stamp = value["observed_at"]
@@ -21,7 +21,9 @@ def _snapshot(value):
         raise ValueError("devices must be a list of at most 4096 entries")
     indexed = {}
     for row in devices:
-        if not isinstance(row, dict) or set(row) != {"id", "generation", "counter_epoch", "accepted", "rejected"}:
+        required = {"id", "generation", "counter_epoch", "accepted", "rejected"}
+        allowed = required | ({"hardware_errors"} if include_hardware_errors else set())
+        if not isinstance(row, dict) or not required <= set(row) <= allowed:
             raise ValueError("invalid device fields")
         if not all(_identifier(row[key]) for key in ("id", "generation", "counter_epoch")):
             raise ValueError("identity declarations must be 1..64 ASCII identifier characters")
@@ -29,15 +31,19 @@ def _snapshot(value):
             raise ValueError("duplicate device id")
         for key in ("accepted", "rejected"):
             _integer(row[key], key)
+        if include_hardware_errors and row.get("hardware_errors") is not None:
+            _integer(row["hardware_errors"], "hardware_errors")
         indexed[row["id"]] = row
     return instant, indexed
 
 
-def compare(document):
+def compare(document, *, include_hardware_errors=False):
+    if type(include_hardware_errors) is not bool:
+        raise ValueError("include_hardware_errors must be boolean")
     if not isinstance(document, dict) or set(document) != {"before", "after"}:
         raise ValueError("document fields must be before and after")
-    start, before = _snapshot(document["before"])
-    end, after = _snapshot(document["after"])
+    start, before = _snapshot(document["before"], include_hardware_errors)
+    end, after = _snapshot(document["after"], include_hardware_errors)
     delta = end - start
     elapsed_us = (delta.days * 86400 + delta.seconds) * 1000000 + delta.microseconds
     if elapsed_us <= 0:
@@ -60,6 +66,18 @@ def compare(document):
         rows.append({"id": key, "state": state,
                      "accepted_delta": new["accepted"] - old["accepted"] if state == "compared" else None,
                      "rejected_delta": new["rejected"] - old["rejected"] if state == "compared" else None})
+        if include_hardware_errors:
+            hardware_state, hardware_delta = state, None
+            if state == "compared":
+                previous, current = old.get("hardware_errors"), new.get("hardware_errors")
+                if previous is None or current is None:
+                    hardware_state = "unknown"
+                elif current < previous:
+                    hardware_state = "counter_decreased"
+                else:
+                    hardware_delta = current - previous
+            rows[-1].update(hardware_errors_state=hardware_state,
+                            hardware_errors_delta=hardware_delta)
     return {"schema_version": 1, "elapsed_microseconds": elapsed_us, "devices": rows,
             "identity_verified": False, "timestamps_verified": False,
             "counter_continuity_verified": False, "device_access": False}
@@ -68,13 +86,16 @@ def compare(document):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", help="local UTF-8 JSON, maximum 4 MiB")
+    parser.add_argument("--include-hardware-errors", action="store_true",
+                        help="compare optional declared hardware counts with explicit unknowns")
     args = parser.parse_args(argv)
     try:
         with open(args.document, "rb") as stream:
             raw = stream.read(MAX_INPUT_BYTES + 1)
         if len(raw) > MAX_INPUT_BYTES:
             raise ValueError("document exceeds 4 MiB")
-        result = compare(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object))
+        result = compare(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object),
+                         include_hardware_errors=args.include_hardware_errors)
     except (OSError, ValueError, RecursionError) as exc:
         parser.exit(2, "error: " + str(exc) + "\n")
     print(json.dumps(result, indent=2, allow_nan=False))
