@@ -1,5 +1,34 @@
 # Engineering handoff
 
+## Current continuation: hardware-error snapshot deltas
+
+Queued fleet_compare.py extension implemented with include_hardware_errors=True
+and --include-hardware-errors. Default schema/output preserved. Optional
+hardware_errors absent/null is unknown; present values require exact nonboolean
+integers0..2^63-1. Existing identity/generation/epoch/share-decrease gates apply
+first; then missing is unknown, decrease has no delta, and otherwise subtraction
+is nonnegative. Hardware decreases do not invalidate comparable share deltas.
+No silent wrap repair, rates, implicit DEVS joins or equipment access.
+
+Acceptance: preserve defaults; distinguish zero/missing/decrease; gate resets,
+replacement/addition/absence and timestamp order; reject malformed counts/options;
+preserve source; exercise real CLI0/2. Six methods failed before and all430 local
+product plus17 harness tests pass after. Source0ee67f066469982214234f766347d026302908f5
+and testc72ab3978495fed39291a7c45dba24dccba8b2ae identify checked bytes.
+Publication/hosted/runtime gates are separate in .agent/engineering-status.json.
+FLEET_COMPARE.md contains the runnable contract, prior primary datetime source
+and original convention ledger. Purely local bookkeeping adds no new external
+claim or source-data refresh; MIT/std-library and shared harness pin unchanged.
+No copied upstream code/prose/captures, secrets or personal credits.
+
+Graph: inspected heads/instructions -> gap/acceptance -> failing regressions ->
+local430/17 -> public bytes/hosted checks -> three owner checkpoints/deployed
+verification. Preserve passed nodes and other-owner files. Lesson: unknown
+hardware continuity is independent from known share deltas; absence is not zero.
+Backlog: bounded observation intervals next; workbook parser resource hardening
+and remaining mining economics scenarios remain candidates.
+Exact next task: Add an optional positive-integer maximum elapsed microseconds bound to fleet_compare.py API/CLI. Preserve default behavior; test exact equality, excess interval, UTC parsing and invalid bounds. A permitted interval must not imply verified measurement freshness.
+
 ## Current continuation: optional DEVS counters
 
 Implemented the bounded queued telemetry node: cgminer_devs.py adds keyword-only
