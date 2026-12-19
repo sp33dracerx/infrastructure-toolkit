@@ -1,5 +1,7 @@
 # Infrastructure Toolkit
 
+Optional offline hardware-error deltas: `python3 fleet_compare.py --include-hardware-errors history.json`. See [FLEET_COMPARE.md](FLEET_COMPARE.md) for synthetic input, explicit unknown/reset states and caller-declared identity/epoch limits. Default comparison output is unchanged.
+
 ## Optional per-device cgminer counters
 
 `python3 cgminer_devs.py --include-counters response.json` retains reported
