@@ -83,3 +83,28 @@ No upstream captures, proprietary materials, credentials, runtime API limits or
 equipment integration. Six regressions failed before and pass afterward; local
 430 product and17 harness checks pass, including actual CLI0/2 and source immutability.
 Published bytes and hosted/runtime evidence are recorded in engineering-status.json.
+
+## Optional interval limit
+
+Run `python3 fleet_compare.py --maximum-elapsed-microseconds 86400000001 history.json`
+for the synthetic fixture above. Its exact interval equals that limit and passes;
+86400000000 rejects with exit2 and no partial JSON. API keyword
+maximum_elapsed_microseconds=None preserves the unbounded default; an explicit
+limit must be an exact nonboolean int in1..2^63-1. CLI uses argparse integer
+conversion; fractions and nonnumeric text reject. Zero/negative/overflow bounds
+reject. Existing positive chronological order is still mandatory.
+
+Limit applies to the parsed integer UTC observation difference across the whole
+snapshot pair, including empty/discontinuous fleets and optional hardware mode.
+Equality passes; only a greater interval rejects. Input and output schema stay
+unchanged. The bound is caller policy, not an inferred sample age, collection
+frequency, freshness, synchronized clock or verified measurement interval.
+No current-time lookup, rates, equipment/network access or vendor claim.
+
+Four synthetic methods failed before implementation and pass afterward, including
+actual CLI0/2, one-microsecond/exact boundary, multi-day UTC arithmetic, invalid
+bounds, default/hardware interaction and input immutability. Local434 product
+and17 harness pass. Prior datetime reference remains applicable; this local
+policy introduces no new external claim or source-data refresh. Original MIT,
+standard library; no copied third-party implementation or dependency/license changes.
+Hosted and deployed evidence are separate in the engineering checkpoint.
