@@ -1,5 +1,36 @@
 # Engineering handoff
 
+## Current continuation: declared hourly coverage windows
+
+Implemented paired optional window_start/window_end and --window-start/--window-end.
+Both None preserves defaults. Exact UTC hourly endpoints are inclusive, with
+1..8784 expected slots; equal endpoints define one slot. Outside-window rows
+reject the whole input. Output window.nodes is sorted by observed node, exposing
+its identifier, observed_hours and missing_hours. Integer datetime components
+count expected slots; duplicates still reject. Zero gaps are arithmetic only:
+coverage/authenticity/freshness stay false. Entirely absent nodes are not inferred.
+No local-time/DST/MISO conversion, interpolation, live data or equipment access.
+
+Acceptance: default compatibility, known gaps, single-hour/inclusive boundaries,
+multi-node order, leap-year cap, reversed/outside/unpaired/malformed windows,
+source immutability and actual CLI0/2. Five methods failed before implementation;
+all445 local product and17 harness pass after. Source86832d107980b55bad7911899b193a3ed89771bb
+and testf0ead7d4f91de24bf91f432e449e8664348bf7cf identify checked bytes.
+Public bytes/hosted CI/deployed runtime are separate engineering-status gates.
+HOURLY_PRICES.md records the runnable contract, original local counting policy
+and prior primary sources; no new external claim or upstream-data refresh.
+Existing MISO schema/access/reuse blockers remain, with no repeated blocked reads.
+Original MIT/std-library, dependencies/shared harness/workflows unchanged; no
+third-party code, source captures, credentials or private origins introduced.
+
+Graph: fresh state/acceptance -> five failing regressions -> local445/17 ->
+public bytes/hosted checks -> owner checkpoints/deployed verification. Preserve
+other owners and passed nodes. Lesson: observed-node completeness does not detect
+wholly absent nodes; require a separately declared universe before such a claim.
+Backlog: expected node universe next; MISO integration remains blocked; workbook
+parser resource hardening remains an independent candidate.
+Exact next task: Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence.
+
 ## Current continuation: normalized hourly-price validation
 
 MISO investigation is partial: primary report/help/terms/FAQ/API guide were read;
