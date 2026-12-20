@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.60.0
+
+- Add optional inclusive UTC price windows and per-observed-node missing-hour counts with strict paired endpoints, bounded size and outside-window rejection.
+- Preserve default output; five new regression methods cover boundaries, gaps, order, leap-year cap and actual CLI0/2. No full market coverage or timestamp-authenticity claim.
+
 ## 0.59.0
 
 - Add original offline UTC hourly-price CSV validator with exact fixed-point USD/MWh, strict schema and scoped duplicate checks, bounded input and summary-only output.
