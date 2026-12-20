@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T04:12:59.160Z",
+  "checked_at": "2026-12-20T05:14:59.589Z",
   "status": "checked_no_change",
-  "inspected_revision": "9b56e25ed82835b2062510a50189d4b335670e4d",
-  "execution": "Engineering health inspection; domain product tests not rerun here; Actions evidence retains original time",
+  "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
+  "execution": "Engineering health inspection; prior Actions timestamps preserved",
   "checks": [
     {
-      "name": "fresh ownership head instructions issues and CI",
-      "result": "owned nonarchived; assigned issues0; latest completed CI pass; other-owner paths untouched"
+      "name": "owned head instructions issues completed CI",
+      "result": "owned nonarchived; applicable instructions read; assigned issues0; latest completed CI pass; other-owner paths untouched"
     },
     {
-      "name": "runtime observation",
-      "result": "prior verified runtime retains actual checked_at around03:14UTC and remains under two hours old; no new product execution claimed"
+      "name": "runtime freshness",
+      "result": "stale prior toolkit report observed; fresh dispatch pending"
     },
     {
-      "name": "shared harness",
-      "result": "17 rejection tests passed in toolkit this run; no harness/workflow pin changes"
+      "name": "local execution",
+      "result": "17 shared harness tests passed; no toolkit domain suite rerun"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
-    "fetch_time": "2026-12-20T03:12:20.927Z",
-    "description": "Public technical reference reviewed; no live device/market measurements or upstream dataset refreshed"
+    "fetch_time": null,
+    "description": "Repository health inspection only; no upstream technical source or data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1084,7 +1084,7 @@
     "source_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "test_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending stale runtime refresh"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1114,18 +1114,19 @@
     "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices.",
     "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility."
   ],
-  "next_task": "Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node.",
+  "next_task": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization.",
   "task_graph": {
     "completed": [
-      "fresh health inspection",
-      "prior runtime freshness inspected"
+      "fresh health and runtime-age inspection"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node."
+    "pending": [
+      "fresh runtime verification"
+    ],
+    "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
   },
   "attempts": {
     "implementation": 1,
@@ -1141,7 +1142,7 @@
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "9b56e25ed82835b2062510a50189d4b335670e4d",
+    "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
     "latest_completed_ci": "success",
     "runtime": {
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
@@ -1155,6 +1156,7 @@
       "harness_tests": 17,
       "result": "success",
       "exact_commit_bytes_verified": true
-    }
+    },
+    "runtime_followup": "pending fresh dispatch"
   }
 }
