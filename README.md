@@ -1,3 +1,19 @@
+## Offline fleet efficiency rollup
+
+Run `python mining_efficiency.py fleet.json --fleet` or call `calculate_fleet(document)`. Existing single-snapshot API/default CLI stay unchanged. Save this synthetic plan as fleet.json:
+
+```json
+{"matched_interval":true,"disjoint_power":true,"power_boundary":"miner_ac","members":[{"id":"a","hashrate_th_s":100,"power_w":3000},{"id":"b","hashrate_th_s":300,"power_w":6000}]}
+```
+
+Output is complete with400TH/s,9000W and22.5J/TH: sum paired watts divided by sum paired TH/s, not mean member J/TH (25 here). Root fields must be exactly those shown; booleans are strict, boundary is miner_ac or site_ac, members1..4096, each member exactly id/hashrate_th_s/power_w. IDs are unique1..64 ASCII identifiers using existing readiness identifier rules. Readings are finite nonnegative numbers or null; booleans reject.
+
+Missing either reading excludes the entire pair. member_count/included_count/excluded_ids/coverage_complete expose coverage; totals describe included pairs only. observed_joules_per_th may report a partial subset; joules_per_th stays null unless coverage is complete. No included pair gives null totals and unavailable status. False matched_interval or disjoint_power suppresses both ratios with unmatched_interval or power_overlap_unknown status. Otherwise zero totals yield zero_both/zero_hashrate/zero_power and null ratios. Coverage remains independently explicit even in these states. Positive power at zero member hashrate remains included in fleet consumption. Floating totals/ratios use math.fsum and reject overflow or positive-ratio underflow; these are numerical estimates, not measured accuracy.
+
+Callers assert a common sample interval and disjoint power boundaries. Do not combine an upstream site meter with downstream miner readings. This tool cannot authenticate intervals, meter boundaries, missing-data bias, ratings or hardware identity. No polling, source freshness, profit/savings or equipment operations. Inputs immutable; invalid CLI input exits2 with fixed diagnostic/no JSON. Test `python -m unittest discover -s tests -p test_fleet_efficiency.py`; six new methods bring local acceptance to524 product and17 harness tests. Python3.10+, original MIT stdlib, no dependency/workflow/pin changes.
+
+Source ledger reviewed2026-12-20UTC: [NIST SI Units](https://www.nist.gov/pml/owm/metric-si/si-units) for base/derived-unit and prefix context. Ratio-of-sums and coverage policy are original model choices, not NIST-prescribed fleet procedures. Existing single-snapshot W/(TH/s)=J/TH interpretation retained. NIST SP811 chapter4 fetch was unavailable, so no newly verified chapter-specific claim. Public documentation reference only, no upstream text/code copied; offline operation has no API credentials/rate limits or live measurement/publication timestamps.
+
 ## Solar/BESS energy summary
 
 Run `python solar_bess.py solar-plan.json --summary` using the complete example below, or call `solar_bess.summarize(plan)`. Default CLI output and `simulate(plan)` remain unchanged. Summary returns schema_version1, interval_count, total_seconds, eleven accumulated Wh fields (solar, critical/mining requested, served/unserved critical/mining, AC charge/discharge, curtailed solar and conversion losses), plus initial_stored_wh/final_stored_wh and existing no-equipment/no-rating/no-whole-miner flags. Storage values are first/last endpoints, never summed.
