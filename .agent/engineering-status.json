@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T07:08:19.090Z",
-  "status": "checked_no_change",
-  "inspected_revision": "02fc8806884ab399f24f126197cc785a3a80ba26",
-  "execution": "Engineering health inspection; prior Actions executions retain original timestamps",
+  "checked_at": "2026-12-20T08:16:09.729Z",
+  "status": "changed_verified",
+  "inspected_revision": "a362a1320a91be5c5062aac04afb36b5bc43b983",
+  "execution": "Engineering implementation, local and public byte/hosted verification; deployed verification pending",
   "checks": [
     {
-      "name": "fresh ownership instructions heads issues completed CI",
-      "result": "owned nonarchived; assigned issues0; latest completed CI pass; other-owner paths untouched"
+      "name": "fresh heads instructions ownership issues and CI",
+      "result": "owned nonarchived; assigned issues0; latest completed CI success; no other-owner file edits"
     },
     {
-      "name": "runtime observation",
-      "result": "current report06:17UTC inspected, partial for separate missing checkpoint; no new domain execution claimed"
+      "name": "current local verification",
+      "result": "469 product and17 harness passed; fetched-byte isolated6 passed after temporary layout correction"
     },
     {
-      "name": "local execution",
-      "result": "17 shared harness tests passed; toolkit domain suite not rerun"
+      "name": "source and publication",
+      "result": "RFC2578/9090/3061 reviewed; exact source/test blobs match; hosted469 passed"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health only; no upstream technical source/data refresh"
+    "description": "Primary technical RFCs reviewed2026-12-20UTC; no live data or registry validation"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1092,6 +1092,22 @@
         "engineering_fresh": true,
         "exact_commit_bytes_verified": true
       }
+    },
+    "snmp_oid": {
+      "source_blob": "b97b355a2c21ed954ef46500d5cc2fb3549e17f6",
+      "test_blob": "e586dee7bd73169b686a73291692c7c85b7b91ca",
+      "tests": 6,
+      "product_tests": 469,
+      "harness_tests": 17,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600585279",
+      "documentation_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600629775",
+      "source_review_date": "2026-12-20",
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc2578.html",
+        "https://www.rfc-editor.org/rfc/rfc9090.html",
+        "https://www.rfc-editor.org/rfc/rfc3061.html"
+      ],
+      "limits": "Numeric structure only; no registry MIB BER CBOR network authentication or vendor validation; narrow canonical text policy"
     }
   },
   "publication": {
@@ -1109,10 +1125,10 @@
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "source_commit": "6222b8de7de76c239ce7dd94e74c7501fd522567",
-    "test_commit": "6222b8de7de76c239ce7dd94e74c7501fd522567",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589486003",
-    "runtime_followup": "completed verified"
+    "source_commit": "649d1ff0d7b1fbc19d183471ec747c6aeb2f854d",
+    "test_commit": "649d1ff0d7b1fbc19d183471ec747c6aeb2f854d",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600585279",
+    "runtime_followup": "pending current deployment verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1141,48 +1157,48 @@
     "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe.",
     "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices.",
     "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility.",
-    "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness."
+    "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness.",
+    "Second-arc bounds depend on root; numeric syntax cannot establish registry or device semantics. Independent verification must preserve repository-relative test and CLI layout."
   ],
-  "next_task": "Verify official SNMP OBJECT IDENTIFIER numeric arc constraints from primary RFC sources, then add an original bounded offline canonical dotted-decimal OID validator with strict syntax/range/length checks and synthetic boundary/actual CLI tests. No BER packet parser, network discovery, authentication, device writes or vendor compatibility claim. No SNMP module was found in the inspected toolkit tree.",
+  "next_task": "Implement an offline SNMP point-map validator using snmp_oid.parse_oid, caller-declared device and unit labels, device-scoped duplicate detection and deterministic ordering. Add bounded synthetic fixtures and actual CLI checks; no MIB assignment/type/index, network, authentication or device compatibility claim.",
   "task_graph": {
     "completed": [
-      "fresh health instructions and current runtime-age inspection"
+      "fresh heads instructions health",
+      "primary RFC numeric and grammar review",
+      "local469/17",
+      "public matching blobs hosted469 independent fetched6"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Verify official SNMP OBJECT IDENTIFIER numeric arc constraints from primary RFC sources, then add an original bounded offline canonical dotted-decimal OID validator with strict syntax/range/length checks and synthetic boundary/actual CLI tests. No BER packet parser, network discovery, authentication, device writes or vendor compatibility claim. No SNMP module was found in the inspected toolkit tree."
+    "pending": [
+      "deployed report verification"
+    ],
+    "next": "Implement an offline SNMP point-map validator using snmp_oid.parse_oid, caller-declared device and unit labels, device-scoped duplicate detection and deterministic ordering. Add bounded synthetic fixtures and actual CLI checks; no MIB assignment/type/index, network, authentication or device compatibility claim."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403 once; no retry",
-    "browser_publication": 1
+    "connector_probe": "403 once this engineering run; no retry",
+    "browser_publication": 1,
+    "independent_fetched_verification": "first flat temporary fixture failed CLI path; corrected repository-relative fixture passed"
   },
   "current_run": {
-    "scope": "repository health and continuation",
-    "local_product_tests": 0,
+    "scope": "offline canonical numeric SNMP OID",
+    "local_product_tests": 469,
     "local_harness_tests": 17,
-    "result": "health inspected",
+    "independent_fetched_product_tests": 6,
+    "result": "local hosted and public bytes passed; deployed followup pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "02fc8806884ab399f24f126197cc785a3a80ba26",
+    "inspected_revision": "a362a1320a91be5c5062aac04afb36b5bc43b983",
     "latest_completed_ci": "success",
-    "runtime_note": "newly observed runtime remains separately dated; older exact-commit receipt preserved",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589707656",
-      "publication_commit": "40c1a7a8f910134e30056b809ca7c20789a22027",
-      "runtime_blob": "18386288415cfcc39d36ec5caa7972e38c03c1cc",
-      "checked_at": "2026-12-20T06:11:16.790928+00:00",
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "product_tests": 463,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
+    "runtime_followup": "pending current deployment verification",
+    "coordination": {
+      "ercot_mcp_domain_checked_at": "2026-12-20T07:24:42.594692+00:00",
+      "ercot_queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "ercot_queue_gap": "separate owner domain checkpoint older than2hours; latest workflow success does not refresh domain evidence"
     }
   }
 }
