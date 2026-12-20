@@ -1,3 +1,9 @@
+## Thermal buffer independent acceptance audit
+
+Four additional offline audit methods compare all energy/runtime outputs with a 100-digit Decimal reference, test equivalent mass scenarios and energy-time closure, preserve gross energy at zero usable fraction, exercise explicit range/zero-duty rejection, and run actual CLI success/failure with immutable input. Run `python -m unittest discover -s tests -p test_thermal_buffer_audit.py`. Full local acceptance: 491 product and 17 harness tests passed.
+
+No calculation defect was demonstrated in this bounded audit; thermal_buffer.py is unchanged. These synthetic arithmetic checks do not establish physical accuracy, property validity, thermal losses, equipment suitability or exhaustive floating-point correctness. Existing installation, examples, MIT license, sensible-storage source ledger and applicability limits below remain authoritative. This local acceptance-test addition makes no new external formula or source-freshness claim and introduces no dependency, workflow, network or equipment operation.
+
 ## Forward cooling uncertainty cancellation correction
 
 `cooling_uncertainty.py` now preserves a nonzero residual at flow/delta-T correlation -1 when distinct input ratios previously rounded to the same float. This narrow path subtracts exact rational ratios of the validated binary float inputs, then rounds once. True exact cancellation remains zero; unsupported range and underflow remain explicit errors. Other modes, nominal balance and CLI schema are retained.
