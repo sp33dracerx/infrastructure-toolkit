@@ -1,38 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T02:09:15.465Z",
+  "checked_at": "2026-12-20T03:12:20.927Z",
   "status": "changed_verified",
-  "inspected_revision": "1175d976e27e777f58639bfe2af7aaf674601a91",
+  "inspected_revision": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
   "execution": "Engineering local implementation and independent GitHub verification; Actions checks retain separate execution timestamps",
   "checks": [
     {
-      "name": "owned heads instructions issues and completed CI",
-      "result": "five owned nonarchived repositories inspected; assigned issues0 and latest completed CI pass; other-owner paths untouched"
+      "name": "ownership instructions heads issues CI",
+      "result": "five owned nonarchived heads inspected; assigned issues0; latest completed CI pass; other owners untouched"
     },
     {
-      "name": "local regressions product harness and actual CLI",
-      "result": "six new methods failed before; 451 product and17 harness pass after; CLI0/2 and immutable inputs checked"
+      "name": "local product and harness",
+      "result": "457 product/17 harness pass; six new behavioral methods and actual CLI0/2"
     },
     {
-      "name": "published bytes and hosted CI",
-      "result": "source/test blobs match locally checked bytes; hosted451 pass",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568591031"
+      "name": "public bytes and hosted CI",
+      "result": "source/test blobs match checked bytes; CI passed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793"
     },
     {
-      "name": "deployed runtime and exact-commit report",
-      "result": "451 product/17 harness pass; engineering fresh; partial solely separate missing threat-intel checkpoint",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420"
-    },
-    {
-      "name": "diff license secrets and source freshness",
-      "result": "original MIT standard library; no new dependencies/workflows/shared-pin changes; source/test privacy patterns clean; no upstream refresh"
+      "name": "source and license review",
+      "result": "OPC Foundation primary layout read; original MIT stdlib; no new dependencies/shared-pin/workflow changes; no private credits or secrets introduced"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
-    "fetch_time": null,
-    "description": "Original local declared-node counting; no new external formula/API claim or upstream measurement freshness. Prior MISO source ledger retained."
+    "fetch_time": "2026-12-20T03:12:20.927Z",
+    "description": "Public technical reference reviewed; no live device/market measurements or upstream dataset refreshed"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1044,6 +1039,23 @@
         "exact_commit_bytes_verified": true,
         "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
       }
+    },
+    "bacnet_oid": {
+      "source_blob": "cf32e9966c45820b65f94d2d695402f0fd6dd90c",
+      "test_blob": "67c1a69c20640239d816f5750a7ebe2311c09cc0",
+      "local_product_tests": 457,
+      "harness_tests": 17,
+      "new_methods": 6,
+      "cli": [
+        0,
+        2
+      ],
+      "source_url": "https://reference.opcfoundation.org/specs/OPC-30030/10.2.1",
+      "source_version": "2.00.1",
+      "source_reviewed_at": "2026-12-20T03:12:20.927Z",
+      "source_reuse": "Technical facts referenced; no specification text/code redistributed",
+      "limits": "Raw bit fields only; no assigned-type/instance/uniqueness/vendor semantics; no network or packet validation",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793"
     }
   },
   "publication": {
@@ -1062,10 +1074,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     },
-    "source_commit": "b6d98ace9057261f2e0799a1d76d1277111ff39a",
-    "test_commit": "b6d98ace9057261f2e0799a1d76d1277111ff39a",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568591031",
-    "runtime_followup": "completed verified"
+    "source_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
+    "test_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
+    "runtime_followup": "pending deployed current457 verification; prior runtime receipt retains original time"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1092,53 +1104,41 @@
     "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness.",
     "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved.",
     "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe.",
-    "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices."
+    "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices.",
+    "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility."
   ],
-  "next_task": "Verify the public primary-source BACnet object-identifier layout, then implement an original bounded offline object-type/instance encode/decode CLI with strict integer/range checks and synthetic round-trip/boundary/error tests. No network discovery, device writes, paid-standard redistribution or vendor compatibility claims. Preserve the MISO authorization/schema/reuse blocker.",
+  "next_task": "Audit excel-copy ZIP member uncompressed-size and expansion limits using official Python ZIP documentation and synthetic fixtures; implement bounded preflight rejection before workbook parsing, preserving source immutability and no-clobber output. Do not claim a hostile-document sandbox.",
   "task_graph": {
     "completed": [
-      "fresh instructions state health and acceptance",
-      "six failing regressions",
-      "local451/17 and CLI0/2",
-      "public source/test bytes and hosted451",
-      "deployed451/17 and exact-commit runtime report"
+      "fresh state and primary source",
+      "implementation local457/17 CLI0/2",
+      "public bytes and CI"
     ],
     "blocked": [
-      "MISO authorization/schema/reuse integration unchanged",
-      "Separate missing threat-intel checkpoint remains other-owner work"
+      "MISO authorization/schema/reuse unchanged",
+      "Separate missing threat-intel checkpoint"
     ],
-    "pending": [],
-    "next": "Verify the public primary-source BACnet object-identifier layout, then implement an original bounded offline object-type/instance encode/decode CLI with strict integer/range checks and synthetic round-trip/boundary/error tests. No network discovery, device writes, paid-standard redistribution or vendor compatibility claims. Preserve the MISO authorization/schema/reuse blocker."
+    "pending": [
+      "verify deployed457 and exact-commit runtime report"
+    ],
+    "next": "Audit excel-copy ZIP member uncompressed-size and expansion limits using official Python ZIP documentation and synthetic fixtures; implement bounded preflight rejection before workbook parsing, preserving source immutability and no-clobber output. Do not claim a hostile-document sandbox."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403 once; no retry loop",
-    "browser_publication": "one transient HTTP503 recovered by one reload"
+    "discovery": "initial wrong working directory corrected;457 pass",
+    "connector_probe": "403 once; no retry",
+    "browser": "one stale tab replaced; commit dialog required fresh editor observation"
   },
   "current_run": {
-    "scope": "optional declared expected-node universe",
-    "local_product_tests": 451,
+    "scope": "offline BACnet object identifier",
+    "local_product_tests": 457,
     "local_harness_tests": 17,
-    "result": "executed checks passed",
+    "result": "passed",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "1175d976e27e777f58639bfe2af7aaf674601a91",
+    "inspected_revision": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "latest_completed_ci": "success",
-    "other_owner_paths": "untouched",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420",
-      "publication_commit": "1175d976e27e777f58639bfe2af7aaf674601a91",
-      "runtime_blob": "a03ce4c741a8e338e4ea3bb060191314c3b36758",
-      "checked_at": "2026-12-20T02:08:00.401853+00:00",
-      "product_tests": 451,
-      "harness_tests": 17,
-      "result": "success",
-      "status": "partial",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 3017.421853,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
-    }
+    "runtime": "prior receipt retained; new deployed verification pending"
   }
 }
