@@ -1,3 +1,8 @@
+## Independent sampled profile acceptance
+
+- Add a rational prefix-integral oracle over 4,374 synthetic profiles, boundary/elapsed-time checks and a real CLI fixture.
+- Verify that temporary late-depletion and shifted-start mutations reject. No runtime defect demonstrated or production calculation changed.
+
 ## Thermal buffer independent acceptance audit
 
 - Add four independent energy/runtime, equivalent-mass, extreme-range and actual CLI acceptance checks.
