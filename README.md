@@ -1,3 +1,11 @@
+## Evidence history CLI rejection privacy and transitive audit
+
+`readiness_history.py` now returns fixed `error: invalid or unreadable readiness history` for known read/decode/schema failures, exit2 and no JSON. Missing file paths and caller-supplied duplicate JSON field names are omitted. Detailed API exceptions, argparse usage/help, accepted output and exit0/1 readiness states remain. This is not general argument/log redaction.
+
+Run `python -m unittest discover -s tests -p test_history_audit.py`. Four new methods check a three-task transitive retest chain, current prerequisite pins at each level, six current-status/acceptance cases, failure preservation, superseded revisions, order/input immutability and actual CLI exits0/1/2. The two disclosure methods failed before correction; the two history audits passed without a demonstrated state-rule defect. Full local acceptance:506 product and17 harness tests passed.
+
+Existing installation, examples, commissioning source ledger, original MIT and stdlib dependencies remain. No revision/acceptance/chronology algorithm, workflow/pin or equipment behavior changed. Synthetic metadata is not authenticated evidence, certification or energization approval. This local diagnostic/test addition introduces no new external commissioning requirement, source fetch or upstream freshness claim.
+
 ## Solar/BESS CLI rejection privacy and balance audit
 
 Known input/read/decode/schema failures in `solar_bess.py` now return the fixed diagnostic `error: invalid or unreadable solar/BESS plan`, exit 2 and no JSON. File paths and caller-supplied duplicate field names are omitted from these diagnostics. API exception detail, argparse help/usage and simulation arithmetic remain unchanged; this is not general argument/log redaction.
