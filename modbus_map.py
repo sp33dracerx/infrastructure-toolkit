@@ -84,8 +84,8 @@ def main(argv=None):
             raise ValueError("map exceeds 4 MiB")
         plan = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
         result = validate(plan)
-    except (OSError, ValueError, RecursionError) as exc:
-        parser.exit(2, "error: " + str(exc) + "\n")
+    except (OSError, ValueError, RecursionError):
+        parser.exit(2, "error: invalid or unreadable Modbus map\n")
     print(json.dumps(result, indent=2, allow_nan=False))
     return 0
 
