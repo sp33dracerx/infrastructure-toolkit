@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from fractions import Fraction as F
 import json
+import math
 import re
 import sys
 from readiness import MAX_INPUT_BYTES, _unique_object
@@ -84,16 +85,33 @@ def simulate(plan):
             "equipment_access": False, "ratings_verified": False, "whole_miner_switching": False}
 
 
+def summarize(plan):
+    """Aggregate validated rounded interval energies; storage values are endpoints."""
+    result = simulate(plan)
+    rows = result["intervals"]
+    energy_fields = ("solar_wh", "critical_wh", "mining_wh", "served_critical_wh",
+                     "served_mining_wh", "unserved_critical_wh", "unserved_mining_wh",
+                     "charge_ac_wh", "discharge_ac_wh", "curtailed_solar_wh", "conversion_loss_wh")
+    return {"schema_version": 1, "interval_count": len(rows),
+            "total_seconds": sum(item["seconds"] for item in plan["intervals"]),
+            **{key: math.fsum(row[key] for row in rows) for key in energy_fields},
+            "initial_stored_wh": rows[0]["initial_stored_wh"],
+            "final_stored_wh": rows[-1]["final_stored_wh"],
+            "equipment_access": False, "ratings_verified": False, "whole_miner_switching": False}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", help="UTF-8 JSON, at most 4 MiB")
+    parser.add_argument("--summary", action="store_true", help="report aggregate interval energies and storage endpoints")
     args = parser.parse_args(argv)
     try:
         with open(args.document, "rb") as stream:
             raw = stream.read(MAX_INPUT_BYTES + 1)
         if len(raw) > MAX_INPUT_BYTES:
             raise ValueError("input exceeds 4 MiB")
-        result = simulate(json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object))
+        plan = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
+        result = summarize(plan) if args.summary else simulate(plan)
     except (OSError, ValueError, RecursionError):
         parser.exit(2, "error: invalid or unreadable solar/BESS plan\n")
     print(json.dumps(result, indent=2, allow_nan=False))
