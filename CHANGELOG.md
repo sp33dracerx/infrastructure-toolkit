@@ -1,3 +1,9 @@
+## 0.61.0
+
+- Add optional explicit expected-node universes to offline hourly-price coverage.
+- Report entirely absent nodes and header-only gaps without fabricated prices; reject undeclared rows and invalid universes.
+- Add six regression methods with actual CLI success/rejection checks. Defaults and dependencies remain unchanged.
+
 # Changelog
 
 ## 0.60.0
