@@ -1,29 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T20:08:07.932Z",
+  "checked_at": "2026-12-20T21:08:26.964Z",
   "status": "changed_verified",
-  "inspected_revision": "7d0abd35ade9ecc618676ede6f8617b6781a0107",
+  "inspected_revision": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned repository health",
-      "result": "Fresh owned nonarchived head, applicable instructions/state, assigned issues0 and latest passing CI inspected"
+      "result": "Fresh owned nonarchived head/instructions/state inspected; assigned issues0 and latest completed CI passed"
     },
     {
-      "name": "actual checks",
-      "result": "518 product/17 harness tests passed locally; matching public source/test blobs; isolated fetched6 and hosted CI50673477097 passed518"
-    },
-    {
-      "name": "deployed runtime",
-      "result": "518 product/17 harness passed; exact publication report bytes verified; own domain fresh; separate missing threat-intel checkpoint retained",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50673701350"
+      "name": "actual engineering checks",
+      "result": "524 product/17 harness tests passed locally; source/test public hashes match; fetched6 and hosted CI50680069633 passed524"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local summary aggregation over existing synthetic model. Prior technical sources retain original review dates; no new external claim, data fetch or source freshness."
+    "description": "Synthetic efficiency fixtures; NIST SI base/derived-unit context read2026-12-20UTC. SP811 chapter4 fetch unavailable. No source measurement or live freshness claim."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1282,6 +1277,26 @@
       "license": "Existing original MIT stdlib; no dependency/workflow/pin change",
       "deployed_runtime": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50673701350",
       "legacy_verification": "Six capacity/reserve legacy plans matched prior serialized output"
+    },
+    "fleet_efficiency": {
+      "source_blob": "9548a8148722d75cd33970cb1e6c89ca760ecb6d",
+      "test_blob": "170f67e275c8ddd82a36642a4139e78c0731a08c",
+      "capability_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680069633",
+      "local_product_tests": 524,
+      "local_harness_tests": 17,
+      "fetched_tests": 6,
+      "before": "Six methods failed before capability: CLI failure and missing-API errors including subcases",
+      "after": "Analytical weighting, paired partial coverage, assertions, zero/scaling/range and actual CLI0/2 passed",
+      "source": {
+        "url": "https://www.nist.gov/pml/owm/metric-si/si-units",
+        "reviewed_utc": "2026-12-20",
+        "scope": "SI base/derived units and prefixes only; original fleet policy",
+        "terms": "Public reference only; no copied text/code",
+        "unavailable": "SP811 chapter4 fetch"
+      },
+      "limits": "Caller-asserted common interval/disjoint AC boundary, partial subset separate from full-fleet ratio; no physical verification/polling",
+      "license": "Original MIT stdlib, no dependency/workflow/pin changes"
     }
   },
   "publication": {
@@ -1300,10 +1315,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "7ceafb03529c33ae7973610bda5b4e593fff83f8",
-    "test_commit": "7ceafb03529c33ae7973610bda5b4e593fff83f8",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50673477097",
-    "runtime_followup": "Completed verified"
+    "source_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
+    "test_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680069633",
+    "runtime_followup": "Fresh deployed verification pending; retained report refers to original execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1311,44 +1326,43 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Energy totals and stored-energy endpoints are distinct",
-    "Reuse validation, preserve default output and document rounded-row aggregation"
+    "Aggregate paired readings only and expose subset coverage separately",
+    "Power boundaries and interval assertions do not authenticate measurements"
   ],
-  "next_task": "Inspect mining_efficiency.py and existing fleet helpers for an offline fleet efficiency rollup gap. Define and implement a bounded ratio-of-sums calculation only if absent, with explicit same-interval assertions, complete/partial coverage, unavailable values and independent synthetic/CLI tests; no polling or device writes.",
+  "next_task": "Audit offline Modbus point-map, read-batch and response coverage at register-domain boundaries using independent synthetic fixtures and actual CLI checks. Reproduce a concrete defect before changing existing behavior; retain read-only/offline scope and explicit address conventions.",
   "task_graph": {
     "completed": [
-      "fresh heads/instructions/health",
-      "six reproduced missing-capability failures",
-      "local518/17 and actual CLI0/2",
-      "public source/test byte parity and fetched6",
-      "hosted518 verified",
-      "fresh deployed518/17 and exact-commit report verified"
+      "fresh owned heads/instructions/health",
+      "existing fleet rollup gap verified",
+      "six preimplementation failing methods",
+      "local524/17 and actual CLI0/2",
+      "matching public hashes/fetched6/hosted524"
     ],
-    "pending": [],
+    "pending": [
+      "fresh deployed checks and report verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO access/schema/reuse unchanged"
     ],
-    "next": "Inspect mining_efficiency.py and existing fleet helpers for an offline fleet efficiency rollup gap. Define and implement a bounded ratio-of-sums calculation only if absent, with explicit same-interval assertions, complete/partial coverage, unavailable values and independent synthetic/CLI tests; no polling or device writes."
+    "next": "Audit offline Modbus point-map, read-batch and response coverage at register-domain boundaries using independent synthetic fixtures and actual CLI checks. Reproduce a concrete defect before changing existing behavior; retain read-only/offline scope and explicit address conventions."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser, narrow guarded changes and completed navigation"
+    "connector": "One capability probe403; no repeated denied writes",
+    "publication": "Authorized signed-in browser fallback; guarded narrow edits and completed destinations"
   },
   "current_run": {
-    "scope": "Optional solar/BESS energy summary",
-    "local_product_tests": 518,
+    "scope": "Offline paired fleet efficiency rollup",
+    "local_product_tests": 524,
     "local_harness_tests": 17,
     "fetched_tests": 6,
-    "result": "Local518/17, matching public bytes, fetched6, hosted518 and deployed518/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 518,
-    "deployed_harness_tests": 17
+    "result": "Engineering checks verified; fresh deployed followup pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three owned repositories inspected; no assigned open issue or latest CI failure",
-    "other_owners": "MCP19:26UTC partial checkpoint inspected; queue checkpoint stale under existing issue1; no other-owner changes",
+    "assigned": "Three owned repositories inspected with passing CI",
+    "other_owners": "MCP20:23UTC partial checkpoint inspected; queue checkpoint stale under existing issue1. No other-owner edits.",
     "other_owner_paths_modified": false
   }
 }
