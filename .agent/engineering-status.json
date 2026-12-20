@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T14:16:20.114Z",
+  "checked_at": "2026-12-20T14:19:03.155Z",
   "status": "changed_verified",
   "inspected_revision": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
   "execution": "Engineering independent thermal acceptance audit",
@@ -12,6 +12,10 @@
     {
       "name": "actual checks",
       "result": "491 product and17 harness passed; fetched public four passed; actual CLI0/2. No calculation defect demonstrated; thermal_buffer.py unchanged."
+    },
+    {
+      "name": "separate verification",
+      "result": "Hosted CI50636082191 ran491 successfully; actual deployed491/17 passed; report fetched at publication commit c15ad98c2e3c7c1977fcb3015ee3fdfa76976fd3. Isolated unchanged baseline passes; omitted-fraction and incorrect-kWh temporary mutants both fail."
     }
   ],
   "source_freshness": {
@@ -1176,29 +1180,30 @@
       "fetched_tests": 4,
       "defect_demonstrated": false,
       "license": "existing MIT; stdlib; no copied upstream material",
-      "limits": "bounded synthetic audit; no physical or exhaustive numeric correctness claim"
+      "limits": "bounded synthetic audit; no physical or exhaustive numeric correctness claim",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636082191",
+      "mutation_verification": "Isolated baseline four pass; temporary omitted usable-fraction runtime and wrong kWh conversion each rejected by audit suite. Production unchanged."
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50630277390",
-      "publication_commit": "5eff0f7653a62042755c76228f16079def78b219",
-      "runtime_blob": "127349bd52121fcc686d0707732696cdb09e63c6",
-      "checked_at": "2026-12-20T13:18:54.702544+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636353200",
+      "publication_commit": "c15ad98c2e3c7c1977fcb3015ee3fdfa76976fd3",
+      "runtime_blob": "ebaceba91226d855b6958cca946bd38a88d91f7d",
+      "checked_at": "2026-12-20T14:17:56.471445+00:00",
       "status": "partial",
-      "product_tests": 487,
+      "product_tests": 491,
       "harness_tests": 17,
-      "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 97.941544,
+      "engineering_age_seconds": 96.357445,
       "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+      "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
     "test_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50629947806",
-    "runtime_followup": "pending actual verification"
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636082191",
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1215,11 +1220,11 @@
       "fresh heads instructions health",
       "independent energy/time and extreme audit",
       "no calculation defect demonstrated",
-      "local491/17 and matching public test/fetched4"
+      "local491/17 and matching public test/fetched4",
+      "hosted491 and deployed491/17 with exact publication-commit report verified",
+      "two temporary faulty mutations rejected and isolated baseline4 passed"
     ],
-    "pending": [
-      "hosted and deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
@@ -1236,7 +1241,7 @@
     "local_product_tests": 491,
     "local_harness_tests": 17,
     "fetched_tests": 4,
-    "result": "local and fetched acceptance passed; hosted/deployed evidence pending",
+    "result": "491 product,17 harness, public-byte4, hosted491, deployed491/17 and two negative mutation checks verified",
     "equipment_access": false
   },
   "current_run_health": {
