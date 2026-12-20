@@ -101,8 +101,8 @@ def main():
         if len(raw) > readiness.MAX_INPUT_BYTES:
             raise ValueError('plan exceeds 4 MiB')
         result = evaluate(json.loads(raw.decode('utf-8'), object_pairs_hook=readiness._unique_object))
-    except (OSError, ValueError, RecursionError) as exc:
-        parser.exit(2, 'error: ' + str(exc) + '\n')
+    except (OSError, ValueError, RecursionError):
+        parser.exit(2, 'error: invalid or unreadable readiness history\n')
     print(json.dumps(result, indent=2, allow_nan=False))
     return 0 if result['all_declared_tasks_pass'] else 1
 
