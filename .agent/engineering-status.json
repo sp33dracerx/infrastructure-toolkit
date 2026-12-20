@@ -1,28 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:13:14.916Z",
+  "checked_at": "2026-12-20T17:12:51.406Z",
   "status": "changed_verified",
-  "inspected_revision": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
-  "execution": "Engineering synthetic financing payoff correction",
+  "inspected_revision": "f286c7914e9726deb1f7d641f79ba982595bc338",
+  "execution": "Engineering solar balance audit and CLI rejection privacy correction",
   "checks": [
     {
       "name": "current health",
       "result": "Owned nonarchived; instructions and durable state read; assigned issues0; latest completed CI success"
     },
     {
-      "name": "actual checks",
-      "result": "498 product and17 harness passed; public source/test bytes match; isolated fetched4 passed; actual CLI maturity and zero-budget follow-up success; three new regressions failed before correction"
-    },
-    {
-      "name": "hosted and deployed verification",
-      "result": "Hosted CI50648222884 ran498 successfully. Deployed run50648455263 passed498 product and17 harness; runtime fetched at exact verified publication commit."
+      "name": "actual engineering checks",
+      "result": "502 product and17 harness passed; public source/test hashes match; isolated fetched4 passed; CLI0/2 and immutable inputs verified. Two disclosure regressions failed before fix; balance checks passed without accounting defect."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No live market measurements. CFPB payoff context reviewed2026-12-20UTC; reviewed2026-08-28/modified2026-08-31 are document metadata. Source does not prescribe numerical implementation."
+    "description": "Local diagnostics/tests and repository health only. Existing solar model/source ledgers retained with historical dates; no new external claim or live source-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1211,6 +1207,19 @@
       "source_review_date": "2026-12-20",
       "limitations": "Fixed-period synthetic planning model; not settlement accounting, actual payoff quote or market forecast",
       "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648222884"
+    },
+    "solar_diagnostics": {
+      "source_blob": "ff96909b8c68320370d15e4ec83c22a7159a7dc6",
+      "test_blob": "306586fcae0176134928193a51fd330121e0c355",
+      "public_commit": "f286c7914e9726deb1f7d641f79ba982595bc338",
+      "product_tests": 502,
+      "harness_tests": 17,
+      "fetched_tests": 4,
+      "baseline": "Two actual CLI disclosure failures; two independent balance methods passed",
+      "balance_cases": 27,
+      "accounting_defect_demonstrated": false,
+      "limits": "Narrow known input diagnostic privacy; no general argument/log redaction, physical validity or equipment access",
+      "license": "existing original MIT stdlib; no dependency or pin change"
     }
   },
   "publication": {
@@ -1229,10 +1238,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
-    "test_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
+    "source_commit": "f286c7914e9726deb1f7d641f79ba982595bc338",
+    "test_commit": "f286c7914e9726deb1f7d641f79ba982595bc338",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648222884",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending actual execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1240,45 +1249,43 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Treat a full modeled payoff as settlement rather than reconstructing it with rounded subtraction",
-    "No epsilon forgiveness, actual lender quote or forecast; finite planning arithmetic remains",
-    "Wait for completed commit navigation and verify remote file content before leaving the editor; a Saving state is not a publication receipt."
+    "Keep accounting audit counterevidence separate from proven CLI disclosure",
+    "Known CLI input failures should not expose caller paths/fields; API detail and usage remain separate"
   ],
-  "next_task": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit.",
+  "next_task": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval.",
   "task_graph": {
     "completed": [
-      "recover heads instructions health",
-      "independent synthetic loan reference",
-      "three failing payoff regressions",
-      "one bounded full-settlement correction",
-      "local498/17 and public-byte isolated4",
-      "hosted498 and deployed498/17 with exact publication-commit runtime report verified"
+      "recover owned heads instructions health",
+      "independent balance/reserve audit with no accounting defect demonstrated",
+      "two failing CLI disclosure regressions",
+      "fixed known-input failure diagnostic",
+      "local502/17 public hashes and isolated4"
     ],
-    "pending": [],
+    "pending": [
+      "deployed runtime verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "next": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit."
+    "next": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser fallback",
-    "handoff_publication": 2,
-    "handoff_failure": "Final remote comparison detected initial handoff edit absent; second narrow publication waited for completed commit navigation and visible authoritative continuation."
+    "connector_write": "one capability probe403; no repeated denial",
+    "publication": "authorized browser; new-file commit navigated to tests tree, verified visible result and remote hash without replay"
   },
   "current_run": {
-    "scope": "financing payoff residual correction",
-    "local_product_tests": 498,
+    "scope": "solar balance audit and fixed input-error diagnostic",
+    "local_product_tests": 502,
     "local_harness_tests": 17,
     "fetched_tests": 4,
-    "result": "498 local product/17 harness, isolated public4, hosted498 and deployed498/17 verified; exact runtime publication bytes checked",
+    "result": "local502/17 public bytes and isolated4 passed; hosted/deployed verification pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned_repositories": "Owned nonarchived; assigned issues0; latest completed CI success",
-    "other_owner_paths_modified": false,
-    "ercot": "Other owners; existing queue issue1 remains open; no duplicate issue or domain edit"
+    "assigned": "Owned nonarchived, assigned issues0, latest completed CI successful; workbook/inventory runtime refresh pending",
+    "other_owners": "ERCOT queue checkpoint stale under existing issue1; no duplicate or owner-domain edit",
+    "other_owner_paths_modified": false
   }
 }
