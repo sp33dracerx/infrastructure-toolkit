@@ -1,3 +1,8 @@
+## Inverse-flow correlated cancellation
+
+- Correct false zero standard uncertainty at correlation+1 when unequal heat/delta-T relative uncertainties round to the same float. Subtract exact ratios of validated binary inputs before rounding the residual.
+- Add four independent analytical/Decimal/actual CLI methods; preserve true cancellation, property contributions and explicit numerical range failures. No new external dependency or coverage/physical-validation claim.
+
 ## Maintenance runtime diagnostics
 
 - Replace raw maintenance CLI runtime exception text with one fixed diagnostic, preserving exit2/no JSON and existing API/report/status policies.
