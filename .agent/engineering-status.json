@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:11:32.510Z",
+  "checked_at": "2026-12-20T16:13:14.916Z",
   "status": "changed_verified",
   "inspected_revision": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
   "execution": "Engineering synthetic financing payoff correction",
@@ -1241,7 +1241,8 @@
   ],
   "lessons": [
     "Treat a full modeled payoff as settlement rather than reconstructing it with rounded subtraction",
-    "No epsilon forgiveness, actual lender quote or forecast; finite planning arithmetic remains"
+    "No epsilon forgiveness, actual lender quote or forecast; finite planning arithmetic remains",
+    "Wait for completed commit navigation and verify remote file content before leaving the editor; a Saving state is not a publication receipt."
   ],
   "next_task": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit.",
   "task_graph": {
@@ -1263,7 +1264,9 @@
   "attempts": {
     "implementation": 1,
     "connector_write": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser fallback"
+    "publication": "Authorized signed-in browser fallback",
+    "handoff_publication": 2,
+    "handoff_failure": "Final remote comparison detected initial handoff edit absent; second narrow publication waited for completed commit navigation and visible authoritative continuation."
   },
   "current_run": {
     "scope": "financing payoff residual correction",
