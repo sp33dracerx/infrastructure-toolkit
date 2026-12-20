@@ -1,3 +1,9 @@
+## Current continuation: workbook CLI diagnostic correction
+
+The queued workbook diagnostic audit reproduced a synthetic missing path and formula-coordinate disclosure. A two-line CLI runtime correction plus four new methods and nine diagnostic expectation updates passed90 workbook/17 harness tests. Exact published legacy test copies were rerun90 successfully after trailing-blank-line differences were observed. PR1 in excel-copy merged atd72ff7b677cb00a8c9163b703d0413e47693ad00 after two successful checks; source09706282c76f9056eac2ec7070a0f3b8f6d8acfd and newtestca2b4812cd4238803850ad84cb8edbf1c6326aa6 match checked bytes at merge. Detailed acceptance, contract limits, evidence and deployed receipts stay in excel-copy HANDOFF and engineering-status.json. No toolkit code/shared-pin/other-owner path changes.
+
+Exact next substantive task: Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.
+
 ## Current continuation: offline SNMP point inventory
 
 Implemented snmp_points.py evaluate(plan) and CLI using existing snmp_oid.parse_oid. Exact points/device/oid/unit schema,1..4096 records, case-sensitive caller device labels1..64 ASCII identifier characters, explicit trimmed printable ASCII unit labels1..64. Reject duplicate(device,numeric OID), allow distinct device labels, sort by device then numeric arcs, copy output and preserve input. Units/semantics/network flags false. CLI1MiB UTF-8 JSON bound, duplicate keys/nonstandard constants/deep/invalid input rejected with fixed runtime diagnostic, exit2/no JSON. No MIB assignment/type/index/unit correctness/device identity/network/authentication/vendor claim; not a resource sandbox.
