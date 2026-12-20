@@ -1,3 +1,11 @@
+## Mining financing payoff correction
+
+A full computed payoff now settles the modeled principal explicitly, preventing subtraction roundoff from leaving a residual balance and rejecting a later zero-budget period. Reproducer: synthetic principal USD1, rate0.1 per model period and term6 previously left about2.7755575615628914e-17 USD after the final payment. A payment equal to computed principal plus period interest sets principal paid to the current balance. There is no epsilon or arbitrary residual-debt forgiveness. Partial-horizon debt, payment amounts, budget rejection, matched contributions and scenario assumptions remain.
+
+Run `python -m unittest discover -s tests -p test_mining_payoff.py` for four regressions, including independent100-digit Decimal loan/cash-flow comparisons, zero mining output, short-horizon debt, underfunding and actual CLI maturity/follow-up cases. Python3.10+, stdlib, existing original MIT license. Full local acceptance:498 product and17 harness passed. This is planning arithmetic, not settlement accounting, a market forecast or an actual lender quote. No dependencies, workflow pins, credentials, network/device actions or live data changed.
+
+Primary context reviewed2026-12-20UTC: [CFPB payoff amount versus current balance](https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/), page reviewed2026-08-28, modified2026-08-31. Its mortgage context includes interest and potentially fees/penalties beyond principal. This tool retains its explicitly limited fixed-period scenario model; the original numerical settlement correction is not prescribed or validated by CFPB. No upstream prose/code or customer data copied.
+
 ## Independent sampled thermal-profile acceptance
 
 `python -m unittest discover -s tests -p test_thermal_profile_audit.py` runs three new audit methods. An independent Fraction prefix-integral oracle checks 4,374 three-interval profiles across six timesteps and nine dyadic duties, plus zero/partial storage, zero-duty elapsed time, immutable input and a real CLI boundary case. Exact dyadic inputs make equality checks useful without a floating-point tolerance. The suite rejects isolated temporary late-depletion and shifted-start mutations; baseline passes.
