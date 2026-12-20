@@ -1,3 +1,9 @@
+## Independent sampled thermal-profile acceptance
+
+`python -m unittest discover -s tests -p test_thermal_profile_audit.py` runs three new audit methods. An independent Fraction prefix-integral oracle checks 4,374 three-interval profiles across six timesteps and nine dyadic duties, plus zero/partial storage, zero-duty elapsed time, immutable input and a real CLI boundary case. Exact dyadic inputs make equality checks useful without a floating-point tolerance. The suite rejects isolated temporary late-depletion and shifted-start mutations; baseline passes.
+
+Local acceptance: 494 product and 17 harness tests passed. No concrete runtime defect was demonstrated; thermal_profile.py is unchanged. The oracle is bounded synthetic arithmetic coverage, not an exhaustive numerical proof, continuous depletion timestamp, physical-property/loss/stratification validation or equipment authorization. Existing Python installation, examples, sensible-storage provenance and model limits remain below. Original MIT, stdlib only; no dependencies, workflow pins, live data or equipment operations changed. Pure local acceptance work adds no new external source claim or freshness.
+
 ## Thermal buffer independent acceptance audit
 
 Four additional offline audit methods compare all energy/runtime outputs with a 100-digit Decimal reference, test equivalent mass scenarios and energy-time closure, preserve gross energy at zero usable fraction, exercise explicit range/zero-duty rejection, and run actual CLI success/failure with immutable input. Run `python -m unittest discover -s tests -p test_thermal_buffer_audit.py`. Full local acceptance: 491 product and 17 harness tests passed.
