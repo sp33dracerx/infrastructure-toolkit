@@ -1,38 +1,37 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T23:11:01.493Z",
+  "checked_at": "2026-12-20T00:12:03.430Z",
   "status": "changed_verified",
-  "inspected_revision": "5a5a1c5672a1ccec83876350c6c89d175dc0d08c",
-  "execution": "Engineering inspection and local toolkit checks; GitHub Actions execution recorded separately with original times",
+  "inspected_revision": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+  "execution": "Engineering research/implementation and repository inspection; deployed Actions evidence separate",
   "checks": [
     {
-      "name": "owned nonarchived head/instructions/checkpoints/issues/latest CI",
-      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
+      "name": "owned nonarchived heads/instructions/checkpoints/issues/latest CI",
+      "result": "assigned issues0/latest completed CI success; ERCOT read-only and other-owner paths untouched"
     },
     {
       "name": "source freshness",
-      "result": "no upstream measurements or source-data refresh"
+      "result": "no market measurements fetched or republished; original synthetic data only"
     },
     {
-      "name": "local behavior/harness and actual CLI",
-      "result": "434 product/17 harness pass; four regressions failed before; actual CLI0/2 and source immutability pass"
+      "name": "local behavior and harness",
+      "result": "440 product/17 harness pass; six new synthetic methods including actual CLI0/2, exact decimals, source immutability and non-echoing errors"
     },
     {
       "name": "exact public source/test and hosted CI",
-      "result": "matched checked hashes; hosted434 passed",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50551840531"
+      "result": "matched checked bytes; hosted440 pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324"
     },
     {
-      "name": "fresh deployed product/harness and exact-commit runtime report",
-      "result": "434/17 pass; fresh changed_verified engineering; partial solely separate missing checkpoint",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50552029201"
+      "name": "official MISO investigation",
+      "result": "primary reports/help/terms/FAQ/API guide read; CSV/reader guide unavailable; schema/access/reuse unresolved; no live compatibility claim"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Original local interval policy and repository-state inspection; no new external claim or upstream-data freshness."
+    "description": "Primary reference pages retrieved this run; exact fetch instant not recorded. No MISO price data refreshed."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -951,6 +950,32 @@
         "exact_commit_bytes_verified": true,
         "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
       }
+    },
+    "hourly_prices": {
+      "source_blob": "2b8a8f03b4bb5c96dddb169cbb7443dc24895cf4",
+      "test_blob": "550efbb82e50c2e9bcb837dfc169368ef38d834c",
+      "tests": 440,
+      "new_methods": 6,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324",
+      "ci_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+      "source_ledger": "HOURLY_PRICES.md",
+      "license": "original MIT; std-library; no dependency/workflow change",
+      "live_integration": "not performed; original normalized schema only"
+    },
+    "miso_integration": {
+      "status": "blocked",
+      "checked_on_utc": "2026-12-20",
+      "schema_verified": false,
+      "reuse_permission_verified": false,
+      "prices_fetched": false,
+      "primary_sources": [
+        "https://www.misoenergy.org/markets-and-operations/real-time--market-data/market-reports/",
+        "https://help.misoenergy.org/knowledgebase/article/KA-01518/en-us",
+        "https://www.misoenergy.org/meet-miso/legal-and-privacy/",
+        "https://help.misoenergy.org/knowledgebase/article/KA-01489/en-us",
+        "https://cdn.misoenergy.org/MISO%20Data%20Exchange%20User%20Guide674561.pdf"
+      ],
+      "blocker": "Conflicting general/service access guidance; no verified CSV/reader schema or redistribution permission. No account created, terms accepted, API credentials obtained or raw report mirrored."
     }
   },
   "publication": {
@@ -969,14 +994,15 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
-    "test_commit": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50551840531",
-    "runtime_followup": "completed verified"
+    "source_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+    "test_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324",
+    "runtime_followup": "pending fresh440-test deployed verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
-    "Declared timestamps, epoch and identity remain unverified; interval policy is not measurement freshness"
+    "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
+    "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
     "Declared row and cell coordinates require independent consistency checks.",
@@ -995,50 +1021,43 @@
     "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation.",
     "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch.",
     "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas.",
-    "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness."
+    "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness.",
+    "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved."
   ],
-  "next_task": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified.",
+  "next_task": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established.",
   "task_graph": {
     "completed": [
       "fresh state/acceptance",
-      "four failing regressions",
-      "local434/17 and CLI",
-      "public hashes and hosted434",
-      "three owner checkpoints published and inspected",
-      "fresh deployed434/17 and exact-commit runtime receipt verified"
+      "official sources and explicit integration blocker",
+      "independent original implementation and six methods",
+      "local440/17 and actual CLI",
+      "public bytes/hosted440"
     ],
-    "pending": [],
-    "next": "Verify current official MISO day-ahead LMP CSV schema and access/redistribution terms, then implement a bounded offline validator with explicit timestamp, units, node/hour and duplicate checks plus synthetic CLI fixtures. No live-data compatibility claim until a permitted bounded upstream read is verified."
+    "blocked": [
+      "MISO format/access/reuse compatibility"
+    ],
+    "pending": [
+      "fresh deployed behavior/publication receipt"
+    ],
+    "next": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403; no repeated denied writes",
+    "schema_retrieval": "CSV and reader guide unavailable; no repeated data fetch",
+    "connector_probe": "403; no retry loop",
     "browser_publication": 1
   },
   "current_run": {
-    "scope": "optional exact snapshot interval bound",
-    "local_product_tests": 434,
+    "scope": "original normalized hourly-price CSV validator; MISO integration separately blocked",
+    "local_product_tests": 440,
     "local_harness_tests": 17,
-    "equipment_access": false,
-    "result": "checks passed"
+    "live_equipment_access": false,
+    "result": "executed checks passed"
   },
   "current_run_health": {
-    "inspected_revision": "ef4be4bcbe8648acbeeb1c8ad0070244e7d98599",
+    "inspected_revision": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50552029201",
-      "publication_commit": "5a5a1c5672a1ccec83876350c6c89d175dc0d08c",
-      "runtime_blob": "26ccbf63383251d6e577e98505ca7bb3ba1b587d",
-      "checked_at": "2026-12-19T23:10:17.839595+00:00",
-      "product_tests": 434,
-      "harness_tests": 17,
-      "result": "success",
-      "status": "partial",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 61.492595,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
-    }
+    "runtime": "prior dated receipt retained; fresh deployed verification pending"
   }
 }
