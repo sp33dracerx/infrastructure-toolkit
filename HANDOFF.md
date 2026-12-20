@@ -1,3 +1,9 @@
+## Current continuation: workbook expansion audit
+
+The queued workbook audit now has a tested three-line member expansion guard and three regression methods in excel-copy. All86 workbook tests and17 shared harness checks passed locally; public/hosted/runtime gates and exact evidence are maintained in that repository engineering-status.json and HANDOFF.md. No toolkit domain code or other-owner paths changed. Retain the existing MISO authorization/schema/reuse blocker.
+
+Exact next substantive task: Audit Scepscrap candidate-output and input resource bounds against its current implementation, reproduce any demonstrated boundary failure with synthetic HTML and actual CLI, then implement one bounded correction while preserving deterministic resolution and no-fetch behavior. If no defect is demonstrated, retain checked_no_change and select the next documented backlog node.
+
 ## Current continuation: offline BACnet identifier
 
 Implemented bacnet_oid.py: raw upper10-bit type/lower22-bit instance encode/decode, strict Python int types, no bool/coercion/truncation, canonical decimal CLI and four big-endian contents octets. Reserved/wildcard values remain raw, with no semantic-validation claim. No network, packets or equipment access.
