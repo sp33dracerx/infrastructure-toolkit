@@ -1,3 +1,8 @@
+## Mining financing payoff residual correction
+
+- Settle principal explicitly when the computed debt payment equals the full payoff amount, preventing false post-maturity debt and budget failures.
+- Add four independent loan-ledger/API/CLI regressions; preserve partial debt, funding checks, payment amounts and model assumptions. No epsilon forgiveness or settlement-accounting claim.
+
 ## Independent sampled profile acceptance
 
 - Add a rational prefix-integral oracle over 4,374 synthetic profiles, boundary/elapsed-time checks and a real CLI fixture.
