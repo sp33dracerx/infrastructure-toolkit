@@ -15,8 +15,11 @@ def _day(value):
 
 
 def evaluate(document):
-    if not isinstance(document, dict) or set(document) != {'as_of', 'tasks'}:
-        raise ValueError('document requires exactly as_of and tasks')
+    if not isinstance(document, dict) or not {'as_of', 'tasks'} <= set(document) <= {'as_of', 'tasks', 'due_soon_days'}:
+        raise ValueError('document requires as_of and tasks, with optional due_soon_days')
+    horizon = document.get('due_soon_days')
+    if 'due_soon_days' in document and (type(horizon) is not int or not 0 <= horizon <= 36500):
+        raise ValueError('due_soon_days must be an integer in 0..36500')
     today = _day(document['as_of'])
     tasks = document['tasks']
     if not isinstance(tasks, list) or not 1 <= len(tasks) <= 10000:
@@ -47,12 +50,17 @@ def evaluate(document):
                 raise ValueError('due date outside supported calendar') from exc
             days = (due-today).days
             state = 'scheduled' if days > 0 else 'due' if days == 0 else 'overdue'
+            if horizon is not None and 0 < days <= horizon:
+                state = 'due_soon'
         rows.append(dict(task, due_date=None if due is None else due.isoformat(),
                          days_until_due=days, state=state))
     rows.sort(key=lambda r: (r['asset'], r['id']))
-    return dict(schema_version=1, as_of=document['as_of'], date_basis='UTC_calendar_day',
+    result = dict(schema_version=1, as_of=document['as_of'], date_basis='UTC_calendar_day',
                 tasks=rows, evidence_authenticated=False, interval_suitability_verified=False,
                 equipment_access=False, work_orders_dispatched=False)
+    if horizon is not None:
+        result['due_soon_days'] = horizon
+    return result
 
 
 def main(argv=None):
