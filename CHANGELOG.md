@@ -1,3 +1,8 @@
+## 0.65.0
+
+- Add offline SNMP point inventory with canonical numeric OIDs, device-scoped duplicate checks, explicit unit labels and numeric ordering.
+- Six methods cover strict bounds/schema, copied output, immutable inputs and real CLI0/2. No device/network/MIB/unit correctness claims.
+
 ## 0.64.0
 
 - Add original offline canonical numeric SNMP OID validator with explicit SMIv2 arc bounds, root-dependent second arc checks and fixed runtime rejection text.
