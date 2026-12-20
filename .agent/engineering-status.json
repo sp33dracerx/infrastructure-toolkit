@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T10:19:06.913Z",
-  "status": "checked_no_change",
-  "inspected_revision": "3de73ae39fc10239167ff9c5182fe714c69ce019",
-  "execution": "Engineering health inspection and separately verified deployed execution",
+  "checked_at": "2026-12-20T11:08:32.058Z",
+  "status": "changed_verified",
+  "inspected_revision": "4cbfb1c71a6e096f842deed089af8de3603e2af8",
+  "execution": "Engineering service audit and maintenance CLI correction verified locally hosted and by exact public bytes; deployment pending",
   "checks": [
     {
-      "name": "fresh ownership instructions heads issues completed CI",
-      "result": "owned nonarchived; assigned issues0 at inspection; latest completed CI success; other-owner files untouched"
+      "name": "fresh ownership instructions heads issues CI",
+      "result": "owned nonarchived; assigned open issues0; latest completed CI success; other-owner files untouched"
     },
     {
-      "name": "local verification",
-      "result": "17 shared harness passed; toolkit product suite not rerun"
+      "name": "current local checks",
+      "result": "479 product and17 harness passed; isolated fetched4 passed; two baseline CLI methods failed before correction"
     },
     {
-      "name": "publication",
-      "result": "current runtime report observed with its original timestamp; no upstream refresh claim"
-    },
-    {
-      "name": "deployed checks",
-      "result": "475 product and17 harness passed; exact report bytes verified at 85321de7e93e91a5009397e552e65f5381c6275c"
+      "name": "policy and provenance",
+      "result": "bounded history/unknown invariants passed; no status defect demonstrated; reproduced runtime diagnostic disclosure; purely local behavior change"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local diagnostic behavior and repository health only; no new external technical claim or upstream data refresh"
+    "description": "Local code/fixture and repository health only; no new external technical or upstream-data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1123,6 +1119,16 @@
       "source": "https://www.rfc-editor.org/rfc/rfc2578.html",
       "source_review_date": "2026-12-20",
       "applicability": "Numeric syntax only; device/unit/JSON policies original; no registry MIB unit identity network or vendor validation"
+    },
+    "service_audit": {
+      "source_blob": "49c1968b653291aaaf4fffe77aabcf0bd478c99e",
+      "test_blob": "4656428dfdeff9bb180e6c0e1744f85ab3b6b3d1",
+      "new_test_methods": 4,
+      "product_tests": 479,
+      "harness_tests": 17,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617087484",
+      "finding": "No history/status flaw demonstrated in bounded scenarios; maintenance CLI raw-runtime-error disclosure corrected",
+      "limits": "No exhaustive proof, dispatch, interval suitability, evidence authentication or general redaction"
     }
   },
   "publication": {
@@ -1141,10 +1147,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "37257bf2018a479ef1eee4e3e4f252e7ec04daaa",
-    "test_commit": "37257bf2018a479ef1eee4e3e4f252e7ec04daaa",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50606207065",
-    "runtime_followup": "completed verified"
+    "source_commit": "27c392aef7c25661dbebdf1ab802571fd8b61f2e",
+    "test_commit": "27c392aef7c25661dbebdf1ab802571fd8b61f2e",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617087484",
+    "runtime_followup": "pending current capability deployment"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1175,53 +1181,51 @@
     "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility.",
     "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness.",
     "Second-arc bounds depend on root; numeric syntax cannot establish registry or device semantics. Independent verification must preserve repository-relative test and CLI layout.",
-    "Labels scope uniqueness without authenticating devices or units. Verify escaped fixture bytes before treating hosted checks as evidence."
+    "Labels scope uniqueness without authenticating devices or units. Verify escaped fixture bytes before treating hosted checks as evidence.",
+    "Passing bounded status scenarios do not prove every history valid; reproduce concrete defects instead of inventing policy flaws. Fixed CLI runtime errors remain distinct from detailed API exceptions."
   ],
-  "next_task": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.",
+  "next_task": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims.",
   "task_graph": {
     "completed": [
-      "fresh instructions heads ownership issues CI runtime-age inspection",
-      "deployed product and17 harness passed; exact publication-commit report bytes verified"
+      "fresh heads instructions health",
+      "bounded policy consistency audit",
+      "two failing CLI privacy methods",
+      "local479/17",
+      "matching public source/test hosted479 isolated fetched4"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes."
+    "pending": [
+      "deployed verification"
+    ],
+    "next": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims."
   },
   "attempts": {
-    "implementation": 0,
+    "implementation": 1,
     "connector_probe": "403 once; no retry",
-    "verification": null,
-    "browser_navigation": "await actual branch URL before editing; no unintended main test edits"
+    "browser_publication": 1
   },
   "current_run": {
-    "scope": "repository health and continuation",
-    "local_product_tests": 0,
+    "scope": "service audit and fixed maintenance CLI runtime diagnostic",
+    "local_product_tests": 479,
     "local_harness_tests": 17,
-    "result": "health and deployed product/harness checks verified with exact publication-commit report bytes",
+    "independent_fetched_tests": 4,
+    "result": "local hosted and public bytes passed; deployment pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "3de73ae39fc10239167ff9c5182fe714c69ce019",
+    "inspected_revision": "4cbfb1c71a6e096f842deed089af8de3603e2af8",
     "latest_completed_ci": "success",
-    "runtime_followup": "completed verified",
-    "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing open issue; no duplicate or other-owner file edits",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50612389337",
-      "publication_commit": "85321de7e93e91a5009397e552e65f5381c6275c",
-      "runtime_blob": "f6e3b4c7036f0e2d34d6cc4898796e1251e8aab3",
-      "checked_at": "2026-12-20T10:17:58.551817+00:00",
-      "status": "partial",
-      "product_tests": 475,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 81.964817,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+    "runtime_observed_checked_at": "2026-12-20T10:17:58.551817+00:00",
+    "runtime_note": "new capability deployment followup pending",
+    "coordination": {
+      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+      "state": "open; no duplicate",
+      "mcp_domain_checked_at": "2026-12-20T10:25:26.866101+00:00",
+      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "queue_gap": "separate-owner stale domain checkpoint"
     }
   }
 }
