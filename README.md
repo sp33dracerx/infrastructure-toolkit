@@ -1,3 +1,11 @@
+## Modbus audit and CLI rejection privacy
+
+Known input/read/decode/schema failures in `modbus_map.py`, `modbus_batches.py` and `modbus_responses.py` now return fixed diagnostics ending in Modbus map, Modbus batch plan and Modbus responses respectively, with prefix `error: invalid or unreadable `. Exit2 and no JSON remain. Caller file paths, duplicate field names and other raw exception details are omitted. Detailed API errors, argparse help/usage, accepted output, address/width/batching/word extraction stay unchanged. This is narrow diagnostic privacy, not general argument/log redaction.
+
+Run `python -m unittest discover -s tests -p test_modbus_audit.py`. Four new methods cover all supported16/32-bit type address endpoints,125/126 PDU quantities,20 independent near-zero/near65535 layouts with varied request caps/gaps, occupied-register sets, point offsets, gap counts, reversed response order, big-word extraction, truncation rejection and immutable actual CLI0/2 cases. Both boundary/coverage methods passed before correction; both privacy methods failed, and separate CLI probes confirmed missing-path/duplicate-field disclosure in all three scripts. No address/coverage calculation defect demonstrated in this bounded audit. Full local acceptance:528 product and17 harness tests.
+
+Original MIT stdlib and existing installation/examples/source ledger retained; no dependencies, workflow/shared pin or equipment behavior changed. Official primary-reference fetch attempted2026-12-20UTC at https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf was unavailable. No newly verified protocol requirement or source-data freshness is claimed. This local handler/test repair needs no copied upstream material or service credentials/rate limits. Existing zero-based conventions and physical/authenticity limits remain.
+
 ## Offline fleet efficiency rollup
 
 Run `python mining_efficiency.py fleet.json --fleet` or call `calculate_fleet(document)`. Existing single-snapshot API/default CLI stay unchanged. Save this synthetic plan as fleet.json:
