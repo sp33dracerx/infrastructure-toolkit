@@ -35,7 +35,7 @@ of out-of-policy inputs. This price range/precision is application policy, not
 a market cap or assertion about an upstream report.
 
 Summary includes distinct node/interval counts and first/last UTC endpoints.
-It does not echo node IDs or individual prices. Coverage, source authenticity
+By default it does not echo node IDs or individual prices. Coverage, source authenticity
 and freshness remain false. No completeness, interval continuity, full-day,
 market membership, unit correctness or data authorization is inferred. Limits
 are not a hostile-input CPU/memory sandbox. No network access, credentials,
@@ -65,3 +65,37 @@ scoped duplicates, strict schema/time/price grammar, caps/types, and actual CLI0
 with immutable source and non-echoing errors. Baseline import failed before the
 module existed; all440 product and17 harness tests pass locally after implementation.
 Hosted checks and published byte hashes are recorded separately in the checkpoint.
+
+## Optional declared hourly window
+
+Run `python3 hourly_prices.py prices.csv --window-start 2026-01-01T01:00:00Z --window-end 2026-01-01T03:00:00Z`.
+For the two-row example above, window.nodes reports synthetic.node with
+observed_hours2 and missing_hours1. Both flags are required together; API uses
+validate(text, window_start=..., window_end=...). Both None preserves defaults.
+Endpoints use the same strict UTC hourly timestamp syntax as rows and are both
+inclusive. Equal endpoints define one expected hour. Window size is1..8784
+expected hourly endpoints, an application resource policy rather than a calendar
+year or market schedule. Integer datetime components count slots without floats.
+
+Any row outside the declared window rejects the entire input, not a silent
+subset. Optional window output contains start_utc, end_utc,
+expected_hours_per_observed_node and nodes sorted by identifier, with node,
+observed_hours and missing_hours. Duplicate node/hour rows still reject; missing
+counts are expected slots minus unique observed hours. Gaps are reported with
+CLI exit0; invalid windows/rows exit2 without partial JSON. Source is unchanged.
+
+Opt-in window output includes observed node identifiers. It cannot detect nodes
+absent from the entire input, because no expected node universe is declared.
+Zero missing hours only establishes arithmetic completeness for that declared
+window and observed node. coverage_verified, freshness_verified and
+source_authenticity_verified remain false. No interpolation, local-time/DST
+conversion, MISO schema assertion or current-source validation. Existing MISO
+integration blockers and original source dates above remain unchanged.
+
+Five new methods failed before implementation and pass afterward; local445
+product and17 harness pass. Tests cover unchanged defaults, inclusive boundaries,
+known gaps, deterministic multi-node order, leap-year cap, outside/reversed
+windows, malformed or unpaired endpoints and actual CLI0/2/immutability.
+This is original local counting logic with no new external protocol/formula
+claim, third-party code, dependency/license change or upstream-data refresh.
+Published hashes/hosted/deployed evidence are separate in engineering-status.json.
