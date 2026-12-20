@@ -1,3 +1,15 @@
+## Current continuation: independent thermal-profile boundary audit
+
+Added tests/test_thermal_profile_audit.py: three methods include a Fraction prefix-integral oracle over 4,374 three-interval profiles (six timesteps, nine dyadic duties), zero/partial storage, exact exhaustion, zero-duty elapsed time, input immutability and actual CLI success. The oracle uses cumulative clipped integrals rather than iterative remaining-energy subtraction. Dyadic inputs permit exact equality for this bounded grid. No concrete runtime defect demonstrated; thermal_profile.py unchanged at fc645bbfbce6504912e8d1992da9dc739873d616.
+
+Acceptance: 494 product and17 harness tests passed locally. Isolated baseline passes; temporary late-depletion and shifted-start mutations each fail. Public test79f56519ed581e866d1cae5c0675f785085f35c9 matches checked bytes; fetched three passed. Public checkpoint1d546412ae7e861996afc6ec49da3ab0bb6241c9; hosted/deployed receipts recorded in engineering-status.json after actual verification. Original MIT, stdlib only; no dependency/license/workflow/pin changes, live data or equipment operations. Existing installation/example preserved.
+
+Graph: recover heads/instructions/health -> inspect sampled boundaries -> independent integral oracle -> no defect demonstrated -> local494/17 and two rejected temporary mutations -> public bytes/fetched3 -> hosted/deployed verification. Source ledger unchanged: sensible-storage basis from DOE Energy Storage Handbook Chapter12 section2.1 equation1, https://www.sandia.gov/ess-ssl/wp-content/uploads/2020/12/ESHB_Ch12_Thermal_Ho.pdf , prior read2026-12-18UTC, not reread or refreshed in this purely local acceptance audit. Prefix-integral policy and synthetic fixtures original; no upstream material copied. Connector403 once; authorized browser fallback published. Other-owner files untouched; separate threat-intel/MISO gaps and existing queue coordination issue remain.
+
+Lesson: use an independent integral formulation and exact synthetic inputs to check exhaustion and time bookkeeping. The bounded grid is not exhaustive float correctness, a continuous depletion timestamp, fluid/loss/stratification validation or equipment approval. Existing range failures remain explicit.
+
+Exact next task: Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts.
+
 ## Current continuation: independent thermal buffer acceptance audit
 
 Added tests/test_thermal_buffer_audit.py with four independent methods: 100-digit Decimal energy/runtime references across small/normal/large finite scenarios; equivalent mass and energy-time closure; gross energy preserved at zero usable fraction; explicit extreme-range/zero-duty rejection; actual CLI exits 0/2 and immutable inputs. No concrete calculation defect was demonstrated. thermal_buffer.py remains unchanged at ee296ab9d0a909da3f2318545944f4924a368bd7. This is acceptance coverage, not a runtime repair or physical validation.
