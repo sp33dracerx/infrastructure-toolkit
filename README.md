@@ -1,3 +1,19 @@
+## Offline BACnet object identifier
+
+Requires Python 3.10+ only; no dependency installation. Run from this repository:
+
+```sh
+python3 bacnet_oid.py encode 3 15
+python3 bacnet_oid.py decode 12582927
+python3 -m unittest discover -s tests -p test_bacnet_oid.py
+```
+
+API: `encode(object_type, instance)` returns an integer; `decode(value)` returns numeric fields. Type uses the upper 10 bits (0..1023); instance uses the lower 22 bits (0..4194303). Unsigned values span 0..4294967295. Packing is `(object_type << 22) | instance`. JSON includes four big-endian contents octets as hexadecimal, without an application tag or packet. The example yields `00c0000f`. CLI accepts canonical unsigned decimal only; success exits 0, invalid input exits 2 without partial JSON. API rejects booleans, non-integers and out-of-range fields. No masking of invalid inputs.
+
+This is raw bit-field arithmetic. Reserved/wildcard combinations are represented without semantic endorsement. No type-name registry, object uniqueness, device compatibility, discovery, packet parsing, device writes or live validation. `semantic_validation` and `network_access` remain false.
+
+Technical source ledger: [OPC Foundation OPC 30030 v2.00.1 section 10.2.1](https://reference.opcfoundation.org/specs/OPC-30030/10.2.1), public reference reviewed 2026-12-20 UTC. It documents the field layout, octet order and known example. Original MIT implementation and synthetic tests; source linked for technical facts, no specification text/code redistributed and no grant to redistribute the specification inferred. No API credentials, service requests or rate limits apply to this offline CLI. This is not a complete BACnet or OPC UA implementation.
+
 Optional hourly-price coverage now accepts a caller-declared node universe, including entirely absent nodes. See [HOURLY_PRICES.md](HOURLY_PRICES.md).
 
 # Infrastructure Toolkit
