@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T12:09:57.393Z",
+  "checked_at": "2026-12-20T12:12:53.795Z",
   "status": "changed_verified",
   "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
-  "execution": "Engineering analytical audit and inverse-flow cancellation correction verified locally hosted and by public bytes; deployed followup pending",
+  "execution": "Engineering numerical correction verified locally hosted with public bytes and deployed execution",
   "checks": [
     {
       "name": "current repository health",
@@ -16,6 +16,10 @@
     {
       "name": "source and applicability",
       "result": "NIST TN1297 AppendixA covariance law reread; independent100-digit derivative reference; narrow numeric fix, no physical/correlation/coverage validation"
+    },
+    {
+      "name": "deployed verification",
+      "result": "483 product and17 harness passed; exact runtime bytes verified at faeb7490d66310bf2810d4a80412d12d85803b69"
     }
   ],
   "source_freshness": {
@@ -1146,23 +1150,23 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617374932",
-      "publication_commit": "b91970b661edb3be925e3e716df3dbb3fced503c",
-      "runtime_blob": "f707df1cfad1b79ef219bc87559d7477fd9c8db2",
-      "checked_at": "2026-12-20T11:09:38.643431+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623343219",
+      "publication_commit": "faeb7490d66310bf2810d4a80412d12d85803b69",
+      "runtime_blob": "a6c323d8421a1ff54f8d7e5ed66582503705596d",
+      "checked_at": "2026-12-20T12:11:04.371064+00:00",
       "status": "partial",
-      "product_tests": 479,
+      "product_tests": 483,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 66.585431,
+      "engineering_age_seconds": 66.978064,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
     "source_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
     "test_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623014743",
-    "runtime_followup": "pending current capability deployment"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1206,15 +1210,14 @@
       "NIST covariance guidance review",
       "bounded rational residual correction",
       "local483/17",
-      "matching public bytes hosted483 isolated fetched4"
+      "matching public bytes hosted483 isolated fetched4",
+      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [
-      "deployed runtime verification"
-    ],
+    "pending": [],
     "next": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees."
   },
   "attempts": {
@@ -1227,14 +1230,35 @@
     "local_product_tests": 483,
     "local_harness_tests": 17,
     "independent_fetched_tests": 4,
-    "result": "local hosted and matching public bytes verified; deployment pending",
+    "result": "local483 harness17 hosted483 isolated fetched4 deployed483/17 and exact publication-commit runtime report verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending refresh and verification",
+    "runtime_followup": "completed verified",
     "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing owner issue; no duplicate or other-owner file edits"
+    "coordination_status": "existing owner issue; no duplicate or other-owner file edits",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623343219",
+      "publication_commit": "faeb7490d66310bf2810d4a80412d12d85803b69",
+      "runtime_blob": "a6c323d8421a1ff54f8d7e5ed66582503705596d",
+      "checked_at": "2026-12-20T12:11:04.371064+00:00",
+      "status": "partial",
+      "product_tests": 483,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 66.978064,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+    },
+    "coordination": {
+      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+      "state": "open",
+      "mcp_domain_checked_at": "2026-12-20T11:30:54.690291+00:00",
+      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
+      "gap": "Separate-owner stale queue domain checkpoint; no duplicate issue or other-owner file edits"
+    }
   }
 }
