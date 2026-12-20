@@ -1,3 +1,9 @@
+## Solar/BESS UTC interval continuity
+
+- Add optional all-or-none whole-second UTC start timestamps with strict syntax/calendar limits and duration-based continuity rejection.
+- Timestamped output adds start/exclusive-end values; omitted timestamps preserve existing output and arithmetic.
+- Six synthetic/API/actual CLI methods bring local acceptance to512 product and17 harness tests. No measured-data freshness, leap-second adjustment or equipment access claim; dependencies/license/workflow pins unchanged.
+
 ## Evidence history CLI privacy and transitive audit
 
 - Use a fixed known-input failure diagnostic instead of exposing caller paths or field names; retain CLI0/1/2, detailed API errors and readiness semantics.
