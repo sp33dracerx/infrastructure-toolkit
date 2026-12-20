@@ -1,3 +1,11 @@
+## Service history audit and maintenance CLI diagnostics
+
+Run `python3 -m unittest discover -s tests -p test_service_audit.py` for synthetic duration/rework, horizon, missing-evidence and actual maintenance CLI checks. No history/status defect was demonstrated under the existing declared policies. The audit independently checks100 seconds across rework states and all four completion/evidence presence combinations. Future completions and horizons before latest events reject; missing maintenance evidence/date stays unknown. These are bounded regression examples, not proof of every possible history.
+
+`python3 maintenance_due.py maintenance.json` retains the documented installation/example and success JSON below. Known runtime read/decode/schema failures now exit2 with fixed stderr `error: invalid or unreadable maintenance plan` and no JSON. Raw paths, input fragments and duplicate-field names are not echoed by that handler. This changes diagnostic text; use exit status rather than parsing former exception messages. API exception detail, successful report fields and ordinary argparse usage/help remain. No general output/argument redaction, evidence authentication, maintenance suitability or hostile-resource sandbox claim.
+
+The correction and audit concern local behavior only; no new external protocol/formula/source claims are introduced. Existing date/arithmetic source ledger, original MIT licensing and dependency/workflow pins remain applicable. No live data, equipment access, dispatch, credentials or source freshness.
+
 ## Offline SNMP point inventory
 
 Python3.10+ standard library, no dependencies to install. Save inventory.json:
