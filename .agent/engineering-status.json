@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T11:10:27.368Z",
+  "checked_at": "2026-12-20T12:09:57.393Z",
   "status": "changed_verified",
-  "inspected_revision": "4cbfb1c71a6e096f842deed089af8de3603e2af8",
-  "execution": "Engineering service audit and maintenance correction verified locally hosted with exact public bytes and deployed execution",
+  "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
+  "execution": "Engineering analytical audit and inverse-flow cancellation correction verified locally hosted and by public bytes; deployed followup pending",
   "checks": [
     {
-      "name": "fresh ownership instructions heads issues CI",
-      "result": "owned nonarchived; assigned open issues0; latest completed CI success; other-owner files untouched"
+      "name": "current repository health",
+      "result": "owned nonarchived; assigned issues0; latest completed CI success; instructions and handoff recovered"
     },
     {
-      "name": "current local checks",
-      "result": "479 product and17 harness passed; isolated fetched4 passed; two baseline CLI methods failed before correction"
+      "name": "local verification",
+      "result": "483 product and17 harness passed; isolated fetched4 passed; API/CLI false-zero regression failed before correction"
     },
     {
-      "name": "policy and provenance",
-      "result": "bounded history/unknown invariants passed; no status defect demonstrated; reproduced runtime diagnostic disclosure; purely local behavior change"
-    },
-    {
-      "name": "deployed capability verification",
-      "result": "479 product and17 harness passed; report bytes verified atb91970b661edb3be925e3e716df3dbb3fced503c"
+      "name": "source and applicability",
+      "result": "NIST TN1297 AppendixA covariance law reread; independent100-digit derivative reference; narrow numeric fix, no physical/correlation/coverage validation"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local code/fixture and repository health only; no new external technical or upstream-data refresh"
+    "description": "NIST technical guidance reread2026-12-20UTC; page metadata updated2025-09-11 is not measurement freshness"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1133,6 +1129,18 @@
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617087484",
       "finding": "No history/status flaw demonstrated in bounded scenarios; maintenance CLI raw-runtime-error disclosure corrected",
       "limits": "No exhaustive proof, dispatch, interval suitability, evidence authentication or general redaction"
+    },
+    "cooling_cancellation": {
+      "source_blob": "ecde2033ab96696e0cec5d11ed567f753e0d3b30",
+      "test_blob": "6a89bb0f4705684d153b35867331e6e0d2746aa3",
+      "new_test_methods": 4,
+      "product_tests": 483,
+      "harness_tests": 17,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623014743",
+      "source": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+      "source_review_date": "2026-12-20",
+      "source_version": "TN1297 AppendixA equationA-3;1994 context; page update2025-09-11",
+      "limits": "First-order numeric residual correction only at correlation+1; no general arbitrary precision, certified interval, coverage or physical validation"
     }
   },
   "publication": {
@@ -1151,10 +1159,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "27c392aef7c25661dbebdf1ab802571fd8b61f2e",
-    "test_commit": "27c392aef7c25661dbebdf1ab802571fd8b61f2e",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617087484",
-    "runtime_followup": "completed verified"
+    "source_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
+    "test_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623014743",
+    "runtime_followup": "pending current capability deployment"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1186,24 +1194,28 @@
     "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness.",
     "Second-arc bounds depend on root; numeric syntax cannot establish registry or device semantics. Independent verification must preserve repository-relative test and CLI layout.",
     "Labels scope uniqueness without authenticating devices or units. Verify escaped fixture bytes before treating hosted checks as evidence.",
-    "Passing bounded status scenarios do not prove every history valid; reproduce concrete defects instead of inventing policy flaws. Fixed CLI runtime errors remain distinct from detailed API exceptions."
+    "Passing bounded status scenarios do not prove every history valid; reproduce concrete defects instead of inventing policy flaws. Fixed CLI runtime errors remain distinct from detailed API exceptions.",
+    "Equality of rounded relative uncertainties does not establish exact cancellation; compare independent sensitivity arithmetic and preserve a nonzero residual or reject range loss explicitly."
   ],
-  "next_task": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims.",
+  "next_task": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "bounded policy consistency audit",
-      "two failing CLI privacy methods",
-      "local479/17",
-      "matching public source/test hosted479 isolated fetched4",
-      "deployed479/17 and exact publication-commit report bytes verified"
+      "independent balance/derivative/extreme audit",
+      "two failing API/CLI false-zero methods",
+      "NIST covariance guidance review",
+      "bounded rational residual correction",
+      "local483/17",
+      "matching public bytes hosted483 isolated fetched4"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Audit cooling.py and cooling_flow_uncertainty.py using independently derived analytical energy/uncertainty cases and extreme finite-value inputs. Reproduce a concrete numerical or validation defect before one bounded correction; retain explicit units/uncertainty assumptions and no physical sizing or equipment-control claims."
+    "pending": [
+      "deployed runtime verification"
+    ],
+    "next": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees."
   },
   "attempts": {
     "implementation": 1,
@@ -1211,38 +1223,18 @@
     "browser_publication": 1
   },
   "current_run": {
-    "scope": "service audit and fixed maintenance CLI runtime diagnostic",
-    "local_product_tests": 479,
+    "scope": "inverse cooling flow correlated cancellation",
+    "local_product_tests": 483,
     "local_harness_tests": 17,
     "independent_fetched_tests": 4,
-    "result": "local479 harness17 hosted479 isolated fetched4 and deployed479/17 passed; exact runtime publication-commit bytes verified",
+    "result": "local hosted and matching public bytes verified; deployment pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "4cbfb1c71a6e096f842deed089af8de3603e2af8",
+    "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
     "latest_completed_ci": "success",
-    "runtime_observed_checked_at": "2026-12-20T10:17:58.551817+00:00",
-    "runtime_note": "New capability deployed checks passed; original runtime execution time retained",
-    "coordination": {
-      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-      "state": "open; no duplicate",
-      "mcp_domain_checked_at": "2026-12-20T10:25:26.866101+00:00",
-      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "queue_gap": "separate-owner stale domain checkpoint"
-    },
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50617374932",
-      "publication_commit": "b91970b661edb3be925e3e716df3dbb3fced503c",
-      "runtime_blob": "f707df1cfad1b79ef219bc87559d7477fd9c8db2",
-      "checked_at": "2026-12-20T11:09:38.643431+00:00",
-      "status": "partial",
-      "product_tests": 479,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 66.585431,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
-    }
+    "runtime_followup": "pending refresh and verification",
+    "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+    "coordination_status": "existing owner issue; no duplicate or other-owner file edits"
   }
 }
