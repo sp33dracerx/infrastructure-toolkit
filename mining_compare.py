@@ -72,7 +72,8 @@ def compare(scenario):
         if financed and balance > 0:
             debt_interest = balance*rate
             debt_payment = balance+debt_interest if i == term else min(payment, balance+debt_interest)
-            principal_paid = debt_payment-debt_interest
+            # A full computed payoff settles principal without a rounded residual.
+            principal_paid = balance if debt_payment == balance+debt_interest else debt_payment-debt_interest
             next_balance = max(balance-principal_paid, 0.0)
             if not all(math.isfinite(x) for x in (debt_interest, debt_payment, next_balance)) or principal_paid <= 0 or next_balance >= balance:
                 raise ValueError('amortization loses finite numerical resolution')
