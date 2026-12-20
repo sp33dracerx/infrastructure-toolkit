@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from fractions import Fraction
 from cooling import balance, finite
 
 
@@ -59,11 +60,19 @@ def estimate(*, mode, density_kg_m3, cp_kj_kg_k, flow_m3h, delta_t_k,
         relative = math.hypot(*ratios)
         if correlated:
             a, b = ratios[2:]
+            residual = a+r*b
+            exact_cancellation = False
+            if r == -1 and math.isfinite(a) and math.isfinite(b):
+                # Subtract exact ratios of the already-validated binary floats.
+                difference = (Fraction(uncertainties[2])/Fraction(values[2])
+                              - Fraction(uncertainties[3])/Fraction(values[3]))
+                residual = float(difference)
+                exact_cancellation = difference == 0
             # PSD factorization of a^2+b^2+2*r*a*b; avoids negative variance.
-            relative = math.hypot(ratios[0], ratios[1], a+r*b,
+            relative = math.hypot(ratios[0], ratios[1], residual,
                                   b*math.sqrt((1-r)*(1+r)))
         if (correlated and relative == 0 and any(uncertainties) and
-                not (r == -1 and ratios[2] == ratios[3] and not any(ratios[:2]))):
+                not (r == -1 and exact_cancellation and not any(ratios[:2]))):
             raise ValueError('correlated uncertainty underflows without exact cancellation')
         combined = nominal * relative
         if (not math.isfinite(combined) or any(u > 0 and r == 0 for u, r in zip(uncertainties, ratios))
