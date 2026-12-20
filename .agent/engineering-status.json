@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T15:13:13.979Z",
+  "checked_at": "2026-12-20T15:15:28.292Z",
   "status": "changed_verified",
   "inspected_revision": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
   "execution": "Engineering independent sampled thermal-profile acceptance audit",
@@ -12,6 +12,14 @@
     {
       "name": "actual engineering checks",
       "result": "494 product and17 harness passed; published test bytes match; fetched3 passed; isolated baseline passes and two temporary incorrect mutations reject; actual CLI success. No runtime defect demonstrated."
+    },
+    {
+      "name": "deployed verification",
+      "result": "494 product and17 harness passed; report fetched at exact publication commit; engineering checkpoint fresh"
+    },
+    {
+      "name": "hosted CI",
+      "result": "50642160844 ran494 successfully"
     }
   ],
   "source_freshness": {
@@ -1154,18 +1162,18 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50630277390",
-      "publication_commit": "5eff0f7653a62042755c76228f16079def78b219",
-      "runtime_blob": "127349bd52121fcc686d0707732696cdb09e63c6",
-      "checked_at": "2026-12-20T13:18:54.702544+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642375574",
+      "publication_commit": "817be2f68472341fb44a46535f0cb9cf0ee1423e",
+      "runtime_blob": "1f07c0ee5ceb1bfa8e42f4ec5c361328c6a45c79",
+      "checked_at": "2026-12-20T15:14:18.900838+00:00",
       "status": "partial",
-      "product_tests": 487,
+      "product_tests": 494,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 97.941544,
+      "engineering_age_seconds": 64.921838,
       "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+      "gap": "Separate missing threat-intel checkpoint"
     },
     "thermal_buffer_audit": {
       "test_blob": "2a3357a1105a2b4b36477be2558575af222e5b8f",
@@ -1191,28 +1199,30 @@
       "defect_demonstrated": false,
       "mutation_verification": "Isolated baseline passes; temporary late-depletion and shifted-start each rejected",
       "license": "Existing MIT stdlib, no copied third-party material",
-      "limits": "Bounded synthetic arithmetic; no physical, exhaustive numerical or equipment validity claim"
+      "limits": "Bounded synthetic arithmetic; no physical, exhaustive numerical or equipment validity claim",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642160844"
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636353200",
-      "publication_commit": "c15ad98c2e3c7c1977fcb3015ee3fdfa76976fd3",
-      "runtime_blob": "ebaceba91226d855b6958cca946bd38a88d91f7d",
-      "checked_at": "2026-12-20T14:17:56.471445+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642375574",
+      "publication_commit": "817be2f68472341fb44a46535f0cb9cf0ee1423e",
+      "runtime_blob": "1f07c0ee5ceb1bfa8e42f4ec5c361328c6a45c79",
+      "checked_at": "2026-12-20T15:14:18.900838+00:00",
       "status": "partial",
-      "product_tests": 491,
+      "product_tests": 494,
       "harness_tests": 17,
+      "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 96.357445,
+      "engineering_age_seconds": 64.921838,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
     "test_commit": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636082191",
-    "runtime_followup": "pending actual execution"
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642160844",
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1229,11 +1239,10 @@
       "recover owned heads instructions state",
       "independent integral audit and no defect demonstrated",
       "local494/17 public bytes/fetched3",
-      "isolated baseline passes and two temporary mutations rejected"
+      "isolated baseline passes and two temporary mutations rejected",
+      "deployed product/17 harness pass and exact publication-commit report verified"
     ],
-    "pending": [
-      "deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
@@ -1250,7 +1259,7 @@
     "local_product_tests": 494,
     "local_harness_tests": 17,
     "fetched_tests": 3,
-    "result": "Local and fetched acceptance passed; actual hosted/deployed verification pending",
+    "result": "Local494/17, public-byte3, hosted494 and deployed494/17 verified; isolated baseline pass and two faulty mutations rejected",
     "equipment_access": false
   },
   "current_run_health": {
