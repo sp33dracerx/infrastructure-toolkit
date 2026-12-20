@@ -1,3 +1,8 @@
+## Thermal buffer independent acceptance audit
+
+- Add four independent energy/runtime, equivalent-mass, extreme-range and actual CLI acceptance checks.
+- No calculation defect demonstrated; runtime implementation and external dependencies remain unchanged.
+
 ## Forward cooling cancellation correction
 
 - Preserve nonzero forward standard-uncertainty residuals at perfect flow/delta-T anticorrelation using exact ratios of validated binary inputs.
