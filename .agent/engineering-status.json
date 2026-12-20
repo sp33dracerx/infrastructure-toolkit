@@ -1,34 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T05:16:59.275Z",
-  "status": "checked_no_change",
-  "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
-  "execution": "Engineering health inspection; prior Actions timestamps preserved",
+  "checked_at": "2026-12-20T06:09:51.441Z",
+  "status": "changed_verified",
+  "inspected_revision": "6222b8de7de76c239ce7dd94e74c7501fd522567",
+  "execution": "Engineering local point inventory implementation and independent hosted verification; Actions execution evidence kept separate",
   "checks": [
     {
-      "name": "owned head instructions issues completed CI",
-      "result": "owned nonarchived; applicable instructions read; assigned issues0; latest completed CI pass; other-owner paths untouched"
+      "name": "fresh heads ownership instructions issues completed CI",
+      "result": "five owned nonarchived heads inspected; assigned issues0; latest completed CI pass; other-owner paths untouched"
     },
     {
-      "name": "runtime freshness",
-      "result": "stale prior toolkit report observed; fresh dispatch pending"
+      "name": "local product harness and actual CLI",
+      "result": "463 product/17 harness pass; six new methods, missing-module baseline failed; CLI0/2 fixed private runtime errors and immutable source"
     },
     {
-      "name": "local execution",
-      "result": "17 shared harness tests passed; no toolkit domain suite rerun"
+      "name": "exact public source/test and hosted CI",
+      "result": "matching checked bytes; hosted463 pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589486003"
     },
     {
-      "name": "fresh deployed product/harness and exact-commit report bytes",
-      "result": "457 product/17 harness pass; domain fresh; overall partial",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50584992135",
-      "executed_at": "2026-12-20T05:16:06.176895+00:00"
+      "name": "primary source license and privacy review",
+      "result": "OPC Foundation raw10/22 layout reread; original MIT stdlib schema and fixtures; no dependencies/shared-pin/workflow changes or private credits/secrets introduced"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Repository health inspection only; no upstream technical source or data refresh"
+    "description": "Primary technical layout reread2026-12-20; no dataset/device measurements or live integration refreshed"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1070,6 +1069,21 @@
         "result": "success",
         "exact_commit_bytes_verified": true
       }
+    },
+    "bacnet_points": {
+      "source_blob": "312363f4136528f5e9187059f4d25ec72a11c442",
+      "test_blob": "9c6803d1c79e382c564f16040cf868f37dbfee72",
+      "local_tests": 463,
+      "harness_tests": 17,
+      "new_methods": 6,
+      "baseline": "missing module before first implementation",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589486003",
+      "source_url": "https://reference.opcfoundation.org/specs/OPC-30030/10.2.1",
+      "source_version": "2.00.1",
+      "source_review_date": "2026-12-20",
+      "policy": "strict original bounded JSON; duplicate(device label,packed identifier); explicit unit labels",
+      "limits": "caller scope/labels only; no assigned types, correct units, physical uniqueness, vendor compatibility or equipment authorization",
+      "license": "Original MIT stdlib; existing bacnet_oid reused"
     }
   },
   "publication": {
@@ -1087,10 +1101,10 @@
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "source_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
-    "test_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
-    "runtime_followup": "completed verified"
+    "source_commit": "6222b8de7de76c239ce7dd94e74c7501fd522567",
+    "test_commit": "6222b8de7de76c239ce7dd94e74c7501fd522567",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589486003",
+    "runtime_followup": "pending fresh463 deployed report; previous receipt retains its original time"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1118,50 +1132,40 @@
     "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved.",
     "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe.",
     "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices.",
-    "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility."
+    "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility.",
+    "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness."
   ],
-  "next_task": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization.",
+  "next_task": "Reproduce whether cert_links.py CLI runtime input/read errors expose input fragments or filesystem paths using synthetic invalid UTF-8 and missing-file fixtures. If confirmed, replace raw runtime exception text with a fixed diagnostic, preserving argparse usage errors, API behavior, exit2/no partial JSON and immutable inputs; add actual CLI regressions.",
   "task_graph": {
     "completed": [
-      "fresh health and runtime-age inspection",
-      "fresh deployed report verified at publication commit"
+      "fresh state primary source",
+      "implementation local463/17 CLI0/2",
+      "public exact bytes and hosted463"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
+    "pending": [
+      "fresh deployed463 and exact-commit report"
+    ],
+    "next": "Reproduce whether cert_links.py CLI runtime input/read errors expose input fragments or filesystem paths using synthetic invalid UTF-8 and missing-file fixtures. If confirmed, replace raw runtime exception text with a fixed diagnostic, preserving argparse usage errors, API behavior, exit2/no partial JSON and immutable inputs; add actual CLI regressions."
   },
   "attempts": {
     "implementation": 1,
-    "discovery": "initial wrong working directory corrected;457 pass",
     "connector_probe": "403 once; no retry",
-    "browser": "one stale tab replaced; commit dialog required fresh editor observation"
+    "browser_publication": 1
   },
   "current_run": {
-    "scope": "health and continuation coordination",
-    "local_product_tests": 0,
+    "scope": "offline BACnet point inventory",
+    "local_product_tests": 463,
     "local_harness_tests": 17,
-    "result": "executed checks and deployed report verified",
+    "result": "local and hosted passed",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
+    "inspected_revision": "6222b8de7de76c239ce7dd94e74c7501fd522567",
     "latest_completed_ci": "success",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50584992135",
-      "publication_commit": "682239291e36be6c0ce6066338ed3e7ddf2de5b6",
-      "runtime_blob": "c2274aa6988914443c9db432a7e7b4e3cd4ef14d",
-      "checked_at": "2026-12-20T05:16:06.176895+00:00",
-      "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "product_tests": 457,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
-    },
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending fresh463"
   }
 }
