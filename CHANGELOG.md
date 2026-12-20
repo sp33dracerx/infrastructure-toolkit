@@ -1,3 +1,9 @@
+## Forward cooling cancellation correction
+
+- Preserve nonzero forward standard-uncertainty residuals at perfect flow/delta-T anticorrelation using exact ratios of validated binary inputs.
+- Add four independent derivative/API/CLI regression methods and correct one decimal-intended exact-zero fixture.
+- Preserve genuine cancellation, property terms, explicit range failures and existing schemas. Original MIT; no external dependencies or equipment operations.
+
 ## Inverse-flow correlated cancellation
 
 - Correct false zero standard uncertainty at correlation+1 when unequal heat/delta-T relative uncertainties round to the same float. Subtract exact ratios of validated binary inputs before rounding the residual.
