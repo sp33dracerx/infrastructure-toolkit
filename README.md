@@ -1,5 +1,7 @@
 # Infrastructure Toolkit
 
+Offline hourly-price validation: `python3 hourly_prices.py prices.csv`. See [HOURLY_PRICES.md](HOURLY_PRICES.md) for the original UTC/USD-per-MWh schema, synthetic example and source ledger. Exact decimal prices, duplicate checks and explicit unknown coverage/freshness. MISO format/live integration remains unverified.
+
 Optional snapshot interval policy: `python3 fleet_compare.py --maximum-elapsed-microseconds 86400000001 history.json`. See [FLEET_COMPARE.md](FLEET_COMPARE.md) for the synthetic fixture, exact integer boundaries and unverified timestamp semantics. Default behavior is unchanged.
 
 Optional offline hardware-error deltas: `python3 fleet_compare.py --include-hardware-errors history.json`. See [FLEET_COMPARE.md](FLEET_COMPARE.md) for synthetic input, explicit unknown/reset states and caller-declared identity/epoch limits. Default comparison output is unchanged.
