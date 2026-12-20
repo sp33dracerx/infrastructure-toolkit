@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T03:12:20.927Z",
+  "checked_at": "2026-12-20T03:14:37.277Z",
   "status": "changed_verified",
   "inspected_revision": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
   "execution": "Engineering local implementation and independent GitHub verification; Actions checks retain separate execution timestamps",
@@ -21,6 +21,12 @@
     {
       "name": "source and license review",
       "result": "OPC Foundation primary layout read; original MIT stdlib; no new dependencies/shared-pin/workflow changes; no private credits or secrets introduced"
+    },
+    {
+      "name": "fresh deployed behavior and exact-commit report bytes",
+      "result": "457 product/17 harness passed; domain checkpoint fresh; overall partial",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
+      "executed_at": "2026-12-20T03:13:41.820550+00:00"
     }
   ],
   "source_freshness": {
@@ -1055,29 +1061,41 @@
       "source_reviewed_at": "2026-12-20T03:12:20.927Z",
       "source_reuse": "Technical facts referenced; no specification text/code redistributed",
       "limits": "Raw bit fields only; no assigned-type/instance/uniqueness/vendor semantics; no network or packet validation",
-      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793"
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
+        "publication_commit": "346910dfe0d9174aa1367ba8b71f18d680944eb4",
+        "runtime_blob": "aa83b21e8b3c714342587d9088a20f8b59b9132b",
+        "checked_at": "2026-12-20T03:13:41.820550+00:00",
+        "status": "partial",
+        "engineering_fresh": true,
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "product_tests": 457,
+        "harness_tests": 17,
+        "result": "success",
+        "exact_commit_bytes_verified": true
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420",
-      "publication_commit": "1175d976e27e777f58639bfe2af7aaf674601a91",
-      "runtime_blob": "a03ce4c741a8e338e4ea3bb060191314c3b36758",
-      "checked_at": "2026-12-20T02:08:00.401853+00:00",
-      "product_tests": 451,
-      "harness_tests": 17,
-      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
+      "publication_commit": "346910dfe0d9174aa1367ba8b71f18d680944eb4",
+      "runtime_blob": "aa83b21e8b3c714342587d9088a20f8b59b9132b",
+      "checked_at": "2026-12-20T03:13:41.820550+00:00",
       "status": "partial",
       "engineering_fresh": true,
-      "engineering_age_seconds": 3017.421853,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "product_tests": 457,
+      "harness_tests": 17,
+      "result": "success",
+      "exact_commit_bytes_verified": true
     },
     "source_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "test_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
-    "runtime_followup": "pending deployed current457 verification; prior runtime receipt retains original time"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1112,15 +1130,14 @@
     "completed": [
       "fresh state and primary source",
       "implementation local457/17 CLI0/2",
-      "public bytes and CI"
+      "public bytes and CI",
+      "deployed457/17 and exact-commit runtime report"
     ],
     "blocked": [
       "MISO authorization/schema/reuse unchanged",
       "Separate missing threat-intel checkpoint"
     ],
-    "pending": [
-      "verify deployed457 and exact-commit runtime report"
-    ],
+    "pending": [],
     "next": "Audit excel-copy ZIP member uncompressed-size and expansion limits using official Python ZIP documentation and synthetic fixtures; implement bounded preflight rejection before workbook parsing, preserving source immutability and no-clobber output. Do not claim a hostile-document sandbox."
   },
   "attempts": {
@@ -1133,12 +1150,24 @@
     "scope": "offline BACnet object identifier",
     "local_product_tests": 457,
     "local_harness_tests": 17,
-    "result": "passed",
+    "result": "local and deployed checks passed",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "latest_completed_ci": "success",
-    "runtime": "prior receipt retained; new deployed verification pending"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
+      "publication_commit": "346910dfe0d9174aa1367ba8b71f18d680944eb4",
+      "runtime_blob": "aa83b21e8b3c714342587d9088a20f8b59b9132b",
+      "checked_at": "2026-12-20T03:13:41.820550+00:00",
+      "status": "partial",
+      "engineering_fresh": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "product_tests": 457,
+      "harness_tests": 17,
+      "result": "success",
+      "exact_commit_bytes_verified": true
+    }
   }
 }
