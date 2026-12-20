@@ -1,3 +1,11 @@
+## Solar/BESS CLI rejection privacy and balance audit
+
+Known input/read/decode/schema failures in `solar_bess.py` now return the fixed diagnostic `error: invalid or unreadable solar/BESS plan`, exit 2 and no JSON. File paths and caller-supplied duplicate field names are omitted from these diagnostics. API exception detail, argparse help/usage and simulation arithmetic remain unchanged; this is not general argument/log redaction.
+
+Run `python -m unittest discover -s tests -p test_solar_audit.py`. Four new methods cover an independent two-interval energy/reserve ledger, 27 empty/full/reserve/solar combinations with conservation and AC power/priority checks, real CLI success, immutable files and missing/duplicate/decode/schema rejection. Two disclosure regressions failed before correction; both balance methods passed. Full local acceptance: 502 product and 17 harness tests passed.
+
+No accounting defect was demonstrated by this bounded audit. Original MIT and stdlib only; no dependency, license, workflow/pin, API schema or device operation changes. Existing installation, examples, solar source ledger and explicit model limits remain below. Pure local diagnostic/test work adds no external formula, measured solar data, physical rating validation or upstream freshness claim.
+
 ## Mining financing payoff correction
 
 A full computed payoff now settles the modeled principal explicitly, preventing subtraction roundoff from leaving a residual balance and rejecting a later zero-budget period. Reproducer: synthetic principal USD1, rate0.1 per model period and term6 previously left about2.7755575615628914e-17 USD after the final payment. A payment equal to computed principal plus period interest sets principal paid to the current balance. There is no epsilon or arbitrary residual-debt forgiveness. Partial-horizon debt, payment amounts, budget rejection, matched contributions and scenario assumptions remain.
