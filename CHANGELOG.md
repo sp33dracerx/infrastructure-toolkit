@@ -1,3 +1,8 @@
+## 0.64.0
+
+- Add original offline canonical numeric SNMP OID validator with explicit SMIv2 arc bounds, root-dependent second arc checks and fixed runtime rejection text.
+- Six synthetic/actual CLI test methods cover numeric and text boundaries, strict input types, 1000 seeded round trips and exits0/2. No MIB assignment, BER, network or device compatibility claim.
+
 ## 0.63.0
 
 - Add original offline BACnet point-inventory schema validation, device-scoped duplicate detection, explicit unit labels and deterministic packed identifiers using existing bacnet_oid.
