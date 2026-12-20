@@ -1,3 +1,8 @@
+## 0.62.0
+
+- Add offline BACnet object-identifier numeric encode/decode CLI with strict types/ranges and four contents octets.
+- Add six behavioral test methods covering published example, boundaries, single-bit positions, 1000 seeded round trips and CLI exits0/2. No network or semantic device validation.
+
 ## 0.61.0
 
 - Add optional explicit expected-node universes to offline hourly-price coverage.
