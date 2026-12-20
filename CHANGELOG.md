@@ -1,3 +1,9 @@
+## Fleet efficiency rollup
+
+- Add calculate_fleet and optional --fleet mode with paired ratio-of-sums, explicit coverage and same-interval/disjoint-power assertions.
+- Retain partial/unavailable/zero states and single-snapshot compatibility; no device or authenticity claims.
+- Six analytical/validation/actual CLI methods;524 product and17 harness tests pass locally. MIT stdlib and runtime pins unchanged.
+
 ## Solar/BESS energy summary
 
 - Add optional summarize(plan) and --summary CLI with validated accumulated Wh, exact integer duration and separate storage endpoints.
