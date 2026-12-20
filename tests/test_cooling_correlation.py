@@ -26,7 +26,7 @@ class CorrelationTests(unittest.TestCase):
 
     def test_perfect_correlation_and_property_component(self):
         self.assertAlmostEqual(estimate(**inputs(flow_delta_t_correlation=1))['combined_standard_uncertainty_kw'],80)
-        self.assertEqual(estimate(**inputs(flow_delta_t_correlation=-1))['combined_standard_uncertainty_kw'],0)
+        self.assertEqual(estimate(**inputs(flow_delta_t_correlation=-1,flow_m3h=40,u_flow_m3h=4))['combined_standard_uncertainty_kw'],0)
         self.assertAlmostEqual(estimate(**inputs(flow_delta_t_correlation=-1,u_density_kg_m3=50))['combined_standard_uncertainty_kw'],20)
         self.assertAlmostEqual(estimate(**inputs(flow_delta_t_correlation=-1,u_delta_t_k=.5))['combined_standard_uncertainty_kw'],20)
 
