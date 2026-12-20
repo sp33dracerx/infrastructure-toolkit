@@ -1,3 +1,9 @@
+## Current continuation: inventory resource audit completed
+
+Scepscrap resource audit confirmed existing finite candidate/input bounds and corrected early API allocation for oversized text. Local43 inventory/17 harness and hosted43 tests passed; exact source/test bytes matched. Details and deployed receipts stay in Scepscrap HANDOFF.md and engineering-status.json. No toolkit domain code, shared pin or other-owner paths changed. MISO authorization/schema/reuse remains blocked.
+
+Exact next substantive task: Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization.
+
 ## Current continuation: workbook expansion audit
 
 The queued workbook audit now has a tested three-line member expansion guard and three regression methods in excel-copy. All86 workbook tests and17 shared harness checks passed locally; public/hosted/runtime gates and exact evidence are maintained in that repository engineering-status.json and HANDOFF.md. No toolkit domain code or other-owner paths changed. Retain the existing MISO authorization/schema/reuse blocker.
