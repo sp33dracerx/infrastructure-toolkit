@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T21:10:37.490Z",
+  "checked_at": "2026-12-20T22:07:52.359Z",
   "status": "changed_verified",
-  "inspected_revision": "3580b1f7f888f0ea2d21bee6d005632400688060",
+  "inspected_revision": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
   "execution": "engineering",
   "checks": [
     {
@@ -11,19 +11,14 @@
     },
     {
       "name": "actual engineering checks",
-      "result": "524 product/17 harness tests passed locally; source/test public hashes match; fetched6 and hosted CI50680069633 passed524"
-    },
-    {
-      "name": "fresh deployed runtime",
-      "result": "Product524 and harness17 passed, own domain fresh, exact publication report verified",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442"
+      "result": "528 product/17 harness tests passed locally; matching public source/test blobs; fetched4 and hosted CI50686320143 passed528"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Synthetic efficiency fixtures; NIST SI base/derived-unit context read2026-12-20UTC. SP811 chapter4 fetch unavailable. No source measurement or live freshness claim."
+    "description": "Synthetic existing-contract audit and local diagnostic repair. Official ModbusV1.1b3 PDF fetch attempted2026-12-20UTC unavailable; no new verified external protocol claim or data freshness."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1304,6 +1299,29 @@
       "license": "Original MIT stdlib, no dependency/workflow/pin changes",
       "deployed_runtime": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442",
       "legacy_verification": "12 existing single-snapshot serialized outputs match previous implementation"
+    },
+    "modbus_audit": {
+      "source_blobs": {
+        "map": "0ed17ca1d0ccd4636924d073719334317eabb8c7",
+        "batches": "34b4abee4930c1728f54cd77979b41ea988d3a99",
+        "responses": "7059bfa6ce4cb0622938afd45237d23265b53fe2"
+      },
+      "test_blob": "16836c264e34a79d7df80c4ca09193f6691d2a3c",
+      "capability_commit": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50686320143",
+      "local_product_tests": 528,
+      "local_harness_tests": 17,
+      "fetched_tests": 4,
+      "before": "Two audit methods passed; two privacy methods failed; separate probes confirmed both disclosure types in all three CLIs",
+      "after": "All528/17 and CLI0/2 passed; accepted calculation behavior unchanged",
+      "calculation_defect_demonstrated": false,
+      "source": {
+        "url": "https://www.modbus.org/docs/Modbus_Application_Protocol_V1_1b3.pdf",
+        "attempted_date_utc": "2026-12-20",
+        "result": "Unavailable; no newly verified protocol claim"
+      },
+      "limits": "Bounded synthetic audit and known-input diagnostic privacy only; no physical/protocol completeness/authenticity or general redaction claim",
+      "license": "Existing MIT stdlib, no dependencies/workflow/pin change"
     }
   },
   "publication": {
@@ -1322,10 +1340,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
-    "test_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680069633",
-    "runtime_followup": "Completed fresh deployed execution and exact-commit report verification"
+    "source_commit": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
+    "test_commit": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50686320143",
+    "runtime_followup": "Fresh toolkit verification pending; retained receipt original execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1333,45 +1351,44 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Aggregate paired readings only and expose subset coverage separately",
-    "Power boundaries and interval assertions do not authenticate measurements"
+    "Passing contract audit and demonstrated CLI disclosure are separate findings",
+    "Preserve detailed API errors; fixed known-input CLI diagnostics omit paths/fields",
+    "On rejected commit inspect public state and use one fresh guarded attempt"
   ],
-  "next_task": "Audit offline Modbus point-map, read-batch and response coverage at register-domain boundaries using independent synthetic fixtures and actual CLI checks. Reproduce a concrete defect before changing existing behavior; retain read-only/offline scope and explicit address conventions.",
+  "next_task": "Inspect maintenance_due.py for explicit due-soon horizon support. If absent, add a caller-supplied nonnegative day window with exact date boundaries, missing-evidence unknown states, unchanged default behavior and independent synthetic/actual CLI tests; no interval recommendations or dispatch.",
   "task_graph": {
     "completed": [
-      "fresh owned heads/instructions/health",
-      "existing fleet rollup gap verified",
-      "six preimplementation failing methods",
-      "local524/17 and actual CLI0/2",
-      "matching public hashes/fetched6/hosted524",
-      "fresh engineering checkpoint published",
-      "fresh deployed product/harness and exact-commit report verified"
+      "fresh heads instructions health",
+      "independent20-layout/endpoint/PDU audit, no calculation defect",
+      "six reproduced CLI disclosure cases",
+      "fixed diagnostics local528/17 actual CLI0/2",
+      "matching public hashes/fetched4/hosted528"
     ],
-    "pending": [],
+    "pending": [
+      "fresh toolkit deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO access/schema/reuse unchanged"
     ],
-    "next": "Audit offline Modbus point-map, read-batch and response coverage at register-domain boundaries using independent synthetic fixtures and actual CLI checks. Reproduce a concrete defect before changing existing behavior; retain read-only/offline scope and explicit address conventions."
+    "next": "Inspect maintenance_due.py for explicit due-soon horizon support. If absent, add a caller-supplied nonnegative day window with exact date boundaries, missing-evidence unknown states, unchanged default behavior and independent synthetic/actual CLI tests; no interval recommendations or dispatch."
   },
   "attempts": {
     "implementation": 1,
     "connector": "One capability probe403; no repeated denied writes",
-    "publication": "Authorized signed-in browser fallback; guarded narrow edits and completed destinations"
+    "publication": "Browser narrow guarded commits; changelog rejected once, fresh public state checked, one new guarded attempt succeeded"
   },
   "current_run": {
-    "scope": "Offline paired fleet efficiency rollup",
-    "local_product_tests": 524,
+    "scope": "Independent Modbus boundary audit and fixed CLI input errors",
+    "local_product_tests": 528,
     "local_harness_tests": 17,
-    "fetched_tests": 6,
-    "result": "Local524/17, matching public source/test bytes, fetched6, hosted524 and deployed524/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 524,
-    "deployed_harness_tests": 17
+    "fetched_tests": 4,
+    "result": "Local/fetched/public bytes/hosted verified; fresh toolkit deployed followup pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three owned repositories inspected with passing CI",
-    "other_owners": "MCP20:23UTC partial checkpoint inspected; queue checkpoint stale under existing issue1. No other-owner edits.",
+    "assigned": "Three owned repositories inspected, no open assigned issues or latest CI failures",
+    "other_owners": "MCP21:27UTC partial checkpoint inspected; queue checkpoint stale under existing issue1; no other-owner edits",
     "other_owner_paths_modified": false
   }
 }
