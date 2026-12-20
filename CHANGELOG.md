@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.59.0
+
+- Add original offline UTC hourly-price CSV validator with exact fixed-point USD/MWh, strict schema and scoped duplicate checks, bounded input and summary-only output.
+- Six synthetic methods cover negative/zero prices, order, grammar, malformed input and actual CLI0/2. MISO format, live access and redistribution permission remain unverified; no upstream datasets bundled.
+
 ## 0.58.0
 
 - Add optional positive-integer maximum elapsed microseconds policy to offline fleet comparison, preserving default behavior and output schema.
