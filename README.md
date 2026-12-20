@@ -1,3 +1,11 @@
+## Solar/BESS energy summary
+
+Run `python solar_bess.py solar-plan.json --summary` using the complete example below, or call `solar_bess.summarize(plan)`. Default CLI output and `simulate(plan)` remain unchanged. Summary returns schema_version1, interval_count, total_seconds, eleven accumulated Wh fields (solar, critical/mining requested, served/unserved critical/mining, AC charge/discharge, curtailed solar and conversion losses), plus initial_stored_wh/final_stored_wh and existing no-equipment/no-rating/no-whole-miner flags. Storage values are first/last endpoints, never summed.
+
+For the example below:2 intervals,7200 seconds,1000 solar Wh,300 critical Wh served,100 mining Wh served,200 mining Wh unserved,600 conversion-loss Wh and0 final stored Wh. Summary uses the existing validated simulation, including reserve/timestamp/continuity checks. It applies math.fsum to already-rounded interval energy outputs; totals are floating estimates rather than exact rational aggregates, so conservation comparisons require suitable numerical tolerance. Integer durations sum exactly. It does not sum reserve levels or infer source timestamps, physical validation, savings or dispatch. Inputs remain immutable; invalid plans retain exit2/fixed diagnostic/no JSON.
+
+Test with `python -m unittest discover -s tests -p test_solar_summary.py`. Six analytical/variable-duration/storage/validation/actual CLI methods bring local acceptance to518 product and17 harness tests. Original MIT, Python3.10+ standard library, no new dependencies or workflow/pin changes. This local reporting addition reuses the existing model and source ledger, makes no new external protocol/formula claim and requires no service credentials/rate limits or source-data refresh.
+
 ## Optional UTC timestamps for solar/BESS intervals
 
 Add `start_utc` to every interval or omit it from every interval. Accepted syntax is exactly 20 ASCII characters `YYYY-MM-DDTHH:MM:SSZ`, with a valid Gregorian date in years0001..9999 and seconds00..59. Offset forms, fractional seconds, lowercase separators, leap-second labels and local times reject. The interval end must fit the same calendar range. Each subsequent start must equal the preceding start plus its integer `seconds`, rejecting gaps, overlaps, duplicate starts and reverse order. Input order is retained; no sorting or inferred intervals.
