@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T18:15:40.963Z",
+  "checked_at": "2026-12-20T18:17:35.865Z",
   "status": "changed_verified",
   "inspected_revision": "da1a84861f7683e82451c5a67409a5e5939253af",
   "execution": "Engineering history-state audit and CLI rejection privacy correction",
@@ -12,6 +12,10 @@
     {
       "name": "actual engineering checks",
       "result": "506 product and17 harness passed; public source/test hashes match; isolated fetched4 passed; actual CLI0/1/2 and immutable inputs verified. Two disclosure methods failed before fix; history-state audit passed without state-rule defect."
+    },
+    {
+      "name": "hosted and deployed verification",
+      "result": "Hosted CI50661711544 ran506 successfully. Deployed50661976965 passed506 product and17 harness; report fetched at exact verified publication commit."
     }
   ],
   "source_freshness": {
@@ -1154,16 +1158,16 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50655229300",
-      "publication_commit": "f05779687096523854cdc965b247ca2adb818cee",
-      "runtime_blob": "02e47c52340f188cb4135bf9e9a2b59e8e515b3c",
-      "checked_at": "2026-12-20T17:14:05.400268+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661976965",
+      "publication_commit": "dffed0fbd87c4cc525f3bc1a91aee8fc15e17b6a",
+      "runtime_blob": "806a46d512a692c8b3a5c1a4d509027c0a2e2d63",
+      "checked_at": "2026-12-20T18:16:50.659746+00:00",
       "status": "partial",
-      "product_tests": 502,
+      "product_tests": 506,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 73.994268,
+      "engineering_age_seconds": 69.696746,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
@@ -1232,29 +1236,30 @@
       "baseline": "Two actual CLI disclosure failures; transitive history/acceptance methods passed",
       "state_rule_defect_demonstrated": false,
       "limits": "Narrow known-input diagnostic privacy; no general redaction, field authentication, certification or energization approval",
-      "license": "existing original MIT stdlib; no dependency or pin change"
+      "license": "existing original MIT stdlib; no dependency or pin change",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661711544"
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50655229300",
-      "publication_commit": "f05779687096523854cdc965b247ca2adb818cee",
-      "runtime_blob": "02e47c52340f188cb4135bf9e9a2b59e8e515b3c",
-      "checked_at": "2026-12-20T17:14:05.400268+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661976965",
+      "publication_commit": "dffed0fbd87c4cc525f3bc1a91aee8fc15e17b6a",
+      "runtime_blob": "806a46d512a692c8b3a5c1a4d509027c0a2e2d63",
+      "checked_at": "2026-12-20T18:16:50.659746+00:00",
       "status": "partial",
-      "product_tests": 502,
+      "product_tests": 506,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 73.994268,
+      "engineering_age_seconds": 69.696746,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
     "test_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50654994209",
-    "runtime_followup": "pending actual verification"
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661711544",
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1272,11 +1277,10 @@
       "independent transitive retest/acceptance audit; no state-rule defect demonstrated",
       "two failing CLI disclosure methods",
       "fixed known-input failure diagnostic",
-      "local506/17 public hashes and isolated4"
+      "local506/17 public hashes and isolated4",
+      "hosted506 and deployed506/17 with exact publication-commit runtime report verified"
     ],
-    "pending": [
-      "hosted and deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
@@ -1293,7 +1297,7 @@
     "local_product_tests": 506,
     "local_harness_tests": 17,
     "fetched_tests": 4,
-    "result": "local506/17 and matching public hashes/isolated4 passed; hosted/deployed pending",
+    "result": "Local506/17, matching public hashes/isolated4, hosted506 and deployed506/17 verified",
     "equipment_access": false
   },
   "current_run_health": {
