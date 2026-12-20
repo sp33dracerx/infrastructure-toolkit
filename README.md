@@ -1,3 +1,5 @@
+Optional hourly-price coverage now accepts a caller-declared node universe, including entirely absent nodes. See [HOURLY_PRICES.md](HOURLY_PRICES.md).
+
 # Infrastructure Toolkit
 
 Optional per-node hourly gaps: `python3 hourly_prices.py prices.csv --window-start 2026-01-01T01:00:00Z --window-end 2026-01-01T03:00:00Z`. Inclusive UTC hourly endpoints, bounded windows and observed-node counts are documented in [HOURLY_PRICES.md](HOURLY_PRICES.md). Default output is unchanged; full market coverage remains unverified.
