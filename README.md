@@ -1,3 +1,19 @@
+## Optional maintenance due-soon window
+
+Add optional root `due_soon_days` to a maintenance plan, then run `python maintenance_due.py plan.json` or call `evaluate(plan)`. The window must be an integer from 0 through 36500; booleans, null, fractions and strings reject. Tasks with accepted completion/evidence references and `0 < days_until_due <= due_soon_days` receive state `due_soon`. Due today stays `due`, past due stays `overdue`, future tasks outside the window stay `scheduled`, and missing completion or evidence stays `unknown`. Evidence references remain unauthenticated.
+
+Save this synthetic example as plan.json:
+
+```json
+{"as_of":"2024-03-01","due_soon_days":7,"tasks":[{"id":"filter-check","asset":"pump","interval_days":9,"last_completed":"2024-02-28","evidence":"record-1"}]}
+```
+
+The task is due on 2024-03-08, seven UTC calendar days after as_of, and is due_soon. Moving interval_days to 10 leaves it scheduled. A zero window labels no future task due_soon. The supplied window is echoed in output only when present; omission preserves the legacy schema and serialized result. The implementation compares exact calendar-day differences, without constructing an end-of-window date that could overflow near year 9999. Existing due-date overflow still rejects. Inputs and task ordering remain unchanged.
+
+Test with `python -m unittest discover -s tests -p test_due_soon.py`. Six new analytical/validation/calendar/actual CLI methods bring local acceptance to 534 product and 17 harness tests. Python 3.10+, existing MIT standard-library code and private-error CLI behavior retained; no dependency or workflow/pin changes. This is caller-defined bookkeeping, with no interval recommendation, equipment suitability, authenticated evidence, dispatch or source-freshness claim.
+
+Source ledger: local extension of the existing explicit UTC calendar-date model and maintenance contract; prior source references and review dates remain below. Inclusive due-soon classification is an original reporting convention, not an external maintenance requirement. No new external standard/API/formula claim or source-data fetch was needed, and no upstream text/code copied. Offline operation requires no credentials or service rate limits.
+
 ## Modbus audit and CLI rejection privacy
 
 Known input/read/decode/schema failures in `modbus_map.py`, `modbus_batches.py` and `modbus_responses.py` now return fixed diagnostics ending in Modbus map, Modbus batch plan and Modbus responses respectively, with prefix `error: invalid or unreadable `. Exit2 and no JSON remain. Caller file paths, duplicate field names and other raw exception details are omitted. Detailed API errors, argparse help/usage, accepted output, address/width/batching/word extraction stay unchanged. This is narrow diagnostic privacy, not general argument/log redaction.
