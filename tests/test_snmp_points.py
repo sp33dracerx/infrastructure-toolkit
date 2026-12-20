@@ -39,8 +39,7 @@ class PointsTests(unittest.TestCase):
             with self.subTest(plan=plan), self.assertRaises(ValueError):
                 evaluate(plan)
         for key, values in {'device': ['', 'x'*65, ' a', 'a b', 'é', True],
-                            'unit': ['', 'x'*65, ' unit', 'unit ', '
-', 'é', 1]}.items():
+                            'unit': ['', 'x'*65, ' unit', 'unit ', '\n', 'é', 1]}.items():
             for value in values:
                 row = point()
                 row[key] = value
@@ -49,8 +48,7 @@ class PointsTests(unittest.TestCase):
         self.assertEqual(evaluate({'points': [point('x'*64, unit='x'*64)]})['device_count'], 1)
 
     def test_oid_contract_and_maximum_points(self):
-        for oid in ['01.3', '.1.3', '1.40', '2.4294967296', '1.3
-', True, [1, 3]]:
+        for oid in ['01.3', '.1.3', '1.40', '2.4294967296', '1.3\n', True, [1, 3]]:
             with self.subTest(oid=oid), self.assertRaises(ValueError):
                 evaluate({'points': [point(oid=oid)]})
         largest = '2.' + '.'.join(['4294967295'] * 127)
@@ -74,7 +72,7 @@ class PointsTests(unittest.TestCase):
     def test_actual_cli_strict_json_size_and_private_errors(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / 'private-marker.json'
-            cases = [b'{"points":[],"points":[]}', b'{"points":NaN}', b'ÿ',
+            cases = [b'{"points":[],"points":[]}', b'{"points":NaN}', b'\xff',
                      b'{} trailing', b'['*1100, b' '*1048577,
                      json.dumps({'points': [point(oid='1.40')]}).encode()]
             for raw in cases:
@@ -82,12 +80,10 @@ class PointsTests(unittest.TestCase):
                 r = self.run_cli(path)
                 self.assertEqual(r.returncode, 2)
                 self.assertEqual(r.stdout, '')
-                self.assertEqual(r.stderr, 'error: invalid or unreadable point inventory
-')
+                self.assertEqual(r.stderr, 'error: invalid or unreadable point inventory\n')
                 self.assertEqual(path.read_bytes(), raw)
             path.unlink()
-            self.assertEqual(self.run_cli(path).stderr, 'error: invalid or unreadable point inventory
-')
+            self.assertEqual(self.run_cli(path).stderr, 'error: invalid or unreadable point inventory\n')
 
     @staticmethod
     def run_cli(path):
