@@ -1,28 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T14:19:03.155Z",
+  "checked_at": "2026-12-20T15:13:13.979Z",
   "status": "changed_verified",
-  "inspected_revision": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
-  "execution": "Engineering independent thermal acceptance audit",
+  "inspected_revision": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
+  "execution": "Engineering independent sampled thermal-profile acceptance audit",
   "checks": [
     {
       "name": "current health",
-      "result": "Owned nonarchived; instructions and durable state read; assigned open issues0; latest completed CI success"
+      "result": "Owned nonarchived; instructions and durable state recovered; assigned issues0; latest completed CI success"
     },
     {
-      "name": "actual checks",
-      "result": "491 product and17 harness passed; fetched public four passed; actual CLI0/2. No calculation defect demonstrated; thermal_buffer.py unchanged."
-    },
-    {
-      "name": "separate verification",
-      "result": "Hosted CI50636082191 ran491 successfully; actual deployed491/17 passed; report fetched at publication commit c15ad98c2e3c7c1977fcb3015ee3fdfa76976fd3. Isolated unchanged baseline passes; omitted-fraction and incorrect-kWh temporary mutants both fail."
+      "name": "actual engineering checks",
+      "result": "494 product and17 harness passed; published test bytes match; fetched3 passed; isolated baseline passes and two temporary incorrect mutations reject; actual CLI success. No runtime defect demonstrated."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "No live domain measurements or new external source claims. Existing thermal-storage primary ledger retained with its original review date; not reread this run."
+    "description": "Pure local acceptance/health work; no source-data refresh or new external technical claim. Existing thermal source ledger retains original2026-12-18 review date."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1183,6 +1179,19 @@
       "limits": "bounded synthetic audit; no physical or exhaustive numeric correctness claim",
       "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636082191",
       "mutation_verification": "Isolated baseline four pass; temporary omitted usable-fraction runtime and wrong kWh conversion each rejected by audit suite. Production unchanged."
+    },
+    "thermal_profile_audit": {
+      "test_blob": "79f56519ed581e866d1cae5c0675f785085f35c9",
+      "unchanged_source_blob": "fc645bbfbce6504912e8d1992da9dc739873d616",
+      "public_commit": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
+      "product_tests": 494,
+      "harness_tests": 17,
+      "fetched_tests": 3,
+      "grid_profiles": 4374,
+      "defect_demonstrated": false,
+      "mutation_verification": "Isolated baseline passes; temporary late-depletion and shifted-start each rejected",
+      "license": "Existing MIT stdlib, no copied third-party material",
+      "limits": "Bounded synthetic arithmetic; no physical, exhaustive numerical or equipment validity claim"
     }
   },
   "publication": {
@@ -1201,9 +1210,9 @@
       "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
-    "test_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
+    "test_commit": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50636082191",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending actual execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1211,41 +1220,42 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Use independent reference calculations and record no-defect findings without manufacturing runtime changes",
-    "Synthetic arithmetic checks do not establish physical applicability or exhaustive correctness"
+    "Independent prefix integrals check sample bookkeeping without duplicating iterative remaining-energy arithmetic",
+    "Bounded exact dyadic coverage does not establish exhaustive or physical correctness"
   ],
-  "next_task": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits.",
+  "next_task": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts.",
   "task_graph": {
     "completed": [
-      "fresh heads instructions health",
-      "independent energy/time and extreme audit",
-      "no calculation defect demonstrated",
-      "local491/17 and matching public test/fetched4",
-      "hosted491 and deployed491/17 with exact publication-commit report verified",
-      "two temporary faulty mutations rejected and isolated baseline4 passed"
+      "recover owned heads instructions state",
+      "independent integral audit and no defect demonstrated",
+      "local494/17 public bytes/fetched3",
+      "isolated baseline passes and two temporary mutations rejected"
     ],
-    "pending": [],
+    "pending": [
+      "deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "next": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits."
+    "next": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "one capability probe403; no retries",
+    "connector_write": "one capability probe403, no repeated denied writes",
     "publication": "authorized browser fallback"
   },
   "current_run": {
-    "scope": "independent thermal buffer acceptance audit",
-    "local_product_tests": 491,
+    "scope": "independent sampled thermal profile boundaries",
+    "local_product_tests": 494,
     "local_harness_tests": 17,
-    "fetched_tests": 4,
-    "result": "491 product,17 harness, public-byte4, hosted491, deployed491/17 and two negative mutation checks verified",
+    "fetched_tests": 3,
+    "result": "Local and fetched acceptance passed; actual hosted/deployed verification pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "ercot": "Other owners; queue coordination issue1 remains open; no duplicate or domain edits",
-    "assigned_repositories": "All owned nonarchived, assigned issues0 and latest completed CI success"
+    "ercot_mcp": "Other-owner partial checkpoint2026-12-20T14:29:46.512537+00:00; no edits",
+    "ercot_queue": "Other-owner partial checkpoint2026-12-16T07:31:43.925527+00:00 remains stale; existing issue1 open; no duplicate",
+    "other_owner_paths_modified": false
   }
 }
