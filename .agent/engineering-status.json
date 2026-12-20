@@ -1,42 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:14:47.752Z",
+  "checked_at": "2026-12-20T01:15:15.564Z",
   "status": "changed_verified",
-  "inspected_revision": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
-  "execution": "Engineering research/implementation and repository inspection; deployed Actions evidence separate",
+  "inspected_revision": "e9a8e1d25357076f56879f8290456144626efd9b",
+  "execution": "Engineering inspection and local toolkit checks; Actions executions retain separate timestamps",
   "checks": [
     {
       "name": "owned nonarchived heads/instructions/checkpoints/issues/latest CI",
-      "result": "assigned issues0/latest completed CI success; ERCOT read-only and other-owner paths untouched"
+      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
     },
     {
-      "name": "source freshness",
-      "result": "no market measurements fetched or republished; original synthetic data only"
+      "name": "upstream freshness",
+      "result": "no market measurements or external source refresh; prior MISO integration blocker retained"
     },
     {
-      "name": "local behavior and harness",
-      "result": "440 product/17 harness pass; six new synthetic methods including actual CLI0/2, exact decimals, source immutability and non-echoing errors"
+      "name": "local suite/harness and actual CLI",
+      "result": "445 product/17 harness pass; five regressions failed before; paired/inclusive bounds, gaps, leap cap, outside-window rejection and immutable CLI0/2 pass"
     },
     {
       "name": "exact public source/test and hosted CI",
-      "result": "matched checked bytes; hosted440 pass",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324"
-    },
-    {
-      "name": "official MISO investigation",
-      "result": "primary reports/help/terms/FAQ/API guide read; CSV/reader guide unavailable; schema/access/reuse unresolved; no live compatibility claim"
-    },
-    {
-      "name": "fresh deployed behavior and exact-commit runtime bytes",
-      "result": "passed 440 product/17 harness; fresh engineering checkpoint consumed",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690"
+      "result": "matched checked bytes; hosted445 pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Primary reference pages retrieved this run; exact fetch instant not recorded. No MISO price data refreshed."
+    "description": "Original local coverage counting and repository-state inspection; no new external technical claim or upstream measurement freshness."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -993,6 +984,17 @@
         "https://cdn.misoenergy.org/MISO%20Data%20Exchange%20User%20Guide674561.pdf"
       ],
       "blocker": "Conflicting general/service access guidance; no verified CSV/reader schema or redistribution permission. No account created, terms accepted, API credentials obtained or raw report mirrored."
+    },
+    "price_window": {
+      "source_blob": "86832d107980b55bad7911899b193a3ed89771bb",
+      "test_blob": "f0ead7d4f91de24bf91f432e449e8664348bf7cf",
+      "tests": 445,
+      "new_methods": 5,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194",
+      "ci_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
+      "source_ledger": "HOURLY_PRICES.md; original local policy and prior primary references; no new source fetch",
+      "limits": "Observed nodes only; inclusive1..8784 expected endpoints; no market coverage/authenticity/freshness inference",
+      "license": "Original MIT/std-library; no dependency/workflow/shared-pin changes"
     }
   },
   "publication": {
@@ -1009,10 +1011,10 @@
       "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "source_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
-    "test_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324",
-    "runtime_followup": "completed verified"
+    "source_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
+    "test_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194",
+    "runtime_followup": "pending fresh445 deployed report; prior receipt historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1037,53 +1039,41 @@
     "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch.",
     "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas.",
     "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness.",
-    "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved."
+    "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved.",
+    "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe."
   ],
-  "next_task": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established.",
+  "next_task": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence.",
   "task_graph": {
     "completed": [
       "fresh state/acceptance",
-      "official sources and explicit integration blocker",
-      "independent original implementation and six methods",
-      "local440/17 and actual CLI",
-      "public bytes/hosted440",
-      "three assigned checkpoints published and inspected",
-      "fresh deployed product/harness and exact-commit runtime receipts verified"
+      "five failing regressions",
+      "local445/17 and actual CLI",
+      "public bytes/hosted445"
     ],
     "blocked": [
-      "MISO format/access/reuse compatibility"
+      "MISO format/access/reuse integration unchanged"
     ],
-    "pending": [],
-    "next": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established."
+    "pending": [
+      "fresh deployed445-test receipt"
+    ],
+    "next": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence."
   },
   "attempts": {
     "implementation": 1,
-    "schema_retrieval": "CSV and reader guide unavailable; no repeated data fetch",
     "connector_probe": "403; no retry loop",
     "browser_publication": 1
   },
   "current_run": {
-    "scope": "original normalized hourly-price CSV validator; MISO integration separately blocked",
-    "local_product_tests": 440,
+    "scope": "optional declared hourly UTC window coverage",
+    "local_product_tests": 445,
     "local_harness_tests": 17,
-    "live_equipment_access": false,
-    "result": "executed checks passed"
+    "result": "executed checks passed",
+    "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+    "inspected_revision": "e9a8e1d25357076f56879f8290456144626efd9b",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690",
-      "publication_commit": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
-      "runtime_blob": "5491717d7cc8fee568aa3c9e272b8b71bc34c5cc",
-      "checked_at": "2026-12-20T00:13:48.460598+00:00",
-      "product_tests": 440,
-      "harness_tests": 17,
-      "result": "success",
-      "status": "partial",
-      "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
-    }
+    "runtime": "fresh445-test deployed verification pending"
   }
 }
