@@ -1,3 +1,8 @@
+## Evidence history CLI privacy and transitive audit
+
+- Use a fixed known-input failure diagnostic instead of exposing caller paths or field names; retain CLI0/1/2, detailed API errors and readiness semantics.
+- Add four transitive revision/acceptance and actual CLI privacy methods. No evidence-state or chronology defect demonstrated; no dependencies/workflows/equipment access changed.
+
 ## Solar CLI rejection privacy and balance audit
 
 - Replace caller-controlled path/field exception details with a fixed diagnostic for known CLI input failures; preserve exit2, no JSON, API details and simulation behavior.
