@@ -1,32 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T15:15:28.292Z",
+  "checked_at": "2026-12-20T16:09:43.077Z",
   "status": "changed_verified",
-  "inspected_revision": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
-  "execution": "Engineering independent sampled thermal-profile acceptance audit",
+  "inspected_revision": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
+  "execution": "Engineering synthetic financing payoff correction",
   "checks": [
     {
       "name": "current health",
-      "result": "Owned nonarchived; instructions and durable state recovered; assigned issues0; latest completed CI success"
+      "result": "Owned nonarchived; instructions and durable state read; assigned issues0; latest completed CI success"
     },
     {
-      "name": "actual engineering checks",
-      "result": "494 product and17 harness passed; published test bytes match; fetched3 passed; isolated baseline passes and two temporary incorrect mutations reject; actual CLI success. No runtime defect demonstrated."
-    },
-    {
-      "name": "deployed verification",
-      "result": "494 product and17 harness passed; report fetched at exact publication commit; engineering checkpoint fresh"
-    },
-    {
-      "name": "hosted CI",
-      "result": "50642160844 ran494 successfully"
+      "name": "actual checks",
+      "result": "498 product and17 harness passed; public source/test bytes match; isolated fetched4 passed; actual CLI maturity and zero-budget follow-up success; three new regressions failed before correction"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Pure local acceptance/health work; no source-data refresh or new external technical claim. Existing thermal source ledger retains original2026-12-18 review date."
+    "description": "No live market measurements. CFPB payoff context reviewed2026-12-20UTC; reviewed2026-08-28/modified2026-08-31 are document metadata. Source does not prescribe numerical implementation."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1201,6 +1193,19 @@
       "license": "Existing MIT stdlib, no copied third-party material",
       "limits": "Bounded synthetic arithmetic; no physical, exhaustive numerical or equipment validity claim",
       "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642160844"
+    },
+    "mining_payoff": {
+      "source_blob": "f73533b8d1c9776084a22c3c7eed85d3d9eb385f",
+      "test_blob": "7dadab91cf1e9bb14ba372856100042fe2232ff3",
+      "public_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
+      "product_tests": 498,
+      "harness_tests": 17,
+      "fetched_tests": 4,
+      "baseline": "Three new payoff methods failed; independent partial-horizon and funding-error method passed",
+      "reference": "Independent100-digit Decimal loan ledger and matched budget identities",
+      "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/",
+      "source_review_date": "2026-12-20",
+      "limitations": "Fixed-period synthetic planning model; not settlement accounting, actual payoff quote or market forecast"
     }
   },
   "publication": {
@@ -1219,10 +1224,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
-    "test_commit": "1d546412ae7e861996afc6ec49da3ab0bb6241c9",
+    "source_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
+    "test_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642160844",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending actual verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1230,41 +1235,43 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Independent prefix integrals check sample bookkeeping without duplicating iterative remaining-energy arithmetic",
-    "Bounded exact dyadic coverage does not establish exhaustive or physical correctness"
+    "Treat a full modeled payoff as settlement rather than reconstructing it with rounded subtraction",
+    "No epsilon forgiveness, actual lender quote or forecast; finite planning arithmetic remains"
   ],
-  "next_task": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts.",
+  "next_task": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit.",
   "task_graph": {
     "completed": [
-      "recover owned heads instructions state",
-      "independent integral audit and no defect demonstrated",
-      "local494/17 public bytes/fetched3",
-      "isolated baseline passes and two temporary mutations rejected",
-      "deployed product/17 harness pass and exact publication-commit report verified"
+      "recover heads instructions health",
+      "independent synthetic loan reference",
+      "three failing payoff regressions",
+      "one bounded full-settlement correction",
+      "local498/17 and public-byte isolated4"
     ],
-    "pending": [],
+    "pending": [
+      "hosted and deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "next": "Audit mining_compare.py common-budget and financing cash-flow timing with independent synthetic ledgers, including zero mining output and financing payoff boundaries. Reproduce a defect before changing behavior; retain explicit scenario assumptions and no forecasts."
+    "next": "Audit solar_bess.py reserve and curtailed-energy accounting against independent synthetic hourly energy balances, including empty/full batteries, efficiency losses and inverter limits. Reproduce any concrete defect before correction; keep dispatch simulated and assumptions explicit."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "one capability probe403, no repeated denied writes",
-    "publication": "authorized browser fallback"
+    "connector_write": "One capability probe403; no repeated denied writes",
+    "publication": "Authorized signed-in browser fallback"
   },
   "current_run": {
-    "scope": "independent sampled thermal profile boundaries",
-    "local_product_tests": 494,
+    "scope": "financing payoff residual correction",
+    "local_product_tests": 498,
     "local_harness_tests": 17,
-    "fetched_tests": 3,
-    "result": "Local494/17, public-byte3, hosted494 and deployed494/17 verified; isolated baseline pass and two faulty mutations rejected",
+    "fetched_tests": 4,
+    "result": "Local498/17 and public-byte isolated4 passed; hosted/deployed evidence pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "ercot_mcp": "Other-owner partial checkpoint2026-12-20T14:29:46.512537+00:00; no edits",
-    "ercot_queue": "Other-owner partial checkpoint2026-12-16T07:31:43.925527+00:00 remains stale; existing issue1 open; no duplicate",
-    "other_owner_paths_modified": false
+    "assigned_repositories": "Owned nonarchived; assigned issues0; latest completed CI success",
+    "other_owner_paths_modified": false,
+    "ercot": "Other owners; existing queue issue1 remains open; no duplicate issue or domain edit"
   }
 }
