@@ -1,32 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T13:20:40.285Z",
+  "checked_at": "2026-12-20T14:16:20.114Z",
   "status": "changed_verified",
-  "inspected_revision": "aea77cf9dba714181b0ee9f76171e596a76b569e",
-  "execution": "Engineering numerical correction with local, public-byte, isolated and hosted verification",
+  "inspected_revision": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
+  "execution": "Engineering independent thermal acceptance audit",
   "checks": [
     {
-      "name": "current repository health",
-      "result": "Owned nonarchived repository; instructions and durable state recovered; assigned open issues 0; latest completed CI successful"
+      "name": "current health",
+      "result": "Owned nonarchived; instructions and durable state read; assigned open issues0; latest completed CI success"
     },
     {
-      "name": "verification this run",
-      "result": "487 product and 17 harness passed; fetched public source/tests reran 487; isolated fetched four passed; hosted CI50629947806 ran 487 successfully; actual CLI exits 0/2"
-    },
-    {
-      "name": "publication",
-      "result": "Public source/test/fixture blobs verified; deployed follow-up pending"
-    },
-    {
-      "name": "deployed verification",
-      "result": "487 product and 17 harness passed; runtime JSON fetched at exact publication commit; engineering checkpoint fresh"
+      "name": "actual checks",
+      "result": "491 product and17 harness passed; fetched public four passed; actual CLI0/2. No calculation defect demonstrated; thermal_buffer.py unchanged."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "NIST TN1297 Appendix A reviewed 2026-12-20 UTC for first-order covariance law; page update 2025-09-11 is document metadata. No live domain data fetched."
+    "description": "No live domain measurements or new external source claims. Existing thermal-storage primary ledger retained with its original review date; not reread this run."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1174,6 +1166,17 @@
       "engineering_age_seconds": 97.941544,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+    },
+    "thermal_buffer_audit": {
+      "test_blob": "2a3357a1105a2b4b36477be2558575af222e5b8f",
+      "unchanged_source_blob": "ee296ab9d0a909da3f2318545944f4924a368bd7",
+      "public_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
+      "product_tests": 491,
+      "harness_tests": 17,
+      "fetched_tests": 4,
+      "defect_demonstrated": false,
+      "license": "existing MIT; stdlib; no copied upstream material",
+      "limits": "bounded synthetic audit; no physical or exhaustive numeric correctness claim"
     }
   },
   "publication": {
@@ -1192,10 +1195,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
-    "test_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
+    "source_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
+    "test_commit": "ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50629947806",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending actual verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1203,45 +1206,41 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Rounded ratio equality cannot establish exact cancellation; use an independent product-derivative reference and exact representable zero fixtures",
-    "An engineering checked_at is not a source measurement or runtime execution time"
+    "Use independent reference calculations and record no-defect findings without manufacturing runtime changes",
+    "Synthetic arithmetic checks do not establish physical applicability or exhaustive correctness"
   ],
-  "next_task": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees.",
+  "next_task": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "two failing API/CLI false-zero regressions",
-      "NIST covariance review",
-      "bounded exact-ratio correction and representable zero fixture",
-      "local 487/17",
-      "public-byte 487 isolated four hosted 487",
-      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
+      "independent energy/time and extreme audit",
+      "no calculation defect demonstrated",
+      "local491/17 and matching public test/fetched4"
+    ],
+    "pending": [
+      "hosted and deployed verification"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees."
+    "next": "Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits."
   },
   "attempts": {
     "implementation": 1,
-    "full_suite_followup": "One prior decimal-intended zero fixture corrected to exact binary inputs; all 487 then passed",
-    "connector_write": "One capability probe returned 403; no repeated denied writes",
-    "publication": "Authorized browser publication; routine editor modal race recovered without duplicate commits"
+    "connector_write": "one capability probe403; no retries",
+    "publication": "authorized browser fallback"
   },
   "current_run": {
-    "scope": "forward cooling correlated cancellation",
-    "local_product_tests": 487,
+    "scope": "independent thermal buffer acceptance audit",
+    "local_product_tests": 491,
     "local_harness_tests": 17,
-    "independent_fetched_tests": 4,
-    "result": "Local 487/17, public-byte 487, isolated four, hosted 487 and deployed 487/17 passed; exact publication-commit runtime bytes verified",
+    "fetched_tests": 4,
+    "result": "local and fetched acceptance passed; hosted/deployed evidence pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned_repository_health": "All three owned, nonarchived, no assigned open issues; latest completed CI passed",
-    "ercot_mcp_checkpoint": "2026-12-20T12:27:58.529222+00:00 partial; other owner; no edits",
-    "ercot_queue_checkpoint": "2026-12-16T07:31:43.925527+00:00 partial and stale; existing coordination issue1 remains open; no duplicate",
-    "other_owner_files_modified": false
+    "ercot": "Other owners; queue coordination issue1 remains open; no duplicate or domain edits",
+    "assigned_repositories": "All owned nonarchived, assigned issues0 and latest completed CI success"
   }
 }
