@@ -1,3 +1,15 @@
+## Current continuation: independent thermal buffer acceptance audit
+
+Added tests/test_thermal_buffer_audit.py with four independent methods: 100-digit Decimal energy/runtime references across small/normal/large finite scenarios; equivalent mass and energy-time closure; gross energy preserved at zero usable fraction; explicit extreme-range/zero-duty rejection; actual CLI exits 0/2 and immutable inputs. No concrete calculation defect was demonstrated. thermal_buffer.py remains unchanged at ee296ab9d0a909da3f2318545944f4924a368bd7. This is acceptance coverage, not a runtime repair or physical validation.
+
+Acceptance: all 491 product and 17 harness tests passed locally. Public new-test blob 2a3357a1105a2b4b36477be2558575af222e5b8f matches checked bytes; fetched four tests passed. Product/test/docs checkpoint ee4a6f47ad4b7cc910551ea9b2fc5d14e154f93a; hosted CI and actual deployed report receipts are recorded separately in engineering-status.json after verification. Existing installation and synthetic runnable example remain in README. Original MIT, stdlib only; no new dependency, license, workflow, harness pin or equipment/network operation.
+
+Graph: fresh owned heads/instructions/health -> inspect arithmetic -> independent references and extreme tests -> no defect demonstrated -> local 491/17 -> public bytes/fetched four -> hosted/deployed verification. This purely local acceptance addition introduces no new external technical claim. Existing source ledger remains: DOE Energy Storage Handbook Chapter12, Sandia-hosted section2.1 equation1, https://www.sandia.gov/ess-ssl/wp-content/uploads/2020/12/ESHB_Ch12_Thermal_Ho.pdf , last read 2026-12-18 UTC, not reread or refreshed in this audit. No copied third-party material or new source-data freshness. Connector capability probe returned403 once; authorized browser fallback published. Other-owner paths untouched.
+
+Lesson: independently verify derived energy and elapsed time, and record counterevidence honestly. Passing a bounded synthetic audit does not prove exhaustive floating-point correctness, constant-property applicability, loss/stratification behavior or equipment suitability. Preserve explicit unsupported ranges. Existing threat-intel/MISO gaps and queue coordination issue remain separate.
+
+Exact next task: Audit thermal_profile.py sampled depletion boundaries and elapsed-time accounting using independent synthetic energy integrals, including exact exhaustion and zero-duty intervals. Require a demonstrated defect before correction; retain offline and explicit model limits.
+
 ## Current continuation: forward cooling cancellation correction
 
 Reproduced false zero in cooling_uncertainty.py at flow/delta-T correlation -1. With density 3600 kg/m3, heat capacity 1 kJ/(kg K), flow 3 m3/h, delta-T 6.000000000000002 K, u_flow 1 m3/h and u_delta-T 2.0000000000000004 K, separately rounded relative ratios compare equal. Independent 100-digit Decimal product-derivative reference gives approximately 4.440892098500626e-16 kW, rather than zero. This synthetic numerical fixture does not validate physical properties, correlation or large-relative-uncertainty linearization.
