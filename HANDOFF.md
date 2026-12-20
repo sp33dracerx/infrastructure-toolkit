@@ -1,5 +1,43 @@
 # Engineering handoff
 
+## Current continuation: normalized hourly-price validation
+
+MISO investigation is partial: primary report/help/terms/FAQ/API guide were read;
+general automated-access/reuse restrictions coexist with help describing report
+automation. Reader could not retrieve dated CSV or linked ExPost readers guide.
+No verified schema, timezone conversion, redistribution permission, subscription
+or live-data compatibility. No repeated fetch, new account, accepted terms or
+upstream data mirror. HOURLY_PRICES.md records URLs and checked2026-12-20 UTC
+source facts, failures, limits and unresolved authorization. This is not a MISO
+adapter. Do not replace unverified upstream facts with a synthetic report.
+
+Independent original hourly_prices.py validates an explicitly normalized local
+CSV: exact three-column UTC hour-ending/node/USD-per-MWh schema, fixed-point
+Decimal prices including negative/zero, duplicate node/interval checks,4 MiB and
+100000-row bounds, summary counts/endpoints/extrema only. Coverage/authenticity/
+freshness false. No network, equipment access, rates or source-format conversion.
+Original MIT/std-library, existing dependencies/workflows/shared pin unchanged.
+
+Acceptance: exact prices/negative-zero deterministic output; ordered header and
+field counts; valid UTC hourly boundaries; strict price/node grammar; duplicate
+rejection; caps/types; actual CLI0/2, immutable source and non-echoing errors.
+Baseline import failed before module existed; six new methods pass and all440
+local product plus17 harness pass. Source2b8a8f03b4bb5c96dddb169cbb7443dc24895cf4
+and test550efbb82e50c2e9bcb837dfc169368ef38d834c identify checked bytes.
+Public/hosted/deployed gates are separate in engineering-status.json. Review
+added deterministic canonical zero/extrema before final tests. No upstream code,
+source prose, paid standards, real captures, credentials or private origin copied.
+
+Graph: fresh state -> primary research (MISO integration blocked) -> independent
+original schema/tests -> local440/17 -> public bytes/hosted checks -> owner
+checkpoints/deployed verification. Preserve other-owner files. Lesson: a useful
+normalized validator must not be mislabeled as a verified upstream adapter; exact
+decimal syntax and explicit UTC do not validate source semantics or coverage.
+Backlog: declared per-node hourly window checks next; MISO integration blocked
+on authorized schema/sample and reuse terms; workbook parser hardening remains
+an independent candidate. Do not retry the same blocked reads each run.
+Exact next task: Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established.
+
 ## Current continuation: optional snapshot interval policy
 
 Implemented maximum_elapsed_microseconds=None and CLI
