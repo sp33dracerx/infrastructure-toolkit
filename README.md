@@ -1,3 +1,18 @@
+## Offline SNMP numeric OID validation
+
+Python3.10+ standard library, no installation dependencies:
+
+```sh
+python3 snmp_oid.py 1.3.6.1.2.1.1.3.0
+python3 -m unittest discover -s tests -p test_snmp_oid.py
+```
+
+API `snmp_oid.parse_oid(text)` returns an immutable tuple of integers or raises ValueError. Accepts only a plain string containing2..128 ASCII decimal arcs separated by single dots. Root must be0,1 or2. Second arc is0..39 under root0 or1; under root2 it may reach4294967295. Every remaining arc is0..4294967295. Strict canonical text policy rejects leading zeros except zero itself, leading/trailing dots, signs, whitespace, names, Unicode digits and URN prefixes. This is a narrow numeric input contract, not a universal SNMP CLI syntax. Maximum1398 characters follows from one root digit and127 ten-digit arcs with separators; length is checked before splitting or integer conversion. Caller/OS argument allocation occurs before validation; this is not a hostile-process sandbox.
+
+Success exits0 with schema_version, oid, arcs, arc_count, assignment_verified=false and network_access=false. Numeric validation errors exit2 with fixed runtime diagnostic and no JSON. Ordinary argparse usage/help behavior remains. Numeric structure does not establish registry assignment, MIB type/index semantics, scalar instance correctness, access permission or vendor support. No BER/CBOR encoder/parser, network reads, discovery, authentication or device writes.
+
+Primary source ledger, reviewed2026-12-20UTC: [RFC2578](https://www.rfc-editor.org/rfc/rfc2578.html), April1999 sections3.5/7.1.3, supplies SMIv2 arc count/value limits and root values. [RFC9090](https://www.rfc-editor.org/rfc/rfc9090.html), July2021 section2, explains the root-dependent second-arc restriction; no CBOR/BER functionality is implemented. [RFC3061](https://www.rfc-editor.org/rfc/rfc3061.html), February2001 section2, provides dotted numeric text context; rejecting prefixes is this tool's policy, not a claim to validate URNs. Original MIT implementation and synthetic tests; no RFC text/code or third-party datasets redistributed. References publicly read for technical provenance, with RFC copyright/license notices retained at their source. No credentials, live data, API rate limits or upstream measurement/publication freshness applies.
+
 ## Offline BACnet point inventory
 
 Python3.10+ standard library; no dependency installation. From this repository, save points.json:
