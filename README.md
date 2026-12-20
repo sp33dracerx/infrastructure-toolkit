@@ -1,3 +1,24 @@
+## Offline BACnet point inventory
+
+Python3.10+ standard library; no dependency installation. From this repository, save points.json:
+
+```json
+{"points":[{"device":"synthetic.a","object_type":3,"instance":15,"unit":"declared-unit"}]}
+```
+
+```sh
+python3 bacnet_points.py points.json
+python3 -m unittest discover -s tests -p test_bacnet_points.py
+```
+
+API `bacnet_points.evaluate(plan)` takes a dictionary with exactly `points`, a list of1..4096 dictionaries containing exactly device/object_type/instance/unit. Device labels are case-sensitive caller-defined ASCII identifiers matching `[A-Za-z0-9_.-]{1,64}`. They are not BACnet device instances, network addresses or authenticated identities. Unit is1..64 printable ASCII characters with no leading/trailing whitespace; internal spaces are allowed. Labels such as unknown are accepted explicitly; no unit registry, dimensional analysis, conversion or correctness check is performed.
+
+Object type/instance use existing bacnet_oid.encode strict integer bounds0..1023 and0..4194303; booleans/floats/strings reject. Raw reserved/wildcard values remain representable without semantic endorsement. Duplicate(device label, packed object identifier) rejects, even when unit labels differ. The same identifier under another case-sensitive device label is allowed. Returned points are sorted by device/identifier and include object_identifier; the example yields12582927. Device_count counts declared labels only. Input objects/files are unchanged.
+
+CLI reads at most1MiB+one sentinel byte and rejects inputs above1MiB UTF-8, duplicate JSON keys, nonstandard constants, malformed/excessively nested input or invalid records. Success exits0 and emits JSON after validation; runtime input/read failure exits2 with a fixed diagnostic and no partial JSON, echoed input or path. Normal argparse usage errors retain usage help. API input dictionaries are structurally bounded; CLI byte cap does not apply to already-created Python objects and is not a hostile-resource sandbox. units_verified/semantic_validation/network_access remain false. No protocol packets, discovery, vendor compatibility, verified physical uniqueness, device writes or equipment authorization.
+
+Primary source ledger: [OPC Foundation OPC30030 v2.00.1 section10.2.1](https://reference.opcfoundation.org/specs/OPC-30030/10.2.1), reread2026-12-20UTC, documents the10/22-bit layout used by existing bacnet_oid. The JSON schema, labels, duplicate scope and bounds are original local policy, not a standardized BACnet point-map format. Original MIT code and synthetic tests; no specification text/code copied or redistribution permission inferred. No new dependencies, API credentials, rate limits, live integration or upstream measurements.
+
 ## Offline BACnet object identifier
 
 Requires Python 3.10+ only; no dependency installation. Run from this repository:
