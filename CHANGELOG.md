@@ -1,3 +1,9 @@
+## Solar/BESS energy summary
+
+- Add optional summarize(plan) and --summary CLI with validated accumulated Wh, exact integer duration and separate storage endpoints.
+- Preserve default output; document aggregation of rounded interval floats, unverified physical assumptions and no device access.
+- Six analytical/actual CLI methods;518 product and17 harness tests pass locally. Existing MIT/dependencies/workflow pins unchanged.
+
 ## Solar/BESS UTC interval continuity
 
 - Add optional all-or-none whole-second UTC start timestamps with strict syntax/calendar limits and duration-based continuity rejection.
