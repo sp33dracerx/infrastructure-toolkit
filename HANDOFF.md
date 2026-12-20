@@ -1,3 +1,13 @@
+## Current continuation: declared hourly-price nodes
+
+The queued expected-node universe node is implemented. API `expected_nodes` and repeated CLI `--expected-node` require a paired UTC window and 1 to 4096 unique valid identifiers. Undeclared rows reject. Entirely absent nodes appear in sorted window counts. Header-only input is accepted only with explicit nodes and window, with null observed endpoints and price extrema. Default behavior is preserved.
+
+Acceptance graph: six regression methods failed before implementation; all 451 product tests and 17 harness tests passed after, including actual CLI exits 0/2 and source immutability. Source blob d706f78dac2f13670aa288ee839ce56b34e6fa27; new test blob f00bbc7121334ed204a1fb3776c125983414688a. Public-byte, CI and deployed-runtime evidence is recorded in .agent/engineering-status.json as each gate completes. No dependency, license, workflow or shared-pin changes. Original MIT standard-library code.
+
+Lesson: completeness is relative to the caller-declared universe and window. Absence is not zero price or proof of device failure. No market-universe validation, authenticity, freshness, network access or live integration is claimed. This local counting extension requires no new external formula or API claim. Existing primary-source ledger and MISO authorization/schema/reuse blocker remain unchanged.
+
+Exact next substantive task: verify the public primary-source BACnet object-identifier layout, then implement an original bounded offline object-type/instance encode/decode CLI with strict integer/range checks and synthetic round-trip/boundary/error tests. No network discovery, device writes, paid-standard redistribution or vendor compatibility claims. No BACnet module was found in the inspected local product tree. Preserve existing workbook-hardening and financial-model backlog candidates.
+
 # Engineering handoff
 
 ## Current continuation: declared hourly coverage windows
