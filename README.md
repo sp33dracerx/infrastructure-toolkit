@@ -1,5 +1,7 @@
 # Infrastructure Toolkit
 
+Optional per-node hourly gaps: `python3 hourly_prices.py prices.csv --window-start 2026-01-01T01:00:00Z --window-end 2026-01-01T03:00:00Z`. Inclusive UTC hourly endpoints, bounded windows and observed-node counts are documented in [HOURLY_PRICES.md](HOURLY_PRICES.md). Default output is unchanged; full market coverage remains unverified.
+
 Offline hourly-price validation: `python3 hourly_prices.py prices.csv`. See [HOURLY_PRICES.md](HOURLY_PRICES.md) for the original UTC/USD-per-MWh schema, synthetic example and source ledger. Exact decimal prices, duplicate checks and explicit unknown coverage/freshness. MISO format/live integration remains unverified.
 
 Optional snapshot interval policy: `python3 fleet_compare.py --maximum-elapsed-microseconds 86400000001 history.json`. See [FLEET_COMPARE.md](FLEET_COMPARE.md) for the synthetic fixture, exact integer boundaries and unverified timestamp semantics. Default behavior is unchanged.
