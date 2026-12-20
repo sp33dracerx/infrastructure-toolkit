@@ -1,3 +1,9 @@
+## Current continuation: inventory CLI diagnostics corrected
+
+The queued Scepscrap diagnostic disclosure was reproduced with synthetic port/path/decode errors and corrected with fixed runtime error text. Local47 inventory/17 harness tests and hosted47 passed; checked public source/test bytes match. Detailed acceptance/limits and deployed report receipts stay in Scepscrap HANDOFF.md and engineering-status.json. No toolkit domain code/shared pin/other-owner paths changed. Preserve existing MISO authorization/schema/reuse blocker.
+
+Exact next substantive task: Verify official SNMP OBJECT IDENTIFIER numeric arc constraints from primary RFC sources, then add an original bounded offline canonical dotted-decimal OID validator with strict syntax/range/length checks and synthetic boundary/actual CLI tests. No BER packet parser, network discovery, authentication, device writes or vendor compatibility claim. No SNMP module was found in the inspected toolkit tree.
+
 ## Current continuation: offline BACnet point inventory
 
 Implemented bacnet_points.py using existing bacnet_oid.encode. Original strict schema: points1..4096, exact device/object_type/instance/unit fields. Caller-defined case-sensitive device labels1..64 ASCII identifier characters; unit1..64 printable ASCII trimmed text. Reject duplicate(device label, packed identifier), invalid fields/types/bounds. Same object under distinct labels permitted. Sort by device/identifier; do not mutate input. No assigned-type, reserved-value, unit correctness, physical uniqueness, vendor or authorization claim.
