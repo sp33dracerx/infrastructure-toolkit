@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T21:08:26.964Z",
+  "checked_at": "2026-12-20T21:10:37.490Z",
   "status": "changed_verified",
-  "inspected_revision": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
+  "inspected_revision": "3580b1f7f888f0ea2d21bee6d005632400688060",
   "execution": "engineering",
   "checks": [
     {
@@ -12,6 +12,11 @@
     {
       "name": "actual engineering checks",
       "result": "524 product/17 harness tests passed locally; source/test public hashes match; fetched6 and hosted CI50680069633 passed524"
+    },
+    {
+      "name": "fresh deployed runtime",
+      "result": "Product524 and harness17 passed, own domain fresh, exact publication report verified",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442"
     }
   ],
   "source_freshness": {
@@ -1154,16 +1159,16 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50673701350",
-      "publication_commit": "7d0abd35ade9ecc618676ede6f8617b6781a0107",
-      "runtime_blob": "bb7741cb2bc39b36d22b6e605bc1bde5346bd9c6",
-      "checked_at": "2026-12-20T20:07:20.805352+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442",
+      "publication_commit": "3580b1f7f888f0ea2d21bee6d005632400688060",
+      "runtime_blob": "13c35fc8f75bab1d8ba04fd55136b02a3191db16",
+      "checked_at": "2026-12-20T21:09:28.730993+00:00",
       "status": "partial",
-      "product_tests": 518,
+      "product_tests": 524,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 73.525352,
+      "engineering_age_seconds": 61.766993,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
@@ -1296,29 +1301,31 @@
         "unavailable": "SP811 chapter4 fetch"
       },
       "limits": "Caller-asserted common interval/disjoint AC boundary, partial subset separate from full-fleet ratio; no physical verification/polling",
-      "license": "Original MIT stdlib, no dependency/workflow/pin changes"
+      "license": "Original MIT stdlib, no dependency/workflow/pin changes",
+      "deployed_runtime": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442",
+      "legacy_verification": "12 existing single-snapshot serialized outputs match previous implementation"
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50673701350",
-      "publication_commit": "7d0abd35ade9ecc618676ede6f8617b6781a0107",
-      "runtime_blob": "bb7741cb2bc39b36d22b6e605bc1bde5346bd9c6",
-      "checked_at": "2026-12-20T20:07:20.805352+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680252442",
+      "publication_commit": "3580b1f7f888f0ea2d21bee6d005632400688060",
+      "runtime_blob": "13c35fc8f75bab1d8ba04fd55136b02a3191db16",
+      "checked_at": "2026-12-20T21:09:28.730993+00:00",
       "status": "partial",
-      "product_tests": 518,
+      "product_tests": 524,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 73.525352,
+      "engineering_age_seconds": 61.766993,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
     "test_commit": "8edd2be8acbb64056b0ce7894b3a95cf08976c17",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50680069633",
-    "runtime_followup": "Fresh deployed verification pending; retained report refers to original execution"
+    "runtime_followup": "Completed fresh deployed execution and exact-commit report verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1336,11 +1343,11 @@
       "existing fleet rollup gap verified",
       "six preimplementation failing methods",
       "local524/17 and actual CLI0/2",
-      "matching public hashes/fetched6/hosted524"
+      "matching public hashes/fetched6/hosted524",
+      "fresh engineering checkpoint published",
+      "fresh deployed product/harness and exact-commit report verified"
     ],
-    "pending": [
-      "fresh deployed checks and report verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO access/schema/reuse unchanged"
@@ -1357,8 +1364,10 @@
     "local_product_tests": 524,
     "local_harness_tests": 17,
     "fetched_tests": 6,
-    "result": "Engineering checks verified; fresh deployed followup pending",
-    "equipment_access": false
+    "result": "Local524/17, matching public source/test bytes, fetched6, hosted524 and deployed524/17 verified",
+    "equipment_access": false,
+    "deployed_product_tests": 524,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "assigned": "Three owned repositories inspected with passing CI",
