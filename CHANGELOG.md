@@ -1,3 +1,9 @@
+## Modbus CLI rejection privacy and independent audit
+
+- Replace raw exception diagnostics in map/batch/response CLIs with fixed known-input errors; preserve API details, exit2/no JSON and accepted results.
+- Add four independent boundary/coverage/actual CLI privacy methods;528 product and17 harness tests pass locally. No register or extraction calculation defect demonstrated.
+- Existing MIT stdlib, dependencies, workflow pins and equipment scope unchanged.
+
 ## Fleet efficiency rollup
 
 - Add calculate_fleet and optional --fleet mode with paired ratio-of-sums, explicit coverage and same-interval/disjoint-power assertions.
