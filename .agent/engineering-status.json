@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T09:16:36.550Z",
-  "status": "changed_verified",
-  "inspected_revision": "b765fe494191f13bae204a9c4d0f94bb79e9f120",
-  "execution": "Engineering implementation and verified local hosted fetched-byte and deployed checks",
+  "checked_at": "2026-12-20T10:16:36.587Z",
+  "status": "checked_no_change",
+  "inspected_revision": "3de73ae39fc10239167ff9c5182fe714c69ce019",
+  "execution": "Engineering repository health inspection; prior execution timestamps retained",
   "checks": [
     {
-      "name": "repository health",
-      "result": "owned nonarchived; assigned issues0; latest completed CI success; applicable instructions recovered"
+      "name": "fresh ownership instructions heads issues completed CI",
+      "result": "owned nonarchived; assigned issues0 at inspection; latest completed CI success; other-owner files untouched"
     },
     {
-      "name": "local checks",
-      "result": "475 product and17 harness passed; isolated fetched6 passed"
+      "name": "local verification",
+      "result": "17 shared harness passed; toolkit product suite not rerun"
     },
     {
-      "name": "public verification",
-      "result": "source679256eff114b8ee54dfc8235fdee41667be6e39 and test865991c748d784eed84b2c4a5e992dc18896ec46 match checked bytes; hosted475 passed"
-    },
-    {
-      "name": "deployed verification",
-      "result": "475 product and17 harness passed; report bytes verified at8223cabd954521cd8e146df266d90341fc1c6707"
+      "name": "publication",
+      "result": "current runtime report observed with its original timestamp; no upstream refresh claim"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "RFC2578 sections3.5/3.6 reread2026-12-20UTC; no live source data"
+    "description": "Local diagnostic behavior and repository health only; no new external technical claim or upstream data refresh"
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1177,56 +1173,38 @@
     "Second-arc bounds depend on root; numeric syntax cannot establish registry or device semantics. Independent verification must preserve repository-relative test and CLI layout.",
     "Labels scope uniqueness without authenticating devices or units. Verify escaped fixture bytes before treating hosted checks as evidence."
   ],
-  "next_task": "Rotate to workbook maintenance: audit default output diagnostics and path handling against synthetic unreadable/invalid workbook inputs, reproduce any concrete disclosure or validation defect before a bounded correction, and preserve immutable source/no-clobber behavior. No COM/template/live equipment claims.",
+  "next_task": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes.",
   "task_graph": {
     "completed": [
-      "fresh heads instructions health",
-      "primary numeric/registration review",
-      "original strict inventory schema",
-      "local475/17",
-      "corrected public bytes hosted475 and isolated fetched6",
-      "deployed475/17 and exact publication-commit runtime bytes verified"
+      "fresh instructions heads ownership issues CI runtime-age inspection"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Rotate to workbook maintenance: audit default output diagnostics and path handling against synthetic unreadable/invalid workbook inputs, reproduce any concrete disclosure or validation defect before a bounded correction, and preserve immutable source/no-clobber behavior. No COM/template/live equipment claims."
+    "pending": [
+      "deployed runtime refresh verification"
+    ],
+    "next": "Rotate to offline service operations: inspect existing work_orders.py and maintenance_due.py, identify and reproduce a concrete history/status consistency gap using synthetic records, then implement one bounded correction with actual CLI checks; preserve explicit unknowns and no dispatch/equipment writes."
   },
   "attempts": {
-    "implementation": 1,
+    "implementation": 0,
     "connector_probe": "403 once; no retry",
-    "test_publication": "first copied escapes corrupted and hosted CI failed; second copy matches checked bytes and hosted475 passed"
+    "verification": null,
+    "browser_navigation": "await actual branch URL before editing; no unintended main test edits"
   },
   "current_run": {
-    "scope": "offline SNMP point inventory",
-    "local_product_tests": 475,
+    "scope": "repository health and continuation",
+    "local_product_tests": 0,
     "local_harness_tests": 17,
-    "independent_fetched_tests": 6,
-    "result": "local475 harness17 hosted475 isolated fetched6 deployed475/17 and exact runtime report bytes verified",
+    "result": "health inspected",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "b765fe494191f13bae204a9c4d0f94bb79e9f120",
+    "inspected_revision": "3de73ae39fc10239167ff9c5182fe714c69ce019",
     "latest_completed_ci": "success",
-    "runtime_observed_checked_at": "2026-12-20T08:17:29.124975+00:00",
-    "runtime_note": "New capability deployed checks passed; separate owner domain gap retained",
+    "runtime_followup": "pending refresh and verification",
     "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "open; no duplicate issue or other-owner file edits",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50606417393",
-      "publication_commit": "8223cabd954521cd8e146df266d90341fc1c6707",
-      "runtime_blob": "6debc98302dcb9837edd7606c837d5d4c97c4ae7",
-      "checked_at": "2026-12-20T09:15:55.411740+00:00",
-      "status": "partial",
-      "product_tests": 475,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 63.67274,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
-    }
+    "coordination_status": "existing open issue; no duplicate or other-owner file edits"
   }
 }
