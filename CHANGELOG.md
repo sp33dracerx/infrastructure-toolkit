@@ -1,3 +1,8 @@
+## Maintenance runtime diagnostics
+
+- Replace raw maintenance CLI runtime exception text with one fixed diagnostic, preserving exit2/no JSON and existing API/report/status policies.
+- Add four synthetic/actual CLI audit methods covering rework duration conservation, horizons, missing evidence/date combinations and private immutable runtime rejection. No history/status policy defect demonstrated by these bounded cases.
+
 ## 0.65.0
 
 - Add offline SNMP point inventory with canonical numeric OIDs, device-scoped duplicate checks, explicit unit labels and numeric ordering.
