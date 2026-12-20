@@ -1,3 +1,8 @@
+## Solar CLI rejection privacy and balance audit
+
+- Replace caller-controlled path/field exception details with a fixed diagnostic for known CLI input failures; preserve exit2, no JSON, API details and simulation behavior.
+- Add four independent energy/reserve/bounds and actual CLI privacy methods. No accounting defect demonstrated; no model, dependency or workflow change.
+
 ## Mining financing payoff residual correction
 
 - Settle principal explicitly when the computed debt payment equals the full payoff amount, preventing false post-maturity debt and budget failures.
