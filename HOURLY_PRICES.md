@@ -99,3 +99,17 @@ windows, malformed or unpaired endpoints and actual CLI0/2/immutability.
 This is original local counting logic with no new external protocol/formula
 claim, third-party code, dependency/license change or upstream-data refresh.
 Published hashes/hosted/deployed evidence are separate in engineering-status.json.
+
+## Declared expected nodes
+
+Pass repeated `--expected-node` options with both window endpoints to declare a node universe explicitly:
+
+```sh
+python3 hourly_prices.py prices.csv --window-start 2026-01-01T01:00:00Z --window-end 2026-01-01T03:00:00Z --expected-node synthetic.node --expected-node absent
+```
+
+The API accepts `expected_nodes=["synthetic.node", "absent"]`. The list must contain 1 to 4096 unique identifiers using the existing ASCII node grammar. A paired valid window is required. Rows for undeclared nodes reject the input. Window results list all declared nodes in sorted order, including entirely absent nodes with zero observed hours and the full missing-hour count. `window.expected_nodes_declared` is true only in this mode. Summary `nodes` still counts observed nodes.
+
+The default behavior and existing observed-node window mode remain unchanged. Earlier limitations about undetectable entirely absent nodes and rejection of header-only files apply to those modes. With a declared universe and window, an exact header-only CSV is accepted: rows, observed nodes and intervals are zero; observed endpoints and price extrema are null; missing hours are reported for every declared node. Empty text, blank rows and malformed CSV still reject. Missing observations never become zero prices. CLI exit 0 means a valid report, including gaps; exit 2 means invalid input.
+
+The universe and window are caller assertions. This does not establish a complete market universe, data authenticity, upstream freshness or device failure. Coverage/authenticity/freshness/network flags remain false. All processing is offline with no new dependencies, license changes or live-adapter claim.
