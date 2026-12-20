@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T22:10:09.341Z",
+  "checked_at": "2026-12-20T23:07:36.642Z",
   "status": "changed_verified",
-  "inspected_revision": "a98c7543b63f0ff533e79611c3c9378af63306b7",
+  "inspected_revision": "dc9c6df5cae38724a09c1a72adf90de0fdd9bed0",
   "execution": "engineering",
   "checks": [
     {
@@ -11,19 +11,14 @@
     },
     {
       "name": "actual engineering checks",
-      "result": "528 product/17 harness tests passed locally; matching public source/test blobs; fetched4 and hosted CI50686320143 passed528"
-    },
-    {
-      "name": "deployed toolkit runtime",
-      "result": "528 product/17 harness passed, own engineering fresh; separate missing threat-intel gap retained",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50686536925"
+      "result": "534 product/17 harness tests passed locally; matching public source/test blobs, fetched6, hosted CI50692541475 passed534;36 legacy serialized plans match prior implementation"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Synthetic existing-contract audit and local diagnostic repair. Official ModbusV1.1b3 PDF fetch attempted2026-12-20UTC unavailable; no new verified external protocol claim or data freshness."
+    "description": "Synthetic UTC date bookkeeping only; prior maintenance sources retain original review dates. Caller-defined window is a reporting convention, no new external requirement/data fetch or freshness claim."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1329,6 +1324,21 @@
       "license": "Existing MIT stdlib, no dependencies/workflow/pin change",
       "deployed_runtime": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50686536925",
       "compatibility": "API function ASTs unchanged in all three repaired modules"
+    },
+    "due_soon": {
+      "source_blob": "3cfdf2273e64eb8ca237abb97a56af4c56d6f18e",
+      "test_blob": "8e9ccb456abaeb702a957b1c65720172f6373349",
+      "capability_commit": "dc9c6df5cae38724a09c1a72adf90de0fdd9bed0",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50692541475",
+      "local_product_tests": 534,
+      "local_harness_tests": 17,
+      "fetched_tests": 6,
+      "before": "Six methods ran: one failure/four errors before implementation; validation-only method passed",
+      "after": "Inclusive/zero window, legacy parity, unknown evidence, calendar/range, validation and actual CLI0/2 passed",
+      "legacy_verification": "36 omitted-window serialized results match prior implementation",
+      "source_ledger": "Original reporting convention reuses existing UTC calendar contract; no new external API/standard/formula claim or fetch; prior references retain original dates",
+      "limits": "Caller-defined window, unauthenticated references, no recommended intervals or dispatch",
+      "license": "Existing original MIT stdlib; no dependency/workflow/pin change"
     }
   },
   "publication": {
@@ -1347,10 +1357,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
-    "test_commit": "e61dd89336d714e9fbf8f17548391bdc85b2210c",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50686320143",
-    "runtime_followup": "Completed fresh toolkit deployment and exact-commit report verification"
+    "source_commit": "dc9c6df5cae38724a09c1a72adf90de0fdd9bed0",
+    "test_commit": "dc9c6df5cae38724a09c1a72adf90de0fdd9bed0",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50692541475",
+    "runtime_followup": "Fresh deployed verification pending; retained receipt refers to original execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1358,45 +1368,44 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Passing contract audit and demonstrated CLI disclosure are separate findings",
-    "Preserve detailed API errors; fixed known-input CLI diagnostics omit paths/fields",
-    "On rejected commit inspect public state and use one fresh guarded attempt"
+    "Due today, overdue and approaching due are distinct states",
+    "Compare day differences instead of adding an unnecessary horizon endpoint",
+    "Preserve unknown evidence and omitted-field compatibility"
   ],
-  "next_task": "Inspect maintenance_due.py for explicit due-soon horizon support. If absent, add a caller-supplied nonnegative day window with exact date boundaries, missing-evidence unknown states, unchanged default behavior and independent synthetic/actual CLI tests; no interval recommendations or dispatch.",
+  "next_task": "Audit punch_list.py current evidence-revision closure using independent stale/retest/prerequisite histories and real CLI checks. Reproduce a concrete defect before changing existing behavior; preserve unknown evidence and no certification or energization approval.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "independent20-layout/endpoint/PDU audit, no calculation defect",
-      "six reproduced CLI disclosure cases",
-      "fixed diagnostics local528/17 actual CLI0/2",
-      "matching public hashes/fetched4/hosted528",
-      "fresh deployed528/17 and exact-publication runtime report verified"
+      "verified horizon gap and bounded schema",
+      "five preimplementation failing methods",
+      "local534/17 actual CLI0/2",
+      "public hashes/fetched6/hosted534 and36 legacy comparisons"
     ],
-    "pending": [],
+    "pending": [
+      "fresh deployed checks and exact publication report verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO access/schema/reuse unchanged"
     ],
-    "next": "Inspect maintenance_due.py for explicit due-soon horizon support. If absent, add a caller-supplied nonnegative day window with exact date boundaries, missing-evidence unknown states, unchanged default behavior and independent synthetic/actual CLI tests; no interval recommendations or dispatch."
+    "next": "Audit punch_list.py current evidence-revision closure using independent stale/retest/prerequisite histories and real CLI checks. Reproduce a concrete defect before changing existing behavior; preserve unknown evidence and no certification or energization approval."
   },
   "attempts": {
     "implementation": 1,
     "connector": "One capability probe403; no repeated denied writes",
-    "publication": "Browser narrow guarded commits; changelog rejected once, fresh public state checked, one new guarded attempt succeeded"
+    "publication": "Authorized signed-in browser, guarded narrow edits and completed commit destinations"
   },
   "current_run": {
-    "scope": "Independent Modbus boundary audit and fixed CLI input errors",
-    "local_product_tests": 528,
+    "scope": "Optional caller-defined maintenance due-soon horizon",
+    "local_product_tests": 534,
     "local_harness_tests": 17,
-    "fetched_tests": 4,
-    "result": "Local528/17, matching public bytes, fetched4, hosted528 and deployed528/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 528,
-    "deployed_harness_tests": 17
+    "fetched_tests": 6,
+    "result": "Local/fetched/public/hosted verified; deployed followup pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three owned repositories inspected, no open assigned issues or latest CI failures",
-    "other_owners": "MCP21:27UTC partial checkpoint inspected; queue checkpoint stale under existing issue1; no other-owner edits",
+    "assigned": "Three owned repositories inspected; no assigned open issues or latest CI failures",
+    "other_owners": "MCP22:22UTC partial checkpoint inspected; queue checkpoint stale under existing issue1; no duplicate issue or other-owner edit",
     "other_owner_paths_modified": false
   }
 }
