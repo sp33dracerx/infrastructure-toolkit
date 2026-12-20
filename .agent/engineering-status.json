@@ -1,28 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T18:17:35.865Z",
+  "checked_at": "2026-12-20T19:16:32.498Z",
   "status": "changed_verified",
-  "inspected_revision": "da1a84861f7683e82451c5a67409a5e5939253af",
-  "execution": "Engineering history-state audit and CLI rejection privacy correction",
+  "inspected_revision": "27c08aa18c3960bd8ce2f3fc283a1d46a8ebf4f6",
+  "execution": "engineering",
   "checks": [
     {
-      "name": "current health",
-      "result": "Owned nonarchived; applicable instructions and durable state read; assigned issues0; latest completed CI success"
+      "name": "owned repository health",
+      "result": "Owned nonarchived repository, applicable instructions, durable state, current head and open issues inspected; assigned issues0, latest completed CI success"
     },
     {
       "name": "actual engineering checks",
-      "result": "506 product and17 harness passed; public source/test hashes match; isolated fetched4 passed; actual CLI0/1/2 and immutable inputs verified. Two disclosure methods failed before fix; history-state audit passed without state-rule defect."
-    },
-    {
-      "name": "hosted and deployed verification",
-      "result": "Hosted CI50661711544 ran506 successfully. Deployed50661976965 passed506 product and17 harness; report fetched at exact verified publication commit."
+      "result": "512 product and17 harness tests passed locally; six freshly fetched timestamp methods passed; public source/test hashes match checked bytes; hosted CI50668237057 passed512"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local diagnostics/state tests and public repository health only. Existing commissioning process/source ledger retains original references/dates; no new external rule or domain-data refresh."
+    "description": "Synthetic UTC calendar/continuity checks. RFC3339 sections5.6/5.7 and Python datetime documentation read2026-12-20UTC; caller timestamps are not source measurements or freshness evidence."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1238,6 +1234,32 @@
       "limits": "Narrow known-input diagnostic privacy; no general redaction, field authentication, certification or energization approval",
       "license": "existing original MIT stdlib; no dependency or pin change",
       "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661711544"
+    },
+    "solar_timestamps": {
+      "source_blob": "ff200ed88bd2e29d5ce9f8ac58aa45cd4fa2fb17",
+      "test_blob": "d42756e040d32405db64c0aa196cce575279b4c7",
+      "capability_commit": "27c08aa18c3960bd8ce2f3fc283a1d46a8ebf4f6",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50668237057",
+      "local_product_tests": 512,
+      "local_harness_tests": 17,
+      "isolated_fetched_tests": 6,
+      "before": "Six new methods ran: one failure and three errors before implementation; rejection-only methods passed",
+      "after": "All512/17 and actual CLI0/2 passed; public source/test bytes match local",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
+          "sections": "5.6/5.7",
+          "reviewed_date_utc": "2026-12-20",
+          "terms": "Public reference only; no copied text/code"
+        },
+        {
+          "url": "https://docs.python.org/3/library/datetime.html",
+          "reviewed_date_utc": "2026-12-20",
+          "terms": "Public reference only; no copied text/code"
+        }
+      ],
+      "limits": "Whole-second uppercase-Z subset and idealized days; no leap-second adjustment, local timezone conversion, authenticated timing, live freshness or dispatch",
+      "license": "Original MIT stdlib, no dependency/workflow/pin changes"
     }
   },
   "publication": {
@@ -1256,10 +1278,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
-    "test_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50661711544",
-    "runtime_followup": "completed verified"
+    "source_commit": "27c08aa18c3960bd8ce2f3fc283a1d46a8ebf4f6",
+    "test_commit": "27c08aa18c3960bd8ce2f3fc283a1d46a8ebf4f6",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50668237057",
+    "runtime_followup": "Fresh deployed verification pending; retained runtime receipt below refers to its original execution time"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1267,42 +1289,45 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Separate evidence assertions, acceptance and prerequisite revision freshness",
-    "Known CLI input failures should omit caller paths/fields; API detail and usage remain separate"
+    "Timestamp format, duration continuity and source authenticity are distinct claims",
+    "Preserve input order and legacy output; reject mixed timestamps and calendar overflow explicitly"
   ],
-  "next_task": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim.",
+  "next_task": "Add an optional solar/BESS summary report with total modeled seconds, served/unserved critical and mining Wh, curtailed solar Wh, conversion losses and initial/final stored Wh. Reuse validated simulation, preserve default CLI/API output, and test independent interval sums plus actual CLI behavior. Totals remain synthetic planning calculations without physical validation or dispatch.",
   "task_graph": {
     "completed": [
-      "recover owned heads instructions health",
-      "independent transitive retest/acceptance audit; no state-rule defect demonstrated",
-      "two failing CLI disclosure methods",
-      "fixed known-input failure diagnostic",
-      "local506/17 public hashes and isolated4",
-      "hosted506 and deployed506/17 with exact publication-commit runtime report verified"
+      "fresh heads/instructions/health",
+      "bounded UTC contract and four preimplementation failures",
+      "local512/17 and actual CLI0/2",
+      "matching published source/test blobs and isolated fetched6",
+      "hosted CI512 verified"
     ],
-    "pending": [],
+    "pending": [
+      "fresh engineering heartbeat publication",
+      "fresh deployed runtime execution and exact-commit report verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
-      "MISO authorization/schema/reuse unchanged"
+      "MISO authorization/schema/reuse gap unchanged"
     ],
-    "next": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim."
+    "next": "Add an optional solar/BESS summary report with total modeled seconds, served/unserved critical and mining Wh, curtailed solar Wh, conversion losses and initial/final stored Wh. Reuse validated simulation, preserve default CLI/API output, and test independent interval sums plus actual CLI behavior. Totals remain synthetic planning calculations without physical validation or dispatch."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "one capability probe403; no repeated denied writes",
-    "publication": "authorized browser; completed commit destination waited and public bytes checked"
+    "publication": "Authorized signed-in browser fallback; exact source/test bytes verified; completed commit destinations waited",
+    "connector": "Historical integration mutation403 remains a limitation; no repeated denied writes",
+    "local_browser": "Tool unavailable; authorized cloud browser used"
   },
   "current_run": {
-    "scope": "history-state audit and fixed input-error diagnostic",
-    "local_product_tests": 506,
+    "scope": "Optional strict UTC solar interval continuity",
+    "local_product_tests": 512,
     "local_harness_tests": 17,
-    "fetched_tests": 4,
-    "result": "Local506/17, matching public hashes/isolated4, hosted506 and deployed506/17 verified",
+    "fetched_tests": 6,
+    "result": "Local and fetched tests, exact public bytes and hosted512 verified; deployed follow-up pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Owned nonarchived, assigned issues0, latest completed CI success; prior runtime reports retain original execution times",
-    "other_owners": "ERCOT queue checkpoint remains stale under existing issue1; no duplicate issue or domain edit",
+    "assigned": "Assigned repositories remain owned/nonarchived, no open issues, latest completed product CI passed",
+    "other_owners": "ERCOT MCP partial checkpoint18:25UTC inspected; queue checkpoint remains stale under existing issue1. No duplicate issue or other-owner edit.",
     "other_owner_paths_modified": false
   }
 }
