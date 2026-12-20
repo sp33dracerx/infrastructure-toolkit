@@ -1,3 +1,8 @@
+## 0.63.0
+
+- Add original offline BACnet point-inventory schema validation, device-scoped duplicate detection, explicit unit labels and deterministic packed identifiers using existing bacnet_oid.
+- Add six synthetic/actual CLI methods covering boundaries, strict JSON/types/labels, scoped uniqueness and immutable inputs; no network/semantic/unit correctness claim.
+
 ## 0.62.0
 
 - Add offline BACnet object-identifier numeric encode/decode CLI with strict types/ranges and four contents octets.
