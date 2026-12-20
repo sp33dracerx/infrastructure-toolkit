@@ -1,3 +1,19 @@
+## Optional UTC timestamps for solar/BESS intervals
+
+Add `start_utc` to every interval or omit it from every interval. Accepted syntax is exactly 20 ASCII characters `YYYY-MM-DDTHH:MM:SSZ`, with a valid Gregorian date in years0001..9999 and seconds00..59. Offset forms, fractional seconds, lowercase separators, leap-second labels and local times reject. The interval end must fit the same calendar range. Each subsequent start must equal the preceding start plus its integer `seconds`, rejecting gaps, overlaps, duplicate starts and reverse order. Input order is retained; no sorting or inferred intervals.
+
+Timestamped output rows add `start_utc` and exclusive `end_utc`. Untimestamped schema/version/output and energy/reserve arithmetic remain unchanged. Timing uses idealized 86400-second days, without leap-second adjustment or timezone conversion. Times are caller assertions, not authenticated measurements, current data, weather observations or dispatch instructions.
+
+Python3.10+, standard library and original MIT license. Save the following as `solar-plan.json`, then run `python solar_bess.py solar-plan.json`:
+
+```json
+{"capacity_wh":1000,"initial_wh":0,"charge_w":1000,"discharge_w":1000,"charge_efficiency_bp":8000,"discharge_efficiency_bp":5000,"intervals":[{"seconds":3600,"solar_w":1000,"critical_w":0,"mining_w":0,"start_utc":"2024-02-29T23:00:00Z"},{"seconds":3600,"solar_w":0,"critical_w":300,"mining_w":300,"start_utc":"2024-03-01T00:00:00Z"}]}
+```
+
+The first interval ends at `2024-03-01T00:00:00Z`; the second ends at `2024-03-01T01:00:00Z`. Energy results remain final stored0Wh, second-interval critical served300Wh and mining served100Wh. Changing the second start to `2024-03-01T00:00:01Z` rejects with exit2, fixed private diagnostic and no JSON. Inputs remain unchanged. Test with `python -m unittest discover -s tests -p test_solar_timestamps.py`. Six new methods cover legacy parity, leap/year rollover, variable durations, reserve coexistence, strict syntax, bounds, continuity and actual CLI0/2. Local acceptance:512 product and17 harness tests.
+
+Technical source ledger, reviewed2026-12-20UTC: [RFC3339 sections5.6/5.7](https://www.rfc-editor.org/rfc/rfc3339.html) specifies a broader timestamp grammar; this implementation deliberately supports the narrower whole-second uppercase-Z subset. [Python datetime documentation](https://docs.python.org/3/library/datetime.html) documents aware UTC values, years1..9999, idealized days and arithmetic overflow. Public documentation was read for reference only; no upstream text/code redistributed, credentials or API calls required by the tool, and no data-rate-limit/freshness claim. Calendar continuity is a model convention, not prescribed by RFC3339.
+
 ## Evidence history CLI rejection privacy and transitive audit
 
 `readiness_history.py` now returns fixed `error: invalid or unreadable readiness history` for known read/decode/schema failures, exit2 and no JSON. Missing file paths and caller-supplied duplicate JSON field names are omitted. Detailed API exceptions, argparse usage/help, accepted output and exit0/1 readiness states remain. This is not general argument/log redaction.
