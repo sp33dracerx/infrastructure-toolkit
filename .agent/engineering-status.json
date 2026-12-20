@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T16:09:43.077Z",
+  "checked_at": "2026-12-20T16:11:32.510Z",
   "status": "changed_verified",
   "inspected_revision": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
   "execution": "Engineering synthetic financing payoff correction",
@@ -12,6 +12,10 @@
     {
       "name": "actual checks",
       "result": "498 product and17 harness passed; public source/test bytes match; isolated fetched4 passed; actual CLI maturity and zero-budget follow-up success; three new regressions failed before correction"
+    },
+    {
+      "name": "hosted and deployed verification",
+      "result": "Hosted CI50648222884 ran498 successfully. Deployed run50648455263 passed498 product and17 harness; runtime fetched at exact verified publication commit."
     }
   ],
   "source_freshness": {
@@ -1154,16 +1158,16 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642375574",
-      "publication_commit": "817be2f68472341fb44a46535f0cb9cf0ee1423e",
-      "runtime_blob": "1f07c0ee5ceb1bfa8e42f4ec5c361328c6a45c79",
-      "checked_at": "2026-12-20T15:14:18.900838+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648455263",
+      "publication_commit": "e6b457dcd64f67a20b1f967a167d7ee6de2ce550",
+      "runtime_blob": "1ad68e447a148f09aeebaf9458634da154447a74",
+      "checked_at": "2026-12-20T16:10:54.812732+00:00",
       "status": "partial",
-      "product_tests": 494,
+      "product_tests": 498,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 64.921838,
+      "engineering_age_seconds": 71.735732,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
@@ -1205,29 +1209,30 @@
       "reference": "Independent100-digit Decimal loan ledger and matched budget identities",
       "source": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/",
       "source_review_date": "2026-12-20",
-      "limitations": "Fixed-period synthetic planning model; not settlement accounting, actual payoff quote or market forecast"
+      "limitations": "Fixed-period synthetic planning model; not settlement accounting, actual payoff quote or market forecast",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648222884"
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642375574",
-      "publication_commit": "817be2f68472341fb44a46535f0cb9cf0ee1423e",
-      "runtime_blob": "1f07c0ee5ceb1bfa8e42f4ec5c361328c6a45c79",
-      "checked_at": "2026-12-20T15:14:18.900838+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648455263",
+      "publication_commit": "e6b457dcd64f67a20b1f967a167d7ee6de2ce550",
+      "runtime_blob": "1ad68e447a148f09aeebaf9458634da154447a74",
+      "checked_at": "2026-12-20T16:10:54.812732+00:00",
       "status": "partial",
-      "product_tests": 494,
+      "product_tests": 498,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 64.921838,
+      "engineering_age_seconds": 71.735732,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
     "source_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
     "test_commit": "e7408854cebee28a51a17bbc0573ff48bda8f2a0",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50642160844",
-    "runtime_followup": "pending actual verification"
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50648222884",
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1245,11 +1250,10 @@
       "independent synthetic loan reference",
       "three failing payoff regressions",
       "one bounded full-settlement correction",
-      "local498/17 and public-byte isolated4"
+      "local498/17 and public-byte isolated4",
+      "hosted498 and deployed498/17 with exact publication-commit runtime report verified"
     ],
-    "pending": [
-      "hosted and deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
@@ -1266,7 +1270,7 @@
     "local_product_tests": 498,
     "local_harness_tests": 17,
     "fetched_tests": 4,
-    "result": "Local498/17 and public-byte isolated4 passed; hosted/deployed evidence pending",
+    "result": "498 local product/17 harness, isolated public4, hosted498 and deployed498/17 verified; exact runtime publication bytes checked",
     "equipment_access": false
   },
   "current_run_health": {
