@@ -1,3 +1,17 @@
+## Current continuation: offline BACnet point inventory
+
+Implemented bacnet_points.py using existing bacnet_oid.encode. Original strict schema: points1..4096, exact device/object_type/instance/unit fields. Caller-defined case-sensitive device labels1..64 ASCII identifier characters; unit1..64 printable ASCII trimmed text. Reject duplicate(device label, packed identifier), invalid fields/types/bounds. Same object under distinct labels permitted. Sort by device/identifier; do not mutate input. No assigned-type, reserved-value, unit correctness, physical uniqueness, vendor or authorization claim.
+
+CLI1MiB UTF-8 JSON limit; duplicate keys, nonstandard constants, malformed/deep/invalid inputs reject with fixed private runtime diagnostic, exit2/no partial JSON. API takes already-created dictionaries with structural bounds, not a raw byte sandbox. Success0 reports units_verified/semantic_validation/network_access=false. README contains installation and runnable synthetic example.
+
+Acceptance: missing-module baseline failed before implementation; first implementation passed all463 product and17 harness tests. Six new methods cover scoped duplicates, deterministic permutation, immutability, known packed integer, numeric/type/unit/field limits, exact4096 boundary and actual CLI0/2/private errors. Public source312363f4136528f5e9187059f4d25ec72a11c442/test9c6803d1c79e382c564f16040cf868f37dbfee72 match checked local bytes. Hosted CI50589486003 ran463 successfully. Separate deployed report receipts are maintained in engineering-status.json.
+
+Graph: fresh heads/instructions/health -> primary layout review -> original schema implementation -> local463/17 -> public byte/hosted463 -> deployed verification. OPC Foundation OPC30030 v2.00.1 section10.2.1 reread2026-12-20UTC; primary URL/limits in README. JSON/device/unit policies are original, no specification text/code redistributed. MIT stdlib, no dependency/shared-pin/workflow changes. Known connector403 once, authorized browser fallback; other-owner paths untouched. MISO authorization/schema/reuse blocker remains unchanged.
+
+Lesson: duplicate detection is relative to caller-declared scope; structural validity cannot authenticate a device or validate a unit label.
+
+Exact next substantive task: Reproduce whether cert_links.py CLI runtime input/read errors expose input fragments or filesystem paths using synthetic invalid UTF-8 and missing-file fixtures. If confirmed, replace raw runtime exception text with a fixed diagnostic, preserving argparse usage errors, API behavior, exit2/no partial JSON and immutable inputs; add actual CLI regressions.
+
 ## Current continuation: inventory resource audit completed
 
 Scepscrap resource audit confirmed existing finite candidate/input bounds and corrected early API allocation for oversized text. Local43 inventory/17 harness and hosted43 tests passed; exact source/test bytes matched. Details and deployed receipts stay in Scepscrap HANDOFF.md and engineering-status.json. No toolkit domain code, shared pin or other-owner paths changed. MISO authorization/schema/reuse remains blocked.
