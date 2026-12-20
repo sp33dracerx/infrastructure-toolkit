@@ -1,32 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T12:12:53.795Z",
+  "checked_at": "2026-12-20T13:17:16.761Z",
   "status": "changed_verified",
-  "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
-  "execution": "Engineering numerical correction verified locally hosted with public bytes and deployed execution",
+  "inspected_revision": "aea77cf9dba714181b0ee9f76171e596a76b569e",
+  "execution": "Engineering numerical correction with local, public-byte, isolated and hosted verification",
   "checks": [
     {
       "name": "current repository health",
-      "result": "owned nonarchived; assigned issues0; latest completed CI success; instructions and handoff recovered"
+      "result": "Owned nonarchived repository; instructions and durable state recovered; assigned open issues 0; latest completed CI successful"
     },
     {
-      "name": "local verification",
-      "result": "483 product and17 harness passed; isolated fetched4 passed; API/CLI false-zero regression failed before correction"
+      "name": "verification this run",
+      "result": "487 product and 17 harness passed; fetched public source/tests reran 487; isolated fetched four passed; hosted CI50629947806 ran 487 successfully; actual CLI exits 0/2"
     },
     {
-      "name": "source and applicability",
-      "result": "NIST TN1297 AppendixA covariance law reread; independent100-digit derivative reference; narrow numeric fix, no physical/correlation/coverage validation"
-    },
-    {
-      "name": "deployed verification",
-      "result": "483 product and17 harness passed; exact runtime bytes verified at faeb7490d66310bf2810d4a80412d12d85803b69"
+      "name": "publication",
+      "result": "Public source/test/fixture blobs verified; deployed follow-up pending"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "NIST technical guidance reread2026-12-20UTC; page metadata updated2025-09-11 is not measurement freshness"
+    "description": "NIST TN1297 Appendix A reviewed 2026-12-20 UTC for first-order covariance law; page update 2025-09-11 is document metadata. No live domain data fetched."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1145,6 +1141,21 @@
       "source_review_date": "2026-12-20",
       "source_version": "TN1297 AppendixA equationA-3;1994 context; page update2025-09-11",
       "limits": "First-order numeric residual correction only at correlation+1; no general arbitrary precision, certified interval, coverage or physical validation"
+    },
+    "forward_cancellation": {
+      "source_blob": "44479b40f8882e97be79d298c9d1fd1989bb8720",
+      "test_blob": "5a9e747ea530abec466be6188d881e62160aa472",
+      "adjusted_fixture_blob": "bbb4419e2ae044db3885c6bfb88c362f9ed0f342",
+      "public_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
+      "local_product_tests": 487,
+      "harness_tests": 17,
+      "isolated_public_tests": 4,
+      "baseline": "Two new API/CLI false-zero methods failed before correction; one older decimal-intended zero fixture exposed during full-suite verification",
+      "reference": "100-digit Decimal product-derivative calculation from validated binary float inputs",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50629947806",
+      "source": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+      "source_review_date": "2026-12-20",
+      "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     }
   },
   "publication": {
@@ -1163,10 +1174,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
-    "source_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
-    "test_commit": "364ee717f531b80af8f18b2a7edc584a79bebbf3",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623014743",
-    "runtime_followup": "completed verified"
+    "source_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
+    "test_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50629947806",
+    "runtime_followup": "pending actual execution"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1174,91 +1185,46 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Declared row and cell coordinates require independent consistency checks.",
-    "Fresh engineering timestamps cannot refresh prior deployed executions.",
-    "Closure evidence syntax and a consistent lifecycle cannot authenticate repair; limit fixtures must still use valid calendars.",
-    "Cash-paid loan fees change matched initial owner capital without changing amortization; do not subtract them again at terminal.",
-    "Raw parsing/OS error text can disclose keys/paths; keep CLI rejection private while preserving API diagnostics.",
-    "Unavailable pumping removes withdrawal capacity while inflow, spill and unmet demand must remain conserved.",
-    "Stable magnitude arithmetic does not establish measurement validity, sequence components or equipment acceptance.",
-    "Steady shaft power and speed determine modeled torque, not electrical input or available starting torque.",
-    "Absolute pressure and signed elevation must remain explicit; NPSH arithmetic cannot establish equipment acceptance.",
-    "Verify range fixtures actually exceed finite arithmetic; minor-loss K must use the same velocity basis.",
-    "Verify new test destination and hosted discovered count; root test file can leave CI passing without new coverage.",
-    "Stable nonnegative covariance factorization needs no variance clamp; first-order cancellation cannot establish zero physical uncertainty.",
-    "Reject a subnormal propagated zero unless exact first-order anticorrelation cancellation is declared and computed; added regression failed before correction.",
-    "Quotient covariance has negative cross sign; explicit underflow checks distinguish declared first-order cancellation.",
-    "Counter semantics: absent is unknown, zero is reported data, and request time does not establish reset epoch.",
-    "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas.",
-    "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness.",
-    "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved.",
-    "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe.",
-    "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices.",
-    "Raw object-identifier arithmetic does not establish semantic validity or vendor compatibility.",
-    "Duplicate detection is relative to caller-declared scope; structural validity cannot authenticate device identity or unit correctness.",
-    "Second-arc bounds depend on root; numeric syntax cannot establish registry or device semantics. Independent verification must preserve repository-relative test and CLI layout.",
-    "Labels scope uniqueness without authenticating devices or units. Verify escaped fixture bytes before treating hosted checks as evidence.",
-    "Passing bounded status scenarios do not prove every history valid; reproduce concrete defects instead of inventing policy flaws. Fixed CLI runtime errors remain distinct from detailed API exceptions.",
-    "Equality of rounded relative uncertainties does not establish exact cancellation; compare independent sensitivity arithmetic and preserve a nonzero residual or reject range loss explicitly."
+    "Rounded ratio equality cannot establish exact cancellation; use an independent product-derivative reference and exact representable zero fixtures",
+    "An engineering checked_at is not a source measurement or runtime execution time"
   ],
-  "next_task": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees.",
+  "next_task": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "independent balance/derivative/extreme audit",
-      "two failing API/CLI false-zero methods",
-      "NIST covariance guidance review",
-      "bounded rational residual correction",
-      "local483/17",
-      "matching public bytes hosted483 isolated fetched4",
-      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
+      "two failing API/CLI false-zero regressions",
+      "NIST covariance review",
+      "bounded exact-ratio correction and representable zero fixture",
+      "local 487/17",
+      "public-byte 487 isolated four hosted 487"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [],
-    "next": "Audit the forward cooling_uncertainty.py correlated temperature-difference path for cancellation and underflow using independent high-precision sensitivity references. Reproduce any concrete defect before a bounded correction; preserve interval versus standard semantics, explicit correlation assumptions and no physical equipment/coverage guarantees."
+    "pending": [
+      "deployed runtime follow-up"
+    ],
+    "next": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403 once; no retry",
-    "browser_publication": 1
+    "full_suite_followup": "One prior decimal-intended zero fixture corrected to exact binary inputs; all 487 then passed",
+    "connector_write": "One capability probe returned 403; no repeated denied writes",
+    "publication": "Authorized browser publication; routine editor modal race recovered without duplicate commits"
   },
   "current_run": {
-    "scope": "inverse cooling flow correlated cancellation",
-    "local_product_tests": 483,
+    "scope": "forward cooling correlated cancellation",
+    "local_product_tests": 487,
     "local_harness_tests": 17,
     "independent_fetched_tests": 4,
-    "result": "local483 harness17 hosted483 isolated fetched4 deployed483/17 and exact publication-commit runtime report verified",
+    "result": "Local 487/17, public-byte 487, isolated four and hosted 487 passed; fresh deployed report pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "1ebcdb78ec0db5f473b2432c5f4623a4fae30915",
-    "latest_completed_ci": "success",
-    "runtime_followup": "completed verified",
-    "coordination_issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-    "coordination_status": "existing owner issue; no duplicate or other-owner file edits",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623343219",
-      "publication_commit": "faeb7490d66310bf2810d4a80412d12d85803b69",
-      "runtime_blob": "a6c323d8421a1ff54f8d7e5ed66582503705596d",
-      "checked_at": "2026-12-20T12:11:04.371064+00:00",
-      "status": "partial",
-      "product_tests": 483,
-      "harness_tests": 17,
-      "result": "success",
-      "engineering_fresh": true,
-      "engineering_age_seconds": 66.978064,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
-    },
-    "coordination": {
-      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
-      "state": "open",
-      "mcp_domain_checked_at": "2026-12-20T11:30:54.690291+00:00",
-      "queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "gap": "Separate-owner stale queue domain checkpoint; no duplicate issue or other-owner file edits"
-    }
+    "assigned_repository_health": "All three owned, nonarchived, no assigned open issues; latest completed CI passed",
+    "ercot_mcp_checkpoint": "2026-12-20T12:27:58.529222+00:00 partial; other owner; no edits",
+    "ercot_queue_checkpoint": "2026-12-16T07:31:43.925527+00:00 partial and stale; existing coordination issue1 remains open; no duplicate",
+    "other_owner_files_modified": false
   }
 }
