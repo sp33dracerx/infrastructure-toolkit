@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T01:17:42.980Z",
+  "checked_at": "2026-12-20T02:09:15.465Z",
   "status": "changed_verified",
-  "inspected_revision": "4176728628ebb3f0681172c410d10373b853dc3f",
-  "execution": "Engineering inspection and local toolkit checks; Actions executions retain separate timestamps",
+  "inspected_revision": "1175d976e27e777f58639bfe2af7aaf674601a91",
+  "execution": "Engineering local implementation and independent GitHub verification; Actions checks retain separate execution timestamps",
   "checks": [
     {
-      "name": "owned nonarchived heads/instructions/checkpoints/issues/latest CI",
-      "result": "assigned issues0; latest completed CI success; other-owner paths unchanged"
+      "name": "owned heads instructions issues and completed CI",
+      "result": "five owned nonarchived repositories inspected; assigned issues0 and latest completed CI pass; other-owner paths untouched"
     },
     {
-      "name": "upstream freshness",
-      "result": "no market measurements or external source refresh; prior MISO integration blocker retained"
+      "name": "local regressions product harness and actual CLI",
+      "result": "six new methods failed before; 451 product and17 harness pass after; CLI0/2 and immutable inputs checked"
     },
     {
-      "name": "local suite/harness and actual CLI",
-      "result": "445 product/17 harness pass; five regressions failed before; paired/inclusive bounds, gaps, leap cap, outside-window rejection and immutable CLI0/2 pass"
+      "name": "published bytes and hosted CI",
+      "result": "source/test blobs match locally checked bytes; hosted451 pass",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568591031"
     },
     {
-      "name": "exact public source/test and hosted CI",
-      "result": "matched checked bytes; hosted445 pass",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194"
+      "name": "deployed runtime and exact-commit report",
+      "result": "451 product/17 harness pass; engineering fresh; partial solely separate missing threat-intel checkpoint",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420"
     },
     {
-      "name": "fresh deployed445/17 and exact-commit runtime bytes",
-      "result": "passed; engineering fresh changed_verified; overall partial solely separate missing checkpoint",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569"
+      "name": "diff license secrets and source freshness",
+      "result": "original MIT standard library; no new dependencies/workflows/shared-pin changes; source/test privacy patterns clean; no upstream refresh"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Original local coverage counting and repository-state inspection; no new external technical claim or upstream measurement freshness."
+    "description": "Original local declared-node counting; no new external formula/API claim or upstream measurement freshness. Prior MISO source ledger retained."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1014,27 +1014,57 @@
         "exact_commit_bytes_verified": true,
         "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
       }
+    },
+    "expected_nodes": {
+      "source_blob": "d706f78dac2f13670aa288ee839ce56b34e6fa27",
+      "test_blob": "f00bbc7121334ed204a1fb3776c125983414688a",
+      "local_tests": 451,
+      "harness_tests": 17,
+      "new_regression_methods": 6,
+      "failed_before": true,
+      "cli_exit_codes": [
+        0,
+        2
+      ],
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568591031",
+      "ci_commit": "b6d98ace9057261f2e0799a1d76d1277111ff39a",
+      "source_ledger": "HOURLY_PRICES.md; original offline policy; no new source fetch",
+      "limits": "Caller-declared 1..4096 unique identifiers and paired window; absent counts do not establish market universe, authenticity, freshness or failure; header-only prices null; defaults unchanged",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420",
+        "publication_commit": "1175d976e27e777f58639bfe2af7aaf674601a91",
+        "runtime_blob": "a03ce4c741a8e338e4ea3bb060191314c3b36758",
+        "checked_at": "2026-12-20T02:08:00.401853+00:00",
+        "product_tests": 451,
+        "harness_tests": 17,
+        "result": "success",
+        "status": "partial",
+        "engineering_fresh": true,
+        "engineering_age_seconds": 3017.421853,
+        "exact_commit_bytes_verified": true,
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569",
-      "publication_commit": "4176728628ebb3f0681172c410d10373b853dc3f",
-      "runtime_blob": "03c13db983a920bd12c6868ee8243b820414f853",
-      "checked_at": "2026-12-20T01:16:52.308990+00:00",
-      "product_tests": 445,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420",
+      "publication_commit": "1175d976e27e777f58639bfe2af7aaf674601a91",
+      "runtime_blob": "a03ce4c741a8e338e4ea3bb060191314c3b36758",
+      "checked_at": "2026-12-20T02:08:00.401853+00:00",
+      "product_tests": 451,
       "harness_tests": 17,
       "result": "success",
       "status": "partial",
       "engineering_fresh": true,
-      "engineering_age_seconds": 96.74499,
+      "engineering_age_seconds": 3017.421853,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     },
-    "source_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
-    "test_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194",
+    "source_commit": "b6d98ace9057261f2e0799a1d76d1277111ff39a",
+    "test_commit": "b6d98ace9057261f2e0799a1d76d1277111ff39a",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568591031",
     "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
@@ -1061,51 +1091,52 @@
     "Missing hardware counts are unknown; hardware decrease alone need not invalidate separately comparable share deltas.",
     "A permitted declared interval does not verify sample age, timestamp authenticity or measurement freshness.",
     "Do not label an original normalized validator as a verified upstream adapter when source schema or reuse terms remain unresolved.",
-    "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe."
+    "Observed-node arithmetic completeness cannot detect a wholly absent node without an independently declared node universe.",
+    "A caller-declared universe exposes wholly absent nodes without authenticating that universe. Missing observations must not become zero prices."
   ],
-  "next_task": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence.",
+  "next_task": "Verify the public primary-source BACnet object-identifier layout, then implement an original bounded offline object-type/instance encode/decode CLI with strict integer/range checks and synthetic round-trip/boundary/error tests. No network discovery, device writes, paid-standard redistribution or vendor compatibility claims. Preserve the MISO authorization/schema/reuse blocker.",
   "task_graph": {
     "completed": [
-      "fresh state/acceptance",
-      "five failing regressions",
-      "local445/17 and actual CLI",
-      "public bytes/hosted445",
-      "three owner checkpoints published and inspected",
-      "fresh deployed445/17 and exact-commit report verified"
+      "fresh instructions state health and acceptance",
+      "six failing regressions",
+      "local451/17 and CLI0/2",
+      "public source/test bytes and hosted451",
+      "deployed451/17 and exact-commit runtime report"
     ],
     "blocked": [
-      "MISO format/access/reuse integration unchanged"
+      "MISO authorization/schema/reuse integration unchanged",
+      "Separate missing threat-intel checkpoint remains other-owner work"
     ],
     "pending": [],
-    "next": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence."
+    "next": "Verify the public primary-source BACnet object-identifier layout, then implement an original bounded offline object-type/instance encode/decode CLI with strict integer/range checks and synthetic round-trip/boundary/error tests. No network discovery, device writes, paid-standard redistribution or vendor compatibility claims. Preserve the MISO authorization/schema/reuse blocker."
   },
   "attempts": {
     "implementation": 1,
-    "connector_probe": "403; no retry loop",
-    "browser_publication": 1
+    "connector_probe": "403 once; no retry loop",
+    "browser_publication": "one transient HTTP503 recovered by one reload"
   },
   "current_run": {
-    "scope": "optional declared hourly UTC window coverage",
-    "local_product_tests": 445,
+    "scope": "optional declared expected-node universe",
+    "local_product_tests": 451,
     "local_harness_tests": 17,
     "result": "executed checks passed",
     "equipment_access": false
   },
   "current_run_health": {
-    "inspected_revision": "e9a8e1d25357076f56879f8290456144626efd9b",
+    "inspected_revision": "1175d976e27e777f58639bfe2af7aaf674601a91",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569",
-      "publication_commit": "4176728628ebb3f0681172c410d10373b853dc3f",
-      "runtime_blob": "03c13db983a920bd12c6868ee8243b820414f853",
-      "checked_at": "2026-12-20T01:16:52.308990+00:00",
-      "product_tests": 445,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50568607420",
+      "publication_commit": "1175d976e27e777f58639bfe2af7aaf674601a91",
+      "runtime_blob": "a03ce4c741a8e338e4ea3bb060191314c3b36758",
+      "checked_at": "2026-12-20T02:08:00.401853+00:00",
+      "product_tests": 451,
       "harness_tests": 17,
       "result": "success",
       "status": "partial",
       "engineering_fresh": true,
-      "engineering_age_seconds": 96.74499,
+      "engineering_age_seconds": 3017.421853,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     }
