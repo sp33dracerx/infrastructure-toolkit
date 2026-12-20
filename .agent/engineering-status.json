@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T05:14:59.589Z",
+  "checked_at": "2026-12-20T05:16:59.275Z",
   "status": "checked_no_change",
   "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
   "execution": "Engineering health inspection; prior Actions timestamps preserved",
@@ -16,6 +16,12 @@
     {
       "name": "local execution",
       "result": "17 shared harness tests passed; no toolkit domain suite rerun"
+    },
+    {
+      "name": "fresh deployed product/harness and exact-commit report bytes",
+      "result": "457 product/17 harness pass; domain fresh; overall partial",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50584992135",
+      "executed_at": "2026-12-20T05:16:06.176895+00:00"
     }
   ],
   "source_freshness": {
@@ -1069,22 +1075,22 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
-      "publication_commit": "346910dfe0d9174aa1367ba8b71f18d680944eb4",
-      "runtime_blob": "aa83b21e8b3c714342587d9088a20f8b59b9132b",
-      "checked_at": "2026-12-20T03:13:41.820550+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50584992135",
+      "publication_commit": "682239291e36be6c0ce6066338ed3e7ddf2de5b6",
+      "runtime_blob": "c2274aa6988914443c9db432a7e7b4e3cd4ef14d",
+      "checked_at": "2026-12-20T05:16:06.176895+00:00",
       "status": "partial",
-      "engineering_fresh": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "product_tests": 457,
       "harness_tests": 17,
       "result": "success",
+      "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
     "source_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "test_commit": "01a2dc1c1c18e40dcf57cbf16290781b7824575a",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574141793",
-    "runtime_followup": "pending stale runtime refresh"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1117,15 +1123,14 @@
   "next_task": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization.",
   "task_graph": {
     "completed": [
-      "fresh health and runtime-age inspection"
+      "fresh health and runtime-age inspection",
+      "fresh deployed report verified at publication commit"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [
-      "fresh runtime verification"
-    ],
+    "pending": [],
     "next": "Extend the toolkit with an offline BACnet point inventory validator using existing bacnet_oid numeric bounds, caller-declared device identifiers, duplicate (device, object identifier) detection and explicit nonblank unit labels. Use bounded synthetic JSON and actual CLI tests; do not infer assigned object types, unit correctness, device uniqueness across networks, protocol compatibility or authorization."
   },
   "attempts": {
@@ -1138,25 +1143,25 @@
     "scope": "health and continuation coordination",
     "local_product_tests": 0,
     "local_harness_tests": 17,
-    "result": "health inspected",
+    "result": "executed checks and deployed report verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "701430cf0ef6fff505d4ce2772639502138f8674",
     "latest_completed_ci": "success",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50574427671",
-      "publication_commit": "346910dfe0d9174aa1367ba8b71f18d680944eb4",
-      "runtime_blob": "aa83b21e8b3c714342587d9088a20f8b59b9132b",
-      "checked_at": "2026-12-20T03:13:41.820550+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50584992135",
+      "publication_commit": "682239291e36be6c0ce6066338ed3e7ddf2de5b6",
+      "runtime_blob": "c2274aa6988914443c9db432a7e7b4e3cd4ef14d",
+      "checked_at": "2026-12-20T05:16:06.176895+00:00",
       "status": "partial",
-      "engineering_fresh": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "product_tests": 457,
       "harness_tests": 17,
       "result": "success",
+      "engineering_fresh": true,
       "exact_commit_bytes_verified": true
     },
-    "runtime_followup": "pending fresh dispatch"
+    "runtime_followup": "completed verified"
   }
 }
