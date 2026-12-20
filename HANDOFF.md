@@ -1,3 +1,15 @@
+## Current continuation: offline BACnet identifier
+
+Implemented bacnet_oid.py: raw upper10-bit type/lower22-bit instance encode/decode, strict Python int types, no bool/coercion/truncation, canonical decimal CLI and four big-endian contents octets. Reserved/wildcard values remain raw, with no semantic-validation claim. No network, packets or equipment access.
+
+Acceptance passed: published known example, 0/max/boundaries, 32 isolated bit positions, 1000 seeded round trips, invalid types/ranges and actual CLI exits0/2. All457 local product and17 harness tests passed. Initial suite invocation used the wrong working directory and failed discovery; corrected invocation passed. No pre-implementation failure evidence is claimed for this new module.
+
+Source cf32e9966c45820b65f94d2d695402f0fd6dd90c and test67c1a69c20640239d816f5750a7ebe2311c09cc0 blobs match public checked bytes. CI and separate runtime receipts are recorded in engineering-status.json. README records install/examples/primary provenance: OPC Foundation OPC30030 v2.00.1 section10.2.1, reviewed2026-12-20UTC. Original MIT standard-library code; no dependencies, shared-pin or workflow changes. No restricted specification text/code copied.
+
+Graph: primary layout read -> original implementation -> local457/17 and CLI -> public byte/CI verification -> deployed runtime evidence. Lesson: valid bit width cannot establish assigned object type, valid instance semantics, uniqueness or vendor compatibility. MISO authorization/schema/reuse blocker and separate threat-intel checkpoint remain unchanged; no edits to other-owner paths.
+
+Exact next substantive task: Audit excel-copy ZIP member uncompressed-size and expansion limits using official Python ZIP documentation and synthetic fixtures; implement bounded preflight rejection before workbook parsing, preserving source immutability and no-clobber output. Do not claim a hostile-document sandbox.
+
 ## Current continuation: declared hourly-price nodes
 
 The queued expected-node universe node is implemented. API `expected_nodes` and repeated CLI `--expected-node` require a paired UTC window and 1 to 4096 unique valid identifiers. Undeclared rows reject. Entirely absent nodes appear in sorted window counts. Header-only input is accepted only with explicit nodes and window, with null observed endpoints and price extrema. Default behavior is preserved.
