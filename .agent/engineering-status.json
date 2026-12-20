@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T13:17:16.761Z",
+  "checked_at": "2026-12-20T13:20:40.285Z",
   "status": "changed_verified",
   "inspected_revision": "aea77cf9dba714181b0ee9f76171e596a76b569e",
   "execution": "Engineering numerical correction with local, public-byte, isolated and hosted verification",
@@ -16,6 +16,10 @@
     {
       "name": "publication",
       "result": "Public source/test/fixture blobs verified; deployed follow-up pending"
+    },
+    {
+      "name": "deployed verification",
+      "result": "487 product and 17 harness passed; runtime JSON fetched at exact publication commit; engineering checkpoint fresh"
     }
   ],
   "source_freshness": {
@@ -26,7 +30,7 @@
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
-    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957404312",
+    "runtime_report_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50630277390",
     "pinned_harness_revision": "267e7a486c53603aa1c9cbd7271f7582d213281e",
     "published_blobs": {
       "hourly_agent.py": "f2432398a679d4dfa1cdc62013fc18aed2118418",
@@ -1156,28 +1160,42 @@
       "source": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
       "source_review_date": "2026-12-20",
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
+    },
+    "current_runtime_verification": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50630277390",
+      "publication_commit": "5eff0f7653a62042755c76228f16079def78b219",
+      "runtime_blob": "127349bd52121fcc686d0707732696cdb09e63c6",
+      "checked_at": "2026-12-20T13:18:54.702544+00:00",
+      "status": "partial",
+      "product_tests": 487,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 97.941544,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50623343219",
-      "publication_commit": "faeb7490d66310bf2810d4a80412d12d85803b69",
-      "runtime_blob": "a6c323d8421a1ff54f8d7e5ed66582503705596d",
-      "checked_at": "2026-12-20T12:11:04.371064+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50630277390",
+      "publication_commit": "5eff0f7653a62042755c76228f16079def78b219",
+      "runtime_blob": "127349bd52121fcc686d0707732696cdb09e63c6",
+      "checked_at": "2026-12-20T13:18:54.702544+00:00",
       "status": "partial",
-      "product_tests": 483,
+      "product_tests": 487,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 66.978064,
+      "engineering_age_seconds": 97.941544,
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
     },
     "source_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
     "test_commit": "aea77cf9dba714181b0ee9f76171e596a76b569e",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50629947806",
-    "runtime_followup": "pending actual execution"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1196,15 +1214,14 @@
       "NIST covariance review",
       "bounded exact-ratio correction and representable zero fixture",
       "local 487/17",
-      "public-byte 487 isolated four hosted 487"
+      "public-byte 487 isolated four hosted 487",
+      "deployed product/17 harness pass and exact publication-commit runtime report bytes verified"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [
-      "deployed runtime follow-up"
-    ],
+    "pending": [],
     "next": "Audit thermal_buffer.py energy-balance and runtime arithmetic using independent synthetic balances and extreme finite inputs. Reproduce a concrete defect before one bounded correction; retain explicit fluid/model assumptions and no equipment guarantees."
   },
   "attempts": {
@@ -1218,7 +1235,7 @@
     "local_product_tests": 487,
     "local_harness_tests": 17,
     "independent_fetched_tests": 4,
-    "result": "Local 487/17, public-byte 487, isolated four and hosted 487 passed; fresh deployed report pending",
+    "result": "Local 487/17, public-byte 487, isolated four, hosted 487 and deployed 487/17 passed; exact publication-commit runtime bytes verified",
     "equipment_access": false
   },
   "current_run_health": {
