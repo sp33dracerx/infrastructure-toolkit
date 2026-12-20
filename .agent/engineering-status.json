@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T01:15:15.564Z",
+  "checked_at": "2026-12-20T01:17:42.980Z",
   "status": "changed_verified",
-  "inspected_revision": "e9a8e1d25357076f56879f8290456144626efd9b",
+  "inspected_revision": "4176728628ebb3f0681172c410d10373b853dc3f",
   "execution": "Engineering inspection and local toolkit checks; Actions executions retain separate timestamps",
   "checks": [
     {
@@ -21,6 +21,11 @@
       "name": "exact public source/test and hosted CI",
       "result": "matched checked bytes; hosted445 pass",
       "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194"
+    },
+    {
+      "name": "fresh deployed445/17 and exact-commit runtime bytes",
+      "result": "passed; engineering fresh changed_verified; overall partial solely separate missing checkpoint",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569"
     }
   ],
   "source_freshness": {
@@ -994,27 +999,43 @@
       "ci_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
       "source_ledger": "HOURLY_PRICES.md; original local policy and prior primary references; no new source fetch",
       "limits": "Observed nodes only; inclusive1..8784 expected endpoints; no market coverage/authenticity/freshness inference",
-      "license": "Original MIT/std-library; no dependency/workflow/shared-pin changes"
+      "license": "Original MIT/std-library; no dependency/workflow/shared-pin changes",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569",
+        "publication_commit": "4176728628ebb3f0681172c410d10373b853dc3f",
+        "runtime_blob": "03c13db983a920bd12c6868ee8243b820414f853",
+        "checked_at": "2026-12-20T01:16:52.308990+00:00",
+        "product_tests": 445,
+        "harness_tests": 17,
+        "result": "success",
+        "status": "partial",
+        "engineering_fresh": true,
+        "engineering_age_seconds": 96.74499,
+        "exact_commit_bytes_verified": true,
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690",
-      "publication_commit": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
-      "runtime_blob": "5491717d7cc8fee568aa3c9e272b8b71bc34c5cc",
-      "checked_at": "2026-12-20T00:13:48.460598+00:00",
-      "product_tests": 440,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569",
+      "publication_commit": "4176728628ebb3f0681172c410d10373b853dc3f",
+      "runtime_blob": "03c13db983a920bd12c6868ee8243b820414f853",
+      "checked_at": "2026-12-20T01:16:52.308990+00:00",
+      "product_tests": 445,
       "harness_tests": 17,
       "result": "success",
       "status": "partial",
       "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
+      "engineering_age_seconds": 96.74499,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     },
     "source_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
     "test_commit": "e9a8e1d25357076f56879f8290456144626efd9b",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563703194",
-    "runtime_followup": "pending fresh445 deployed report; prior receipt historical"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1048,14 +1069,14 @@
       "fresh state/acceptance",
       "five failing regressions",
       "local445/17 and actual CLI",
-      "public bytes/hosted445"
+      "public bytes/hosted445",
+      "three owner checkpoints published and inspected",
+      "fresh deployed445/17 and exact-commit report verified"
     ],
     "blocked": [
       "MISO format/access/reuse integration unchanged"
     ],
-    "pending": [
-      "fresh deployed445-test receipt"
-    ],
+    "pending": [],
     "next": "Add an optional caller-declared expected node universe to hourly_prices.py window mode, with bounded unique identifiers, entirely absent-node missing-hour counts and rejection of unexpected nodes. Preserve defaults and test empty/absent/duplicate/invalid sets and actual CLI. Do not infer a market node universe or reopen blocked MISO access without new authorization evidence."
   },
   "attempts": {
@@ -1074,6 +1095,19 @@
     "inspected_revision": "e9a8e1d25357076f56879f8290456144626efd9b",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
-    "runtime": "fresh445-test deployed verification pending"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50563975569",
+      "publication_commit": "4176728628ebb3f0681172c410d10373b853dc3f",
+      "runtime_blob": "03c13db983a920bd12c6868ee8243b820414f853",
+      "checked_at": "2026-12-20T01:16:52.308990+00:00",
+      "product_tests": 445,
+      "harness_tests": 17,
+      "result": "success",
+      "status": "partial",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 96.74499,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
+    }
   }
 }
