@@ -1,3 +1,17 @@
+## Current continuation: solar balance audit and CLI rejection privacy
+
+Audited solar_bess.py reserve, curtailment and conversion accounting with an independent two-interval ledger and27 empty/full/reserve/solar combinations checking energy conservation, AC charge/discharge caps, reserve floor and critical-load priority. No accounting defect was demonstrated by this bounded audit. A separate actual CLI defect disclosed a missing-input path and caller-supplied duplicate JSON field name. Two new disclosure methods failed before correction; two balance methods passed.
+
+Correction changes only the caught input-error handler to fixed error: invalid or unreadable solar/BESS plan. Known read/decode/schema failures retain exit2/no JSON. API exceptions, argparse usage/help, accepted output, simulation arithmetic and caught exception classes are preserved. This is not general argument/log redaction or a physical model validation. Original MIT stdlib; no dependency, licensing, workflow/shared pin, network/equipment or operational-control changes.
+
+Acceptance:502 product and17 harness tests passed locally. Four new methods include actual CLI success/rejection and immutable files. Public sourceff96909b8c68320370d15e4ec83c22a7159a7dc6/test306586fcae0176134928193a51fd330121e0c355 match checked bytes; isolated fetched4 passed. Product/test/docs checkpointf286c7914e9726deb1f7d641f79ba982595bc338. Hosted/deployed receipts are recorded separately after actual verification in engineering-status.json. Existing installation/examples retained.
+
+Graph: fresh owned heads/instructions/health -> independent balance audit -> no accounting defect demonstrated -> two reproduced CLI disclosures -> fixed diagnostic -> local502/17 -> matching public bytes/fetched4 -> hosted/deployed verification. This purely local handler/test change introduces no new external formula or upstream claim; existing AC-bus, efficiency, reserve and source ledgers remain unchanged with original dates. No new primary-source fetch, live solar measurement or source-freshness claim. No copied upstream material or private records; synthetic rejection markers only. Connector403 once; authorized browser fallback published. New-file publication returned to the tests tree rather than the expected blob URL; visible file/commit and subsequent remote hashes established success without replay.
+
+Lesson: separate an accounting audit result from a demonstrated diagnostic disclosure. Keep detailed API errors useful while known CLI input failures avoid caller-controlled paths/field names. Wait for the actual completed commit destination and verify remote bytes. Other-owner files untouched; separate threat-intel/MISO gaps and existing queue coordination issue remain.
+
+Exact next task: Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval.
+
 ## Current continuation: mining financing payoff residual correction
 
 Demonstrated a financing maturity defect in mining_compare.py: synthetic principal1USD, rate0.1 per model period and term6 retained2.7755575615628914e-17USD after the full final payment. A following zero-budget period then incorrectly rejected. Three new API/CLI payoff methods failed before correction (two failures, one error); partial-horizon/underfunding method passed.
