@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:12:03.430Z",
+  "checked_at": "2026-12-20T00:14:47.752Z",
   "status": "changed_verified",
-  "inspected_revision": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
+  "inspected_revision": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
   "execution": "Engineering research/implementation and repository inspection; deployed Actions evidence separate",
   "checks": [
     {
@@ -25,6 +25,11 @@
     {
       "name": "official MISO investigation",
       "result": "primary reports/help/terms/FAQ/API guide read; CSV/reader guide unavailable; schema/access/reuse unresolved; no live compatibility claim"
+    },
+    {
+      "name": "fresh deployed behavior and exact-commit runtime bytes",
+      "result": "passed 440 product/17 harness; fresh engineering checkpoint consumed",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690"
     }
   ],
   "source_freshness": {
@@ -960,7 +965,19 @@
       "ci_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
       "source_ledger": "HOURLY_PRICES.md",
       "license": "original MIT; std-library; no dependency/workflow change",
-      "live_integration": "not performed; original normalized schema only"
+      "live_integration": "not performed; original normalized schema only",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690",
+        "publication_commit": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
+        "runtime_blob": "5491717d7cc8fee568aa3c9e272b8b71bc34c5cc",
+        "checked_at": "2026-12-20T00:13:48.460598+00:00",
+        "product_tests": 440,
+        "harness_tests": 17,
+        "result": "success",
+        "status": "partial",
+        "engineering_fresh": true,
+        "exact_commit_bytes_verified": true
+      }
     },
     "miso_integration": {
       "status": "blocked",
@@ -981,23 +998,21 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50552029201",
-      "publication_commit": "5a5a1c5672a1ccec83876350c6c89d175dc0d08c",
-      "runtime_blob": "26ccbf63383251d6e577e98505ca7bb3ba1b587d",
-      "checked_at": "2026-12-19T23:10:17.839595+00:00",
-      "product_tests": 434,
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690",
+      "publication_commit": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
+      "runtime_blob": "5491717d7cc8fee568aa3c9e272b8b71bc34c5cc",
+      "checked_at": "2026-12-20T00:13:48.460598+00:00",
+      "product_tests": 440,
       "harness_tests": 17,
       "result": "success",
       "status": "partial",
       "engineering_fresh": true,
-      "engineering_age_seconds": 61.492595,
-      "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint; other-owner files untouched"
+      "exact_commit_bytes_verified": true
     },
     "source_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
     "test_commit": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50557835324",
-    "runtime_followup": "pending fresh440-test deployed verification"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1031,14 +1046,14 @@
       "official sources and explicit integration blocker",
       "independent original implementation and six methods",
       "local440/17 and actual CLI",
-      "public bytes/hosted440"
+      "public bytes/hosted440",
+      "three assigned checkpoints published and inspected",
+      "fresh deployed product/harness and exact-commit runtime receipts verified"
     ],
     "blocked": [
       "MISO format/access/reuse compatibility"
     ],
-    "pending": [
-      "fresh deployed behavior/publication receipt"
-    ],
+    "pending": [],
     "next": "Add optional declared UTC start/end window validation and per-node missing-hour counts to hourly_prices.py. Require exact hourly boundaries, bounded windows and synthetic gap/outside-window/CLI tests; do not infer full market coverage or timestamp authenticity. Resume MISO integration only after authorized schema/sample access and reuse terms are established."
   },
   "attempts": {
@@ -1058,6 +1073,17 @@
     "inspected_revision": "14d922f90a3c2880fd8371c73110ca4ae12f5e3e",
     "latest_completed_ci": "success",
     "other_owner_paths": "untouched",
-    "runtime": "prior dated receipt retained; fresh deployed verification pending"
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50558073690",
+      "publication_commit": "a6848c0183a7cceaad4eb2c083e1cfcb24d0872f",
+      "runtime_blob": "5491717d7cc8fee568aa3c9e272b8b71bc34c5cc",
+      "checked_at": "2026-12-20T00:13:48.460598+00:00",
+      "product_tests": 440,
+      "harness_tests": 17,
+      "result": "success",
+      "status": "partial",
+      "engineering_fresh": true,
+      "exact_commit_bytes_verified": true
+    }
   }
 }
