@@ -1,3 +1,9 @@
+## Optional maintenance due-soon window
+
+- Add caller-defined due_soon_days with inclusive future-day classification, preserving due, overdue and unknown states.
+- Preserve legacy output on omission; reject malformed windows and retain calendar overflow checks.
+- Six analytical/calendar/actual CLI methods; 534 product and 17 harness tests pass locally. MIT, dependencies and runtime pins unchanged.
+
 ## Modbus CLI rejection privacy and independent audit
 
 - Replace raw exception diagnostics in map/batch/response CLIs with fixed known-input errors; preserve API details, exit2/no JSON and accepted results.
