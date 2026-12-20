@@ -1,3 +1,18 @@
+## Correlated inverse-flow cancellation correction
+
+The inverse-flow standard-uncertainty path now preserves a nonzero residual when correlation is exactly+1 and two distinct relative uncertainties merely round to equal binary floats. It subtracts exact rational ratios of the already validated binary-float inputs before converting that residual to float. Genuine equal ratios still cancel; other property uncertainties remain in the combined result. Range/underflow rejection stays explicit. This is a narrow numerical correction, not general arbitrary-precision propagation, certified interval arithmetic or validation of supplied correlations/properties. Independent and interval modes retain their existing contracts; no coverage probability or physical equipment sizing claim.
+
+Synthetic CLI example on Python3.10+ standard library, no dependency installation:
+
+```sh
+python3 cooling_flow_uncertainty.py --mode standard --heat-kw 3 --density-kg-m3 1 --cp-kj-kg-k 1 --delta-t-k 6.000000000000002 --u-heat-kw 1 --u-density-kg-m3 0 --u-cp-kj-kg-k 0 --u-delta-t-k 2.0000000000000004 --heat-delta-t-correlation 1 --properties-independent --properties-note synthetic
+python3 -m unittest discover -s tests -p test_cooling_cancellation.py
+```
+
+The first-order combined result is approximately4.440892098500623e-14 m3/h rather than the previous false zero. These synthetic properties/uncertainties are numerical fixtures, not a real fluid or a claim that a large-relative-uncertainty first-order model is physically adequate. Four methods check independent energy balance, a100-digit Decimal derivative reference, true/false cancellation, property contributions, negative correlation, extreme range failures and actual CLI0/2. Fraction is part of the Python standard library; original MIT implementation, no external code or specification prose copied.
+
+Primary mathematical provenance reread2026-12-20UTC: [NIST TN1297 Appendix A](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty), 1994 edition context, equationA-3 covariance terms and first-order sensitivity coefficients. The public page states updated2025-09-11; that is document metadata, not measurement freshness. For inverse flow the heat and delta-T derivatives have opposite signs. Rational evaluation is the project numerical implementation choice, not a method prescribed or certified by NIST. No upstream dataset, credentials, live reads/writes or API rate limits.
+
 ## Service history audit and maintenance CLI diagnostics
 
 Run `python3 -m unittest discover -s tests -p test_service_audit.py` for synthetic duration/rework, horizon, missing-evidence and actual maintenance CLI checks. No history/status defect was demonstrated under the existing declared policies. The audit independently checks100 seconds across rework states and all four completion/evidence presence combinations. Future completions and horizons before latest events reject; missing maintenance evidence/date stays unknown. These are bounded regression examples, not proof of every possible history.
