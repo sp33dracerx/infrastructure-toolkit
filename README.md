@@ -1,3 +1,22 @@
+## Offline SNMP point inventory
+
+Python3.10+ standard library, no dependencies to install. Save inventory.json:
+
+```json
+{"points":[{"device":"synthetic.a","oid":"1.3.6.1.2.1.1.3.0","unit":"declared-unit"}]}
+```
+
+```sh
+python3 snmp_points.py inventory.json
+python3 -m unittest discover -s tests -p test_snmp_points.py
+```
+
+API `snmp_points.evaluate(plan)` accepts exactly points, a list of1..4096 exact device/oid/unit records. Device is a caller-defined case-sensitive ASCII label matching `[A-Za-z0-9_.-]{1,64}`; it is not an address or authenticated identity. Unit is1..64 printable ASCII characters without leading/trailing whitespace; internal spaces and explicit unknown labels are permitted. No unit registry, dimensional analysis or conversion is performed. OIDs use existing snmp_oid.parse_oid canonical numeric grammar and bounds. Duplicate(device label,numeric OID) pairs reject even when unit differs; the same OID under distinct labels is allowed. Output sorts by device label then numeric arc tuple, so1.3.2 precedes1.3.10. Inputs are not mutated. Units_verified, semantic_validation and network_access are false in the JSON output.
+
+CLI reads at most1MiB plus one rejection byte, rejects oversized UTF-8 JSON, duplicate keys, nonstandard constants, malformed/deep input and invalid records. Success exits0; runtime input/read failures exit2 with fixed diagnostic and no partial JSON. API takes already-allocated dictionaries; neither API nor CLI is a hostile-process sandbox. No live fetch, discovery, credentials, BER/SNMP packets, MIB assignment/type/index validation, device authorization or vendor compatibility claim. Labels do not establish physical uniqueness across networks.
+
+Primary provenance: [RFC2578](https://www.rfc-editor.org/rfc/rfc2578.html), April1999 sections3.5/3.6, reread2026-12-20UTC for numeric OID limits and the distinction between numeric values and registered meanings. Existing snmp_oid source ledger supplies root constraints. JSON shape, device/unit labels and size policies are original project choices, not RFC requirements. Original MIT code extends the existing MIT inventory pattern; no specification text/code or external datasets redistributed. Public reference remains subject to its source copyright notices. No API credentials, live-source rate limits, measurement or publication freshness applies.
+
 ## Offline SNMP numeric OID validation
 
 Python3.10+ standard library, no installation dependencies:
