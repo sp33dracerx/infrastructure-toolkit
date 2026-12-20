@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T08:16:09.729Z",
+  "checked_at": "2026-12-20T08:19:16.549Z",
   "status": "changed_verified",
   "inspected_revision": "a362a1320a91be5c5062aac04afb36b5bc43b983",
-  "execution": "Engineering implementation, local and public byte/hosted verification; deployed verification pending",
+  "execution": "Engineering implementation and verified local hosted and deployed checks",
   "checks": [
     {
       "name": "fresh heads instructions ownership issues and CI",
@@ -16,6 +16,10 @@
     {
       "name": "source and publication",
       "result": "RFC2578/9090/3061 reviewed; exact source/test blobs match; hosted469 passed"
+    },
+    {
+      "name": "deployed verification",
+      "result": "469 product and17 harness passed; report bytes verified at 4a1dbdd4bd70f7931ea06022501778fb190566dd"
     }
   ],
   "source_freshness": {
@@ -1113,22 +1117,23 @@
   "publication": {
     "status": "published_verified",
     "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50589707656",
-      "publication_commit": "40c1a7a8f910134e30056b809ca7c20789a22027",
-      "runtime_blob": "18386288415cfcc39d36ec5caa7972e38c03c1cc",
-      "checked_at": "2026-12-20T06:11:16.790928+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600901918",
+      "publication_commit": "4a1dbdd4bd70f7931ea06022501778fb190566dd",
+      "runtime_blob": "299e055ce1b4e0b980c952083c7351bc730c2230",
+      "checked_at": "2026-12-20T08:17:29.124975+00:00",
       "status": "partial",
-      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
-      "product_tests": 463,
+      "product_tests": 469,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "exact_commit_bytes_verified": true
+      "engineering_age_seconds": 79.395975,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     },
     "source_commit": "649d1ff0d7b1fbc19d183471ec747c6aeb2f854d",
     "test_commit": "649d1ff0d7b1fbc19d183471ec747c6aeb2f854d",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600585279",
-    "runtime_followup": "pending current deployment verification"
+    "runtime_followup": "completed verified"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1166,15 +1171,14 @@
       "fresh heads instructions health",
       "primary RFC numeric and grammar review",
       "local469/17",
-      "public matching blobs hosted469 independent fetched6"
+      "public matching blobs hosted469 independent fetched6",
+      "deployed product/harness pass and exact publication-commit report bytes verified"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "pending": [
-      "deployed report verification"
-    ],
+    "pending": [],
     "next": "Implement an offline SNMP point-map validator using snmp_oid.parse_oid, caller-declared device and unit labels, device-scoped duplicate detection and deterministic ordering. Add bounded synthetic fixtures and actual CLI checks; no MIB assignment/type/index, network, authentication or device compatibility claim."
   },
   "attempts": {
@@ -1188,17 +1192,34 @@
     "local_product_tests": 469,
     "local_harness_tests": 17,
     "independent_fetched_product_tests": 6,
-    "result": "local hosted and public bytes passed; deployed followup pending",
+    "result": "local469 harness17 hosted469 independent fetched6 deployed469/17 and exact runtime bytes verified",
     "equipment_access": false
   },
   "current_run_health": {
     "inspected_revision": "a362a1320a91be5c5062aac04afb36b5bc43b983",
     "latest_completed_ci": "success",
-    "runtime_followup": "pending current deployment verification",
+    "runtime_followup": "completed verified",
     "coordination": {
       "ercot_mcp_domain_checked_at": "2026-12-20T07:24:42.594692+00:00",
       "ercot_queue_domain_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "ercot_queue_gap": "separate owner domain checkpoint older than2hours; latest workflow success does not refresh domain evidence"
+      "ercot_queue_gap": "separate owner domain checkpoint older than2hours; latest workflow success does not refresh domain evidence",
+      "issue": "https://github.com/sp33dracerx/ercot-queue-explorer/issues/1",
+      "queue_runtime_report_checked_at": "2026-12-20T08:05:13.168288+00:00",
+      "queue_runtime_blob": "a9f2063e80da1df0d04f8a8161c00bfb60fce59c"
+    },
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50600901918",
+      "publication_commit": "4a1dbdd4bd70f7931ea06022501778fb190566dd",
+      "runtime_blob": "299e055ce1b4e0b980c952083c7351bc730c2230",
+      "checked_at": "2026-12-20T08:17:29.124975+00:00",
+      "status": "partial",
+      "product_tests": 469,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 79.395975,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched"
     }
   }
 }
