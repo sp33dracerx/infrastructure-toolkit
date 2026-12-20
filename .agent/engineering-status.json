@@ -1,32 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T17:15:21.158Z",
+  "checked_at": "2026-12-20T18:15:40.963Z",
   "status": "changed_verified",
-  "inspected_revision": "f286c7914e9726deb1f7d641f79ba982595bc338",
-  "execution": "Engineering solar balance audit and CLI rejection privacy correction",
+  "inspected_revision": "da1a84861f7683e82451c5a67409a5e5939253af",
+  "execution": "Engineering history-state audit and CLI rejection privacy correction",
   "checks": [
     {
       "name": "current health",
-      "result": "Owned nonarchived; instructions and durable state read; assigned issues0; latest completed CI success"
+      "result": "Owned nonarchived; applicable instructions and durable state read; assigned issues0; latest completed CI success"
     },
     {
       "name": "actual engineering checks",
-      "result": "502 product and17 harness passed; public source/test hashes match; isolated fetched4 passed; CLI0/2 and immutable inputs verified. Two disclosure regressions failed before fix; balance checks passed without accounting defect."
-    },
-    {
-      "name": "deployed verification",
-      "result": "502 product and17 harness passed; report fetched at exact verified publication commit; own engineering checkpoint fresh"
-    },
-    {
-      "name": "hosted CI",
-      "result": "50654994209 ran502 successfully"
+      "result": "506 product and17 harness passed; public source/test hashes match; isolated fetched4 passed; actual CLI0/1/2 and immutable inputs verified. Two disclosure methods failed before fix; history-state audit passed without state-rule defect."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local diagnostics/tests and repository health only. Existing solar model/source ledgers retained with historical dates; no new external claim or live source-data refresh."
+    "description": "Local diagnostics/state tests and public repository health only. Existing commissioning process/source ledger retains original references/dates; no new external rule or domain-data refresh."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1229,6 +1221,18 @@
       "limits": "Narrow known input diagnostic privacy; no general argument/log redaction, physical validity or equipment access",
       "license": "existing original MIT stdlib; no dependency or pin change",
       "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50654994209"
+    },
+    "history_diagnostics": {
+      "source_blob": "e487d7baa6c5658d0d8306562467257bd11c99f0",
+      "test_blob": "4b359836fea76040e58b6593dfc9298595e5e68c",
+      "public_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
+      "product_tests": 506,
+      "harness_tests": 17,
+      "fetched_tests": 4,
+      "baseline": "Two actual CLI disclosure failures; transitive history/acceptance methods passed",
+      "state_rule_defect_demonstrated": false,
+      "limits": "Narrow known-input diagnostic privacy; no general redaction, field authentication, certification or energization approval",
+      "license": "existing original MIT stdlib; no dependency or pin change"
     }
   },
   "publication": {
@@ -1247,10 +1251,10 @@
       "exact_commit_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
     },
-    "source_commit": "f286c7914e9726deb1f7d641f79ba982595bc338",
-    "test_commit": "f286c7914e9726deb1f7d641f79ba982595bc338",
+    "source_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
+    "test_commit": "da1a84861f7683e82451c5a67409a5e5939253af",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50654994209",
-    "runtime_followup": "completed verified"
+    "runtime_followup": "pending actual verification"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1258,42 +1262,43 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Keep accounting audit counterevidence separate from proven CLI disclosure",
-    "Known CLI input failures should not expose caller paths/fields; API detail and usage remain separate"
+    "Separate evidence assertions, acceptance and prerequisite revision freshness",
+    "Known CLI input failures should omit caller paths/fields; API detail and usage remain separate"
   ],
-  "next_task": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval.",
+  "next_task": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim.",
   "task_graph": {
     "completed": [
       "recover owned heads instructions health",
-      "independent balance/reserve audit with no accounting defect demonstrated",
-      "two failing CLI disclosure regressions",
+      "independent transitive retest/acceptance audit; no state-rule defect demonstrated",
+      "two failing CLI disclosure methods",
       "fixed known-input failure diagnostic",
-      "local502/17 public hashes and isolated4",
-      "deployed product/17 harness pass and exact publication-commit runtime report verified"
+      "local506/17 public hashes and isolated4"
     ],
-    "pending": [],
+    "pending": [
+      "hosted and deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO authorization/schema/reuse unchanged"
     ],
-    "next": "Audit readiness_history.py current/superseded evidence and prerequisite-pin handling against independent synthetic histories, including CLI input-failure privacy. Reproduce a concrete defect before changing behavior; no evidence authentication or energization approval."
+    "next": "Implement optional per-interval UTC start timestamps in solar_bess.py: all-or-none presence, bounded strict UTC syntax, and duration-based adjacency rejection for gaps or overlaps. Preserve legacy schema/output when omitted; add synthetic continuity/gap/overlap and actual CLI tests. Timestamps remain caller assertions, with no live-data freshness or dispatch claim."
   },
   "attempts": {
     "implementation": 1,
-    "connector_write": "one capability probe403; no repeated denial",
-    "publication": "authorized browser; new-file commit navigated to tests tree, verified visible result and remote hash without replay"
+    "connector_write": "one capability probe403; no repeated denied writes",
+    "publication": "authorized browser; completed commit destination waited and public bytes checked"
   },
   "current_run": {
-    "scope": "solar balance audit and fixed input-error diagnostic",
-    "local_product_tests": 502,
+    "scope": "history-state audit and fixed input-error diagnostic",
+    "local_product_tests": 506,
     "local_harness_tests": 17,
     "fetched_tests": 4,
-    "result": "Local502/17, public-byte isolated4, hosted502 and deployed502/17 passed; exact runtime publication bytes verified",
+    "result": "local506/17 and matching public hashes/isolated4 passed; hosted/deployed pending",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "All three assigned deployed product and harness checks passed with fresh engineering checkpoints; runtime/source timestamps kept separate",
-    "other_owners": "ERCOT queue checkpoint stale under existing issue1; no duplicate or owner-domain edit",
+    "assigned": "Owned nonarchived, assigned issues0, latest completed CI success; prior runtime reports retain original execution times",
+    "other_owners": "ERCOT queue checkpoint remains stale under existing issue1; no duplicate issue or domain edit",
     "other_owner_paths_modified": false
   }
 }
