@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T09:09:23.148Z",
+  "checked_at": "2026-12-21T10:06:39.709Z",
   "status": "changed_verified",
-  "inspected_revision": "c528b690bd97ff94626148550eed3566cec24c14",
+  "inspected_revision": "df9ff9f29d57a0761343969898dfc04171060720",
   "execution": "engineering",
   "checks": [
     {
@@ -10,33 +10,19 @@
       "result": "Fresh five owned nonarchived heads/instructions/state/issues/CI inspected; assigned issues0/latest CI success. Other-owner gaps read only."
     },
     {
-      "name": "water audit",
-      "result": "648 independent per-litre cases, outage/recovery, interval-boundary continuation and CLI0/2 passed unchanged simulator. Ignored-outage mutant rejected217 failures."
+      "name": "curtailment audit and privacy",
+      "result": "504 independent elapsed-off scenarios and six priority-tie orders passed; one actual CLI privacy method failed before fixed known-input diagnostics. simulate unchanged."
     },
     {
       "name": "verification",
-      "result": "567 product/17 harness local; public source/test hashes match; immutable-head fetched3 pass; hosted567 CI50766302369 success; scope/privacy/license review passed."
-    },
-    {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766608970",
-      "publication_commit": "c528b690bd97ff94626148550eed3566cec24c14",
-      "runtime_blob": "5de4e5ef7216de48be19ef6e8c594078d951e9c3",
-      "checked_at": "2026-12-21T09:08:16.301347+00:00",
-      "status": "partial",
-      "product_tests": 567,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
+      "result": "570 product/17 harness local; CLI0/1/2; public source/test hashes match; immutable-head fetched3 pass; hosted570 CI50776527789 success; bypassed-delay mutant rejected; scope/privacy/license review passed."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Pure local acceptance audit; no new external formula/API/data claim or fetch. Original technical source ledger and review dates retained."
+    "description": "Pure local diagnostic/test audit; no new external formula/API/data claim or fetch. DOE context retains original2026-12-15 review."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1721,25 +1707,28 @@
         "workbook": "755c669f22b3435e6c587d2b725e31f9f88dfd2d",
         "inventory": "9c1f33e0929bf7a98d4603c6f4db3b91dae001fe"
       }
+    },
+    "curtailment_audit": {
+      "source_blob": "a211df6002628630e3e89db408ea0672e131e899",
+      "test_blob": "8ee592167821833bdaad2aae222432c494bac4b7",
+      "simulation_unchanged": true,
+      "new_methods": 3,
+      "analytical_cases": 504,
+      "local_product_tests": 570,
+      "local_harness_tests": 17,
+      "fetched_tests": 3,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776527789",
+      "before": "One privacy failure:duplicate-field diagnostic echoed synthetic caller marker",
+      "after": "Fixed known-input diagnostics; detailed API validation retained",
+      "mutant": "Bypassed restart delay rejected3 fixture failures",
+      "limits": "Sampled greedy planning; no physical/economic validation or dispatch; not general argument/log redaction"
     }
   },
   "publication": {
-    "status": "published_verified",
-    "source_commit": "bb0a4c25e742b43cf9a5d4a3e3f17c01e54e163e",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766302369",
-    "runtime_followup": "Fresh567/17 and exact publication verified",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766608970",
-      "publication_commit": "c528b690bd97ff94626148550eed3566cec24c14",
-      "runtime_blob": "5de4e5ef7216de48be19ef6e8c594078d951e9c3",
-      "checked_at": "2026-12-21T09:08:16.301347+00:00",
-      "status": "partial",
-      "product_tests": 567,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
-    }
+    "status": "published_product_verified",
+    "source_commit": "df9ff9f29d57a0761343969898dfc04171060720",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776527789",
+    "runtime_followup": "Pending fresh toolkit/inventory execution; prior receipts historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1747,47 +1736,46 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Per-litre reference events independently verify algebraic tank accounting and pump outages.",
-    "Preserve production behavior absent a demonstrated defect; interval continuation is not subdivision invariance.",
-    "One connector probe403; authorized browser fallback; commit navigation timeout resolved by observed destination without replay."
+    "Independent elapsed-off counter checks timestamp-based eligibility; initial off loads already satisfy restart delay.",
+    "Preserve passing simulation and correct only reproduced diagnostic disclosure.",
+    "One connector probe403; authorized browser fallback without identical denied retry."
   ],
-  "next_task": "Audit curtailment.py critical-load deficits, deterministic priority ties, start margin and restart-delay boundaries with an independent state ledger and actual CLI0/1/2 checks. Reproduce a concrete defect before changing behavior; preserve sampled greedy policy and no production dispatch.",
+  "next_task": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "648 per-litre cases sequence CLI and mutant rejection",
-      "567/17 local public bytes fetched3 hosted567",
-      "three checkpoint public bytes verified",
-      "fresh deployed log parent sole-path and bytes verified"
+      "504 state cases priority orders",
+      "privacy failure then correction",
+      "570/17 local public bytes fetched3 hosted570"
     ],
-    "pending": [],
+    "pending": [
+      "checkpoint bytes",
+      "fresh toolkit and inventory deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit curtailment.py critical-load deficits, deterministic priority ties, start margin and restart-delay boundaries with an independent state ledger and actual CLI0/1/2 checks. Reproduce a concrete defect before changing behavior; preserve sampled greedy policy and no production dispatch."
+    "next": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim."
   },
   "attempts": {
     "implementation": 1,
     "connector": "One actual blob probe403; no identical retry",
-    "publication": "Authorized browser guarded narrow edits",
-    "navigation": "Test commit wait timed out then actual expected destination observed; no replay"
+    "publication": "Authorized browser guarded narrow edits"
   },
   "current_run": {
-    "scope": "Independent water-balance acceptance audit",
-    "local_product_tests": 567,
+    "scope": "Curtailment state audit and CLI privacy",
+    "local_product_tests": 570,
     "local_harness_tests": 17,
     "fetched_tests": 3,
-    "analytical_cases": 648,
-    "result": "567/17 local and deployed, public bytes, fetched3 and hosted567 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 567,
-    "deployed_harness_tests": 17
+    "analytical_cases": 504,
+    "result": "Local public fetched hosted checks passed; runtime pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Assigned latest CI success/issues0; workbook08:16UTC90/17 and inventory08:16UTC47/17 existing passing reports inspected with original execution times",
-    "other_owners": "MCP partial08:28 and fresh08:56 runtime; stale queue issue/read-only state retained; no owner-path edits",
+    "assigned": "Assigned latest CI success/issues0; workbook09:16UTC90/17 scheduled report/log/parent/scope/bytes verified; inventory08:16UTC47/17 report read with original time and refresh requested",
+    "other_owners": "MCP partial09:29 and08:56 runtime; stale queue issue/state retained read only",
     "other_owner_paths_modified": false
   }
 }
