@@ -1,3 +1,9 @@
+## Independent cooling balance acceptance
+
+- Added four regression methods covering 144 exact-fixture heat/flow cases, property sensitivity, numerical-range rejection and actual CLI 0/2.
+- Existing cooling implementation passed unchanged; temporary wrong unit-conversion divisor rejected.
+- All 558 product and 17 harness tests passed locally; no dependency, workflow, license or external-source claim changes.
+
 ## Pump-power CLI input-error privacy
 
 - Replaced raw known-input CLI diagnostics with a fixed message; API validation and power calculation unchanged.
