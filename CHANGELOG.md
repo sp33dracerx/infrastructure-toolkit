@@ -1,3 +1,9 @@
+## Waste-heat CLI rejection privacy
+
+- Replaced raw known-input CLI errors with a fixed diagnostic; API errors and accepted calculations unchanged.
+- Added three methods covering216 analytical cases, temporal mismatch, electrical parasitics and actual CLI0/2 privacy/immutability. One privacy method failed before the correction; local541 product/17 harness passed afterward.
+- No accounting defect demonstrated, dependencies changed or new upstream claim made.
+
 ## Independent punch-list closure acceptance
 
 - Added four regression methods covering 1,152 acceptance combinations, transitive retests, chronology, open items, and CLI privacy and immutability.
