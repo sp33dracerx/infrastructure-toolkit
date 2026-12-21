@@ -1,3 +1,9 @@
+## Pump-power CLI privacy and balance audit
+
+Known input errors now use a fixed diagnostic without echoing caller paths or JSON field names. API validation and accepted calculations remain unchanged; this is not general argument/log redaction.
+
+Three new methods cover128 hydraulic/shaft/motor/drive power and loss cases, efficiency endpoints, zero-duty unknown downstream power and actual CLI0/2 privacy/immutability. Run `python -m unittest discover -s tests -p test_pump_power_audit.py`. All554 product/17 harness tests passed locally; a temporary multiplied-efficiency mutant was rejected. No accounting defect or equipment suitability was demonstrated. Existing SI schema, installation and applicability remain below.
+
 ## AC CLI privacy and voltage-reference audit
 
 Known unreadable/invalid input errors use a fixed diagnostic without echoing caller paths or JSON field names. API validation errors and accepted calculations remain unchanged; this is not general argument/log redaction.
