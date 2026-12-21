@@ -1,3 +1,9 @@
+## AC CLI input-error privacy
+
+- Replaced raw known-input CLI diagnostics with a fixed message; API validation and calculations unchanged.
+- Added three methods covering48 phase/voltage/PF/current cases, inverse capacity, voltage-reference rejection and actual CLI0/2 privacy/immutability. One privacy method failed before correction;551 product/17 harness passed afterward.
+- Temporary omitted-three-phase-factor mutant rejected; no calculation defect, new dependency or new source claim.
+
 ## Battery CLI rejection privacy
 
 - Replaced raw known-input CLI errors with a fixed diagnostic; API errors and accepted calculations remain unchanged.
