@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T10:06:39.709Z",
+  "checked_at": "2026-12-21T10:09:38.068Z",
   "status": "changed_verified",
-  "inspected_revision": "df9ff9f29d57a0761343969898dfc04171060720",
+  "inspected_revision": "8f222815b67100834460a10f350e317d1222c77f",
   "execution": "engineering",
   "checks": [
     {
@@ -16,6 +16,20 @@
     {
       "name": "verification",
       "result": "570 product/17 harness local; CLI0/1/2; public source/test hashes match; immutable-head fetched3 pass; hosted570 CI50776527789 success; bypassed-delay mutant rejected; scope/privacy/license review passed."
+    },
+    {
+      "name": "fresh deployed verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776933919",
+      "publication_commit": "8f222815b67100834460a10f350e317d1222c77f",
+      "runtime_blob": "3942e647b7b049e0d2f7f26dd1834ab6cdbcda54",
+      "checked_at": "2026-12-21T10:08:07.573295+00:00",
+      "status": "partial",
+      "product_tests": 570,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint"
     }
   ],
   "source_freshness": {
@@ -1721,14 +1735,66 @@
       "before": "One privacy failure:duplicate-field diagnostic echoed synthetic caller marker",
       "after": "Fixed known-input diagnostics; detailed API validation retained",
       "mutant": "Bypassed restart delay rejected3 fixture failures",
-      "limits": "Sampled greedy planning; no physical/economic validation or dispatch; not general argument/log redaction"
+      "limits": "Sampled greedy planning; no physical/economic validation or dispatch; not general argument/log redaction",
+      "deployed": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776933919",
+        "publication_commit": "8f222815b67100834460a10f350e317d1222c77f",
+        "runtime_blob": "3942e647b7b049e0d2f7f26dd1834ab6cdbcda54",
+        "checked_at": "2026-12-21T10:08:07.573295+00:00",
+        "status": "partial",
+        "product_tests": 570,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "publication_parent_scope_bytes_verified": true,
+        "gap": "Separate missing threat-intel checkpoint"
+      },
+      "inventory_runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/Scepscrap/actions/runs/50777000219",
+        "publication_commit": "9724aed210f2b01ced1dc30c7a723581b446fb88",
+        "runtime_blob": "536bb2d97bbaa29d1a023661dca5af05a94c9184",
+        "checked_at": "2026-12-21T10:08:30.613771+00:00",
+        "status": "checked_no_change",
+        "product_tests": 47,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "publication_parent_scope_bytes_verified": true
+      },
+      "workbook_runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50767952655",
+        "publication_commit": "951fd47bf9e46b8719607ede2de065cd525cb4b4",
+        "runtime_blob": "6f338b9ebed585c9f2fda2d37b2d068cc07598d9",
+        "checked_at": "2026-12-21T09:16:10.128145+00:00",
+        "status": "checked_no_change",
+        "product_tests": 90,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "publication_parent_scope_bytes_verified": true
+      },
+      "assigned_heartbeat_blobs": {
+        "toolkit": "99c0d84beaa14b9ea2c358b09408ffe71aefb9ac",
+        "workbook": "7365d51e71f944ddc70f7450ae7918017bb60d97",
+        "inventory_initial": "36d1d771f25b00ee6e296f52e7b3b5c40cb12bd3",
+        "inventory_final": "9d38b44c42501761c292f6dacc7f87733a938d94"
+      }
     }
   },
   "publication": {
-    "status": "published_product_verified",
+    "status": "published_verified",
     "source_commit": "df9ff9f29d57a0761343969898dfc04171060720",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776527789",
-    "runtime_followup": "Pending fresh toolkit/inventory execution; prior receipts historical"
+    "runtime_followup": "Fresh570/17 and exact publication verified",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776933919",
+      "publication_commit": "8f222815b67100834460a10f350e317d1222c77f",
+      "runtime_blob": "3942e647b7b049e0d2f7f26dd1834ab6cdbcda54",
+      "checked_at": "2026-12-21T10:08:07.573295+00:00",
+      "status": "partial",
+      "product_tests": 570,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint"
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1746,12 +1812,11 @@
       "fresh heads instructions health",
       "504 state cases priority orders",
       "privacy failure then correction",
-      "570/17 local public bytes fetched3 hosted570"
+      "570/17 local public bytes fetched3 hosted570",
+      "three checkpoint public bytes verified",
+      "fresh toolkit inventory and original-time workbook runtime receipts verified"
     ],
-    "pending": [
-      "checkpoint bytes",
-      "fresh toolkit and inventory deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
@@ -1770,11 +1835,13 @@
     "local_harness_tests": 17,
     "fetched_tests": 3,
     "analytical_cases": 504,
-    "result": "Local public fetched hosted checks passed; runtime pending",
-    "equipment_access": false
+    "result": "570/17 local and deployed, public bytes, fetched3 and hosted570 verified",
+    "equipment_access": false,
+    "deployed_product_tests": 570,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
-    "assigned": "Assigned latest CI success/issues0; workbook09:16UTC90/17 scheduled report/log/parent/scope/bytes verified; inventory08:16UTC47/17 report read with original time and refresh requested",
+    "assigned": "Three assigned owned nonarchived repos latest CI success/issues0; fresh toolkit10:08UTC570/17 and inventory10:08UTC47/17 plus original workbook09:16UTC90/17 reports/logs/parents/sole paths/bytes verified",
     "other_owners": "MCP partial09:29 and08:56 runtime; stale queue issue/state retained read only",
     "other_owner_paths_modified": false
   }
