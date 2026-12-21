@@ -1,3 +1,9 @@
+## Curtailment CLI privacy and state-boundary audit
+
+Known invalid/unreadable plan errors now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API validation and simulation output remain unchanged; this is not general argument/log redaction.
+
+Three new methods cover504 sampled state scenarios using an independent elapsed-off ledger, priority ties across all six input orders, energy accounting and actual CLI0/1/2 with immutable inputs. Run `python -m unittest discover -s tests -p test_curtailment_audit.py`. One privacy method failed before correction; all570 product/17 harness passed afterward. Temporary bypassed-delay mutant rejected. No scheduling defect or physical validation demonstrated; CURTAILMENT.md retains the original greedy policy, installation, example and limits. No dispatch or equipment writes.
+
 ## Independent water-balance acceptance audit
 
 Three new methods check648 synthetic combinations against a per-litre reference, multi-interval outage/recovery, continuation at interval boundaries and actual CLI0/2 with immutable inputs. Run `python -m unittest discover -s tests -p test_water_audit.py`. All567 product and17 harness tests passed locally. An ignored-pump-outage mutant was rejected; no production defect demonstrated or simulator change. Policy remains fill, spill, then withdraw within each interval; continuation does not imply invariance when subdividing an interval. CLI exit0 can contain unmet demand. No physical validation, pump control or operating recommendation. Existing installation/schema/examples remain below.
