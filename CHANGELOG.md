@@ -1,3 +1,9 @@
+## Independent water-balance acceptance
+
+- Added three methods covering648 per-litre reference cases, outage/recovery, interval-boundary continuation and actual CLI0/2 with immutable inputs.
+- Existing simulator unchanged; ignored-outage mutant rejected with217 fixture failures.
+- All567 product/17 harness passed locally; no dependencies, license/workflow or new external-source claims.
+
 ## Independent mixing acceptance
 
 - Added three methods covering128 independent energy-ledger fixtures, zero flow, order/scaling invariants and actual CLI0/2 with immutable inputs.
