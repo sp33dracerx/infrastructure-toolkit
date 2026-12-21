@@ -1,3 +1,9 @@
+## Independent generator accounting acceptance
+
+- Added four regression methods covering192 fuel/power cases, conservation across split horizons, scaling and actual CLI0/2 privacy/immutability.
+- Rejected two isolated temporary mutants; existing generator implementation passed unchanged.
+- Local545 product and17 harness tests passed. No new dependencies, upstream claims or equipment access.
+
 ## Waste-heat CLI rejection privacy
 
 - Replaced raw known-input CLI errors with a fixed diagnostic; API errors and accepted calculations unchanged.
