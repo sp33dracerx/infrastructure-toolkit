@@ -1,3 +1,9 @@
+## Independent generator accounting acceptance
+
+Four new regression methods cover192 binary-exact fuel/power scenarios, split-horizon conservation, independent fuel/electrical scaling, all three CLI states, missing-path privacy and immutable input. Run `python -m unittest discover -s tests -p test_generator_audit.py`.
+
+The existing generator model passed. Temporary copies omitting parasitics from the power limit or consuming target fuel after exhaustion were rejected. No production behavior change or new equipment-validity claim. Local545 product and17 harness tests passed; fuel rate, ratings and transfer remain unverified assumptions.
+
 ## Waste-heat CLI rejection privacy and balance audit
 
 Known unreadable/invalid input errors now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API validation errors and valid calculation output remain unchanged; this is not general argument/log redaction. Three new regression methods cover216 binary-exact analytical cases, seasonal mismatch, parasitic separation, input immutability and actual CLI0/2. A temporary demand-limit bypass was rejected. Local541 product and17 harness tests passed. No accounting defect was demonstrated, field validation or equipment access performed.
