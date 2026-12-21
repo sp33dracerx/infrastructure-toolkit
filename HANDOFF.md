@@ -1,3 +1,15 @@
+## Current continuation: battery accounting audit and CLI privacy
+
+Independent192-case consumed-DC-energy ledger and split-horizon/one-way efficiency checks passed. No accounting defect demonstrated. Actual CLI duplicate-field error exposed caller data before correction. Known input exceptions now produce fixed invalid or unreadable battery scenario diagnostics; detailed API errors, calculation function, valid output and CLI0/2 retained. Not general argument/log redaction.
+
+Acceptance: three new methods, one privacy failure before correction;548 product and17 harness passed after correction. Actual CLI covers three states, duplicate/malformed JSON, missing private path and immutable files. Temporary omitted-parasitic inverter-limit mutant rejected by two methods. Source abe416b15b413c2d923947f8c6bbb4511a6f43ef; test adb1724d3b9b1829379e3b4b5cc28922d64a0d0b. Public/hosted/deployed receipts recorded after execution in engineering-status.json.
+
+Graph: fresh5 owned heads/instructions/health -> independent energy ledger -> CLI privacy regression -> narrow correction ->548/17 and mutant rejection -> public bytes/fetched tests/hosted CI -> fresh assigned runtime verification -> three checkpoints. Existing original MIT stdlib; no dependencies/workflow/shared-pin/other-owner changes. No copied material or new external formula/API/data claim. Existing SAM reference retains original2026-12-16 review, no new source fetch or freshness. All equipment/efficiency/rating and transfer assumptions unchanged; no dispatch or physical validation.
+
+Learning: distinguish passing energy accounting from reproduced diagnostic disclosure. Include parasitics at the declared AC boundary and apply one-way efficiency once. Connector probe403 once; authorized browser fallback without repeated denied writes. Keep separate threat-intel/MISO and existing stale queue checkpoint gaps; preserve workbook/parser and inventory limits in their own backlog.
+
+Exact next task: Audit ac_capacity.py voltage-reference, phase and power-factor calculations using independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-supplied usable ratings and no universal load factor or compliance claim.
+
 ## Current continuation: independent generator accounting audit
 
 Completed192 binary-exact fuel/rate/rating/critical/parasitic/target scenarios against an independent consumed-fuel ledger; covered split-horizon conservation, independent electrical/fuel scaling, all three actual CLI states, missing-path privacy and immutable input. No production defect was demonstrated. Existing constant-fuel-rate implementation and calculation/diagnostic semantics remain unchanged.
