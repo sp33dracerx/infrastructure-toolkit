@@ -1,42 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T07:11:31.630Z",
+  "checked_at": "2026-12-21T08:14:29.197Z",
   "status": "changed_verified",
-  "inspected_revision": "5cde44e08e1861d8e77b061e0c29aaa155c42a9e",
+  "inspected_revision": "60983723aed470bc28568d7213416b7b94fb12cc",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned health",
-      "result": "Fresh five owned nonarchived heads/instructions/state/issues/CI inspected; assigned issues0/latest CI success. ERCOT owner gaps read only."
+      "result": "Fresh five owned nonarchived heads/instructions/state/issues/CI inspected; assigned issues0/latest CI success. Other-owner gaps read only."
     },
     {
-      "name": "exchanger audit",
-      "result": "24 independent100-digit Decimal terminal fixtures, limits/translation/UA scaling and actual CLI0/2 immutable inputs passed; wrong-pairing mutant rejected. Production unchanged."
+      "name": "mixing audit",
+      "result": "128 independent80-digit energy-ledger scenarios, zero-flow/order/scaling/active-temperature bounds and CLI0/2 passed unchanged source. Omitted-cp mutant rejected112 failures."
     },
     {
       "name": "verification",
-      "result": "561 product/17 harness local; public source/test hashes match; immutable-head fetched3 pass; hosted561 CI50748410811 success; scope/privacy/license review passed."
-    },
-    {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50748873619",
-      "publication_commit": "5cde44e08e1861d8e77b061e0c29aaa155c42a9e",
-      "runtime_blob": "121f63b219b9cdf8c56820f43dacf472d2e24df3",
-      "checked_at": "2026-12-21T07:10:22.401285+00:00",
-      "status": "partial",
-      "product_tests": 561,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
+      "result": "564 product/17 harness local; public source/test hashes match; immutable-head fetched3 pass; hosted564 CI50758029118 success; scope/privacy/license review passed."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Pure local test audit; no new external formula/API/data claim or source fetch; original source ledger and review dates retained."
+    "description": "Pure local regression audit; no new external formula/API/data claim or fetch. Original source ledger and review dates retained."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1638,25 +1624,27 @@
         "workbook": "87ac5fa0afd778d746c4de6e4b3e19f06245decf",
         "inventory": "ed9acb3341977fb66a9c152583ff56881ac46dd5"
       }
+    },
+    "mixing_audit": {
+      "source_blob": "c90de579112cb4101a13e36210da2ecb832d6474",
+      "test_blob": "2f45835e71211c8da8e419add70e1a424a66aa36",
+      "source_unchanged": true,
+      "new_methods": 3,
+      "analytical_cases": 128,
+      "reference_precision": 80,
+      "local_product_tests": 564,
+      "local_harness_tests": 17,
+      "fetched_tests": 3,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50758029118",
+      "mutant": "Omitted specific heat rejected112 failures",
+      "limits": "Constant properties; no fluid compatibility, phase-change or physical validation"
     }
   },
   "publication": {
-    "status": "published_verified",
-    "source_commit": "0107bc270c309752efb7870df651db3331ec18c0",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50748410811",
-    "runtime_followup": "Fresh561/17 and exact publication verified",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50748873619",
-      "publication_commit": "5cde44e08e1861d8e77b061e0c29aaa155c42a9e",
-      "runtime_blob": "121f63b219b9cdf8c56820f43dacf472d2e24df3",
-      "checked_at": "2026-12-21T07:10:22.401285+00:00",
-      "status": "partial",
-      "product_tests": 561,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
-    }
+    "status": "published_product_verified",
+    "source_commit": "60983723aed470bc28568d7213416b7b94fb12cc",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50758029118",
+    "runtime_followup": "Pending fresh toolkit and legacy-repository runtime verification; earlier receipts remain historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1664,47 +1652,45 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "High-precision reference fixtures complement arrangement and scaling invariants.",
-    "Keep production unchanged absent a reproduced defect; mutation rejection demonstrates detection of wrong terminal pairing.",
-    "One connector write probe403; guarded authorized browser fallback, no identical retry."
+    "Independent energy ledger and invariants detect missing specific-heat weighting; zero-flow streams add no energy.",
+    "Preserve passing production arithmetic absent a reproduced defect.",
+    "One connector probe403; authorized browser fallback without identical denied retry."
   ],
-  "next_task": "Audit mixing.py two-stream heat-capacity weighting and conservation with independent exact fixtures, zero-flow boundaries, stream permutation and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve constant-property assumptions and no equipment-control or fluid-compatibility claim.",
+  "next_task": "Audit water_balance.py fill-spill-withdraw conservation, capacity/pump limits and outage behavior with an independent integer ledger, multi-interval fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve declared interval ordering and no physical-validation or actuation claim.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "24 reference fixtures CLI and mutant rejection",
-      "561/17 local public bytes fetched3 hosted561",
-      "three checkpoints public bytes verified",
-      "fresh deployed log parent sole-path and bytes verified"
+      "128 reference scenarios CLI and mutant rejection",
+      "564/17 local public bytes fetched3 hosted564"
     ],
-    "pending": [],
+    "pending": [
+      "checkpoint bytes",
+      "fresh assigned runtime verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit mixing.py two-stream heat-capacity weighting and conservation with independent exact fixtures, zero-flow boundaries, stream permutation and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve constant-property assumptions and no equipment-control or fluid-compatibility claim."
+    "next": "Audit water_balance.py fill-spill-withdraw conservation, capacity/pump limits and outage behavior with an independent integer ledger, multi-interval fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve declared interval ordering and no physical-validation or actuation claim."
   },
   "attempts": {
     "implementation": 1,
     "connector": "One actual blob probe403; no identical retry",
-    "publication": "Authorized browser guarded narrow edits",
-    "editor_recovery": "Workbook editor press timed out while loading; fresh URL/DOM showed editor ready, continued once without navigation or commit replay"
+    "publication": "Authorized browser guarded narrow edits"
   },
   "current_run": {
-    "scope": "Independent exchanger acceptance audit",
-    "local_product_tests": 561,
+    "scope": "Independent mixing conservation audit",
+    "local_product_tests": 564,
     "local_harness_tests": 17,
     "fetched_tests": 3,
-    "analytical_cases": 24,
-    "result": "561/17 local and deployed, public bytes, fetched3 and hosted561 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 561,
-    "deployed_harness_tests": 17
+    "analytical_cases": 128,
+    "result": "Local public fetched hosted checks passed; runtime pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Assigned latest CI success/issues0; workbook06:20UTC and inventory05:57UTC reports inspected with original execution times, no new execution implied",
-    "other_owners": "MCP partial06:25 and stale queue issue read only; owner paths untouched",
+    "assigned": "Assigned latest CI success/issues0; workbook06:20UTC and inventory05:57UTC reports inspected at original time; fresh executions requested separately",
+    "other_owners": "MCP partial07:33 and stale queue issue read only; no other-owner edits",
     "other_owner_paths_modified": false
   }
 }
