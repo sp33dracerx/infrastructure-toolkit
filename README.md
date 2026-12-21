@@ -1,3 +1,7 @@
+## Independent mixing conservation audit
+
+Three new methods check128 synthetic two-stream scenarios against an independent80-digit Decimal energy ledger, with zero-flow boundaries, stream permutation, common mass-flow scaling, active-temperature bounds and actual CLI0/2 with immutable inputs/fixed rejection diagnostics. Run `python -m unittest discover -s tests -p test_mixing_audit.py`. All564 product and17 harness tests passed locally. Temporary omitted-specific-heat mutant rejected; no production defect demonstrated or calculator change. Properties and fluid compatibility remain unverified; no equipment control or design approval. Existing installation, schema and runnable examples remain below.
+
 ## Independent exchanger acceptance audit
 
 Three new methods check 24 synthetic parallel/counterflow fixtures against a 100-digit Decimal reference, equal/near-equal terminal limits, translation, duty scaling and real CLI0/2 with immutable inputs. Run `python -m unittest discover -s tests -p test_exchanger_audit.py`. All561 product and17 harness tests passed locally. Wrong terminal-pairing mutant rejected; no production defect demonstrated or calculator change. Synthetic numerical acceptance does not establish stream energy consistency, equipment capacity, physical suitability or sizing approval. Existing installation/schema/examples remain below.
