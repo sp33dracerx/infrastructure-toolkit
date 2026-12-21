@@ -1,3 +1,7 @@
+## Independent exchanger acceptance audit
+
+Three new methods check 24 synthetic parallel/counterflow fixtures against a 100-digit Decimal reference, equal/near-equal terminal limits, translation, duty scaling and real CLI0/2 with immutable inputs. Run `python -m unittest discover -s tests -p test_exchanger_audit.py`. All561 product and17 harness tests passed locally. Wrong terminal-pairing mutant rejected; no production defect demonstrated or calculator change. Synthetic numerical acceptance does not establish stream energy consistency, equipment capacity, physical suitability or sizing approval. Existing installation/schema/examples remain below.
+
 ## Independent cooling balance audit
 
 Four additional regression methods check 144 synthetic heat/flow cases against exact mass-flow fixtures, property sensitivity, explicit numerical failures and actual CLI exits 0/2. Run `python -m unittest discover -s tests -p test_cooling_audit.py`. All 558 product and 17 harness tests passed locally. A temporary wrong unit-conversion divisor was rejected. No calculation defect was demonstrated; cooling.py and its explicit-property SI contract remain unchanged. Synthetic tests do not validate fluid properties or equipment capacity. Existing installation, runnable examples and applicability are in COOLING.md.
