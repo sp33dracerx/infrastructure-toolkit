@@ -1,3 +1,9 @@
+## Independent mixing acceptance
+
+- Added three methods covering128 independent energy-ledger fixtures, zero flow, order/scaling invariants and actual CLI0/2 with immutable inputs.
+- Existing calculator unchanged; omitted-specific-heat mutant rejected with112 fixture failures.
+- All564 product/17 harness tests passed locally; no dependency/license/workflow or new external-source claims.
+
 ## Independent exchanger acceptance
 
 - Added three methods:24 high-precision terminal fixtures, LMTD limits/translation, UA scaling and actual CLI0/2 with immutable input.
