@@ -1,3 +1,15 @@
+## Current continuation: independent generator accounting audit
+
+Completed192 binary-exact fuel/rate/rating/critical/parasitic/target scenarios against an independent consumed-fuel ledger; covered split-horizon conservation, independent electrical/fuel scaling, all three actual CLI states, missing-path privacy and immutable input. No production defect was demonstrated. Existing constant-fuel-rate implementation and calculation/diagnostic semantics remain unchanged.
+
+Acceptance: four new methods and all545 product/17 harness tests passed. Two isolated temporary mutants were rejected, each by two methods: excluding parasitic load from power feasibility and consuming target-required fuel after exhaustion. Production files were never mutated. New test blob5b76dee7739d057262cecc2cf775d0607a7ac44a; unchanged sourceed26fd11d3e9e30d3b611b2c38a2cdfd223cde71. Hosted/public/deployed verification receipts belong in the engineering checkpoint after actual execution.
+
+Graph: fresh5 owned heads/instructions/health -> independent192-case ledger and split/scaling checks -> temporary mutant rejection ->545/17 and CLI0/2 -> narrow public byte/hosted verification -> fresh toolkit runtime -> three engineering checkpoints. Existing MIT standard-library tests only; no dependency/license/workflow/shared-pin changes, copied upstream material or other-owner edits. Local audit adds no external rule, formula/API or measurement claim; prior source ledger/review dates retained. Fuel rate, ratings, transfer and physical suitability remain unverified; no equipment access or dispatch.
+
+Learning: an independently expressed fuel ledger and conservation across split horizons complement isolated-state fixtures. Reject mutants to establish detection of concrete failure classes, while preserving a passing model. Connector blob probe403 once; authorized browser fallback used without identical denied retries. Keep missing threat-intel, MISO access/schema and existing queue stale checkpoint gaps separately owned. Workbook/parser and certificate-link limitations remain in their own backlog.
+
+Exact next task: Audit battery_runtime.py usable-DC-energy, discharge-efficiency and AC-limit accounting with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve equipment assumptions and no transfer or dispatch.
+
 ## Current continuation: waste-heat balance audit and CLI rejection privacy
 
 Completed independent216-case binary-exact grid covering mining, heat/recovery fractions, demand, parasitics and durations; seasonal mismatch cannot transfer heat, electrical parasitics remain separate, permutation and immutable inputs pass. No accounting defect demonstrated. Actual CLI duplicate-field diagnostic exposed a private field marker before correction. Known input exceptions now emit fixed invalid or unreadable waste-heat document; API errors, calculations, exit2/no JSON and argparse behavior retained. Not general argument/log redaction.
