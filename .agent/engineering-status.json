@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T04:08:12.760Z",
+  "checked_at": "2026-12-21T04:10:44.890Z",
   "status": "changed_verified",
-  "inspected_revision": "70824ead061204571bbc22b0926b1c1c3618f499",
+  "inspected_revision": "e7e459cb73a0998e243dc441541682ae20e859cc",
   "execution": "engineering",
   "checks": [
     {
@@ -18,8 +18,18 @@
       "result": "551 product/17 harness locally, actual CLI0/2, public bytes/fetched3 and hosted CI50725751837 passed; omitted-phase-factor mutant rejected by2 methods."
     },
     {
-      "name": "runtime follow-up",
-      "result": "Toolkit/workbook fresh executions pending; inventory03:09UTC existing report retains execution time, no new inventory local run."
+      "name": "fresh deployed verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
+      "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
+      "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
+      "checked_at": "2026-12-21T04:09:38.595081+00:00",
+      "status": "partial",
+      "product_tests": 551,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "gap": "Separate missing threat-intel checkpoint",
+      "publication_parent_scope_bytes_verified": true
     }
   ],
   "source_freshness": {
@@ -1163,12 +1173,12 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50719058942",
-      "publication_commit": "f83d6b95f1e2bb4efe08fa06deb4b837e39c3dfb",
-      "runtime_blob": "7427de0863f9f71f45e205e3670a6819e6e6ab84",
-      "checked_at": "2026-12-21T03:09:02.599126+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
+      "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
+      "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
+      "checked_at": "2026-12-21T04:09:38.595081+00:00",
       "status": "partial",
-      "product_tests": 548,
+      "product_tests": 551,
       "harness_tests": 17,
       "engineering_fresh": true,
       "gap": "Separate missing threat-intel checkpoint",
@@ -1440,19 +1450,20 @@
       }
     },
     "assigned_checkpoint_verification": {
-      "toolkit": "c48c02fc5e30afda3f5ceec0cd3176de23af0e37",
-      "workbook": "a1a1d7e1c73aea5cc446b37dccfe73901ccbf49b",
-      "inventory": "0d8febcf525d7ee1123c65054b688614dfb1d85b",
+      "toolkit": "20ca666be68b5202c6a61a6b4c26bbe7a0d42f19",
+      "workbook": "4524216a0daf65c1f280675da633c43da9bf8d95",
+      "inventory": "fb75d5a15c05b9d1d837f82f81adc78ed1b36dbb",
       "matches_proposed_bytes": true,
-      "inventory_runtime": {
-        "workflow_run": "https://github.com/sp33dracerx/Scepscrap/actions/runs/50719090515",
-        "publication_commit": "707c028c6ff4916e53987afd829fecb043239adf",
-        "runtime_blob": "70fe561333bcce43c533855de728076056573816",
-        "checked_at": "2026-12-21T03:09:12.337785+00:00",
+      "workbook_runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/excel-copy/actions/runs/50726048519",
+        "publication_commit": "57acd063b65f0d617aa45ea65e960bac107cd607",
+        "runtime_blob": "a4ea1c3c67075cb294cd2d70d05a4a3f3e9d1663",
+        "checked_at": "2026-12-21T04:10:01.536360+00:00",
         "status": "checked_no_change",
-        "product_tests": 47,
+        "product_tests": 90,
         "harness_tests": 17,
-        "engineering_fresh": true
+        "engineering_fresh": true,
+        "isolated_environment_install_passed": true
       }
     },
     "battery_audit": {
@@ -1500,14 +1511,40 @@
       "mutation": "Temporary omitted-three-phase factor rejected by2 methods",
       "calculation_defect_demonstrated": false,
       "license": "Original MIT stdlib; no dependency/workflow/pin or other-owner changes",
-      "limits": "No general redaction, equipment rating, installation or code-compliance verification"
+      "limits": "No general redaction, equipment rating, installation or code-compliance verification",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
+        "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
+        "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
+        "checked_at": "2026-12-21T04:09:38.595081+00:00",
+        "status": "partial",
+        "product_tests": 551,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "gap": "Separate missing threat-intel checkpoint",
+        "result": "success",
+        "publication_parent_scope_bytes_verified": true
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "source_commit": "70824ead061204571bbc22b0926b1c1c3618f499",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50725751837",
-    "runtime_followup": "Fresh toolkit/workbook pending"
+    "runtime_followup": "Completed fresh execution and exact-publication report verification",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
+      "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
+      "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
+      "checked_at": "2026-12-21T04:09:38.595081+00:00",
+      "status": "partial",
+      "product_tests": 551,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "gap": "Separate missing threat-intel checkpoint",
+      "result": "success",
+      "publication_parent_scope_bytes_verified": true
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1526,12 +1563,11 @@
       "48-case independent audit",
       "privacy regression then narrow correction",
       "551/17 CLI0/2 mutant rejection",
-      "public bytes fetched3 hosted success"
+      "public bytes fetched3 hosted success",
+      "checkpoint fingerprints verified",
+      "fresh deployed tests and log/parent/scope/bytes verified"
     ],
-    "pending": [
-      "three checkpoint byte verification",
-      "toolkit/workbook deployed receipts"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
@@ -1550,8 +1586,10 @@
     "local_harness_tests": 17,
     "fetched_tests": 3,
     "analytical_cases": 48,
-    "result": "Local/public/fetched/hosted passed; deployed follow-up pending",
-    "equipment_access": false
+    "result": "551/17 local, public bytes, fetched3, hosted551 and deployed551/17 verified",
+    "equipment_access": false,
+    "deployed_product_tests": 551,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "assigned": "Three assigned owned repositories latest CI success/issues0; inventory03:09UTC report retains actual time",
