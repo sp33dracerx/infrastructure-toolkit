@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T00:17:59.159Z",
+  "checked_at": "2026-12-21T00:21:48.637Z",
   "status": "changed_verified",
-  "inspected_revision": "6c56aeaa54aa0a9e9a2dc7488c76832aa9d1d366",
+  "inspected_revision": "4188e7377f1469910e5b7044edec9bc3fbd4531a",
   "execution": "engineering",
   "checks": [
     {
@@ -22,8 +22,10 @@
       "result": "New test and unchanged source/history blobs match checked bytes; isolated fetched4 passed; hosted CI50699722698 passed538. Compare contains only new test and additive README/CHANGELOG/HANDOFF."
     },
     {
-      "name": "deployed runtime",
-      "result": "Fresh toolkit execution pending; prior receipt retains original execution time. Other assigned existing reports read at their actual times, no new local product rerun claimed."
+      "name": "fresh deployed runtime",
+      "result": "Actual538 product and17 harness passed; own engineering fresh, overall partial only separate threat-intel gap; log receipt and exact-commit report bytes/scope verified",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50700157937",
+      "executed_at": "2026-12-21T00:20:31.780289+00:00"
     }
   ],
   "source_freshness": {
@@ -1166,18 +1168,19 @@
       "limitations": "Narrow perfect-anticorrelation correction; no physical/correlation/coverage validation, general arbitrary precision or equipment guarantee"
     },
     "current_runtime_verification": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50692761100",
-      "publication_commit": "996ab42ac793e23e837099c092b6933310ed109d",
-      "runtime_blob": "1d1c2b29a09f67d6b62a705f3384e6d42cc8e145",
-      "checked_at": "2026-12-20T23:08:48.166915+00:00",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50700157937",
+      "publication_commit": "4188e7377f1469910e5b7044edec9bc3fbd4531a",
+      "runtime_blob": "11b72835ebade5dd93fddc37088382b72e8357a4",
+      "checked_at": "2026-12-21T00:20:31.780289+00:00",
       "status": "partial",
-      "product_tests": 534,
+      "product_tests": 538,
       "harness_tests": 17,
       "result": "success",
       "engineering_fresh": true,
-      "engineering_age_seconds": 71.524915,
+      "engineering_age_seconds": 152.621289,
       "exact_commit_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "publication_scope": "Only workflow-owned runtime-status.json; parent matches inspected revision"
     },
     "thermal_buffer_audit": {
       "test_blob": "2a3357a1105a2b4b36477be2558575af222e5b8f",
@@ -1367,14 +1370,44 @@
       "defect_demonstrated": false,
       "mutants": "Bypass revision check rejected by3 methods; bypass prerequisite readiness rejected by2 methods. Isolated temporary copies only.",
       "license": "Existing MIT stdlib; no dependencies/workflow/pin or other-owner changes",
-      "limits": "Bounded synthetic acceptance audit; no exhaustive proof, evidence authentication, certification or equipment authorization"
+      "limits": "Bounded synthetic acceptance audit; no exhaustive proof, evidence authentication, certification or equipment authorization",
+      "runtime": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50700157937",
+        "publication_commit": "4188e7377f1469910e5b7044edec9bc3fbd4531a",
+        "runtime_blob": "11b72835ebade5dd93fddc37088382b72e8357a4",
+        "checked_at": "2026-12-21T00:20:31.780289+00:00",
+        "status": "partial",
+        "product_tests": 538,
+        "harness_tests": 17,
+        "result": "success",
+        "engineering_fresh": true,
+        "engineering_age_seconds": 152.621289,
+        "exact_commit_bytes_verified": true,
+        "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+        "publication_scope": "Only workflow-owned runtime-status.json; parent matches inspected revision"
+      }
     }
   },
   "publication": {
     "status": "published_verified",
     "source_commit": "6c56aeaa54aa0a9e9a2dc7488c76832aa9d1d366",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50699722698",
-    "runtime_followup": "Fresh toolkit dispatch pending; prior receipt in evidence retains original time"
+    "runtime_followup": "Completed fresh deployed execution, log receipt and exact-publication report verification",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50700157937",
+      "publication_commit": "4188e7377f1469910e5b7044edec9bc3fbd4531a",
+      "runtime_blob": "11b72835ebade5dd93fddc37088382b72e8357a4",
+      "checked_at": "2026-12-21T00:20:31.780289+00:00",
+      "status": "partial",
+      "product_tests": 538,
+      "harness_tests": 17,
+      "result": "success",
+      "engineering_fresh": true,
+      "engineering_age_seconds": 152.621289,
+      "exact_commit_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint; other-owner paths untouched",
+      "publication_scope": "Only workflow-owned runtime-status.json; parent matches inspected revision"
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1393,12 +1426,11 @@
       "independent oracle1152 and transitive retest",
       "temporary mutant rejection2",
       "local538/17 and actual CLI0/1/2",
-      "public bytes fetched4 and hosted538"
+      "public bytes fetched4 and hosted538",
+      "three assigned checkpoint byte fingerprints verified",
+      "fresh deployed538/17 and publication parent/scope/bytes verified"
     ],
-    "pending": [
-      "fresh engineering checkpoint receipts",
-      "fresh deployed toolkit report and exact publication verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint",
       "MISO access/schema/reuse unchanged",
@@ -1418,8 +1450,10 @@
     "fetched_tests": 4,
     "truth_table_cases": 1152,
     "mutants_rejected": 2,
-    "result": "Local and hosted checks passed; public bytes verified; fresh runtime pending",
-    "equipment_access": false
+    "result": "Local538/17, public bytes, fetched4, hosted538 and deployed538/17 verified",
+    "equipment_access": false,
+    "deployed_product_tests": 538,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "assigned": "Three owned repositories inspected; assigned issues0/latest CI success; workbook runtime23:09UTC and inventory23:43UTC read with original execution times, no local product rerun",
