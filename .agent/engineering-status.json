@@ -1,42 +1,32 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T04:10:44.890Z",
+  "checked_at": "2026-12-21T05:07:27.517Z",
   "status": "changed_verified",
-  "inspected_revision": "e7e459cb73a0998e243dc441541682ae20e859cc",
+  "inspected_revision": "b1fdef19466f018a3f5d60bb5dc29b8cbdabc4e9",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned health",
-      "result": "Fresh5 owned/nonarchived heads, applicable instructions/state/issues/latest CI inspected; assigned issues0/latest CI success; ERCOT checkpoints read only."
+      "result": "Fresh5 owned/nonarchived heads, applicable instructions/state/issues/latest CI inspected; assigned issues0/latest CI success. ERCOT partial checkpoints read only."
     },
     {
-      "name": "AC audit and privacy",
-      "result": "48 known-current/inverse cases, reference rejection/no implicit derating passed; CLI privacy failed before fixed diagnostic; budget function unchanged."
+      "name": "pump-power audit/privacy",
+      "result": "128 independent stage/loss cases, efficiency endpoints and zero-duty unknowns passed. One actual CLI privacy method failed before fixed diagnostics; calculate function unchanged."
     },
     {
       "name": "verification",
-      "result": "551 product/17 harness locally, actual CLI0/2, public bytes/fetched3 and hosted CI50725751837 passed; omitted-phase-factor mutant rejected by2 methods."
+      "result": "554 product/17 harness locally; actual CLI0/2; public source/test hashes and fetched3 passed; hosted CI50732696681 success; multiplied-efficiency mutant rejected by2 methods."
     },
     {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
-      "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
-      "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
-      "checked_at": "2026-12-21T04:09:38.595081+00:00",
-      "status": "partial",
-      "product_tests": 551,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "publication_parent_scope_bytes_verified": true
+      "name": "runtime follow-up",
+      "result": "Fresh toolkit/inventory pending; workbook04:10UTC original-time report inspected; no new workbook local/deployed execution this invocation."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local audit and diagnostic correction; no new external formula/API/data claim or source fetch. Existing Schneider reference retains2026-12-16 review."
+    "description": "Pure local audit/diagnostic correction; no new external formula/API/data claim or fetch. Existing KSB references retain2026-12-17 review."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -281,7 +271,7 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-21T03:26:49.179897+00:00",
+      "ercot_mcp_checked_at": "2026-12-21T04:27:31.770264+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
       "scope": "Owner partial states read only; existing stale queue issue retained"
     },
@@ -1525,26 +1515,30 @@
         "result": "success",
         "publication_parent_scope_bytes_verified": true
       }
+    },
+    "pump_power_audit": {
+      "source_blob": "e84e285107e35dacc4da46751169694be4862470",
+      "test_blob": "babc19f843fc985a5912f1947c04468fed54c249",
+      "public_commit": "b1fdef19466f018a3f5d60bb5dc29b8cbdabc4e9",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50732696681",
+      "local_product_tests": 554,
+      "local_harness_tests": 17,
+      "fetched_tests": 3,
+      "analytical_cases": 128,
+      "new_methods": 3,
+      "before": "Two accounting methods passed; CLI privacy failed with duplicate private field in diagnostic",
+      "after": "554/17 and CLI0/2 passed; calculate body unchanged",
+      "mutation": "Temporary multiplied efficiencies rejected by2 methods",
+      "accounting_defect_demonstrated": false,
+      "license": "Original MIT stdlib; no dependency/workflow/pin or other-owner changes",
+      "limits": "No general redaction, operating-point verification, physical properties/suitability or sizing/control validation"
     }
   },
   "publication": {
     "status": "published_verified",
-    "source_commit": "70824ead061204571bbc22b0926b1c1c3618f499",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50725751837",
-    "runtime_followup": "Completed fresh execution and exact-publication report verification",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50726009870",
-      "publication_commit": "e7e459cb73a0998e243dc441541682ae20e859cc",
-      "runtime_blob": "cb26817c6a29ee06873e91a35dabb8ef4437c6c6",
-      "checked_at": "2026-12-21T04:09:38.595081+00:00",
-      "status": "partial",
-      "product_tests": 551,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "result": "success",
-      "publication_parent_scope_bytes_verified": true
-    }
+    "source_commit": "b1fdef19466f018a3f5d60bb5dc29b8cbdabc4e9",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50732696681",
+    "runtime_followup": "Fresh toolkit/inventory pending"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1552,48 +1546,47 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Preserve passing arithmetic while correcting reproduced diagnostics",
-    "Explicit voltage reference and usable rating prevent inferred conversions or load factors",
-    "Keep source-review and runtime execution times distinct"
+    "Keep power stages and losses at explicit boundaries",
+    "Zero hydraulic duty does not establish zero electrical demand",
+    "Preserve passing arithmetic; correct demonstrated diagnostics only"
   ],
-  "next_task": "Audit pump_power.py hydraulic, shaft and electrical power boundaries with independent analytical fixtures, efficiency endpoints and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-declared fluid properties and no equipment sizing or control claim.",
+  "next_task": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "48-case independent audit",
-      "privacy regression then narrow correction",
-      "551/17 CLI0/2 mutant rejection",
-      "public bytes fetched3 hosted success",
-      "checkpoint fingerprints verified",
-      "fresh deployed tests and log/parent/scope/bytes verified"
+      "128 independent balances/zero duty",
+      "privacy regression then correction",
+      "554/17 CLI0/2 mutant rejection",
+      "public bytes fetched3 hosted success"
     ],
-    "pending": [],
+    "pending": [
+      "three checkpoint byte verification",
+      "toolkit/inventory deployed receipts"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit pump_power.py hydraulic, shaft and electrical power boundaries with independent analytical fixtures, efficiency endpoints and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-declared fluid properties and no equipment sizing or control claim."
+    "next": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim."
   },
   "attempts": {
     "implementation": 1,
-    "connector": "One blob probe403; no repeated denied writes",
-    "publication": "Authorized browser narrow guarded edits; test navigation timeout reached expected destination, no replay"
+    "connector": "One actual blob probe403; no repeated denied writes",
+    "publication": "Authorized browser guarded narrow edits"
   },
   "current_run": {
-    "scope": "AC voltage-reference audit and CLI privacy",
-    "local_product_tests": 551,
+    "scope": "Pump-power balance audit and CLI privacy",
+    "local_product_tests": 554,
     "local_harness_tests": 17,
     "fetched_tests": 3,
-    "analytical_cases": 48,
-    "result": "551/17 local, public bytes, fetched3, hosted551 and deployed551/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 551,
-    "deployed_harness_tests": 17
+    "analytical_cases": 128,
+    "result": "Local/public/fetched/hosted passed; deployed follow-up pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three assigned owned repositories latest CI success/issues0; inventory03:09UTC report retains actual time",
-    "other_owners": "MCP partial and stale queue under existing issue read only; no duplicate issue or other-owner edits",
+    "assigned": "Three assigned owned/nonarchived repositories latest CI success/issues0; workbook04:10UTC runtime read with original execution time",
+    "other_owners": "MCP partial and existing stale queue issue read only; no duplicate issue or other-owner edits",
     "other_owner_paths_modified": false
   }
 }
