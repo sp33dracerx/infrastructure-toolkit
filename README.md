@@ -1,3 +1,7 @@
+## Independent cooling balance audit
+
+Four additional regression methods check 144 synthetic heat/flow cases against exact mass-flow fixtures, property sensitivity, explicit numerical failures and actual CLI exits 0/2. Run `python -m unittest discover -s tests -p test_cooling_audit.py`. All 558 product and 17 harness tests passed locally. A temporary wrong unit-conversion divisor was rejected. No calculation defect was demonstrated; cooling.py and its explicit-property SI contract remain unchanged. Synthetic tests do not validate fluid properties or equipment capacity. Existing installation, runnable examples and applicability are in COOLING.md.
+
 ## Pump-power CLI privacy and balance audit
 
 Known input errors now use a fixed diagnostic without echoing caller paths or JSON field names. API validation and accepted calculations remain unchanged; this is not general argument/log redaction.
