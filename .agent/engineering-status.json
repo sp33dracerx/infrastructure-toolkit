@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T09:06:57.513Z",
+  "checked_at": "2026-12-21T09:09:23.148Z",
   "status": "changed_verified",
-  "inspected_revision": "bb0a4c25e742b43cf9a5d4a3e3f17c01e54e163e",
+  "inspected_revision": "c528b690bd97ff94626148550eed3566cec24c14",
   "execution": "engineering",
   "checks": [
     {
@@ -16,6 +16,20 @@
     {
       "name": "verification",
       "result": "567 product/17 harness local; public source/test hashes match; immutable-head fetched3 pass; hosted567 CI50766302369 success; scope/privacy/license review passed."
+    },
+    {
+      "name": "fresh deployed verification",
+      "result": "success",
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766608970",
+      "publication_commit": "c528b690bd97ff94626148550eed3566cec24c14",
+      "runtime_blob": "5de4e5ef7216de48be19ef6e8c594078d951e9c3",
+      "checked_at": "2026-12-21T09:08:16.301347+00:00",
+      "status": "partial",
+      "product_tests": 567,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint"
     }
   ],
   "source_freshness": {
@@ -1689,14 +1703,43 @@
       "fetched_tests": 3,
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766302369",
       "mutant": "Ignored pump outage rejected217 failures",
-      "limits": "Fill-spill-withdraw intervals; continuation only at existing boundaries, no physical validation or actuation"
+      "limits": "Fill-spill-withdraw intervals; continuation only at existing boundaries, no physical validation or actuation",
+      "deployed": {
+        "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766608970",
+        "publication_commit": "c528b690bd97ff94626148550eed3566cec24c14",
+        "runtime_blob": "5de4e5ef7216de48be19ef6e8c594078d951e9c3",
+        "checked_at": "2026-12-21T09:08:16.301347+00:00",
+        "status": "partial",
+        "product_tests": 567,
+        "harness_tests": 17,
+        "engineering_fresh": true,
+        "publication_parent_scope_bytes_verified": true,
+        "gap": "Separate missing threat-intel checkpoint"
+      },
+      "assigned_heartbeat_blobs": {
+        "toolkit": "346ee9c3ec27244534e52e4c60f7775f96c9091d",
+        "workbook": "755c669f22b3435e6c587d2b725e31f9f88dfd2d",
+        "inventory": "9c1f33e0929bf7a98d4603c6f4db3b91dae001fe"
+      }
     }
   },
   "publication": {
-    "status": "published_product_verified",
+    "status": "published_verified",
     "source_commit": "bb0a4c25e742b43cf9a5d4a3e3f17c01e54e163e",
     "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766302369",
-    "runtime_followup": "Pending fresh toolkit execution; earlier runtime receipts remain historical"
+    "runtime_followup": "Fresh567/17 and exact publication verified",
+    "runtime": {
+      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50766608970",
+      "publication_commit": "c528b690bd97ff94626148550eed3566cec24c14",
+      "runtime_blob": "5de4e5ef7216de48be19ef6e8c594078d951e9c3",
+      "checked_at": "2026-12-21T09:08:16.301347+00:00",
+      "status": "partial",
+      "product_tests": 567,
+      "harness_tests": 17,
+      "engineering_fresh": true,
+      "publication_parent_scope_bytes_verified": true,
+      "gap": "Separate missing threat-intel checkpoint"
+    }
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1713,12 +1756,11 @@
     "completed": [
       "fresh heads instructions health",
       "648 per-litre cases sequence CLI and mutant rejection",
-      "567/17 local public bytes fetched3 hosted567"
+      "567/17 local public bytes fetched3 hosted567",
+      "three checkpoint public bytes verified",
+      "fresh deployed log parent sole-path and bytes verified"
     ],
-    "pending": [
-      "checkpoint bytes",
-      "fresh toolkit deployed verification"
-    ],
+    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
@@ -1738,8 +1780,10 @@
     "local_harness_tests": 17,
     "fetched_tests": 3,
     "analytical_cases": 648,
-    "result": "Local public fetched hosted checks passed; runtime pending",
-    "equipment_access": false
+    "result": "567/17 local and deployed, public bytes, fetched3 and hosted567 verified",
+    "equipment_access": false,
+    "deployed_product_tests": 567,
+    "deployed_harness_tests": 17
   },
   "current_run_health": {
     "assigned": "Assigned latest CI success/issues0; workbook08:16UTC90/17 and inventory08:16UTC47/17 existing passing reports inspected with original execution times",
