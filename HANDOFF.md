@@ -1,3 +1,15 @@
+## Current continuation: pump-power balance audit and CLI privacy
+
+Independent128-case power-stage/loss grid passed, including pump/motor/drive efficiency endpoints and zero-duty unknown downstream power. No accounting defect demonstrated. Actual CLI duplicate-field error exposed caller data before correction. Known input exceptions now emit fixed invalid or unreadable pump-power document; detailed API errors, calculate function, valid JSON and CLI0/2 retained. No general argument/log redaction.
+
+Acceptance: three new methods, one privacy failure before correction;554 product and17 harness tests passed after correction. Actual CLI covers positive/zero duty, malformed/duplicate/missing private input, immutable files and no JSON on exit2. Temporary multiplied-efficiency mutant rejected by two methods. Source e84e285107e35dacc4da46751169694be4862470; test babc19f843fc985a5912f1947c04468fed54c249. Public/hosted/deployed receipts recorded after execution in engineering-status.json.
+
+Graph: fresh5 owned heads/instructions/health ->128 independent stage/loss cases -> reproduced CLI privacy failure -> narrow correction ->554/17 and mutant rejection -> public bytes/fetched tests/hosted CI -> deployed runtime -> three assigned checkpoints. Existing original MIT stdlib; no dependency/workflow/shared-pin or other-owner changes, copied material or new external formula/API/data claims. Prior KSB technical references retain original2026-12-17 review; purely local diagnostic/test work adds no source fetch or freshness. Caller fluid properties, operating point and equipment suitability remain unverified; no control or sizing approval.
+
+Learning: hydraulic, shaft, motor input and drive input are different boundaries; divide by each one-way efficiency once and keep zero-duty electrical estimates unknown. Preserve passing arithmetic while fixing reproduced diagnostic disclosure. Connector blob probe403 once; authorized browser fallback without identical denied retries. Keep separate threat-intel/MISO and existing stale queue checkpoint gaps, plus workbook/inventory limitations in their own backlog.
+
+Exact next task: Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim.
+
 ## Current continuation: AC voltage-reference audit and CLI privacy
 
 Independent48-case known-line-current grid covers single/balanced-three-phase voltage, PF, current and supplied rating, inverse capacity, explicit voltage-reference rejection and no implicit derating. Two calculation methods passed before correction; no calculation defect demonstrated. Actual CLI duplicate-field error exposed caller data. Known input exceptions now emit fixed invalid or unreadable AC scenario; detailed API validation, budget calculation, accepted JSON and CLI0/2 remain unchanged. No general argument/log redaction.
