@@ -1,3 +1,13 @@
+## Current continuation: independent cooling balance audit
+
+Four new regression methods passed against unchanged cooling.py: 72 exact mass-flow/property fixtures exercised in both directions (144 cases), independently stated property sensitivity, explicit overflow/underflow rejection and actual CLI 0/2 including zero duty and conflicting inputs. No calculation defect was demonstrated. Temporary wrong volume-conversion divisor rejected with 60 fixture failures. All 558 product and 17 harness tests passed locally. Source a5f6a58bd5c5cac0d123065c1725f579d03b5b3b; test d3a4170c2dc3eb0565c499b292b99fec8a399063. Public/fetched/hosted/deployed receipts belong in engineering-status.json after actual execution.
+
+Graph: fresh five owned heads/instructions/state/issues/latest CI -> independent analytical cases and numerical/CLI boundaries -> mutant rejection -> 558 product/17 harness -> narrow public bytes/fetched tests/hosted CI -> deployed verification -> three assigned checkpoints. Existing original MIT standard-library tests; no production/dependency/license/workflow/shared-pin or other-owner changes. Local audit introduces no new external formula/API/data claim or fetch. COOLING.md primary references keep their original 2026-12-11 review and provider-rights terms; no source freshness claimed. Fluid properties, physical operating envelopes and equipment capacities remain unverified; no equipment access.
+
+Learning: independent mass-flow fixtures test both directions without relying on an API round trip, and property sensitivity catches an inverted density/heat-capacity relationship. Preserve a passing calculation when no defect is reproduced. Connector blob probe returned 403 once; authorized browser fallback used without repeated denied writes. Keep separately owned threat-intel/MISO gaps and the existing stale queue issue explicit. Workbook/inventory limitations remain in their own backlogs.
+
+Exact next task: Audit heat_exchanger.py parallel/counterflow terminal approaches, equal/near-equal LMTD limits and UA units with independent high-precision analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit unsupported-physical-validity and no equipment-sizing or control claims.
+
 ## Current continuation: pump-power balance audit and CLI privacy
 
 Independent128-case power-stage/loss grid passed, including pump/motor/drive efficiency endpoints and zero-duty unknown downstream power. No accounting defect demonstrated. Actual CLI duplicate-field error exposed caller data before correction. Known input exceptions now emit fixed invalid or unreadable pump-power document; detailed API errors, calculate function, valid JSON and CLI0/2 retained. No general argument/log redaction.
