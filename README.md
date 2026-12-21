@@ -1,3 +1,7 @@
+## Independent water-balance acceptance audit
+
+Three new methods check648 synthetic combinations against a per-litre reference, multi-interval outage/recovery, continuation at interval boundaries and actual CLI0/2 with immutable inputs. Run `python -m unittest discover -s tests -p test_water_audit.py`. All567 product and17 harness tests passed locally. An ignored-pump-outage mutant was rejected; no production defect demonstrated or simulator change. Policy remains fill, spill, then withdraw within each interval; continuation does not imply invariance when subdividing an interval. CLI exit0 can contain unmet demand. No physical validation, pump control or operating recommendation. Existing installation/schema/examples remain below.
+
 ## Independent mixing conservation audit
 
 Three new methods check128 synthetic two-stream scenarios against an independent80-digit Decimal energy ledger, with zero-flow boundaries, stream permutation, common mass-flow scaling, active-temperature bounds and actual CLI0/2 with immutable inputs/fixed rejection diagnostics. Run `python -m unittest discover -s tests -p test_mixing_audit.py`. All564 product and17 harness tests passed locally. Temporary omitted-specific-heat mutant rejected; no production defect demonstrated or calculator change. Properties and fluid compatibility remain unverified; no equipment control or design approval. Existing installation, schema and runnable examples remain below.
