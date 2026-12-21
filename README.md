@@ -1,3 +1,9 @@
+## Independent punch-list closure acceptance
+
+Four additional regression methods exercise 1,152 independent acceptance combinations, transitive retests, chronology, open items, input immutability, and actual CLI exits 0/1/2. Run them with `python -m unittest discover -s tests -p test_punch_audit.py`.
+
+The existing closure implementation passed this audit. Temporary copies bypassing either revision checks or prerequisite readiness were rejected by the tests. Closure semantics remain unchanged. Local verification passed 538 product tests and 17 harness tests. Evidence contents and acceptance remain unverified metadata; no equipment authorization is supplied.
+
 ## Optional maintenance due-soon window
 
 Add optional root `due_soon_days` to a maintenance plan, then run `python maintenance_due.py plan.json` or call `evaluate(plan)`. The window must be an integer from 0 through 36500; booleans, null, fractions and strings reject. Tasks with accepted completion/evidence references and `0 < days_until_due <= due_soon_days` receive state `due_soon`. Due today stays `due`, past due stays `overdue`, future tasks outside the window stay `scheduled`, and missing completion or evidence stays `unknown`. Evidence references remain unauthenticated.
