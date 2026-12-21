@@ -1,42 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T05:09:59.992Z",
+  "checked_at": "2026-12-21T06:18:03.100Z",
   "status": "changed_verified",
-  "inspected_revision": "cb5bff25635c8f28e06a06f9e53b62c720fe068d",
+  "inspected_revision": "70342ebfa856e63b427958e85fbfa0c6b090d759",
   "execution": "engineering",
   "checks": [
     {
       "name": "owned health",
-      "result": "Fresh5 owned/nonarchived heads, applicable instructions/state/issues/latest CI inspected; assigned issues0/latest CI success. ERCOT partial checkpoints read only."
+      "result": "Fresh five owned nonarchived heads, applicable instructions/state/issues/latest CI inspected. Assigned issues0 and CI success. Other-owner ERCOT gaps read only."
     },
     {
-      "name": "pump-power audit/privacy",
-      "result": "128 independent stage/loss cases, efficiency endpoints and zero-duty unknowns passed. One actual CLI privacy method failed before fixed diagnostics; calculate function unchanged."
+      "name": "cooling audit",
+      "result": "Four new methods and 144 analytical direction cases passed unchanged source; numerical boundaries and actual CLI0/2 passed. Temporary wrong unit-conversion divisor rejected with60 fixture failures."
     },
     {
       "name": "verification",
-      "result": "554 product/17 harness locally; actual CLI0/2; public source/test hashes and fetched3 passed; hosted CI50732696681 success; multiplied-efficiency mutant rejected by2 methods."
-    },
-    {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50732956455",
-      "publication_commit": "cb5bff25635c8f28e06a06f9e53b62c720fe068d",
-      "runtime_blob": "fee4b5a142368587aab0fef9674ad3108106cd17",
-      "checked_at": "2026-12-21T05:08:56.879823+00:00",
-      "status": "partial",
-      "product_tests": 554,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "publication_parent_scope_bytes_verified": true
+      "result": "558 product/17 harness local; public source/test blobs match checked bytes; immutable-head fetched4 passed; hosted558 passed CI50741613700. Diff/privacy/license review passed."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Pure local audit/diagnostic correction; no new external formula/API/data claim or fetch. Existing KSB references retain2026-12-17 review."
+    "description": "Pure local regression audit; no new external formula/API/data claim or source fetch. COOLING.md references retain original2026-12-11 review."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1554,26 +1540,27 @@
         "result": "success",
         "publication_parent_scope_bytes_verified": true
       }
+    },
+    "cooling_balance_audit": {
+      "source_blob": "a5f6a58bd5c5cac0d123065c1725f579d03b5b3b",
+      "test_blob": "d3a4170c2dc3eb0565c499b292b99fec8a399063",
+      "source_unchanged": true,
+      "new_methods": 4,
+      "analytical_direction_cases": 144,
+      "local_product_tests": 558,
+      "local_harness_tests": 17,
+      "fetched_tests": 4,
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50741613700",
+      "mutant": "Wrong m3/h conversion divisor rejected with60 fixture failures",
+      "license": "Original MIT standard-library tests; no dependency changes",
+      "limits": "Synthetic constant properties; no fluid-property, equipment-capacity or physical validation"
     }
   },
   "publication": {
-    "status": "published_verified",
-    "source_commit": "b1fdef19466f018a3f5d60bb5dc29b8cbdabc4e9",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50732696681",
-    "runtime_followup": "Completed fresh execution and exact-publication report verification",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50732956455",
-      "publication_commit": "cb5bff25635c8f28e06a06f9e53b62c720fe068d",
-      "runtime_blob": "fee4b5a142368587aab0fef9674ad3108106cd17",
-      "checked_at": "2026-12-21T05:08:56.879823+00:00",
-      "status": "partial",
-      "product_tests": 554,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "result": "success",
-      "publication_parent_scope_bytes_verified": true
-    }
+    "status": "published_product_verified",
+    "source_commit": "70342ebfa856e63b427958e85fbfa0c6b090d759",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50741613700",
+    "runtime_followup": "Pending fresh runtime execution; earlier runtime evidence is historical"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1581,48 +1568,47 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Keep power stages and losses at explicit boundaries",
-    "Zero hydraulic duty does not establish zero electrical demand",
-    "Preserve passing arithmetic; correct demonstrated diagnostics only"
+    "Independent mass-flow fixtures test both heat/flow directions without an API round trip; property sensitivity guards inverse relationships.",
+    "Preserve passing arithmetic when no defect is reproduced; mutant rejection shows detection of a concrete conversion failure.",
+    "Connector write probe403 once; authorized browser fallback without identical denied retries."
   ],
-  "next_task": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim.",
+  "next_task": "Audit heat_exchanger.py parallel/counterflow terminal approaches, equal/near-equal LMTD limits and UA units with independent high-precision analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit unsupported-physical-validity and no equipment-sizing or control claims.",
   "task_graph": {
     "completed": [
       "fresh heads instructions health",
-      "128 independent balances/zero duty",
-      "privacy regression then correction",
-      "554/17 CLI0/2 mutant rejection",
-      "public bytes fetched3 hosted success",
-      "checkpoint fingerprints verified",
-      "fresh deployed tests and log/parent/scope/bytes verified"
+      "144 independent direction cases",
+      "numerical CLI boundaries and mutant rejection",
+      "558/17 local",
+      "public bytes fetched4 hosted558"
     ],
-    "pending": [],
+    "pending": [
+      "checkpoint fingerprints",
+      "fresh deployed verification"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit cooling.py sensible heat/flow direction, explicit fluid properties and numerical-range handling with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve fluid assumptions and no equipment sizing or control claim."
+    "next": "Audit heat_exchanger.py parallel/counterflow terminal approaches, equal/near-equal LMTD limits and UA units with independent high-precision analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit unsupported-physical-validity and no equipment-sizing or control claims."
   },
   "attempts": {
     "implementation": 1,
-    "connector": "One actual blob probe403; no repeated denied writes",
+    "connector": "One actual blob probe403; no identical retry",
     "publication": "Authorized browser guarded narrow edits"
   },
   "current_run": {
-    "scope": "Pump-power balance audit and CLI privacy",
-    "local_product_tests": 554,
+    "scope": "Independent cooling balance audit",
+    "local_product_tests": 558,
     "local_harness_tests": 17,
-    "fetched_tests": 3,
-    "analytical_cases": 128,
-    "result": "554/17 local, public bytes, fetched3, hosted554 and deployed554/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 554,
-    "deployed_harness_tests": 17
+    "fetched_tests": 4,
+    "analytical_cases": 144,
+    "result": "Local public fetched and hosted checks passed; runtime follow-up pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three assigned owned/nonarchived repositories latest CI success/issues0; workbook04:10UTC runtime read with original execution time",
-    "other_owners": "MCP partial and existing stale queue issue read only; no duplicate issue or other-owner edits",
+    "assigned": "Three assigned owned/nonarchived repositories latest CI success/issues0; workbook04:10UTC runtime is stale and pending fresh execution; Scepscrap05:57UTC current report passed",
+    "other_owners": "MCP partial05:32 and stale queue issue read only; no other-owner edits",
     "other_owner_paths_modified": false
   }
 }
