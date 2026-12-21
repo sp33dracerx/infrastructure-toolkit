@@ -1,3 +1,9 @@
+## Pump-power CLI input-error privacy
+
+- Replaced raw known-input CLI diagnostics with a fixed message; API validation and power calculation unchanged.
+- Added three methods covering128 stage/loss balances, efficiency endpoints, unknown zero-duty electrical power and actual CLI0/2 privacy/immutability. One privacy method failed before correction;554 product/17 harness passed afterward.
+- Temporary multiplied-efficiency mutant rejected; no accounting defect, new dependency or new external claim.
+
 ## AC CLI input-error privacy
 
 - Replaced raw known-input CLI diagnostics with a fixed message; API validation and calculations unchanged.
