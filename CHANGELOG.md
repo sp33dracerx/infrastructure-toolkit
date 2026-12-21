@@ -1,3 +1,9 @@
+## Battery CLI rejection privacy
+
+- Replaced raw known-input CLI errors with a fixed diagnostic; API errors and accepted calculations remain unchanged.
+- Added three methods covering192 analytical cases, split-horizon conservation and actual CLI0/2 privacy/immutability. One privacy method failed before correction; all548 product/17 harness passed afterward.
+- Temporary omitted-parasitic power-limit mutant rejected; no accounting defect demonstrated or new dependencies/source claims.
+
 ## Independent generator accounting acceptance
 
 - Added four regression methods covering192 fuel/power cases, conservation across split horizons, scaling and actual CLI0/2 privacy/immutability.
