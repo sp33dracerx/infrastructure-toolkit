@@ -1,3 +1,15 @@
+## Current continuation: AC voltage-reference audit and CLI privacy
+
+Independent48-case known-line-current grid covers single/balanced-three-phase voltage, PF, current and supplied rating, inverse capacity, explicit voltage-reference rejection and no implicit derating. Two calculation methods passed before correction; no calculation defect demonstrated. Actual CLI duplicate-field error exposed caller data. Known input exceptions now emit fixed invalid or unreadable AC scenario; detailed API validation, budget calculation, accepted JSON and CLI0/2 remain unchanged. No general argument/log redaction.
+
+Acceptance: three new methods, one CLI privacy failure before correction;551 product and17 harness tests passed afterward. CLI tests retain overload exit0 with false rating flag, malformed/duplicate/missing private inputs exit2 without JSON and immutable files. Temporary omitted-three-phase-factor mutant rejected by two methods. Source21cd0fc3e5515804efd57e6d2f1cfba88b19c24f; testb15e44d292e6652fd4414709472700b6d0c3f7c2. Public/hosted/deployed receipts recorded separately after execution in engineering-status.json.
+
+Graph: fresh5 owned heads/instructions/health -> independent48-case audit -> CLI privacy regression -> narrow diagnostic correction ->551/17 and mutant rejection -> public bytes/fetched tests/hosted CI -> deployed runtime -> assigned checkpoints. Original MIT stdlib; no dependency/workflow/shared-pin or other-owner changes, copied upstream material or new external formula/API/data claim. Existing Schneider reference/reuse terms retain original2026-12-16 review. Local diagnostic/test work requires no new external source fetch. Ratings, installation suitability and compliance remain unverified; no equipment access.
+
+Learning: preserve passing electrical arithmetic and correct reproduced disclosure only. Explicit voltage references and supplied usable ratings prevent inferred phase-neutral conversion or automatic load factors. Connector probe403 once; authorized browser fallback used. Test commit navigation timed out then reached expected directory; no commit replay. Separate threat-intel/MISO gaps and existing stale queue issue retained; workbook/inventory limitations remain in their own backlog.
+
+Exact next task: Audit pump_power.py hydraulic, shaft and electrical power boundaries with independent analytical fixtures, efficiency endpoints and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve caller-declared fluid properties and no equipment sizing or control claim.
+
 ## Current continuation: battery accounting audit and CLI privacy
 
 Independent192-case consumed-DC-energy ledger and split-horizon/one-way efficiency checks passed. No accounting defect demonstrated. Actual CLI duplicate-field error exposed caller data before correction. Known input exceptions now produce fixed invalid or unreadable battery scenario diagnostics; detailed API errors, calculation function, valid output and CLI0/2 retained. Not general argument/log redaction.
