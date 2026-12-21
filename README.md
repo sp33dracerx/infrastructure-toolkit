@@ -1,3 +1,9 @@
+## AC CLI privacy and voltage-reference audit
+
+Known unreadable/invalid input errors use a fixed diagnostic without echoing caller paths or JSON field names. API validation errors and accepted calculations remain unchanged; this is not general argument/log redaction.
+
+Three new regression methods cover48 single/balanced-three-phase cases, inverse capacity, mismatched voltage references, no implicit derating and actual CLI0/2 privacy/immutability. Run `python -m unittest discover -s tests -p test_ac_audit.py`. Local551 product/17 harness passed; temporary omitted-three-phase-factor mutant rejected. No calculation defect demonstrated. Installation, schema and limits remain in AC_CAPACITY.md; caller ratings do not establish compliance.
+
 ## Battery CLI rejection privacy and accounting audit
 
 Known input failures now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API errors, valid calculations and CLI exit0/2 behavior remain. This is not general argument/log redaction.
