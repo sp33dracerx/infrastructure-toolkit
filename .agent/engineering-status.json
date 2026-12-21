@@ -1,42 +1,32 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T01:15:35.681Z",
+  "checked_at": "2026-12-21T02:10:20.331Z",
   "status": "changed_verified",
-  "inspected_revision": "fe2810670a8b6564a9ce8930525bd50f848d109d",
+  "inspected_revision": "6a8486786d9f17f63824834b6bb8f9553f4a6c1b",
   "execution": "engineering",
   "checks": [
     {
-      "name": "owned repository health",
-      "result": "Five fresh owned/nonarchived heads, assigned instructions/issues/CI inspected; assigned issue lists empty and latest CI green. ERCOT checkpoints read only; existing queue gap retained."
+      "name": "owned health",
+      "result": "Fresh5 owned/nonarchived heads, applicable instructions/checkpoints, issues and latest CI inspected; assigned issues0/CI green; only prior toolkit runtime changed since last verified head."
     },
     {
-      "name": "waste-heat audit",
-      "result": "216 independent binary-exact cases and temporal/parasitic tests pass. One actual CLI privacy method failed before correction; fixed known-input diagnostics preserve plan body."
+      "name": "independent generator audit",
+      "result": "192 binary-exact fuel/power cases, split conservation, independent scaling, all three CLI states and private missing-path/input immutability passed; no defect demonstrated."
     },
     {
       "name": "verification",
-      "result": "Local541 product/17 harness, actual CLI0/2, isolated fetched3 passed; source/test blobs match checked bytes; hosted CI50705817152 green; temporary demand-cap bypass rejected."
+      "result": "Local545 product/17 harness, fetched4, matching public test/source bytes and hosted CI50712254542 passed; two temporary mutants rejected by two methods each. Production source unchanged."
     },
     {
-      "name": "fresh deployed verification",
-      "result": "success",
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50706054614",
-      "publication_commit": "fe2810670a8b6564a9ce8930525bd50f848d109d",
-      "runtime_blob": "4b73df0d0714de0a6c599958e40a51bbef0dfdd7",
-      "checked_at": "2026-12-21T01:14:01.262890+00:00",
-      "status": "partial",
-      "product_tests": 541,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "publication_parent_scope_bytes_verified": true
+      "name": "deployed runtime",
+      "result": "Fresh toolkit follow-up pending; existing workbook/inventory reports retain01:14UTC execution times; no new local product run in those repos."
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local synthetic audit and diagnostic correction only; no new external claim or fetch. Existing DOE reference retains2026-12-16 review."
+    "description": "Pure local audit with synthetic scenarios; no new external rule/formula/API or data claim. Existing generator source references retain original review dates."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -281,9 +271,9 @@
       "live_validation": false
     },
     "coordination": {
-      "ercot_mcp_checked_at": "2026-12-21T00:27:06.359385+00:00",
+      "ercot_mcp_checked_at": "2026-12-21T01:25:47.525247+00:00",
       "ercot_queue_checked_at": "2026-12-16T07:31:43.925527+00:00",
-      "scope": "Owner partial states read only; existing queue issue retains stale checkpoint gap"
+      "scope": "Owner partial states read only; queue stale under existing issue; no duplicate issue/other-owner edits"
     },
     "evidence_manifest": {
       "commit": "2c13888f7a1bfca84a809dc9735f98a47af39957",
@@ -1419,26 +1409,28 @@
         "result": "success",
         "publication_parent_scope_bytes_verified": true
       }
+    },
+    "generator_audit": {
+      "test_blob": "5b76dee7739d057262cecc2cf775d0607a7ac44a",
+      "unchanged_source_blob": "ed26fd11d3e9e30d3b611b2c38a2cdfd223cde71",
+      "public_commit": "6a8486786d9f17f63824834b6bb8f9553f4a6c1b",
+      "hosted_ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50712254542",
+      "local_product_tests": 545,
+      "local_harness_tests": 17,
+      "fetched_tests": 4,
+      "new_methods": 4,
+      "analytical_cases": 192,
+      "defect_demonstrated": false,
+      "mutants": "Ignoring parasitics in feasibility and using target fuel after exhaustion each rejected by two methods; isolated copies only",
+      "license": "Existing original MIT stdlib; no dependencies/workflow/pin or other-owner changes",
+      "limits": "Bounded synthetic correctness evidence; no exhaustive numeric proof, physical ratings/fuel-rate verification, transfer or dispatch"
     }
   },
   "publication": {
     "status": "published_verified",
-    "source_commit": "2aea4f11ddc074eba231acbf7cb1a3bd75d7cf5b",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50705817152",
-    "runtime_followup": "Completed deployed execution, exact-publication report and checkpoint byte verification",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50706054614",
-      "publication_commit": "fe2810670a8b6564a9ce8930525bd50f848d109d",
-      "runtime_blob": "4b73df0d0714de0a6c599958e40a51bbef0dfdd7",
-      "checked_at": "2026-12-21T01:14:01.262890+00:00",
-      "status": "partial",
-      "product_tests": 541,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "gap": "Separate missing threat-intel checkpoint",
-      "result": "success",
-      "publication_parent_scope_bytes_verified": true
-    }
+    "test_commit": "6a8486786d9f17f63824834b6bb8f9553f4a6c1b",
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50712254542",
+    "runtime_followup": "Fresh toolkit execution pending"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1446,48 +1438,48 @@
     "Market coverage, timestamps, source authenticity and units are caller assertions"
   ],
   "lessons": [
-    "Separate demonstrated diagnostic privacy defect from passing energy accounting",
-    "Supplied constant parasitics persist with zero demand/mining",
-    "Retain original source-review and runtime execution times"
+    "Independent fuel-ledger expression complements state examples",
+    "Split-horizon conservation and dimension scaling expose different bookkeeping errors",
+    "Mutant rejection demonstrates concrete detection; preserve passing source behavior"
   ],
-  "next_task": "Audit generator_runtime.py fuel, usable-energy and critical-load accounting using independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve offline equipment assumptions and no dispatch.",
+  "next_task": "Audit battery_runtime.py usable-DC-energy, discharge-efficiency and AC-limit accounting with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve equipment assumptions and no transfer or dispatch.",
   "task_graph": {
     "completed": [
-      "fresh heads instructions state and health",
-      "216-case independent audit",
-      "privacy regression before correction",
-      "local541/17 CLI0/2 mutant rejection",
-      "public bytes fetched3 and hosted CI",
-      "checkpoint fingerprints verified",
-      "fresh deployed tests and log/parent/scope/bytes verified"
+      "fresh heads instructions health",
+      "192-case ledger and split/scaling checks",
+      "two mutant rejections",
+      "545/17 actual CLI0/2",
+      "public bytes fetched4 and hosted CI"
     ],
-    "pending": [],
+    "pending": [
+      "three checkpoint byte verification",
+      "fresh toolkit deployed receipt"
+    ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit generator_runtime.py fuel, usable-energy and critical-load accounting using independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve offline equipment assumptions and no dispatch."
+    "next": "Audit battery_runtime.py usable-DC-energy, discharge-efficiency and AC-limit accounting with independent analytical fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve equipment assumptions and no transfer or dispatch."
   },
   "attempts": {
-    "implementation": 1,
-    "connector": "One actual blob probe403; no repeated denied retry",
-    "publication": "Authorized signed-in browser guarded narrow edits"
+    "audit": 1,
+    "connector": "One actual blob probe403; no repeated denied writes",
+    "publication": "Authorized browser guarded additive edits"
   },
   "current_run": {
-    "scope": "Waste-heat balance audit and known-input CLI privacy",
-    "local_product_tests": 541,
+    "scope": "Independent generator accounting acceptance",
+    "local_product_tests": 545,
     "local_harness_tests": 17,
-    "fetched_tests": 3,
-    "analytical_cases": 216,
-    "result": "541/17 local, fetched3, public bytes, hosted541 and deployed541/17 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 541,
-    "deployed_harness_tests": 17
+    "fetched_tests": 4,
+    "analytical_cases": 192,
+    "mutants_rejected": 2,
+    "result": "Local/public bytes/fetched/hosted passed; fresh toolkit deployed follow-up pending",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three owned assigned repositories inspected; no latest CI failures or open issues",
-    "other_owners": "MCP partial and stale queue checkpoint under existing issue; no duplicate issue or other-owner edits",
+    "assigned": "Three assigned repositories owned/nonarchived; latest CI passed, issues0. Existing workbook/inventory reports read at original01:14UTC execution times",
+    "other_owners": "MCP partial checkpoint and existing stale queue issue inspected; no duplicate issue or other-owner edit",
     "other_owner_paths_modified": false
   }
 }
