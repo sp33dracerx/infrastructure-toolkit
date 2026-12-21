@@ -1,3 +1,9 @@
+## Battery CLI rejection privacy and accounting audit
+
+Known input failures now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API errors, valid calculations and CLI exit0/2 behavior remain. This is not general argument/log redaction.
+
+Three new regression methods cover192 analytical DC-energy/efficiency/AC-limit scenarios, split-horizon conservation, one-way conversion and actual CLI states with immutable files. Run `python -m unittest discover -s tests -p test_battery_audit.py`. Local548 product/17 harness passed; a temporary omitted-parasitic power-limit mutant was rejected. No accounting defect or equipment suitability was demonstrated. Existing installation, schema and applicability remain in BATTERY_RUNTIME.md.
+
 ## Independent generator accounting acceptance
 
 Four new regression methods cover192 binary-exact fuel/power scenarios, split-horizon conservation, independent fuel/electrical scaling, all three CLI states, missing-path privacy and immutable input. Run `python -m unittest discover -s tests -p test_generator_audit.py`.
