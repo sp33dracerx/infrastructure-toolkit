@@ -1,3 +1,7 @@
+## Waste-heat CLI rejection privacy and balance audit
+
+Known unreadable/invalid input errors now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API validation errors and valid calculation output remain unchanged; this is not general argument/log redaction. Three new regression methods cover216 binary-exact analytical cases, seasonal mismatch, parasitic separation, input immutability and actual CLI0/2. A temporary demand-limit bypass was rejected. Local541 product and17 harness tests passed. No accounting defect was demonstrated, field validation or equipment access performed.
+
 ## Independent punch-list closure acceptance
 
 Four additional regression methods exercise 1,152 independent acceptance combinations, transitive retests, chronology, open items, input immutability, and actual CLI exits 0/1/2. Run them with `python -m unittest discover -s tests -p test_punch_audit.py`.
