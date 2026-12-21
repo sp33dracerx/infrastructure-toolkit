@@ -1,3 +1,9 @@
+## Independent exchanger acceptance
+
+- Added three methods:24 high-precision terminal fixtures, LMTD limits/translation, UA scaling and actual CLI0/2 with immutable input.
+- Existing implementation unchanged; wrong terminal-pairing mutant rejected by new suite.
+- All561 product/17 harness passed locally; no dependency, license, workflow or external-source changes.
+
 ## Independent cooling balance acceptance
 
 - Added four regression methods covering 144 exact-fixture heat/flow cases, property sensitivity, numerical-range rejection and actual CLI 0/2.
