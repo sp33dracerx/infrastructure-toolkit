@@ -1,3 +1,9 @@
+## Curtailment CLI input-error privacy
+
+- Replaced raw known-input diagnostics with a fixed message; API validation and simulation unchanged.
+- Added three methods covering504 elapsed-off state scenarios, priority permutation, energy and actual CLI0/1/2 privacy/immutability. One privacy method failed before correction;570 product/17 harness passed afterward.
+- Temporary bypassed-delay mutant rejected; no new dependency/license/workflow or external-source claim.
+
 ## Independent water-balance acceptance
 
 - Added three methods covering648 per-litre reference cases, outage/recovery, interval-boundary continuation and actual CLI0/2 with immutable inputs.
