@@ -1,3 +1,9 @@
+## Independent punch-list closure acceptance
+
+- Added four regression methods covering 1,152 acceptance combinations, transitive retests, chronology, open items, and CLI privacy and immutability.
+- Verified rejection of two temporary mutants bypassing revision checks or prerequisite readiness. Existing implementation passed; production behavior is unchanged.
+- Local verification: 538 product tests and 17 harness tests passed. No new dependencies or protocol/source claims.
+
 ## Optional maintenance due-soon window
 
 - Add caller-defined due_soon_days with inclusive future-day classification, preserving due, overdue and unknown states.
