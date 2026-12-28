@@ -1,3 +1,13 @@
+## Current continuation: independent power-triangle audit
+
+Three new methods cover 64 signed synthetic cases against a 100-digit Decimal difference-of-squares reference, zero-load/unity/near-unity and numerical-range boundaries, input immutability and actual CLI success/private rejection. All 573 product and 17 harness tests passed locally. A temporary sign-bypass mutant was rejected with 28 fixture failures. No production defect demonstrated; power_triangle.py unchanged. Existing original MIT/stdlib, no dependencies, workflows, shared pins or other-owner files changed.
+
+Test commit 3d37a479c27f0aeded858b748c5c10f180991844. Public test blob f9a97d86084dd009c8b66ba96a7d83e2b110ff0d matches local tested bytes. Hosted CI passed: https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598 . Run python3 -m unittest discover -s tests -p test_power_triangle_audit.py. Existing installation, units, explicit sinusoidal assumption, technical sources and equipment limits remain authoritative. This local acceptance audit introduces no external formula/API/data claim or source freshness, and copies no upstream material.
+
+Graph: fresh heads/instructions/health -> independent arithmetic and CLI acceptance -> mutant rejection -> full suite -> narrow browser publication -> public-byte/hosted verification -> checkpoint. Lesson: use exact binary inputs in the high-precision oracle; retain a passing implementation when counterevidence does not demonstrate a defect. Other-owner checkpoint and MISO integration gaps remain explicit.
+
+Exact next repository task: audit power_aggregate.py signed reactive cancellation, incomplete coverage and common-reference assertions with independent high-precision synthetic ledgers and actual CLI checks. Preserve unavailable/incomplete results and no device or field-validation claim. Earlier continuation sections below are historical.
+
 ## Current continuation: curtailment state audit and CLI privacy
 
 Independent504-plan elapsed-off ledger, sampled start-margin/restart boundaries, critical deficits, energy and six priority-tie input orders passed. No scheduling defect demonstrated. Actual CLI duplicate-field rejection echoed caller data before correction. Known input errors now use fixed invalid or unreadable curtailment plan diagnostic; detailed API errors, simulate function, valid output and CLI0/1/2 unchanged. Not general argument/log redaction.
