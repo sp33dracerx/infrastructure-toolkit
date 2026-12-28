@@ -1,3 +1,7 @@
+## Independent power-triangle acceptance
+
+Added three regression methods covering 64 signed cases with a 100-digit Decimal reference, zero/unity/near-unity and numerical-range boundaries, immutable inputs and actual CLI success/private rejection. Run python3 -m unittest discover -s tests -p test_power_triangle_audit.py. All 573 product and 17 harness tests pass locally; hosted CI passed all 573 product tests and the CLI smoke. A temporary sign-bypass mutant was rejected. No production calculation defect demonstrated or API, dependency, license, workflow or equipment behavior change. Synthetic arithmetic acceptance is not physical validation. Existing technical sources retain their original provenance.
+
 ## Curtailment CLI input-error privacy
 
 - Replaced raw known-input diagnostics with a fixed message; API validation and simulation unchanged.
