@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-21T10:09:38.068Z",
-  "status": "changed_verified",
-  "inspected_revision": "8f222815b67100834460a10f350e317d1222c77f",
+  "checked_at": "2026-12-28T13:02:16.802Z",
+  "status": "partial",
+  "inspected_revision": "3d37a479c27f0aeded858b748c5c10f180991844",
   "execution": "engineering",
   "checks": [
     {
@@ -30,13 +30,18 @@
       "engineering_fresh": true,
       "publication_parent_scope_bytes_verified": true,
       "gap": "Separate missing threat-intel checkpoint"
+    },
+    {
+      "name": "power-triangle independent acceptance",
+      "result": "64 signed Decimal fixtures, zero/range and immutable CLI0/2 checks; 573 product and17 harness local passed; sign-bypass mutant rejected28 cases; public test bytes match; hosted CI success",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Pure local diagnostic/test audit; no new external formula/API/data claim or fetch. DOE context retains original2026-12-15 review."
+    "description": "Local synthetic numerical/CLI acceptance only; no external formula/API/data claim or new source refresh. Existing technical references retain original review dates."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1776,25 +1781,71 @@
         "inventory_initial": "36d1d771f25b00ee6e296f52e7b3b5c40cb12bd3",
         "inventory_final": "9d38b44c42501761c292f6dacc7f87733a938d94"
       }
+    },
+    "previous_checkpoint_summary": {
+      "checked_at": "2026-12-21T10:09:38.068Z",
+      "publication": {
+        "status": "published_verified",
+        "source_commit": "df9ff9f29d57a0761343969898dfc04171060720",
+        "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776527789",
+        "runtime_followup": "Fresh570/17 and exact publication verified",
+        "runtime": {
+          "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776933919",
+          "publication_commit": "8f222815b67100834460a10f350e317d1222c77f",
+          "runtime_blob": "3942e647b7b049e0d2f7f26dd1834ab6cdbcda54",
+          "checked_at": "2026-12-21T10:08:07.573295+00:00",
+          "status": "partial",
+          "product_tests": 570,
+          "harness_tests": 17,
+          "engineering_fresh": true,
+          "publication_parent_scope_bytes_verified": true,
+          "gap": "Separate missing threat-intel checkpoint"
+        }
+      },
+      "current_run": {
+        "scope": "Curtailment state audit and CLI privacy",
+        "local_product_tests": 570,
+        "local_harness_tests": 17,
+        "fetched_tests": 3,
+        "analytical_cases": 504,
+        "result": "570/17 local and deployed, public bytes, fetched3 and hosted570 verified",
+        "equipment_access": false,
+        "deployed_product_tests": 570,
+        "deployed_harness_tests": 17
+      },
+      "task_graph": {
+        "completed": [
+          "fresh heads instructions health",
+          "504 state cases priority orders",
+          "privacy failure then correction",
+          "570/17 local public bytes fetched3 hosted570",
+          "three checkpoint public bytes verified",
+          "fresh toolkit inventory and original-time workbook runtime receipts verified"
+        ],
+        "pending": [],
+        "blocked": [
+          "Separate missing threat-intel checkpoint; other-owner paths untouched",
+          "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
+          "Market coverage, timestamps, source authenticity and units are caller assertions"
+        ],
+        "next": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim."
+      }
+    },
+    "power_triangle_audit": {
+      "commit": "3d37a479c27f0aeded858b748c5c10f180991844",
+      "test_blob": "f9a97d86084dd009c8b66ba96a7d83e2b110ff0d",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598",
+      "product_tests": 573,
+      "harness_tests": 17,
+      "production_change": false
     }
   },
   "publication": {
-    "status": "published_verified",
-    "source_commit": "df9ff9f29d57a0761343969898dfc04171060720",
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776527789",
-    "runtime_followup": "Fresh570/17 and exact publication verified",
-    "runtime": {
-      "workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/50776933919",
-      "publication_commit": "8f222815b67100834460a10f350e317d1222c77f",
-      "runtime_blob": "3942e647b7b049e0d2f7f26dd1834ab6cdbcda54",
-      "checked_at": "2026-12-21T10:08:07.573295+00:00",
-      "status": "partial",
-      "product_tests": 570,
-      "harness_tests": 17,
-      "engineering_fresh": true,
-      "publication_parent_scope_bytes_verified": true,
-      "gap": "Separate missing threat-intel checkpoint"
-    }
+    "commit": "3d37a479c27f0aeded858b748c5c10f180991844",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/3d37a479c27f0aeded858b748c5c10f180991844",
+    "public_test_bytes_verified": true,
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598",
+    "checkpoint_receipt": "Verify resulting commit through independent public fetch; no self-referential receipt"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1804,45 +1855,44 @@
   "lessons": [
     "Independent elapsed-off counter checks timestamp-based eligibility; initial off loads already satisfy restart delay.",
     "Preserve passing simulation and correct only reproduced diagnostic disclosure.",
-    "One connector probe403; authorized browser fallback without identical denied retry."
+    "One connector probe403; authorized browser fallback without identical denied retry.",
+    "High-precision reference uses exact binary input values; preserve passing production behavior absent a demonstrated defect."
   ],
-  "next_task": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim.",
+  "next_task": "Audit power_aggregate.py signed reactive cancellation, incomplete coverage and common-reference assertions with independent high-precision synthetic ledgers and actual CLI checks; preserve unavailable/incomplete results and no device or field-validation claim.",
   "task_graph": {
     "completed": [
-      "fresh heads instructions health",
-      "504 state cases priority orders",
-      "privacy failure then correction",
-      "570/17 local public bytes fetched3 hosted570",
-      "three checkpoint public bytes verified",
-      "fresh toolkit inventory and original-time workbook runtime receipts verified"
+      "fresh owned heads and instructions",
+      "independent Decimal and CLI cases",
+      "sign-bypass mutant rejected",
+      "573 product and17 harness local",
+      "public byte equality and hosted CI",
+      "durable handoff"
     ],
-    "pending": [],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit power_triangle.py sinusoidal real/apparent/reactive power identities, leading/lagging signs, near-unity power factor and zero-load boundaries with independent high-precision fixtures and actual CLI checks. Reproduce a concrete defect before changing behavior; preserve explicit assumptions and no measurement or equipment approval claim."
+    "next": "Audit power_aggregate.py signed reactive cancellation, incomplete coverage and common-reference assertions with independent high-precision synthetic ledgers and actual CLI checks; preserve unavailable/incomplete results and no device or field-validation claim."
   },
   "attempts": {
     "implementation": 1,
-    "connector": "One actual blob probe403; no identical retry",
-    "publication": "Authorized browser guarded narrow edits"
+    "connector": "One blob probe403; no identical retry",
+    "publication": "Authorized signed-in browser; additive test and guarded handoff/checkpoint edits"
   },
   "current_run": {
-    "scope": "Curtailment state audit and CLI privacy",
-    "local_product_tests": 570,
+    "scope": "Independent power-triangle acceptance audit",
+    "local_product_tests": 573,
     "local_harness_tests": 17,
-    "fetched_tests": 3,
-    "analytical_cases": 504,
-    "result": "570/17 local and deployed, public bytes, fetched3 and hosted570 verified",
-    "equipment_access": false,
-    "deployed_product_tests": 570,
-    "deployed_harness_tests": 17
+    "signed_analytical_cases": 64,
+    "mutant_rejected": true,
+    "public_bytes_verified": true,
+    "hosted_ci": "success",
+    "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Three assigned owned nonarchived repos latest CI success/issues0; fresh toolkit10:08UTC570/17 and inventory10:08UTC47/17 plus original workbook09:16UTC90/17 reports/logs/parents/sole paths/bytes verified",
-    "other_owners": "MCP partial09:29 and08:56 runtime; stale queue issue/state retained read only",
+    "assigned": "Known owned nonarchived repos inspected; three workshop repos latest CI success and zero issues. Broader discovery connector empty.",
+    "other_owners": "ERCOT issue1 in each repository retained read only; no specialist paths modified",
     "other_owner_paths_modified": false
   }
 }
