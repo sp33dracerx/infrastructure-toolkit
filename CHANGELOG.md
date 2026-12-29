@@ -1,3 +1,7 @@
+## Optional expected-load power coverage
+
+Added expected_load_ids to power_aggregate.py. Missing loads make full totals unavailable while preserving labelled included subtotals; zero supplied observations remain unknown. Omission retains legacy schema/output. Six tests cover64 independent signed-ledger cases, complete/missing/empty/zero distinctions, invalid universes and actual CLI0/2. Local579 product/17 harness and hosted CI pass. Reporting policy is original, not verified physical completeness. No new dependencies or equipment/network operations.
+
 ## Independent power-triangle acceptance
 
 Added three regression methods covering 64 signed cases with a 100-digit Decimal reference, zero/unity/near-unity and numerical-range boundaries, immutable inputs and actual CLI success/private rejection. Run python3 -m unittest discover -s tests -p test_power_triangle_audit.py. All 573 product and 17 harness tests pass locally; hosted CI passed all 573 product tests and the CLI smoke. A temporary sign-bypass mutant was rejected. No production calculation defect demonstrated or API, dependency, license, workflow or equipment behavior change. Synthetic arithmetic acceptance is not physical validation. Existing technical sources retain their original provenance.
