@@ -1,3 +1,15 @@
+## Current continuation: expected-load power coverage
+
+Optional expected_load_ids now declares an expected load universe. Missing IDs suppress six full aggregate fields with null and retain included_ subtotals; an empty supplied list has null included fields. All supplied values still validate; unknown IDs reject. Omission preserves legacy schema/output and 1..1000 load count. Complete coverage preserves old totals. This is ID bookkeeping, not physical completeness, simultaneous measurement or verified electrical reference.
+
+Acceptance: six new methods. Independent 100-digit Decimal signed ledger over64 cases passed unchanged prior implementation; coverage feature acceptance had three API errors and one CLI failure before implementation. Afterward579 product/17 harness pass locally, including actual CLI0/2 and immutable inputs. Missing-total suppression mutant rejected with2 failures. Public source8a65ce9fb7a446f4173fab01fa17bf5ce2100708/test33f260d64bdb73f6f71ddb96b9bf6f0938f64c5a match checked local bytes at test commit6cb7225f91586ed99b8eeafc855e27b0a5241f57. Hosted CI passed https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52520247050 . Runnable example and full limitations in POWER_AGGREGATE.md.
+
+Graph: fresh owned heads/instructions/health -> independent audit -> bounded optional coverage contract -> failing acceptance -> compatible implementation ->579/17 and mutant -> public-byte/hosted verification -> docs/checkpoints. Original MIT/stdlib, no dependency/workflow/shared-pin or other-owner changes. Source ledger: local schema/reporting extension; prior electrical sources retain original review dates. No external formula/API/data/freshness claim, copied upstream material or live device validation added.
+
+Learning: distinguish a known zero included subtotal from absent expected loads, and never label a partial subset as the declared total. A valid report may exit0 while coverage is incomplete. Legacy callers remain unchanged. Separate threat-intel/MISO gaps remain owned elsewhere.
+
+Exact next task: review cgminer_pools.py optional counter presence, numeric bounds and unknown-field handling against its documented public API contract; add bounded synthetic/CLI acceptance and fix only demonstrated defects. No live polling, credentials or device writes. Earlier continuations below are historical.
+
 ## Current continuation: independent power-triangle audit
 
 Three new methods cover 64 signed synthetic cases against a 100-digit Decimal difference-of-squares reference, zero-load/unity/near-unity and numerical-range boundaries, input immutability and actual CLI success/private rejection. All 573 product and 17 harness tests passed locally. A temporary sign-bypass mutant was rejected with 28 fixture failures. No production defect demonstrated; power_triangle.py unchanged. Existing original MIT/stdlib, no dependencies, workflows, shared pins or other-owner files changed.
