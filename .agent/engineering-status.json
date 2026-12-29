@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T13:02:16.802Z",
+  "checked_at": "2026-12-29T12:30:07.717Z",
   "status": "partial",
-  "inspected_revision": "3d37a479c27f0aeded858b748c5c10f180991844",
+  "inspected_revision": "6cb7225f91586ed99b8eeafc855e27b0a5241f57",
   "execution": "engineering",
   "checks": [
     {
@@ -35,13 +35,18 @@
       "name": "power-triangle independent acceptance",
       "result": "64 signed Decimal fixtures, zero/range and immutable CLI0/2 checks; 573 product and17 harness local passed; sign-bypass mutant rejected28 cases; public test bytes match; hosted CI success",
       "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598"
+    },
+    {
+      "name": "Expected-load power coverage",
+      "result": "579 product/17 harness local pass; six new methods include64 Decimal signed-ledger cases and actual CLI0/2; four feature acceptance methods failed before; suppression mutant rejected2 cases; public source/test bytes match; hosted CI success",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52520247050"
     }
   ],
   "source_freshness": {
     "measurement_time": null,
     "publication_time": null,
     "fetch_time": null,
-    "description": "Local synthetic numerical/CLI acceptance only; no external formula/API/data claim or new source refresh. Existing technical references retain original review dates."
+    "description": "Local optional coverage schema/reporting extension and independent numerical acceptance; no new external formula/API/data claim or source refresh. Prior technical sources retain original provenance."
   },
   "evidence": {
     "inspected_workflow_run": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/49957123677",
@@ -1838,14 +1843,23 @@
       "product_tests": 573,
       "harness_tests": 17,
       "production_change": false
+    },
+    "power_coverage": {
+      "commit": "6cb7225f91586ed99b8eeafc855e27b0a5241f57",
+      "source_blob": "8a65ce9fb7a446f4173fab01fa17bf5ce2100708",
+      "test_blob": "33f260d64bdb73f6f71ddb96b9bf6f0938f64c5a",
+      "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52520247050",
+      "product_tests": 579,
+      "harness_tests": 17,
+      "legacy_output_preserved": true
     }
   },
   "publication": {
-    "commit": "3d37a479c27f0aeded858b748c5c10f180991844",
-    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/3d37a479c27f0aeded858b748c5c10f180991844",
-    "public_test_bytes_verified": true,
-    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52299989598",
-    "checkpoint_receipt": "Verify resulting commit through independent public fetch; no self-referential receipt"
+    "commit": "6cb7225f91586ed99b8eeafc855e27b0a5241f57",
+    "url": "https://github.com/sp33dracerx/infrastructure-toolkit/commit/6cb7225f91586ed99b8eeafc855e27b0a5241f57",
+    "public_source_test_bytes_verified": true,
+    "ci": "https://github.com/sp33dracerx/infrastructure-toolkit/actions/runs/52520247050",
+    "checkpoint_receipt": "Independent exact-commit public fetch required; no self-referential receipt"
   },
   "unresolved_gaps": [
     "Separate missing threat-intel checkpoint; other-owner paths untouched",
@@ -1856,43 +1870,45 @@
     "Independent elapsed-off counter checks timestamp-based eligibility; initial off loads already satisfy restart delay.",
     "Preserve passing simulation and correct only reproduced diagnostic disclosure.",
     "One connector probe403; authorized browser fallback without identical denied retry.",
-    "High-precision reference uses exact binary input values; preserve passing production behavior absent a demonstrated defect."
+    "High-precision reference uses exact binary input values; preserve passing production behavior absent a demonstrated defect.",
+    "A known zero included subtotal is distinct from absence of expected loads. Coverage completeness is a declared-ID property only."
   ],
-  "next_task": "Audit power_aggregate.py signed reactive cancellation, incomplete coverage and common-reference assertions with independent high-precision synthetic ledgers and actual CLI checks; preserve unavailable/incomplete results and no device or field-validation claim.",
+  "next_task": "Review cgminer_pools.py optional counter presence, numeric bounds and unknown-field handling against its documented public API contract; add bounded synthetic/CLI acceptance and fix only demonstrated defects. No live polling, credentials or device writes.",
   "task_graph": {
     "completed": [
       "fresh owned heads and instructions",
-      "independent Decimal and CLI cases",
-      "sign-bypass mutant rejected",
-      "573 product and17 harness local",
-      "public byte equality and hosted CI",
-      "durable handoff"
+      "independent signed ledger",
+      "bounded coverage schema and failing acceptance",
+      "compatible implementation",
+      "579 product/17 harness and suppression mutant rejection",
+      "public source/test bytes and hosted CI",
+      "usage contract and durable handoff"
     ],
     "blocked": [
       "Separate missing threat-intel checkpoint; other-owner paths untouched",
       "MISO schema/access/reuse integration blocked; original normalized schema is not a MISO adapter",
       "Market coverage, timestamps, source authenticity and units are caller assertions"
     ],
-    "next": "Audit power_aggregate.py signed reactive cancellation, incomplete coverage and common-reference assertions with independent high-precision synthetic ledgers and actual CLI checks; preserve unavailable/incomplete results and no device or field-validation claim."
+    "next": "Review cgminer_pools.py optional counter presence, numeric bounds and unknown-field handling against its documented public API contract; add bounded synthetic/CLI acceptance and fix only demonstrated defects. No live polling, credentials or device writes."
   },
   "attempts": {
     "implementation": 1,
-    "connector": "One blob probe403; no identical retry",
-    "publication": "Authorized signed-in browser; additive test and guarded handoff/checkpoint edits"
+    "connector": "One blob probe403; no identical denied retry",
+    "publication": "Authorized signed-in browser; guarded narrow source/test/docs/checkpoint edits"
   },
   "current_run": {
-    "scope": "Independent power-triangle acceptance audit",
-    "local_product_tests": 573,
+    "scope": "Optional expected-load power coverage",
+    "local_product_tests": 579,
     "local_harness_tests": 17,
-    "signed_analytical_cases": 64,
-    "mutant_rejected": true,
-    "public_bytes_verified": true,
+    "analytical_cases": 64,
+    "acceptance_methods": 6,
+    "mutant_failures": 2,
     "hosted_ci": "success",
     "equipment_access": false
   },
   "current_run_health": {
-    "assigned": "Known owned nonarchived repos inspected; three workshop repos latest CI success and zero issues. Broader discovery connector empty.",
-    "other_owners": "ERCOT issue1 in each repository retained read only; no specialist paths modified",
+    "assigned": "Known owned nonarchived heads/instructions/checkpoints; three workshop repos zero open issues and latest successful workflows inspected. No new workbook/inventory execution.",
+    "other_owners": "ERCOT issue1 in each repo retained read only; no specialist paths modified",
     "other_owner_paths_modified": false
   }
 }
