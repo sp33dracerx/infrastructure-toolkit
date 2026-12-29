@@ -1,3 +1,7 @@
+## Optional expected-load power coverage
+
+power_aggregate.py now accepts expected_load_ids. Missing declared loads suppress full totals with null, retain included_ subtotals and report explicit missing IDs. An empty supplied list is valid only with a declared universe and never becomes zero power. Omission preserves legacy output. See [coverage contract and runnable JSON](POWER_AGGREGATE.md); run python3 -m unittest discover -s tests -p test_power_coverage.py. Original MIT, standard library and no equipment access; declared coverage is not verified physical completeness.
+
 ## Curtailment CLI privacy and state-boundary audit
 
 Known invalid/unreadable plan errors now emit a fixed diagnostic without echoing caller paths or JSON field names. Detailed API validation and simulation output remain unchanged; this is not general argument/log redaction.
