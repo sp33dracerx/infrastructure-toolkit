@@ -9,12 +9,22 @@ from readiness import MAX_INPUT_BYTES, _unique_object
 
 
 def aggregate(document):
-    if not isinstance(document,dict) or set(document)!={'common_reference','sinusoidal','loads'}:
+    required={'common_reference','sinusoidal','loads'}
+    if not isinstance(document,dict) or set(document) not in (required,required|{'expected_load_ids'}):
         raise ValueError('invalid aggregation schema')
     if document['common_reference'] is not True or document['sinusoidal'] is not True:
         raise ValueError('explicit common-reference sinusoidal assumptions required')
     loads=document['loads']
-    if not isinstance(loads,list) or not 1<=len(loads)<=1000:
+    coverage='expected_load_ids' in document
+    expected=None
+    if coverage:
+        values=document['expected_load_ids']
+        if (not isinstance(values,list) or not 1<=len(values)<=1000
+                or any(not isinstance(x,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',x) for x in values)
+                or len(set(values))!=len(values)):
+            raise ValueError('invalid expected load ids')
+        expected=set(values)
+    if not isinstance(loads,list) or not (0 if coverage else 1)<=len(loads)<=1000:
         raise ValueError('provide 1 to 1000 loads')
     rows=[]
     seen=set()
@@ -24,6 +34,8 @@ def aggregate(document):
         identifier=load['id']
         if not isinstance(identifier,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',identifier) or identifier in seen:
             raise ValueError('invalid or duplicate load id')
+        if coverage and identifier not in expected:
+            raise ValueError('load id outside declared universe')
         seen.add(identifier)
         result=calculate(dict(real_kw=load['real_kw'],displacement_pf=load['displacement_pf'],
                               reactive_direction=load['reactive_direction'],sinusoidal=True))
@@ -42,10 +54,20 @@ def aggregate(document):
     if pf is not None and not 0<pf<=1:
         raise ValueError('aggregate power factor exceeds calculation range')
     direction='zero' if not apparent else 'lagging' if reactive>0 else 'leading' if reactive<0 else 'unity'
-    return dict(schema_version=1,loads=rows,real_kw=power,reactive_kvar=reactive,
+    result=dict(schema_version=1,loads=rows,real_kw=power,reactive_kvar=reactive,
                 apparent_kva=apparent,scalar_sum_kva=scalar,displacement_pf_model=pf,
                 net_reactive_direction=direction,measurement_verified=False,
                 assumptions_verified=False,equipment_access=False)
+    if coverage:
+        missing=sorted(expected-seen)
+        result.update(coverage_complete=not missing,missing_load_ids=missing,
+                      expected_load_count=len(expected),included_load_count=len(rows))
+        for key in ('real_kw','reactive_kvar','apparent_kva','scalar_sum_kva',
+                    'displacement_pf_model','net_reactive_direction'):
+            result['included_'+key]=result[key] if rows else None
+            if missing:
+                result[key]=None
+    return result
 
 
 def main(argv=None):
